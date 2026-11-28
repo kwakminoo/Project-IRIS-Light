@@ -109,6 +109,7 @@ def _check_ui_survives() -> None:
             self._chat = self
             self._turn_gate = self
             self._turn_dispatcher = self
+            self._turn_worker_meta = {}
             self.active_turn = None
 
         def set_generating(self, active: bool) -> None:
@@ -130,6 +131,22 @@ def _check_ui_survives() -> None:
         def _sync_voice_conversation_state(self) -> None:
             return None
 
+        def _stop_agent_log_activity(self) -> None:
+            return None
+
+        def _slot_now(self):
+            from types import SimpleNamespace
+            return SimpleNamespace(conversation_id=1)
+
+        def _showing_bound(self) -> bool:
+            return False
+
+        def _on_chat_turn_finished(self, _cid: int) -> None:
+            return None
+
+        def finish_active_turn(self, _turn_id: str) -> None:
+            return None
+
         def _finish_current_turn(self, turn_id: str | None = None, *, open_followup: bool = False) -> None:
             MainWindow._finish_current_turn(self, turn_id, open_followup=open_followup)
 
@@ -137,6 +154,7 @@ def _check_ui_survives() -> None:
         ping = pyqtSignal(str)
 
     fake = Fake()
+    fake._pdf_export_turn_id = "t1"
     host = Host()
     host.ping.connect(lambda path: MainWindow._on_pdf_export_ok(fake, "t1", path))
     host.ping.emit(r"C:\Users\iris\Documents\IRIS\iris-note.pdf")
@@ -152,6 +170,7 @@ def _check_ui_survives() -> None:
     assert "t2" in fake.finished
 
     host3 = Host()
+    fake._pdf_export_turn_id = "t3"
     host3.ping.connect(lambda err: MainWindow._on_pdf_export_err(fake, "t3", err))
     host3.ping.emit("PDF 저장에 실패했습니다: 테스트")
     app.processEvents()

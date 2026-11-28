@@ -89,6 +89,11 @@ def _check_spawn_grant_reject() -> None:
         child_id = str(child.get("child_id") or "")
         assert child_id, child
 
+        forged = _invoke(reg, {"operation": "finish", "child_id": child_id,
+                               "status": "done", "result": "model claim"})
+        assert forged.get("ok") is False, forged
+        assert reg.invoke("delegate.manage", {"operation": "aggregate"})["result"]["children"][0]["status"] == "running"
+
         cancelled = _invoke(reg, {"operation": "cancel", "child_id": child_id})
         assert cancelled.get("ok") is True, cancelled
         assert cancelled.get("result", {}).get("status") == "cancelled"
@@ -139,6 +144,7 @@ def _check_schema_absorb() -> None:
     home = {str(row["name"]) for row in engine_tool_schemas("home")}
     assert "delegate_task" in home
     assert "delegate_manage" not in home
+    assert "finish" not in grant.parameters["properties"]["operation"]["enum"]
 
 
 def main() -> None:

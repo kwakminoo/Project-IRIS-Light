@@ -166,15 +166,16 @@ def _check_row_actions_visible(app: QApplication) -> None:
 
 def _check_transcript_restore(app: QApplication) -> None:
     chat = ChatPanel()
+    host = chat.transcript()
     chat.append_message_instant("You", "첫 세션 질문")
     chat.append_message_instant("Iris", "첫 세션 답변")
     app.processEvents()
-    assert "첫 세션 질문" in chat._log.toPlainText()
+    assert [turn.role for turn in host._turns] == ["user", "assistant"]
+    assert "첫 세션 질문" in host._transcript_inner_html()
 
     chat.clear_transcript()
     app.processEvents()
-    assert chat._log.toPlainText().strip() == "", "세션 전환 후 로그가 남았다"
-    assert not chat._log._tool_blocks
+    assert not host._turns and not host._transcript_inner_html(), "세션 전환 후 로그가 남았다"
     assert not chat._stream_active
 
     chat.restore_messages(
@@ -185,7 +186,8 @@ def _check_transcript_restore(app: QApplication) -> None:
         ]
     )
     app.processEvents()
-    body = chat._log.toPlainText()
+    assert [turn.role for turn in host._turns] == ["user", "assistant"]
+    body = host._transcript_inner_html()
     assert "복원된 질문" in body and "복원된 답변" in body, body
     assert "무시되어야 함" not in body, "system 메시지가 화면에 새어 나왔다"
 

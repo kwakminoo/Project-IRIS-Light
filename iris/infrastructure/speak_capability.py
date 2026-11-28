@@ -72,7 +72,6 @@ EMPTY_SCHEMA_ACTIONS: frozenset[str] = frozenset(
         "learning.start",
         "learning.stop",
         "learning.status",
-        "skill.list",
         "voice.mic_off",
         "voice.mic_on",
         "voice.toggle_mic",
@@ -1152,11 +1151,19 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
                         "enum": ["create", "list", "update", "delete", "run"],
                     },
                     "task": {"type": "string"},
-                    "kind": {"type": "string"},
-                    "schedule": {"type": "string"},
+                    "kind": {"type": "string", "enum": ["daily", "weekly", "interval", "once"]},
+                    "time_of_day": {"type": "string", "description": "HH:MM for daily or weekly"},
+                    "weekdays": {"type": "string", "description": "Comma-separated days for weekly"},
+                    "interval_minutes": {"type": "integer", "minimum": 1},
+                    "at": {"type": "string", "description": "ISO datetime for once"},
+                    "deliver": {"type": "string"},
                     "name": {"type": "string"},
                     "id": {"type": "string"},
                     "enabled": {"type": "boolean"},
+                    "model": {"type": "string"},
+                    "wake_when_closed": {"type": "boolean"},
+                    "search": {"type": "string"},
+                    "search_engine": {"type": "string"},
                 },
                 required=["operation"],
             ),
@@ -1183,8 +1190,23 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
         SpeakGrant(
             "voice.tts_status",
             ExecKind.SURFACE,
-            "Probe Desktop Voice TTS availability (not_installed|needs_approval). "
-            "Never returns audio bytes. Hermes text_to_speech absorb.",
+            "Probe Desktop Voice TTS availability and approval requirements. "
+            "Never returns audio bytes.",
+        ),
+        SpeakGrant(
+            "voice.synthesize",
+            ExecKind.SURFACE,
+            "Synthesize text with the configured local Desktop Voice and return a real WAV "
+            "artifact path after user approval. Required: text. Optional: save_path "
+            "(absolute .wav under user home, no overwrite). Does not play audio.",
+            _params({"text": {"type": "string", "minLength": 1, "maxLength": 2000}, "save_path": {"type": "string"}}, required=["text"]),
+        ),
+        SpeakGrant(
+            "voice.play",
+            ExecKind.SURFACE,
+            "Queue text for playback through the configured Desktop Voice after user approval. "
+            "Returns queued status, not playback completion.",
+            _params({"text": {"type": "string", "minLength": 1, "maxLength": 2000}}, required=["text"]),
         ),
         SpeakGrant("voice.mic_off", ExecKind.SURFACE, "Turn microphone listening off"),
         SpeakGrant("voice.mic_on", ExecKind.SURFACE, "Turn microphone listening on"),
@@ -1419,7 +1441,12 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
             ),
         ),
         SpeakGrant("calendar.status", ExecKind.SURFACE, "Get selected calendar day and events"),
-        SpeakGrant("skill.list", ExecKind.SURFACE, "List installed IRIS skills"),
+        SpeakGrant(
+            "skill.list", ExecKind.SURFACE,
+            "List installed IRIS skills. Use query to find a named skill; results are capped at 20.",
+            _params({"query": {"type": "string", "maxLength": 200},
+                     "limit": {"type": "integer", "minimum": 1, "maximum": 20}}),
+        ),
         SpeakGrant(
             "skill.view", ExecKind.SURFACE, "Read an installed skill and its relative text resources",
             _params({"name": {"type": "string"}, "resource": {"type": "string"}}, required=["name"]),
@@ -1433,7 +1460,8 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
             "todo.manage",
             ExecKind.SURFACE,
             "Session todo list. Operations: list, upsert, cancel, fail, complete. "
-            "complete requires item_id plus host-minted evidence_token (model cannot forge completion).",
+            "For upsert, set expected_action to the canonical tool action before executing it. "
+            "Complete only with the host evidence_token returned by that successful tool result.",
             _params(
                 {
                     "operation": {
@@ -1446,6 +1474,7 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
                         "description": "Todo id for cancel|fail|complete",
                     },
                     "content": {"type": "string"},
+                    "expected_action": {"type": "string", "description": "Canonical tool action required for a completion proof"},
                     "status": {
                         "type": "string",
                         "enum": ["pending", "in_progress", "blocked", "failed", "cancelled"],
@@ -1466,15 +1495,15 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
         SpeakGrant(
             "clarify.manage",
             ExecKind.SURFACE,
-            "Ask a clarifying question and resume only with a ResumeTicket. "
-            "Operations: open, resume, cancel, expire. "
-            "open returns an awaiting snapshot (not done). "
-            "resume returns question_id, answer, snapshot_hash.",
+            "Ask a clarifying question. GUI input auto-resumes with a one-use host ticket; "
+            "model-supplied answers cannot resume. "
+            "Operations: open, resume, cancel, expire.",
             _params(
                 {
                     "operation": {
                         "type": "string",
                         "enum": ["open", "resume", "cancel", "expire"],
+                        "description": "open only for a new question; GUI answers auto-resume, and resume only claims an outstanding host ticket",
                     },
                     "question_id": {"type": "string"},
                     "question_text": {
@@ -1483,20 +1512,6 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
                     },
                     "original_goal": {"type": "string"},
                     "progress_note": {"type": "string"},
-                    "permission_fingerprint": {"type": "string"},
-                    "ttl_seconds": {
-                        "type": "number",
-                        "minimum": 1,
-                        "description": "Seconds until awaiting clarify expires",
-                    },
-                    "user_answer": {
-                        "type": "string",
-                        "description": "Answer for resume",
-                    },
-                    "answer": {
-                        "type": "string",
-                        "description": "Alias of user_answer for resume",
-                    },
                 },
                 required=["operation"],
             ),
@@ -1504,15 +1519,14 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
         SpeakGrant(
             "delegate.manage",
             ExecKind.SURFACE,
-            "Delegate a child task via Engine.fork (Hermes name: delegate_task). "
-            "Operations: spawn, cancel, aggregate, finish. "
-            "Child grants must be a subset of the parent's current Speak grants. "
-            "Does not use the Hermes tool registry.",
+            "Run a child task in a separate agent turn (spawn, cancel, aggregate). "
+            "Use aggregate to read host-observed child results. Child tools require explicit grants "
+            "from the parent's Speak scope.",
             _params(
                 {
                     "operation": {
                         "type": "string",
-                        "enum": ["spawn", "cancel", "aggregate", "finish"],
+                        "enum": ["spawn", "cancel", "aggregate"],
                     },
                     "task": {
                         "type": "string",
@@ -1521,24 +1535,16 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
                     "grants": {
                         "type": "array",
                         "items": {"type": "string"},
-                        "description": "Subset of parent Speak action ids for the child",
+                        "description": "Allowed parent Speak action ids for the child; defaults to no tools",
                     },
-                    "max_tokens": {"type": "integer", "minimum": 0},
-                    "max_seconds": {"type": "number", "minimum": 0},
-                    "max_children": {"type": "integer", "minimum": 1},
-                    "max_depth": {"type": "integer", "minimum": 1},
-                    "depth": {"type": "integer", "minimum": 0},
+                    "max_tokens": {"type": "integer", "minimum": 1, "maximum": 4096,
+                                   "description": "Approximate emitted output ceiling; not total provider tokens"},
+                    "max_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 300},
+                    "max_children": {"type": "integer", "minimum": 1, "maximum": 2},
+                    "max_depth": {"type": "integer", "minimum": 1, "maximum": 2},
                     "child_id": {
                         "type": "string",
-                        "description": "Child id for cancel|finish",
-                    },
-                    "status": {
-                        "type": "string",
-                        "enum": ["done", "failed"],
-                        "description": "Finish status",
-                    },
-                    "result": {
-                        "description": "Optional finish result payload",
+                        "description": "Child id for cancel",
                     },
                 },
                 required=["operation"],

@@ -90,8 +90,10 @@ _TOOL_RESULT_POLICY = (
     "For an attached file or an absolute path outside the IDE project, use local_read_file. "
     "To find a file in an attached folder, use search_files with that folder as root and the "
     "filename keyword as query, then use the returned path with local_read_file. "
+    "When the user requests search before reading, call search_files even if the folder index shows the name. "
     "Respect scope denials and never bypass them through another tool. "
-    "For an explicit shell command use the visible Iris terminal binding and wait for approval. "
+    "For an explicit shell command call the visible Iris terminal binding; the host handles approval. "
+    "Do not ask for that approval again in chat; wait for the tool result. "
     "When the user asks for exact values, copy their original characters, including punctuation, "
     "without typographic substitutions. "
     "After completing the user's task, when the user requests exact command output, return "
@@ -469,6 +471,13 @@ def _install_iris_engine_tools(
     trusted = dict(bridge_context or {})
     external = trusted.get("mcp_bindings", [])
     contract_rows = (*engine_tool_bindings(surface=surf), *(EngineToolBinding(**row) for row in external))
+    allowed_raw = trusted.get("allowed_actions")
+    if allowed_raw is not None:
+        # ponytail: child grants are host supplied; malformed sidecar scope fails closed.
+        allowed = frozenset(allowed_raw) if isinstance(allowed_raw, list) and all(
+            isinstance(action, str) for action in allowed_raw
+        ) else frozenset()
+        contract_rows = tuple(row for row in contract_rows if row.canonical_action in allowed)
     iris_tools: list[dict] = []
     bindings = {row.model_name: row for row in contract_rows}
     for row in contract_rows:
@@ -516,13 +525,16 @@ def _install_iris_engine_tools(
             thinking = "thinking" in capabilities if isinstance(capabilities, list) else None
             if compressor is not None:
                 compressor.context_length = context_length
+            if context_length < 64_000 and getattr(agent, "compression_enabled", False):
+                # ponytail: Core's auxiliary compressor requires >=64K; Iris prunes local requests instead.
+                agent.compression_enabled = False
+                logging.getLogger(__name__).info(
+                    "CONTEXT_COMPRESSION disabled model=%s budget=%d reason=auxiliary_minimum_64000",
+                    model, context_length,
+                )
             if hasattr(agent, "_ollama_num_ctx"):
-                from agent.model_metadata import MINIMUM_CONTEXT_LENGTH
-
-                small_window = context_length < MINIMUM_CONTEXT_LENGTH
-                # Owned Core checks its full registry's minimum on this attribute.
-                # The bounded Iris request applies the actual option after shaping its own tools.
-                agent._ollama_num_ctx = None if small_window else context_length
+                # /v1 cannot set num_ctx per request; keep Core from implying it can.
+                agent._ollama_num_ctx = None
                 available_tokens = _instrument_ollama_context(agent, trusted, context_length, thinking)
             if supports_tools is False:
                 agent.ephemeral_system_prompt = (getattr(agent, "ephemeral_system_prompt", "") or "") + (
@@ -534,20 +546,25 @@ def _install_iris_engine_tools(
 
                 def build_compact_prompt(system_message=None):
                     identity, soul_loaded = _identity_parts(agent, context_length)
-                    project = _context_files_part(agent, context_length, soul_loaded)
+                    # ponytail: home chat uses explicit attachments; launcher cwd is not its project.
+                    project = [] if surface == "home" else _context_files_part(agent, context_length, soul_loaded)
                     return "\n\n".join(part for part in (*identity, system_message, *project) if part)
 
                 # ponytail: small Ollama runners use the product tool guide and Core identity/project files.
                 agent._build_system_prompt = build_compact_prompt
             logging.getLogger(__name__).info(
-                "CONTEXT_BUDGET model=%s advertised=%s loaded_before=%s requested=%d "
+                "CONTEXT_BUDGET model=%s advertised=%s loaded_before_snapshot=%s requested=%s budget=%d "
                 "tools=%s vision=%s thinking=%s streaming=negotiated",
-                model, maximum, loaded, context_length, supports_tools, vision, thinking,
+                model, maximum, loaded, requested, context_length, supports_tools, vision, thinking,
             )
     messages = trusted.get("messages") or ()
     user_message = next(
         (row.get("content", "") for row in reversed(messages) if row.get("role") == "user"),
         "",
+    )
+    logging.getLogger(__name__).info(
+        "TOOL_CONTEXT_INPUT model=%s budget=%s available=%s messages=%d user_chars=%d tools=%d",
+        model, tool_window, available_tokens, len(messages), len(user_message), len(iris_tools),
     )
     model_visible, deferred_defs, bridge_active = tool_surface.assemble_iris_model_tools(
         iris_tools,
@@ -645,6 +662,48 @@ def _prune_request_history(messages: list[dict], estimate, budget: int) -> list[
     return [row for i, row in enumerate(messages) if i not in removed] if removed else messages
 
 
+def _compact_prior_tool_results(messages: list[dict], estimate, budget: int) -> list[dict]:
+    if estimate(messages) <= budget:
+        return messages
+    last_tool = max((i for i, row in enumerate(messages) if row.get("role") == "tool"), default=-1)
+    compact = list(messages)
+    for i, row in enumerate(messages):
+        if (i == last_tool or row.get("role") != "tool" or not isinstance(row.get("content"), str)
+                or _successful_scoped_read(row)):
+            continue
+        if len(row["content"]) < 256:
+            continue
+        compact[i] = {**row, "content": "[Earlier tool result omitted to fit local context; call the tool again if needed.]"}
+        if estimate(compact) <= budget:
+            break
+    return compact
+
+
+def _successful_scoped_read(row: dict) -> bool:
+    if row.get("role") != "tool" or not isinstance(row.get("content"), str):
+        return False
+    try:
+        result = json.loads(row["content"])
+    except (ValueError, TypeError):
+        return False
+    return (isinstance(result, dict) and result.get("ok") is True
+            and result.get("action") == "local.read_file" and result.get("status") == "success")
+
+
+def _compact_consumed_attachment(messages: list[dict], estimate, budget: int) -> list[dict]:
+    if estimate(messages) <= budget or not any(_successful_scoped_read(row) for row in messages):
+        return messages
+    for i, row in enumerate(messages):
+        content = row.get("content")
+        if row.get("role") == "user" and isinstance(content, str) and "IRIS supplied attachment data" in content:
+            compact = list(messages)
+            question = content.split("IRIS supplied attachment data", 1)[0].strip()
+            compact[i] = {**row, "content": question + "\n\n"
+                          "[Attachment copy omitted after the scoped file read; use the tool result.]"}
+            return compact
+    return messages
+
+
 class _IrisContextOverflow(Exception):
     pass
 
@@ -662,9 +721,10 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         messages = payload.get("messages") or []
         tools = payload.get("tools")
         schema_tokens = estimate_request_tokens_rough([], tools=tools)
-        compact = _prune_request_history(
-            messages, estimate_messages_tokens_rough, window - reserve - schema_tokens,
-        )
+        request_budget = window - reserve - schema_tokens
+        compact = _prune_request_history(messages, estimate_messages_tokens_rough, request_budget)
+        compact = _compact_prior_tool_results(compact, estimate_messages_tokens_rough, request_budget)
+        compact = _compact_consumed_attachment(compact, estimate_messages_tokens_rough, request_budget)
         removed = len(messages) - len(compact)
         if removed:
             payload["messages"] = messages = compact
@@ -688,23 +748,28 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         options = dict(extra.get("options") or {})
         if payload.get("model") == raw.get("model"):
             if window < MINIMUM_CONTEXT_LENGTH and estimates > window - min(reserve, 256):
-                raise _IrisContextOverflow("Estimated prompt and schemas exceed the requested Ollama window")
-            options["num_ctx"] = window
-            extra["options"] = options
-            payload["extra_body"] = extra
-        request_window = options.get("num_ctx")
+                raise _IrisContextOverflow("Estimated prompt and schemas exceed the budgeted Ollama window")
+            options.pop("num_ctx", None)
+            if options:
+                extra["options"] = options
+            else:
+                extra.pop("options", None)
+            if extra:
+                payload["extra_body"] = extra
+            else:
+                payload.pop("extra_body", None)
         logger.info(
-            "PROVIDER_REQUEST model=%s num_ctx=%s provider_max_tokens=%s estimate=%d "
+            "PROVIDER_REQUEST model=%s request_num_ctx=unsupported budget=%d provider_max_tokens=%s estimate=%d "
             "estimates_by_source=%s estimated_schema_tokens=%d reserved_output=%d reserved_reasoning=%d "
             "estimated_free=%d pruned_history=%d",
-            payload.get("model"), request_window, payload.get("max_tokens"), estimates, breakdown,
+            payload.get("model"), window, payload.get("max_tokens"), estimates, breakdown,
             schema_tokens, reserve - reasoning, reasoning, window - estimates - reserve, removed,
         )
         return payload
 
     agent._build_api_kwargs = build_with_budget
-    # ponytail: leave space for Core's prompt and tool results until their sizes are known.
-    return window - reserve - min(2048, window // 3) - estimate_messages_tokens_rough(raw.get("messages") or [])
+    # The GUI system message is already in raw messages; reserve output once.
+    return window - reserve - estimate_messages_tokens_rough(raw.get("messages") or [])
 
 
 _AGENT_CLS: type | None = None

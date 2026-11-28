@@ -229,7 +229,7 @@
   },
   {
     "name": "clarify.manage",
-    "summary": "Clarify await/resume (open|resume|cancel|expire). open returns awaiting snapshot; resume returns ResumeTicket (question_id, answer, snapshot_hash). Question text alone is not success.",
+    "summary": "Clarify await/resume (open|resume|cancel|expire). GUI input auto-consumes a one-use host ticket; model-supplied answers cannot resume.",
     "risk": "low",
     "confirm_required": false
   },
@@ -259,7 +259,7 @@
   },
   {
     "name": "delegate.manage",
-    "summary": "Delegate a child task via Engine.fork (spawn|cancel|aggregate|finish). Child grants must be a subset of the parent's current Speak grants. Does not use the Hermes registry.",
+    "summary": "Run a child task in a separate agent turn (spawn|cancel|aggregate). Host-observed results are available through aggregate; child tools require explicit parent grants.",
     "risk": "medium",
     "confirm_required": false
   },
@@ -937,9 +937,21 @@
   },
   {
     "name": "voice.tts_status",
-    "summary": "Probe Desktop Voice TTS availability (not_installed|needs_approval). Never returns audio bytes. Hermes text_to_speech absorb (L2 status-only).",
+    "summary": "Probe Desktop Voice TTS availability and approval requirements. Never returns audio bytes.",
     "risk": "low",
     "confirm_required": false
+  },
+  {
+    "name": "voice.synthesize",
+    "summary": "Synthesize text with the configured local Desktop Voice and return a real WAV artifact path after user approval. Required: text. Optional: save_path (absolute .wav under user home, no overwrite). Does not play audio.",
+    "risk": "medium",
+    "confirm_required": true
+  },
+  {
+    "name": "voice.play",
+    "summary": "Queue text for playback through the configured Desktop Voice after user approval. Returns queued status, not playback completion.",
+    "risk": "medium",
+    "confirm_required": true
   },
   {
     "name": "web.run_extract",

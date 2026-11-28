@@ -340,11 +340,7 @@ def _page_window(
 ) -> tuple[int, int]:
     """1-based inclusive deep-read window."""
     if page_from is not None or page_to is not None:
-        start = max(1, int(page_from if page_from is not None else 1))
-        end = min(total, int(page_to if page_to is not None else total))
-        if start > end:
-            start, end = end, start
-        return start, min(end, total)
+        return int(page_from if page_from is not None else 1), int(page_to if page_to is not None else total)
     end = total if not page_limit else min(total, max(0, int(page_limit)))
     return (1, end) if end >= 1 else (1, 0)
 

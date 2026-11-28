@@ -28,9 +28,21 @@ def register_learning_actions(window: LearningHost, reg: ActionRegistry) -> None
     def skill_list(_args: dict[str, Any]) -> dict[str, Any]:
         from iris.ui.chat.skill_mcp_dialogs import list_iris_agent_skills
 
-        return ok_result("skill.list", {"skills": [
-            {"name": name, "description": description} for name, description, _path in list_iris_agent_skills()
-        ]})
+        all_skills = list_iris_agent_skills(limit=None)
+        query = str(_args.get("query") or "").strip().casefold()[:200]
+        if query:
+            all_skills = [row for row in all_skills if query in row[0].casefold() or query in row[1].casefold()]
+        try:
+            limit = max(1, min(20, int(_args.get("limit") or 20)))
+        except (TypeError, ValueError):
+            limit = 20
+        # ponytail: bound model-visible names; query or exact-name view finds the long tail.
+        return ok_result("skill.list", {
+            "skills": [{"name": name, "description": description}
+                       for name, description, _path in all_skills[:limit]],
+            "total": len(all_skills),
+            "truncated": len(all_skills) > limit,
+        })
 
     def skill_view(args: dict[str, Any]) -> dict[str, Any]:
         from pathlib import Path, PureWindowsPath
@@ -40,7 +52,7 @@ def register_learning_actions(window: LearningHost, reg: ActionRegistry) -> None
         from iris.ui.chat.skill_mcp_dialogs import list_iris_agent_skills
 
         name = str(args.get("name") or "").strip()
-        catalog = {key: path for key, _description, path in list_iris_agent_skills()}
+        catalog = {key: path for key, _description, path in list_iris_agent_skills(limit=None)}
         selected = catalog.get(name)
         if selected is None:
             return err_result("skill.view", "registered skill not found")

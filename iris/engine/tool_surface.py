@@ -185,6 +185,9 @@ def assemble_iris_model_tools(
             tools[name] = row
 
     compact = context_length is not None and context_length <= 16_384
+    # The attachment block includes generic tool instructions; select from the
+    # user's request so those instructions cannot shadow the requested action.
+    user_message = user_message.split("IRIS supplied attachment data", 1)[0]
     words = set(re.findall(r"[^\W_]+", user_message[:8000].casefold()))
     relevant = []
     for name, row in tools.items():
@@ -195,8 +198,38 @@ def assemble_iris_model_tools(
     preferred = _COMPACT_TOOLS if compact else tuple(name for name in tools if name in IRIS_EAGER_MODEL_TOOLS)
     if words & {"shell", "command", "terminal", "stdout"} or "명령" in user_message:
         preferred = ("terminal", "process_manage")
+    elif compact and (words & {"todo", "todos"} or "할 일 목록" in user_message):
+        preferred = ("todo_list",)
+    elif compact and (words & {"clarify", "clarification"} or "명확히 물" in user_message):
+        preferred = ("clarify",)
+    elif compact and (words & {"delegate", "delegation", "subagent"} or "하위 에이전트" in user_message):
+        preferred = ("delegate_task",)
+    elif compact and (words & {"cronjob", "routine", "routines", "scheduled", "schedule"}
+                      or "루틴" in user_message or "예약" in user_message):
+        preferred = ("cronjob_manage",)
+    elif compact and (words & {"vision", "photo", "picture"}
+                      or "vision_analyze" in user_message or "이미지 분석" in user_message):
+        preferred = ("vision_analyze",)
+    elif compact and (words & {"tts", "speech", "synthesize"}
+                      or "음성 합성" in user_message):
+        preferred = ("text_to_speech", "voice_play")
+    elif compact and ("content_extract" in user_message.casefold()
+                      or ("pdf" in words and words & {"page", "pages"})):
+        preferred = ("content_extract",)
+    elif compact and (("attached" in words and "file" in words) or "첨부 파일" in user_message) and (
+        "read" in words or "읽" in user_message
+    ):
+        preferred = ("local_read_file", "search_files")
     elif compact and (("local" in words and words & {"file", "files", "folder"}) or "로컬 파일" in user_message):
         preferred = ("search_files", "local_read_file") if words & {"find", "search"} else ("local_read_file", "search_files")
+    elif compact and (words & {"skill", "skills"} or "스킬" in user_message):
+        preferred = (("skill_manage", "skills_list", "skill_view")
+                     if words & {"create", "update", "edit", "enable", "disable", "archive"}
+                     else ("skills_list", "skill_view"))
+    elif compact and ((words & {"session", "sessions", "conversation", "conversations"}
+                       and words & {"past", "previous", "search", "find"})
+                      or "지난 대화" in user_message):
+        preferred = ("session_search",)
     memory = ()
     if words & {"remember", "recall", "forget", "memory", "memories"} or "기억" in user_message:
         memory = ("memory_search",)

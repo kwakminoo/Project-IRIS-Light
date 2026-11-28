@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import fnmatch
 import os
+import re
 import shutil
 import uuid
 from dataclasses import dataclass, field
@@ -12,7 +13,7 @@ from iris.knowledge.extraction_cache import invalidate as invalidate_extraction_
 from iris.knowledge.extraction_cache import memo_for_store
 
 from .attachment_context import (
-    Attachment, PreparedAttachments, EXCLUDED, TEXT_EXTENSIONS, TEXT_FILENAMES,
+    Attachment, PreparedAttachments, EXCLUDED, TEXT_EXTENSIONS, TEXT_FILENAMES, IMAGE_EXTENSIONS,
     MAX_FOLDER_ENTRIES, MAX_CONTEXT_CHARS, MAX_FILE_BYTES,
     MAX_FILES, _is_link, _read, query_terms,
 )
@@ -479,14 +480,36 @@ class AttachmentStore:
                 chosen = [h["relative_path"] for h in (explicit or hits)[:6]]
                 if not chosen:
                     chosen = sorted(root.files, key=lambda p: (not p.lower().startswith("readme"), p))[:3]
-                candidates.extend((root.id, p) for p in chosen)
+                # ponytail: unknown extensions stay in the index; scoped file tools can still read text.
+                candidates.extend((root.id, p) for p in chosen if
+                    Path(p).suffix.lower().lstrip(".") in TEXT_EXTENSIONS | IMAGE_EXTENSIONS | {"pdf", "docx", "pptx", "xlsx"}
+                    or Path(p).name.lower() in TEXT_FILENAMES)
         candidates = candidates[:MAX_FILES]
         per_file = remaining // max(1, len(candidates))
+        page_request = (re.search(r"\bpage_from\s*=\s*\d+\b", query, re.I)
+                        and re.search(r"\bpage_to\s*=\s*\d+\b", query, re.I))
         for aid, relative in candidates:
             if cancelled():
                 break
             try:
-                item = self.read_attached_file(aid, relative, query=query, budget=per_file, cancelled=cancelled)
+                root = self.roots[aid]
+                meta = root.files[relative]
+                if (page_request and meta["extension"] == "pdf"
+                        and 0 < meta["size"] <= MAX_FILE_BYTES):
+                    # ponytail: an explicit page window is read by content_extract;
+                    # eagerly injecting the full PDF can exceed a local model window.
+                    item = Attachment(
+                        aid + ":" + relative, str(root.path),
+                        f"{root.path.name}/{relative}" if root.directory else root.path.name,
+                        "application/pdf", size=meta["size"],
+                        text="PDF body deferred for the requested page range. Use content_extract to read those pages.",
+                        truncated=True, relative_path=relative, extension="pdf",
+                        modified_time=meta["modified_time"],
+                        folder_root=str(root.path) if root.directory else "",
+                        attachment_id=aid, incomplete=True,
+                    )
+                else:
+                    item = self.read_attached_file(aid, relative, query=query, budget=per_file, cancelled=cancelled)
             except (OSError, ValueError) as exc:
                 item = Attachment(aid, "", relative, "application/octet-stream", error="첨부 파일이 삭제되었거나 접근 범위를 벗어났습니다.")
             items.append(item)

@@ -38,6 +38,19 @@ class StoreTests(unittest.TestCase):
         self.assertLessEqual(sum(len(a.text) for a in result.attachments), MAX_CONTEXT_CHARS)
         self.assertIn("docs/guide.md", store.prepare("폴더 구조").model_content("read"))
 
+    def test_folder_unknown_extension_stays_available_to_scoped_file_tools(self):
+        file = self.folder / "inventory.customdata"
+        file.write_text("CUSTOM-CONTENT", encoding="utf-8")
+        store = AttachmentStore()
+        store.attach([str(self.folder)])
+
+        prepared = store.prepare("Find inventory.customdata and read its content")
+        wire = prepared.model_content("read")
+        self.assertIn("inventory.customdata", wire)
+        self.assertNotIn("지원하지", wire)
+        self.assertNotIn("CUSTOM-CONTENT", wire)
+        self.assertEqual(store.search_attached_files("inventory.customdata")[0]["relative_path"], file.name)
+
     def test_search_metadata_and_scoped_tools(self):
         store = AttachmentStore()
         store.attach([str(self.folder)])

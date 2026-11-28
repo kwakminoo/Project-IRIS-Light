@@ -172,6 +172,24 @@ def _check_orphan_guard_on_parent_drop() -> None:
         pass
 
 
+def _check_host_completion() -> None:
+    callbacks = []
+
+    class Handle:
+        def start(self, completed):
+            callbacks.append(completed)
+
+        def cancel(self):
+            pass
+
+    reg = DelegateSessionRegistry(engine_factory=lambda **_: Handle())
+    child = reg.spawn(ParentCtx("p-host", frozenset()), "task", grants=frozenset(),
+                      budget=_budget(), depth=0)
+    assert child.status == "running"
+    callbacks[0]("done", "observed")
+    assert reg.aggregate("p-host")[0].result == "observed"
+
+
 def _check() -> None:
     _check_grant_escalation_rejected()
     _check_depth_limit()
@@ -179,6 +197,7 @@ def _check() -> None:
     _check_cancel_propagates()
     _check_aggregate_rejects_foreign_session()
     _check_orphan_guard_on_parent_drop()
+    _check_host_completion()
     print("delegate_session: ok")
 
 

@@ -119,7 +119,7 @@ def _simulate_install(surface: str, preload: list[str]) -> set[str]:
             "manage_connections": {},
             "computer_use": {},
             "image_generate": {},
-            "text_to_speech": {},
+            "text_to_speech": {"text": "안녕하세요"},
         }
         results = {
             name: model_tools_mod.handle_function_call(
@@ -183,7 +183,7 @@ def _simulate_install(surface: str, preload: list[str]) -> set[str]:
         "manage_connections": "connections.status",
         "computer_use": "computer.surfaces",
         "image_generate": "image.status",
-        "text_to_speech": "voice.tts_status",
+        "text_to_speech": "voice.synthesize",
     }
     assert [action for action, _args, _meta in native_calls] == [
         expected_actions[name] for name in calls
@@ -324,7 +324,8 @@ def main() -> None:
     assert "image_generate" in home
     assert "image_status" not in home
     assert "text_to_speech" in home
-    assert "voice_tts_status" not in home
+    assert "voice_tts_status" in home
+    assert "voice_synthesize" not in home
     assert "execute_code" not in home  # INTERNAL_ALIAS — no dual schema
     assert "memory" not in home
 

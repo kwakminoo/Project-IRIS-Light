@@ -1,13 +1,15 @@
-"""Native clarify.manage — host ClarifyWait (Hermes clarify absorb).
-
-open returns an awaiting snapshot (not done). resume returns ResumeTicket fields.
-"""
+"""Native clarify.manage — GUI answers mint tickets; model calls only claim them."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from iris.runtime.clarify_host import session_clarify_store
+from iris.runtime.clarify_host import (
+    clarify_permission_fingerprint,
+    clear_clarify_pending,
+    mark_clarify_pending,
+    session_clarify_store,
+)
 from iris.runtime.clarify_wait import ClarifySnapshot, ResumeTicket
 from iris.system.control_surface import ActionRegistry, err_result, ok_result
 from iris.system.execution_context import host_execution_context, strip_trust_fields
@@ -30,7 +32,6 @@ def _snap_payload(snap: ClarifySnapshot, *, state: str) -> dict[str, Any]:
         "question_text": snap.question_text,
         "original_goal": snap.original_goal,
         "progress_note": snap.progress_note,
-        "permission_fingerprint": snap.permission_fingerprint,
         "created_at": snap.created_at,
         "expires_at": snap.expires_at,
         "session_id": snap.session_id,
@@ -64,22 +65,17 @@ def register_clarify_actions(registry: ActionRegistry) -> None:
                         "clarify.manage",
                         "open requires question_id and question_text",
                     )
-                ttl_raw = raw.get("ttl_seconds", raw.get("ttl", 300.0))
-                try:
-                    ttl = float(ttl_raw)
-                except (TypeError, ValueError):
-                    return err_result("clarify.manage", "ttl_seconds must be a number")
                 snap = store.open(
                     qid,
                     text,
                     original_goal=str(raw.get("original_goal") or ""),
                     progress_note=str(raw.get("progress_note") or ""),
-                    permission_fingerprint=str(
-                        raw.get("permission_fingerprint") or ""
-                    ),
-                    ttl_seconds=ttl,
-                    turn_id=str(context.turn_id or raw.get("turn_id") or ""),
+                    permission_fingerprint=clarify_permission_fingerprint(context),
+                    ttl_seconds=300.0,
+                    turn_id=str(context.turn_id or ""),
+                    principal=context.principal,
                 )
+                mark_clarify_pending(store.session_id, qid)
                 return ok_result(
                     "clarify.manage",
                     _snap_payload(snap, state="awaiting"),
@@ -87,29 +83,33 @@ def register_clarify_actions(registry: ActionRegistry) -> None:
 
             if op == "resume":
                 qid = str(raw.get("question_id") or "").strip()
-                answer = str(raw.get("user_answer") or raw.get("answer") or "").strip()
-                if not qid or not answer:
-                    return err_result(
-                        "clarify.manage",
-                        "resume requires question_id and user_answer",
-                    )
-                current_fp = str(raw.get("permission_fingerprint") or "").strip()
-                ticket = store.resume(
-                    qid,
-                    answer,
-                    revalidate_permissions=lambda: current_fp,
+                if not qid or any(key in raw for key in ("user_answer", "answer", "permission_fingerprint")):
+                    return err_result("clarify.manage", "resume requires question_id and a GUI answer ticket")
+                ticket = store.consume_ticket(
+                    qid, principal=context.principal,
+                    revalidate_permissions=lambda: clarify_permission_fingerprint(context),
                 )
+                clear_clarify_pending(store.session_id)
                 return ok_result("clarify.manage", _ticket_payload(ticket))
 
             if op == "cancel":
-                snap = store.cancel()
+                if store.snapshot is None or store.snapshot.principal != context.principal:
+                    return err_result("clarify.manage", "principal mismatch")
+                if store.state == "resumed" and store.reject_pending_ticket():
+                    snap = store.snapshot
+                else:
+                    snap = store.cancel()
+                clear_clarify_pending(store.session_id)
                 return ok_result(
                     "clarify.manage",
                     _snap_payload(snap, state="cancelled"),
                 )
 
             if op == "expire":
+                if store.snapshot is None or store.snapshot.principal != context.principal:
+                    return err_result("clarify.manage", "principal mismatch")
                 snap = store.expire()
+                clear_clarify_pending(store.session_id)
                 return ok_result(
                     "clarify.manage",
                     _snap_payload(snap, state="expired"),
@@ -127,8 +127,7 @@ def register_clarify_actions(registry: ActionRegistry) -> None:
         manage,
         summary=(
             "Clarify await/resume (open|resume|cancel|expire). "
-            "open returns awaiting snapshot; resume returns ResumeTicket "
-            "(question_id, answer, snapshot_hash). Question text alone is not success."
+            "Open asks a question. GUI input auto-resumes with a one-use host ticket."
         ),
         risk="low",
         confirm_required=False,

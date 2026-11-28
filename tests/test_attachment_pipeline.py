@@ -332,14 +332,16 @@ class QtAttachmentTests(FixtureCase):
             worker.start()
         try:
             event = QCloseEvent()
-            window.closeEvent(event)
+            with patch.object(window, "_close_after_background_workers"):
+                window.closeEvent(event)
             self.assertFalse(event.isAccepted())
             self.assertTrue(title._cancel)
         finally:
             done.set()
             for worker in workers:
                 worker.wait(10_000)
-            window.close()
+            with patch("iris.ui.window.main_window.QApplication.instance", return_value=None):
+                window.close()
 
     def send_file(self, panel, path, *, drop):
         from PyQt6.QtCore import QMimeData, QPointF, Qt, QUrl

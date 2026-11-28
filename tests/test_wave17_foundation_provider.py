@@ -68,7 +68,7 @@ def test_provider_stream_reports_in_band_errors_and_can_be_closed(provider, kind
             return ollama.stream_chat(model, messages)
         return stream_chat(url + "/v1", "", model, messages)
 
-    assert ollama.openai_context_budget("fixture", requested=32000) == (16384, 8192, 16384, True)
+    assert ollama.openai_context_budget("fixture", requested=32000) == (16384, 8192, 4096, True)
     assert list(stream("fixture"))[-1]["done"]
     if kind == "ollama":
         assert requests[-1][1]["options"]["num_ctx"] == 16384

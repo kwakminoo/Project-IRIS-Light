@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 _PDF_WORD = re.compile(r"pdf", re.IGNORECASE)
@@ -147,7 +148,13 @@ def _failure(detail: str) -> dict[str, str | bool]:
     return {"ok": False, "path": "", "error": f"PDF 저장에 실패했습니다: {text}"}
 
 
-def save_pdf(text: str, dest: Path, *, timeout_sec: float = 60.0) -> dict[str, str | bool]:
+def save_pdf(
+    text: str,
+    dest: Path,
+    *,
+    timeout_sec: float = 60.0,
+    cancelled: Callable[[], bool] | None = None,
+) -> dict[str, str | bool]:
     """IRIS 쪽에서 호출. 자식이 죽어도 이 함수는 예외를 올리지 않는다."""
     dest = Path(dest).expanduser()
     trace("[PDF] generation started")
@@ -166,6 +173,9 @@ def save_pdf(text: str, dest: Path, *, timeout_sec: float = 60.0) -> dict[str, s
         fail = _failure(f"파일명에 사용할 수 없는 문자가 있습니다: {dest.name}")
         trace(f"[PDF] generation failed: {fail['error']}")
         return fail
+    stop = cancelled or (lambda: False)
+    if stop():
+        return _failure("취소했습니다.")
 
     tmp_path = ""
     try:
@@ -180,32 +190,50 @@ def save_pdf(text: str, dest: Path, *, timeout_sec: float = 60.0) -> dict[str, s
             tmp_path = handle.name
         from iris.system.win_subprocess import no_window_kwargs
 
-        # 자식 abort/콘솔 이벤트가 IRIS 프로세스 그룹으로 올라오지 않게 분리.
-        proc = subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "iris.knowledge.pdf_export",
-                "--text",
-                tmp_path,
-                "--out",
-                str(dest),
-            ],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=float(timeout_sec),
-            check=False,
-            **no_window_kwargs(
-                extra_creationflags=int(getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
-            ),
-        )
-    except subprocess.TimeoutExpired:
-        fail = _failure("생성 시간이 너무 깁니다.")
-        trace(f"[PDF] generation failed: {fail['error']}")
-        return fail
-    except OSError as exc:
+        with tempfile.TemporaryDirectory(prefix=".iris-pdf-", dir=dest.parent) as stage_dir:
+            staged = Path(stage_dir) / dest.name
+            if stop():
+                return _failure("취소했습니다.")
+            # Child writes only to a sibling staging path; the user's target is replaced after verification.
+            proc = subprocess.Popen(
+                [sys.executable, "-m", "iris.knowledge.pdf_export",
+                 "--text", tmp_path, "--out", str(staged)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                **no_window_kwargs(
+                    extra_creationflags=int(getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
+                ),
+            )
+            try:
+                deadline = time.monotonic() + float(timeout_sec)
+                while True:
+                    if stop():
+                        return _failure("취소했습니다.")
+                    left = deadline - time.monotonic()
+                    if left <= 0:
+                        return _failure("생성 시간이 너무 깁니다.")
+                    try:
+                        stdout, stderr = proc.communicate(timeout=min(0.2, left))
+                        break
+                    except subprocess.TimeoutExpired:
+                        continue
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.communicate()
+            if proc.returncode != 0 or not staged.is_file():
+                detail = (stderr or stdout or "PDF 생성에 실패했습니다.").strip()
+                return _failure(detail.splitlines()[-1][:300] if detail else "PDF 생성에 실패했습니다.")
+            checked = verify_pdf_file(staged)
+            if not checked["ok"]:
+                return _failure(str(checked["error"]))
+            if stop():
+                return _failure("취소했습니다.")
+            os.replace(staged, dest)
+    except (OSError, subprocess.SubprocessError) as exc:
         fail = _failure(str(exc))
         trace(f"[PDF] generation failed: {fail['error']}")
         return fail
@@ -216,14 +244,6 @@ def save_pdf(text: str, dest: Path, *, timeout_sec: float = 60.0) -> dict[str, s
             except OSError:
                 pass
 
-    if proc.returncode != 0 or not dest.is_file():
-        if proc.returncode < 0 or proc.returncode > 255:
-            detail = f"PDF 생성 프로세스가 비정상 종료되었습니다 (code {proc.returncode})."
-        else:
-            detail = (proc.stderr or proc.stdout or "PDF 생성에 실패했습니다.").strip()
-        fail = _failure(detail.splitlines()[-1][:300] if detail else "PDF 생성에 실패했습니다.")
-        trace(f"[PDF] generation failed: {fail['error']}")
-        return fail
     verified = verify_pdf_file(dest)
     if not verified["ok"]:
         fail = _failure(str(verified["error"]))

@@ -6,6 +6,7 @@ Child grants must be a subset (domain rejects escalation).
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from iris.infrastructure.speak_capability import (
@@ -40,7 +41,7 @@ def _trusted_parent() -> tuple[str, frozenset[str]]:
 
 def _parse_grants(raw: Any, *, parent_grants: frozenset[str]) -> frozenset[str]:
     if raw is None:
-        return parent_grants
+        return frozenset()
     if isinstance(raw, str):
         text = raw.strip()
         return frozenset({text}) if text else frozenset()
@@ -49,12 +50,18 @@ def _parse_grants(raw: Any, *, parent_grants: frozenset[str]) -> frozenset[str]:
     raise ValueError("grants must be a list of action ids")
 
 
-def _budget_from_args(raw: dict[str, Any]) -> DelegateBudget:
+def _budget_from_args(raw: dict[str, Any], inherited: DelegateBudget | None = None) -> DelegateBudget:
+    seconds = float(raw.get("max_seconds", 180.0))
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError("max_seconds must be positive and finite")
+    tokens = int(raw.get("max_tokens", 2048))
+    if tokens <= 0:
+        raise ValueError("max_tokens must be positive")
     return DelegateBudget(
-        max_tokens=int(raw.get("max_tokens", 1024)),
-        max_seconds=float(raw.get("max_seconds", 30.0)),
-        max_children=int(raw.get("max_children", 2)),
-        max_depth=int(raw.get("max_depth", 2)),
+        max_tokens=min(tokens, 4096, inherited.max_tokens if inherited else 4096),
+        max_seconds=min(seconds, 300.0, inherited.max_seconds if inherited else 300.0),
+        max_children=min(int(raw.get("max_children", 2)), 2, inherited.max_children if inherited else 2),
+        max_depth=min(int(raw.get("max_depth", 2)), 2, inherited.max_depth if inherited else 2),
     )
 
 
@@ -91,13 +98,23 @@ def register_delegate_actions(registry: ActionRegistry) -> None:
         reg = shared_delegate_registry()
         try:
             if op == "spawn":
+                from iris.engine.runtime import current_host_turn_cancel
+
+                parent_cancel = current_host_turn_cancel()
+                if parent_cancel is not None and parent_cancel.cancelled():
+                    return err_result("delegate.manage", "parent turn cancelled")
                 task = str(raw.get("task") or "").strip()
                 if not task:
                     return err_result("delegate.manage", "spawn requires task")
                 try:
+                    parent_child = reg.get(session_id)
+                    if parent_child is not None:
+                        if parent_child.status != "running":
+                            return err_result("delegate.manage", "parent child is not running")
+                        parent_grants &= parent_child.grants_intersection
                     grants = _parse_grants(raw.get("grants"), parent_grants=parent_grants)
-                    budget = _budget_from_args(raw)
-                    depth = int(raw.get("depth", 0))
+                    budget = _budget_from_args(raw, parent_child.budget if parent_child else None)
+                    depth = parent_child.depth + 1 if parent_child else 0
                 except (TypeError, ValueError) as exc:
                     return err_result("delegate.manage", str(exc))
                 parent = ParentCtx(session_id=session_id, grants=parent_grants)
@@ -130,20 +147,7 @@ def register_delegate_actions(registry: ActionRegistry) -> None:
                 )
 
             if op == "finish":
-                child_id = str(raw.get("child_id") or "").strip()
-                status = str(raw.get("status") or "").strip().lower()
-                if not child_id or not status:
-                    return err_result(
-                        "delegate.manage",
-                        "finish requires child_id and status",
-                    )
-                child = reg.finish(
-                    child_id,
-                    status=status,
-                    result=raw.get("result"),
-                    parent_session_id=session_id,
-                )
-                return ok_result("delegate.manage", _child_payload(child))
+                return err_result("delegate.manage", "finish is host-owned; use aggregate")
 
             return err_result(
                 "delegate.manage",
@@ -158,9 +162,9 @@ def register_delegate_actions(registry: ActionRegistry) -> None:
         "delegate.manage",
         manage,
         summary=(
-            "Delegate a child task via Engine.fork (spawn|cancel|aggregate|finish). "
-            "Child grants must be a subset of the parent's current Speak grants. "
-            "Does not use the Hermes registry."
+            "Run a child task in a separate agent turn (spawn|cancel|aggregate). "
+            "Host-observed results are available through aggregate; "
+            "child tools require explicit parent grants."
         ),
         risk="medium",
         confirm_required=False,

@@ -8,6 +8,9 @@ No Speak/UI wire here — domain + check only.
 from __future__ import annotations
 
 import json
+import hashlib
+import os
+import tempfile
 import threading
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
@@ -51,6 +54,7 @@ class TodoItem:
     turn_id: str = ""
     session_id: str = ""
     depends_on: tuple[str, ...] = ()
+    expected_action: str = ""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "id", str(self.id or "").strip())
@@ -61,6 +65,7 @@ class TodoItem:
         object.__setattr__(self, "status", status)
         object.__setattr__(self, "turn_id", str(self.turn_id or "").strip())
         object.__setattr__(self, "session_id", str(self.session_id or "").strip())
+        object.__setattr__(self, "expected_action", str(self.expected_action or "").strip())
         deps = tuple(
             str(d or "").strip()
             for d in (self.depends_on or ())
@@ -149,17 +154,21 @@ class TurnTodoStore:
         evidence: TodoEvidence | None = None,
         turn_id: str = "",
         depends_on: Sequence[str] = (),
+        expected_action: str = "",
     ) -> TodoItem:
         with self._lock:
             status_n = str(status or "pending").strip().lower()
+            current = self._items.get(str(item_id or "").strip())
+            if current is not None and current.status in _TERMINAL:
+                raise ValueError(f"{current.status} todo cannot upsert")
             deps = tuple(
                 str(d or "").strip() for d in depends_on if str(d or "").strip()
             )
             proofs: tuple[TodoEvidence, ...] = ()
             if status_n == "completed":
-                proofs = (self._attest(evidence),)
+                proofs = (self._attest(evidence, item_id=str(item_id), expected_action=str(expected_action)),)
             elif evidence is not None and evidence.kind and evidence.detail and evidence.token:
-                proofs = (self._attest(evidence),)
+                proofs = (self._attest(evidence, item_id=str(item_id), expected_action=str(expected_action)),)
             if status_n not in _TERMINAL and deps and not self._deps_satisfied(deps):
                 status_n = "blocked"
             item = TodoItem(
@@ -170,9 +179,13 @@ class TurnTodoStore:
                 turn_id=turn_id,
                 session_id=self._session_id,
                 depends_on=deps,
+                expected_action=str(expected_action or (current.expected_action if current else "")).strip(),
             )
             before = self._items.get(item.id)
             self._items[item.id] = item
+            if status_n == "completed" and evidence is not None:
+                self._ledger.consume(evidence, session_id=self._session_id, item_id=item.id,
+                                     expected_action=item.expected_action)
             if before != item:
                 self._revision += 1
             self._refresh_blocked()
@@ -201,7 +214,7 @@ class TurnTodoStore:
                 raise ValueError("todo blocked until dependencies completed")
             if cur.status == "blocked":
                 raise ValueError("todo blocked until dependencies completed")
-            proof = self._attest(evidence)
+            proof = self._attest(evidence, item_id=tid, expected_action=cur.expected_action)
             next_item = replace(
                 cur,
                 status="completed",
@@ -212,6 +225,8 @@ class TurnTodoStore:
             if next_item != cur:
                 self._revision += 1
             self._items[tid] = next_item
+            self._ledger.consume(evidence, session_id=self._session_id, item_id=tid,
+                                 expected_action=cur.expected_action)
             self._refresh_blocked()
             self._persist()
             return next_item
@@ -276,9 +291,14 @@ class TurnTodoStore:
     def active(self) -> list[TodoItem]:
         return [row for row in self.read() if row.status in _ACTIVE]
 
-    def _attest(self, evidence: TodoEvidence | None) -> TodoEvidence:
+    def cancel_active(self, *, detail: str = "turn cancelled") -> list[TodoItem]:
+        with self._lock:
+            return [self.cancel(row.id, detail=detail) for row in self.active()]
+
+    def _attest(self, evidence: TodoEvidence | None, *, item_id: str, expected_action: str) -> TodoEvidence:
         shaped = require_completion_evidence(evidence)
-        return self._ledger.verify(shaped)
+        return self._ledger.verify(shaped, session_id=self._session_id, item_id=item_id,
+                                   expected_action=expected_action)
 
     def _deps_satisfied(self, deps: Sequence[str]) -> bool:
         for dep_id in deps:
@@ -308,7 +328,9 @@ class TurnTodoStore:
         if self._persist_dir is None:
             return None
         self._persist_dir.mkdir(parents=True, exist_ok=True)
-        return self._persist_dir / f"{self._session_id}.json"
+        # ponytail: hash the session key so remote/custom ids cannot escape the state directory.
+        key = hashlib.sha256(self._session_id.encode("utf-8")).hexdigest()
+        return self._persist_dir / f"{key}.json"
 
     def _persist(self) -> None:
         path = self._persist_path()
@@ -325,12 +347,19 @@ class TurnTodoStore:
                     "turn_id": row.turn_id,
                     "session_id": row.session_id,
                     "depends_on": list(row.depends_on),
+                    "expected_action": row.expected_action,
                     "evidence": [asdict(ev) for ev in row.evidence],
                 }
                 for row in self._items.values()
             ],
         }
-        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        fd, temp_name = tempfile.mkstemp(prefix="todo-", suffix=".tmp", dir=path.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as out:
+                json.dump(payload, out, ensure_ascii=False, indent=2)
+            os.replace(temp_name, path)
+        finally:
+            Path(temp_name).unlink(missing_ok=True)
 
     @classmethod
     def load(
@@ -345,6 +374,8 @@ class TurnTodoStore:
         if path is None or not path.is_file():
             return store
         raw = json.loads(path.read_text(encoding="utf-8"))
+        if raw.get("session_id") != store._session_id:
+            raise ValueError("todo state session mismatch")
         with store._lock:
             for row in raw.get("items") or []:
                 proofs = tuple(
@@ -363,12 +394,9 @@ class TurnTodoStore:
                     turn_id=str(row.get("turn_id") or ""),
                     session_id=store._session_id,
                     depends_on=tuple(row.get("depends_on") or ()),
+                    expected_action=str(row.get("expected_action") or ""),
                 )
                 store._items[item.id] = item
             store._revision = int(raw.get("revision") or 0)
-            # Re-seed ledger so reloaded tokens still verify for later completes.
-            for item in store._items.values():
-                for ev in item.evidence:
-                    if ev.token and ev.kind in COMPLETION_KINDS and ev.detail:
-                        store._ledger.restore(ev)
+            # ponytail: completed evidence is history; one-use tokens never revive on reload.
         return store

@@ -37,6 +37,7 @@ class TaskOutcome(str, Enum):
 _ENGINE_CODE_TO_CLASS: dict[str, RecoveryClass] = {
     "truncated": RecoveryClass.MODEL_OUTPUT_LIMIT,
     "context_overflow": RecoveryClass.CONTEXT_OVERFLOW,
+    "completion_unverified": RecoveryClass.RESULT_GROUNDING,
 }
 
 _MARKER_TO_CLASS: tuple[tuple[str, RecoveryClass], ...] = (

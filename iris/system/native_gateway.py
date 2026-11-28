@@ -195,16 +195,24 @@ class NativeGateway:
             if accepted is None:
                 return 401, {"error": "connector unavailable"}
             principal, session_id = accepted
-            code, opened = self._start(
-                {"message": payload["message"], **({"session_id": session_id} if session_id else {})},
-                principal,
-                allow_mcp=False,
-            )
-            if code == 202:
-                self._store.bind_connector_event(
-                    connector_id, payload["event_id"], external_key, opened["session_id"], opened["run_id"]
+            prior_runs = set(self._runs)
+            bound = False
+            try:
+                code, opened = self._start(
+                    {"message": payload["message"], **({"session_id": session_id} if session_id else {})},
+                    principal,
+                    allow_mcp=False,
                 )
-            return code, opened
+                if code == 202:
+                    self._store.bind_connector_event(
+                        connector_id, payload["event_id"], external_key, opened["session_id"], opened["run_id"]
+                    )
+                    bound = True
+                return code, opened
+            finally:
+                # ponytail: a failed start without a run must not burn a signed delivery forever.
+                if not bound and not (self._runs.keys() - prior_runs):
+                    self._store.release_connector_event(connector_id, payload["event_id"], nonce)
 
     @staticmethod
     def approval_run_id(path: str) -> str:
@@ -262,7 +270,8 @@ class NativeGateway:
                 return 503, {"error": "gateway is shutting down"}
             if path == f"{_PREFIX}/capabilities":
                 return 200, {
-                    "sessions": "durable", "session_search": True, "events": "ndjson", "cancel": True,
+                    "sessions": "durable", "session_search": True, "events": "ndjson",
+                    "event_streams": ["ndjson", "sse"], "cancel": True,
                     "tools": sorted(GATEWAY_SPEAK_ACTIONS), "max_active_runs": _MAX_ACTIVE,
                 }
             parent, _, identity = path.rpartition("/")

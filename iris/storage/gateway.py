@@ -191,6 +191,16 @@ class GatewayStore:
                 (session_id, run_id, connector_id, event_id),
             )
 
+    def release_connector_event(self, connector_id: str, event_id: str, nonce: str) -> bool:
+        """Allow retry only when the reserved event never bound to a run."""
+        with self._db._lock, self._db._conn as db:
+            return db.execute(
+                """DELETE FROM gateway_connector_events
+                   WHERE connector_id = ? AND event_id = ? AND nonce = ?
+                     AND session_id = '' AND run_id = ''""",
+                (connector_id, event_id, nonce),
+            ).rowcount == 1
+
     def revoke_token(self, token_id: str) -> bool:
         with self._db._lock, self._db._conn as db:
             return db.execute("UPDATE gateway_tokens SET revoked = 1 WHERE token_id = ?", (token_id,)).rowcount == 1

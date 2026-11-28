@@ -44,11 +44,17 @@ def _check_free_string_cannot_complete() -> None:
 def _check_mint_then_complete_forged_fails() -> None:
     ledger = HostEvidenceLedger()
     store = TurnTodoStore("attest-mint", ledger=ledger)
-    store.upsert("t1", "save page", status="in_progress")
-    proof = ledger.mint("tool_result", "wiki.write_user_note ok")
+    store.upsert("t1", "save page", status="in_progress", expected_action="wiki.write_user_note")
+    proof = ledger.mint("tool_result", "wiki.write_user_note ok", session_id="attest-mint",
+                        item_id="t1", turn_id="turn-b", action="wiki.write_user_note")
     done = store.complete("t1", evidence=proof, turn_id="turn-b")
     assert done.status == "completed"
     assert done.evidence[0].token == proof.token
+    try:
+        ledger.resolve_token(proof.token, session_id="attest-mint", item_id="t1")
+        raise AssertionError("consumed token must not be reusable")
+    except ValueError:
+        pass
 
     store.upsert("t2", "confirm", status="in_progress")
     forged = TodoEvidence(

@@ -131,7 +131,7 @@ def _check_image_tts_no_fake_payload() -> None:
     assert "image_generate" in home
     assert "text_to_speech" in home
     assert engine_tool_name("image.status") == "image_generate"
-    assert engine_tool_name("voice.tts_status") == "text_to_speech"
+    assert engine_tool_name("voice.synthesize") == "text_to_speech"
 
 
 def _check_memory_umbrella_strip() -> None:

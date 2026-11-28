@@ -71,6 +71,7 @@ _OFF_UI_ACTIONS = frozenset(
         # Iris-owned urllib search/extract — network I/O, keep off Qt main
         "web.run_search",
         "web.run_extract",
+        "voice.synthesize",
     }
 )
 
@@ -490,7 +491,7 @@ class ControlSurface:
                     return None, "incomplete request body"
                 return parse_invoke_body(raw)
 
-            def _ndjson(self, events: Iterator[dict]) -> None:
+            def _ndjson(self, events: Iterator[dict], *, sse: bool = False) -> None:
                 if not surface._gateway_streams.acquire(blocking=False):
                     self._json(429, {"error": "event stream capacity reached"})
                     return
@@ -498,13 +499,23 @@ class ControlSurface:
                 try:
                     self.connection.settimeout(10)
                     self.send_response(200)
-                    self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+                    self.send_header("Content-Type", (
+                        "text/event-stream; charset=utf-8" if sse else "application/x-ndjson; charset=utf-8"
+                    ))
                     self.send_header("Connection", "close")
                     self.send_header("Cache-Control", "no-store")
                     self._cors()
                     self.end_headers()
                     for event in events:
-                        self.wfile.write((json.dumps(event) + "\n").encode("utf-8"))
+                        payload = json.dumps(event)
+                        if sse:
+                            seq = event.get("seq")
+                            identity = f"id: {seq}\n" if isinstance(seq, int) else ""
+                            kind = str(event.get("type") or "message").replace("\r", "").replace("\n", "")
+                            payload = f"{identity}event: {kind}\ndata: {payload}\n\n"
+                        else:
+                            payload += "\n"
+                        self.wfile.write(payload.encode("utf-8"))
                         self.wfile.flush()
                 except OSError as exc:
                     if not _is_client_gone(exc):
@@ -538,8 +549,12 @@ class ControlSurface:
                             queries[0] if len(queries) == 1 else "", principal=principal,
                         ))
                     elif path.startswith("/v1/agent/runs/") and path.endswith("/events"):
+                        sse = "text/event-stream" in self.headers.get("Accept", "").lower()
                         try:
-                            after = int(parse_qs(url.query).get("after", ["0"])[0])
+                            query_after = parse_qs(url.query).get("after")
+                            after = int(query_after[0] if query_after else (
+                                self.headers.get("Last-Event-ID", "0") if sse else "0"
+                            ))
                             if after < 0:
                                 raise ValueError
                         except ValueError:
@@ -555,7 +570,7 @@ class ControlSurface:
                                         return
                                     yield event
 
-                            self._ndjson(authorized_events())
+                            self._ndjson(authorized_events(), sse=sse)
                     else:
                         self._json(*surface.gateway.get(path, principal=principal))
                     return

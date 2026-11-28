@@ -41,6 +41,7 @@ class EngineErrorCode(Enum):
     CANCELLED = "cancelled"
     NO_USER_UTTERANCE = "no_user_utterance"
     TOOL_TRANSPORT = "tool_transport"
+    COMPLETION_UNVERIFIED = "completion_unverified"
     TOOL_ERROR_BUDGET = "tool_error_budget"
     MODEL_OUTPUT_LIMIT = "truncated"
     MODEL_NOT_FOUND = "model_not_found"
@@ -61,6 +62,7 @@ _USER_MESSAGES = {
     EngineErrorCode.CANCELLED: "요청이 취소되었습니다.",
     EngineErrorCode.NO_USER_UTTERANCE: "보낼 사용자 메시지가 없습니다.",
     EngineErrorCode.TOOL_TRANSPORT: "도구 호출에 실패했습니다.",
+    EngineErrorCode.COMPLETION_UNVERIFIED: "요청한 작업의 완료 근거를 확인할 수 없습니다.",
     EngineErrorCode.TOOL_ERROR_BUDGET: "도구 오류가 안전 제한을 넘어 작업을 중단했습니다.",
     EngineErrorCode.MODEL_OUTPUT_LIMIT: (
         "모델의 최대 응답 길이에 도달했습니다. 요청을 나누거나 모델을 변경하세요."
@@ -171,6 +173,7 @@ class StatelessTurn:
     session_id: str = ""
     workspace_id: str = ""
     execution_context: ExecutionContext | None = None
+    allowed_actions: frozenset[str] | None = None
 
 
 @dataclass(frozen=True)

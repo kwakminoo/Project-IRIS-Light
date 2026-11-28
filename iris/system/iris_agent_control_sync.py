@@ -614,13 +614,13 @@ def ensure_iris_agent_disabled_terminal(*, home: Path | None = None) -> tuple[bo
     return True, "hermes disabled_toolsets: terminal, browser (IDE terminal via project.run; Iris QWebEngine for pages)"
 
 
-def read_iris_agent_disabled_toolsets() -> list[str]:
+def read_iris_agent_disabled_toolsets(*, home: Path | None = None) -> list[str]:
     """Product Hermes config.yaml 의 agent.disabled_toolsets (없으면 빈 목록)."""
     try:
         import yaml  # type: ignore
     except ImportError:
         return []
-    path = iris_agent_config_path()
+    path = iris_agent_config_path(home)
     if not path.is_file():
         return []
     try:
@@ -638,9 +638,9 @@ def read_iris_agent_disabled_toolsets() -> list[str]:
     return [str(x).strip() for x in disabled if str(x).strip()]
 
 
-def verify_iris_agent_terminal_disabled() -> tuple[bool, str]:
+def verify_iris_agent_terminal_disabled(*, home: Path | None = None) -> tuple[bool, str]:
     """Ensure write 직후·기동 시 terminal+browser 가 실제로 disabled 목록에 있다."""
-    names = read_iris_agent_disabled_toolsets()
+    names = read_iris_agent_disabled_toolsets(home=home)
     missing = [n for n in _IRIS_DISABLED_TOOLSETS if n not in names]
     if missing:
         return False, f"hermes disabled_toolsets missing {missing}; have={names}"
@@ -1055,7 +1055,7 @@ def sync_iris_control(
         term_changed, term_msg = ensure_iris_agent_disabled_terminal(home=target)
         report.messages.append(term_msg)
         _ = term_changed
-        ok_term, verify_msg = verify_iris_agent_terminal_disabled()
+        ok_term, verify_msg = verify_iris_agent_terminal_disabled(home=target)
         report.messages.append(verify_msg)
         if not ok_term:
             report.ok = False

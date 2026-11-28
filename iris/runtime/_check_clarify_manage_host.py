@@ -1,9 +1,9 @@
-"""FFC-03 Unit 4c — clarify.manage host wire (open → resume ticket).
+"""FFC-03 Unit 4c — clarify.manage host wire (GUI answer → one-use ticket).
 
 Fails when:
 - open returns only question text / a done flag instead of awaiting snapshot
 - resume does not yield ResumeTicket fields (question_id, answer, snapshot_hash)
-- forged resume (wrong fingerprint / wrong question_id / expired) succeeds
+- model-supplied answer or wrong question_id succeeds
 - model schema name is not Hermes ``clarify``
 
 Run:
@@ -17,8 +17,12 @@ from iris.infrastructure.speak_capability import (
     engine_tool_name,
     engine_tool_schemas,
 )
-from iris.runtime.clarify_host import drop_session_clarify_store
-from iris.runtime.clarify_wait import snapshot_hash, ClarifySnapshot
+from iris.runtime.clarify_host import (
+    deliver_gui_clarify_answer,
+    drop_session_clarify_store,
+    session_clarify_store,
+)
+from iris.runtime.clarify_wait import snapshot_hash
 from iris.system.control_surface import ActionRegistry
 from iris.system.execution_context import bind_host_tool_call_meta, make_execution_context
 from iris.ui.control_actions.clarify import register_clarify_actions
@@ -62,7 +66,7 @@ def _check_open_resume_ticket() -> None:
         assert snap.get("done") is not True, snap
         assert "snapshot_hash" not in snap, snap  # ticket only on resume
 
-        forged_fp = _invoke(
+        forged_answer = _invoke(
             reg,
             {
                 "operation": "resume",
@@ -71,8 +75,7 @@ def _check_open_resume_ticket() -> None:
                 "permission_fingerprint": "forged-fp",
             },
         )
-        assert forged_fp.get("ok") is False, forged_fp
-        assert "fingerprint" in str(forged_fp.get("error") or "").lower(), forged_fp
+        assert forged_answer.get("ok") is False, forged_answer
 
         forged_qid = _invoke(
             reg,
@@ -85,14 +88,15 @@ def _check_open_resume_ticket() -> None:
         )
         assert forged_qid.get("ok") is False, forged_qid
 
-        # Still awaiting after forged attempts
+        # Model attempts leave the wait untouched; only GUI input mints a ticket.
+        assert session_clarify_store(sid).state == "awaiting"
+        gui_ticket = deliver_gui_clarify_answer(ctx, "C:/work")
+        assert gui_ticket is not None
         ok = _invoke(
             reg,
             {
                 "operation": "resume",
                 "question_id": "q1",
-                "user_answer": "C:/work",
-                "permission_fingerprint": "perm-a",
             },
         )
         assert ok.get("ok") is True, ok
@@ -100,20 +104,9 @@ def _check_open_resume_ticket() -> None:
         assert ticket.get("question_id") == "q1", ticket
         assert ticket.get("answer") == "C:/work", ticket
         assert ticket.get("snapshot_hash"), ticket
-        expected = snapshot_hash(
-            ClarifySnapshot(
-                question_id=str(snap["question_id"]),
-                question_text=str(snap["question_text"]),
-                original_goal=str(snap.get("original_goal") or ""),
-                progress_note=str(snap.get("progress_note") or ""),
-                permission_fingerprint=str(snap.get("permission_fingerprint") or ""),
-                created_at=float(snap["created_at"]),
-                expires_at=float(snap["expires_at"]),
-                session_id=str(snap["session_id"]),
-                turn_id=str(snap.get("turn_id") or ""),
-            )
-        )
+        expected = snapshot_hash(session_clarify_store(sid).snapshot)
         assert ticket["snapshot_hash"] == expected, (ticket, expected)
+        assert _invoke(reg, {"operation": "resume", "question_id": "q1"}).get("ok") is False
 
     drop_session_clarify_store(sid)
 

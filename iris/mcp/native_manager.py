@@ -91,7 +91,7 @@ class NativeMCPManager:
         from iris.system.iris_agent_control_sync import edit_mcp_servers
 
         if (
-            not name.strip() or type(config.get("enabled", True)) is not bool
+            not _TOOL_COMPONENT.fullmatch(name) or type(config.get("enabled", True)) is not bool
             or type(config.get("model_enabled", False)) is not bool
             or _config_status({**config, "enabled": True})[1] != "configured"
         ):
@@ -100,6 +100,30 @@ class NativeMCPManager:
             if name in servers:
                 raise RuntimeError("같은 이름의 MCP 서버가 이미 등록되어 있습니다")
             servers[name] = {**config, "model_revision": uuid4().hex} if config.get("model_enabled") else config
+
+    def update(self, name: str, config: dict[str, Any]) -> None:
+        from iris.system.iris_agent_control_sync import edit_mcp_servers
+
+        if (
+            not _TOOL_COMPONENT.fullmatch(name) or type(config.get("enabled", True)) is not bool
+            or type(config.get("model_enabled", False)) is not bool
+            or _config_status({**config, "enabled": True})[1] != "configured"
+        ):
+            raise ValueError("MCP 서버 설정 형식이 올바르지 않습니다")
+        with edit_mcp_servers(self._home) as servers:
+            if name not in servers:
+                raise ValueError("등록된 MCP 서버 설정을 찾을 수 없습니다")
+            servers[name] = {**config, "model_revision": uuid4().hex}
+
+    def remove(self, name: str) -> None:
+        from iris.system.iris_agent_control_sync import edit_mcp_servers
+
+        if name == "mobile-mcp":
+            raise ValueError("managed MCP server; disable it instead of removing it")
+        with edit_mcp_servers(self._home) as servers:
+            if name not in servers:
+                raise ValueError("등록된 MCP 서버 설정을 찾을 수 없습니다")
+            del servers[name]
 
     def set_enabled(self, name: str, enabled: bool) -> None:
         from iris.system.iris_agent_control_sync import edit_mcp_servers

@@ -387,8 +387,9 @@ class OllamaClient:
             return None
         maximum = self._advertised_context(metadata)
         override = re.search(r"^num_ctx\s+([1-9]\d*)\s*$", str(metadata.get("parameters", "")), re.M)
-        # A runner from a previous native request may be replaced on the next /v1 call.
-        budget = requested if requested and requested > 0 else (int(override[1]) if override else 4096)
+        # ponytail: /v1 cannot contract num_ctx per request; budget from the model's
+        # configured window (or the conservative default), not an unverified wish.
+        budget = int(override[1]) if override else 4096
         if maximum is not None:
             budget = min(budget, maximum)
         capabilities = metadata.get("capabilities")

@@ -1,5 +1,10 @@
 # IRIS Unified Agent Runtime — Wave 2 상세 브리프 (U07–U11)
 
+> **Entry status (2026-11-29 independent verification): BLOCKED / NO-GO.**  
+> Do not start U07–U11 implementation until Wave 1.8 gates reopen.  
+> See `wave18-final-verdict.md`, `wave18-wave2-reconciliation.md`, `wave18-wave2-handoff.md`.  
+> This banner does not change the brief’s original purpose below.
+
 | 항목 | 내용 |
 |---|---|
 | 문서 번호 | IRIS-CR-2026-11-24-AGENT-RUNTIME-W2 |

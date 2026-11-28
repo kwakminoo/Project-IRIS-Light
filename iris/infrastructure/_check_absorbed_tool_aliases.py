@@ -123,8 +123,8 @@ def main() -> None:
     assert resolve_action("image_generate", "home") == "image.status"
     assert action_to_model_name("image.status") == "image_generate"
     assert "text_to_speech" not in strip
-    assert resolve_action("text_to_speech", "home") == "voice.tts_status"
-    assert action_to_model_name("voice.tts_status") == "text_to_speech"
+    assert resolve_action("text_to_speech", "home") == "voice.synthesize"
+    assert action_to_model_name("voice.synthesize") == "text_to_speech"
     # memory umbrella intentionally strip; memory_* Speak grants remain
     assert "memory" in strip
     assert resolve_action("memory", "home") is None

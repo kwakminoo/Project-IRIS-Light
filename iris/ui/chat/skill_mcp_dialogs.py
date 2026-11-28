@@ -70,7 +70,7 @@ def _parse_skill_description(text: str) -> str:
     return ""
 
 
-def list_iris_agent_skills(*, limit: int = 80, include_disabled: bool = False) -> list[tuple[str, str, Path]]:
+def list_iris_agent_skills(*, limit: int | None = 80, include_disabled: bool = False) -> list[tuple[str, str, Path]]:
     """(name, description, skill.md path)."""
     root = iris_agent_root() / "skills"
     if not root.is_dir():
@@ -96,7 +96,7 @@ def list_iris_agent_skills(*, limit: int = 80, include_disabled: bool = False) -
         if len(desc) > 160:
             desc = desc[:157] + "…"
         out.append((name, desc or "(설명 없음)", path))
-        if len(out) >= limit:
+        if limit is not None and len(out) >= limit:
             break
     return out
 
@@ -168,7 +168,7 @@ def manage_iris_agent_skill(operation: str, name: str, text: str = "") -> dict:
         raise ValueError("invalid skill name or operation")
     root = iris_agent_root()
     location = root / "skills" / "custom"
-    catalog = {key.casefold(): path for key, _description, path in list_iris_agent_skills(limit=500, include_disabled=True)}
+    catalog = {key.casefold(): path for key, _description, path in list_iris_agent_skills(limit=None, include_disabled=True)}
     custom = location / name.lower()
     existing = catalog.get(name.casefold())
     if operation in {"enable", "disable"}:
@@ -219,6 +219,21 @@ def add_mcp_server(name: str, command: str, args_text: str, *, model_enabled: bo
         "timeout": 120,
         "connect_timeout": 60,
     })
+
+
+def update_mcp_server(name: str, command: str, args_text: str, *, model_enabled: bool = False) -> None:
+    safe = re.sub(r"[^\w\-]+", "-", name.strip(), flags=re.UNICODE).strip("-")
+    cmd = (command or "").strip()
+    if not safe or not cmd:
+        raise ValueError("MCP 이름과 새 command가 필요합니다")
+    manager = NativeMCPManager(home=iris_agent_root())
+    current = manager._servers().get(safe)
+    if not isinstance(current, dict):
+        raise ValueError("등록된 MCP 서버 설정을 찾을 수 없습니다")
+    if any(key in current for key in ("url", "headers", "env", "cwd")):
+        raise ValueError("이 서버는 config.yaml에서 직접 수정하세요")
+    manager.update(safe, {**current, "command": cmd, "args": args_text.split(),
+                          "model_enabled": model_enabled})
 
 
 def _card_qss() -> str:
@@ -296,6 +311,8 @@ class _StatusDot(QLabel):
 
 class _ItemCard(QFrame):
     use_clicked = pyqtSignal(str)
+    toggle_clicked = pyqtSignal(str)
+    remove_clicked = pyqtSignal(str)
 
     def __init__(
         self,
@@ -305,6 +322,9 @@ class _ItemCard(QFrame):
         *,
         status_ok: bool | None = None,
         title_color: str | None = None,
+        manage_mcp: bool = False,
+        mcp_enabled: bool = True,
+        removable: bool = True,
     ) -> None:
         super().__init__(parent)
         self.setObjectName("SkillMcpCard")
@@ -332,8 +352,20 @@ class _ItemCard(QFrame):
         btn = QPushButton("사용")
         btn.setObjectName("SkillMcpUseBtn")
         btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        if manage_mcp:
+            btn.setEnabled(mcp_enabled)
         btn.clicked.connect(lambda: self.use_clicked.emit(self._name))
         lay.addWidget(btn, 0, Qt.AlignmentFlag.AlignVCenter)
+        if manage_mcp:
+            toggle = QPushButton("비활성화" if mcp_enabled else "활성화")
+            toggle.setObjectName("McpToggleBtn")
+            toggle.clicked.connect(lambda: self.toggle_clicked.emit(self._name))
+            lay.addWidget(toggle, 0, Qt.AlignmentFlag.AlignVCenter)
+            remove = QPushButton("제거" if removable else "관리됨")
+            remove.setObjectName("McpRemoveBtn")
+            remove.setEnabled(removable)
+            remove.clicked.connect(lambda: self.remove_clicked.emit(self._name))
+            lay.addWidget(remove, 0, Qt.AlignmentFlag.AlignVCenter)
 
 
 class SkillsDialog(QDialog):
@@ -451,6 +483,7 @@ class McpDialog(QDialog):
         add_lay.setContentsMargins(10, 10, 10, 10)
         add_lay.setSpacing(6)
         add_lay.addWidget(make_hint("MCP 추가 → config.yaml mcp_servers upsert"))
+        add_lay.addWidget(make_hint("수정은 기존 이름과 새 command/args를 입력하세요. URL·비밀 설정은 config.yaml에서 수정합니다."))
         self._name_edit = QLineEdit()
         self._name_edit.setPlaceholderText("이름 (예: my-mcp)")
         self._cmd_edit = QLineEdit()
@@ -467,6 +500,10 @@ class McpDialog(QDialog):
         add_btn = QPushButton("추가")
         add_btn.clicked.connect(self._on_add)
         row.addWidget(add_btn)
+        update_btn = QPushButton("수정")
+        update_btn.setObjectName("McpUpdateBtn")
+        update_btn.clicked.connect(self._on_update)
+        row.addWidget(update_btn)
         add_lay.addLayout(row)
         root.addWidget(add_box)
 
@@ -479,14 +516,20 @@ class McpDialog(QDialog):
             if w is not None:
                 w.deleteLater()
         mcps = list_iris_agent_mcps()
+        status_by_name = {row["name"]: row["status"] for row in
+                          NativeMCPManager(home=iris_agent_root()).catalog()}
         if not mcps:
             empty = QLabel("등록된 MCP 서버가 없습니다.")
             empty.setObjectName("HudDialogHint")
             self._list_lay.addWidget(empty)
         else:
             for name, desc in mcps:
-                card = _ItemCard(name, desc, status_ok=probe_mcp_ok(name))
+                card = _ItemCard(name, desc, status_ok=probe_mcp_ok(name),
+                                 manage_mcp=True, mcp_enabled=status_by_name.get(name) == "configured",
+                                 removable=name != "mobile-mcp")
                 card.use_clicked.connect(self._on_use)
+                card.toggle_clicked.connect(self._on_toggle)
+                card.remove_clicked.connect(self._on_remove)
                 self._list_lay.addWidget(card)
         self._list_lay.addStretch(1)
 
@@ -516,6 +559,39 @@ class McpDialog(QDialog):
             "MCP 추가",
             "MCP 서버 설정을 저장했습니다.",
         )
+
+    def _on_update(self) -> None:
+        try:
+            update_mcp_server(self._name_edit.text(), self._cmd_edit.text(),
+                              self._args_edit.text(), model_enabled=self._model_enabled.isChecked())
+        except Exception as exc:  # noqa: BLE001
+            QMessageBox.warning(self, "MCP 수정", str(exc))
+            return
+        self._reload()
+        _sync_wiki_catalog()
+        QMessageBox.information(self, "MCP 수정", "MCP 서버 설정을 수정했습니다.")
+
+    def _on_toggle(self, name: str) -> None:
+        manager = NativeMCPManager(home=iris_agent_root())
+        status = next((row["status"] for row in manager.catalog() if row["name"] == name), "")
+        try:
+            manager.set_enabled(name, status == "disabled")
+        except (OSError, ValueError) as exc:
+            QMessageBox.warning(self, "MCP 상태", str(exc))
+            return
+        self._reload()
+        _sync_wiki_catalog()
+
+    def _on_remove(self, name: str) -> None:
+        if QMessageBox.question(self, "MCP 제거", f"'{name}' 서버 등록을 제거할까요?") != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            NativeMCPManager(home=iris_agent_root()).remove(name)
+        except (OSError, ValueError) as exc:
+            QMessageBox.warning(self, "MCP 제거", str(exc))
+            return
+        self._reload()
+        _sync_wiki_catalog()
 
 
 if __name__ == "__main__":

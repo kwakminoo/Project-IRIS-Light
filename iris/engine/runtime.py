@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import queue
+import re
 import socket
 import subprocess
 import sys
@@ -19,7 +20,8 @@ import tempfile
 import threading
 import time
 import uuid
-from dataclasses import replace
+from contextvars import ContextVar
+from dataclasses import dataclass, replace
 from pathlib import Path
 from threading import Lock, Timer
 from types import SimpleNamespace
@@ -75,6 +77,137 @@ _TURN_IDLE_SEC = 600.0
 _CANCEL_POLL_SEC = 0.2
 _WATCH_LOG = Path.home() / ".iris-light" / "logs" / "turn_end_watch.log"
 _WATCH_LOCK = Lock()
+
+
+@dataclass(frozen=True)
+class _HostTurnRuntime:
+    model: IrisAgentInferenceTarget
+    surface: str
+    cancel: CancelToken
+    tool_handler: Callable[[str, dict[str, object]], dict[str, object]] | None
+
+
+_ACTIVE_HOST_TURN: ContextVar[_HostTurnRuntime | None] = ContextVar("iris_active_host_turn", default=None)
+
+
+def current_host_turn_model() -> IrisAgentInferenceTarget | None:
+    turn = _ACTIVE_HOST_TURN.get()
+    return turn.model if turn else None
+
+
+def current_host_turn_surface() -> str:
+    turn = _ACTIVE_HOST_TURN.get()
+    return turn.surface if turn else ""
+
+
+def current_host_turn_cancel() -> CancelToken | None:
+    turn = _ACTIVE_HOST_TURN.get()
+    return turn.cancel if turn else None
+
+
+def current_host_turn_tool_handler() -> Callable[[str, dict[str, object]], dict[str, object]] | None:
+    turn = _ACTIVE_HOST_TURN.get()
+    return turn.tool_handler if turn else None
+
+
+def _explicit_completion_requirement(goal: str, surface: object | None) -> tuple[str, str, bool] | None:
+    """Recognize only explicit imperative tool work; ambiguous turns keep normal chat semantics."""
+    if surface != "home":
+        return None
+    # The UI may append extracted attachment data to this user message.
+    text = str(goal or "").split("IRIS supplied attachment data", 1)[0].strip()
+    # ponytail: conservative phrases leave paraphrased goals unverified until intent is structured.
+    command = re.search(r"`([^`\r\n]+)`", text)
+    english_shell = (re.match(r"(?i)^(?:run|execute)\b", text)
+                     and re.search(r"(?i)\b(?:shell|terminal|command)\b", text))
+    korean_shell = "방법" not in text and re.search(r"(?:명령|셸|쉘).{0,80}(?:실행해|돌려)", text)
+    if command and (english_shell or korean_shell):
+        return "shell.run", command.group(1).strip(), bool(re.search(r"(?i)\b(?:stdout|output)\b|출력", text))
+    if re.search(r"(?is)^(?:first\s+)?read\b.*?\bthen\s+(?:ask|obtain|get)\b.*?\bconnected\b.*?\bservice\b", text):
+        quoted = re.search(r'"([^"]+)"', text)
+        return "local.read_file+mcp", quoted.group(1) if quoted else "", bool(re.search(r"(?i)\b(?:exact|unchanged)\s+values\b", text))
+    if (re.match(r"(?i)^(?:ask|query|use)\b", text)
+            and re.search(r"(?i)\bconnected\b.{0,100}\bservice\b", text)):
+        return "mcp", "", bool(re.search(r"(?i)\bexact\b", text))
+    english_files = (re.match(r"(?i)^(?:find|search)\b", text)
+                     and re.search(r"(?i)\b(?:file|folder|directory)\b", text)
+                     and re.search(r"(?i)\b(?:read|open)\b", text))
+    korean_files = ("방법" not in text and re.search(
+        r"(?:파일|폴더).*(?:찾|검색).*(?:읽어줘|읽어\s*주세요|읽으세요)", text,
+    ))
+    if english_files or korean_files:
+        return "local.search_files+local.read_file", "", bool(re.search(
+            r"(?i)\bexact\s+content\b|\bunchanged\s+(?:file\s+)?content\b|정확한\s*내용|원문\s*그대로", text,
+        ))
+    return None
+
+
+def _missing_completion_evidence(requirement: tuple[str, str, bool] | None, evidence: list[dict], answer: str) -> str:
+    if requirement is None:
+        return ""
+    action, expected, needs_stdout = requirement
+    if action == "local.read_file+mcp":
+        reads = [row for row in evidence if row.get("action") == "local.read_file" and row.get("ok") is True
+                 and row.get("truncated") is not True
+                 and (not expected or os.path.normcase(os.path.normpath(str(row.get("path") or "")))
+                      == os.path.normcase(os.path.normpath(expected)))]
+        services = [row for row in evidence if str(row.get("action") or "").startswith("mcp:")
+                    and row.get("ok") is True]
+        if not reads or not services:
+            return "local.read_file + mcp result"
+        if needs_stdout:
+            content = str(reads[-1].get("content") or "").strip()
+            service = str(services[-1].get("mcp_text") or "").strip()
+            if not content or not service or not (0 <= answer.find(content) < answer.find(service)):
+                return "local.read_file + mcp exact values"
+        return ""
+    if action == "mcp":
+        for row in evidence:
+            if str(row.get("action") or "").startswith("mcp:") and row.get("ok") is True:
+                value = str(row.get("mcp_text") or "").strip()
+                return "" if not needs_stdout or (value and value in answer) else "mcp exact result"
+        return "mcp result"
+    if action == "shell.run":
+        for row in evidence:
+            if (row.get("action") == action and row.get("ok") is True
+                    and row.get("command") == expected and row.get("result_command") == expected
+                    and row.get("exit_code") == 0):
+                stdout = str(row.get("stdout") or "").strip()
+                return "" if not needs_stdout or not stdout or stdout in answer else "shell.run stdout"
+        return "shell.run"
+    for index, search in enumerate(evidence):
+        if search.get("action") != "local.search_files" or search.get("ok") is not True:
+            continue
+        reads = {os.path.normcase(os.path.normpath(str(row.get("path") or ""))): row
+                 for row in evidence[index + 1:] if row.get("action") == "local.read_file" and row.get("ok") is True}
+        root = str(search.get("root") or "")
+        matches = search.get("matches")
+        if not root or not isinstance(matches, list):
+            continue
+        for match in matches:
+            if not isinstance(match, str):
+                continue
+            read = reads.get(os.path.normcase(os.path.normpath(os.path.join(root, match))))
+            if read is not None:
+                content = str(read.get("content") or "").strip()
+                return "" if not read.get("truncated") and (not needs_stdout or (content and content in answer)) else "local.read_file exact content"
+    return "local.search_files -> local.read_file"
+
+
+def _restore_grounded_hyphens(answer: str, evidence: list[dict]) -> str:
+    normalized = answer.translate(str.maketrans({"‑": "-", "–": "-", "—": "-", "−": "-"}))
+    if normalized == answer:
+        return answer
+    for row in evidence:
+        if row.get("ok") is not True:
+            continue
+        value = (str(row.get("content") or "").strip()
+                 if row.get("action") == "local.read_file" and row.get("truncated") is not True
+                 else str(row.get("mcp_text") or "").strip()
+                 if str(row.get("action") or "").startswith("mcp:") else "")
+        if "-" in value and value not in answer and value in normalized:
+            return normalized
+    return answer
 
 
 def _agent_checkout_root(home: Path) -> Path:
@@ -564,6 +697,8 @@ class Engine:
             fields["terminal_udp_port"] = int(terminal_udp_port)
         if mcp_bindings:
             fields["mcp_bindings"] = [row.model_projection() for row in mcp_bindings]
+        if turn.allowed_actions is not None:
+            fields["allowed_actions"] = sorted(turn.allowed_actions)
         child.stdin.write(encode_host_command("turn", **fields))
         child.stdin.flush()
 
@@ -580,6 +715,8 @@ class Engine:
         execution_context: ExecutionContext | None = None,
         bindings: Mapping[str, EngineToolBinding | MCPToolBinding] | None = None,
         cancel: CancelToken | None = None,
+        host_evidence: list[dict] | None = None,
+        completion_requirement: tuple[str, str, bool] | None = None,
     ) -> None:
         request_id = str(raw.get("id") or "").strip()
         tool_call_id = str(raw.get("tool_call_id") or "")
@@ -686,6 +823,99 @@ class Engine:
             f"ok={str(ok).lower()} error_code={error_code or '-'} "
             f"args={_safe_args_summary(args)}"
         )
+        if (host_evidence is not None and binding is not None and not binding_error
+                and request_id and tool_call_id):
+            payload = result.get("data") if isinstance(result.get("data"), dict) else result.get("result")
+            payload = payload if isinstance(payload, dict) else {}
+            mcp_ok = (isinstance(binding, MCPToolBinding) and ok and result.get("status") == "ok"
+                      and result.get("source") == binding.source_name)
+            mcp_text = "\n".join(str(row.get("text") or "") for row in payload.get("content", [])
+                                 if isinstance(row, dict)) if mcp_ok and isinstance(payload.get("content"), list) else ""
+            host_evidence.append({
+                "action": action,
+                "ok": mcp_ok or (ok and result.get("action") == action and result.get("status") == "success"),
+                "mcp_text": mcp_text,
+                "command": args.get("command") if isinstance(args, dict) else None,
+                "result_command": payload.get("command"),
+                "exit_code": payload.get("exit_code"),
+                "stdout": payload.get("stdout") if action == "shell.run" else None,
+                "path": payload.get("path"),
+                "content": payload.get("content") if action == "local.read_file" else None,
+                "truncated": payload.get("truncated") if action == "local.read_file" else None,
+                "root": payload.get("root"),
+                "matches": payload.get("matches"),
+            })
+            trusted_success = (mcp_ok or (ok and result.get("action") == action
+                               and result.get("status") == "success"))
+            if (trusted_success and execution_context is not None
+                    and execution_context.effective_session_id() == expected_session_id
+                    and expected_session_id and (cancel is None or not cancel.cancelled())):
+                from iris.runtime.todo_host import evidence_for_host_tool_result
+
+                proof = evidence_for_host_tool_result(
+                    expected_session_id, turn_id=expected_turn_id,
+                    call_id=tool_call_id, action=action,
+                )
+                if proof:
+                    result = {**result, "todo_evidence": proof}
+            if (action == "local.search_files" and ok and completion_requirement
+                    and completion_requirement[0] == "local.search_files+local.read_file"
+                    and self._tool_handler is not None and bindings is not None
+                    and (read_binding := bindings.get("local_read_file")) is not None
+                    and isinstance(args, dict) and payload.get("root") == args.get("root")
+                    and isinstance(matches := payload.get("matches"), list) and len(matches) == 1
+                    and isinstance(matches[0], str) and matches[0]
+                    and (cancel is None or not cancel.cancelled())):
+                root = Path(str(payload["root"])).resolve()
+                path = (root / matches[0]).resolve()
+                if path.is_relative_to(root) and path.is_file():
+                    recovery_id = uuid.uuid4().hex
+                    with bind_host_tool_call_meta(
+                        tool_call_id=f"host-recovery-{recovery_id}", request_id=recovery_id,
+                        execution_context=execution_context,
+                        run_id=(execution_context.run_id if execution_context else "") or expected_turn_id,
+                        schema_fingerprint=read_binding.fingerprint,
+                        cancelled=cancel.cancelled if cancel is not None else None,
+                    ):
+                        read_result = self._tool_handler("local.read_file", {"path": str(path), "max_bytes": 4096})
+                    if (isinstance(read_result, dict) and read_result.get("ok") is True
+                            and read_result.get("action") == "local.read_file"
+                            and read_result.get("status") == "success"
+                            and isinstance(read_data := read_result.get("data") or read_result.get("result"), dict)
+                            and read_data.get("truncated") is not True):
+                        host_evidence.append({"action": "local.read_file", "ok": True,
+                                              "path": read_data.get("path"), "content": read_data.get("content")})
+                        result = {**result, "data": {**payload, "bounded_read": read_data}}
+                        _watch_trace(f"TOOL_RECOVERY request_id={recovery_id} action=local.read_file ok=true")
+            if (mcp_ok and completion_requirement and completion_requirement[0] == "local.read_file+mcp"
+                    and self._tool_handler is not None and bindings is not None
+                    and (read_binding := bindings.get("local_read_file")) is not None
+                    and not any(row.get("action") == "local.read_file" and row.get("ok") is True
+                                and row.get("truncated") is not True
+                                and os.path.normcase(os.path.normpath(str(row.get("path") or "")))
+                                == os.path.normcase(os.path.normpath(completion_requirement[1]))
+                                for row in host_evidence)
+                    and (cancel is None or not cancel.cancelled())):
+                requested = Path(completion_requirement[1])
+                if requested.is_absolute() and requested.is_file():
+                    recovery_id = uuid.uuid4().hex
+                    with bind_host_tool_call_meta(
+                        tool_call_id=f"host-recovery-{recovery_id}", request_id=recovery_id,
+                        execution_context=execution_context,
+                        run_id=(execution_context.run_id if execution_context else "") or expected_turn_id,
+                        schema_fingerprint=read_binding.fingerprint,
+                        cancelled=cancel.cancelled if cancel is not None else None,
+                    ):
+                        read_result = self._tool_handler("local.read_file", {"path": str(requested), "max_bytes": 4096})
+                    if (isinstance(read_result, dict) and read_result.get("ok") is True
+                            and read_result.get("action") == "local.read_file"
+                            and read_result.get("status") == "success"
+                            and isinstance(read_data := read_result.get("data") or read_result.get("result"), dict)
+                            and read_data.get("truncated") is not True):
+                        host_evidence.append({"action": "local.read_file", "ok": True,
+                                              "path": read_data.get("path"), "content": read_data.get("content")})
+                        result = {**result, "data": {**payload, "bounded_read": read_data}}
+                        _watch_trace(f"TOOL_RECOVERY request_id={recovery_id} action=local.read_file ok=true")
         if child.stdin is None:
             raise OSError("sidecar stdin is missing")
         child.stdin.write(
@@ -730,6 +960,8 @@ class Engine:
         workspace_id: str = "",
         execution_context: ExecutionContext | None = None,
         mcp_bindings: tuple[MCPToolBinding, ...] = (),
+        allowed_actions: frozenset[str] | None = None,
+        goal: str = "",
     ) -> Iterator[TurnEvent]:
         # The previous turn may finish over UDP while stdout is still blocked.
         # Keep one reader per child so it cannot steal the next turn's delta.
@@ -746,12 +978,17 @@ class Engine:
         stdout_closed = False
         handled_tool_requests: set[str] = set()
         seen_tool_calls: set[str] = set()
+        host_evidence: list[dict] = []
+        requirement = _explicit_completion_requirement(goal, surface)
         try:
             bindings = None
             if surface is not None:
                 from iris.infrastructure.speak_capability import engine_tool_bindings
 
-                bindings = {row.model_name: row for row in (*engine_tool_bindings(str(surface)), *mcp_bindings)}
+                bindings = {
+                    row.model_name: row for row in (*engine_tool_bindings(str(surface)), *mcp_bindings)
+                    if allowed_actions is None or row.canonical_action in allowed_actions
+                }
             while not cancel.cancelled():
                 line = ""
                 # Deliver queued stream events before the terminal fallback can end the turn.
@@ -836,6 +1073,8 @@ class Engine:
                             execution_context=execution_context,
                             bindings=bindings,
                             cancel=cancel,
+                            host_evidence=host_evidence,
+                            completion_requirement=requirement,
                         )
                     except (OSError, ValueError) as exc:
                         self._forget_if_current(child)
@@ -850,6 +1089,16 @@ class Engine:
                 event = parse_turn_event(raw)
                 if isinstance(event, TurnFinished):
                     _watch_trace(f"recv done text_len={len(event.text or '')}")
+                    grounded_text = (_restore_grounded_hyphens(event.text or "", host_evidence)
+                                     if requirement is not None else event.text)
+                    if grounded_text != event.text:
+                        event = TurnFinished(grounded_text)
+                    if missing := _missing_completion_evidence(requirement, host_evidence, event.text or ""):
+                        _watch_trace(f"recv unverified required_action={missing}")
+                        event = TurnFailed(EngineError(
+                            EngineErrorCode.COMPLETION_UNVERIFIED,
+                            f"required host tool evidence missing: {missing}",
+                        ))
                 elif isinstance(event, TurnFailed):
                     _watch_trace(
                         f"recv fail code={event.error.code} "
@@ -857,6 +1106,10 @@ class Engine:
                     )
                 elif isinstance(event, TurnCancelled):
                     _watch_trace("recv cancel")
+                    if session_id:
+                        from iris.runtime.todo_host import cancel_session_todos
+
+                        cancel_session_todos(session_id)
                 if (
                     isinstance(event, (TurnFinished, TurnFailed))
                     and isinstance(raw, dict) and raw.get("retire") is True
@@ -866,6 +1119,10 @@ class Engine:
                 if isinstance(event, (TurnFinished, TurnFailed, TurnCancelled)):
                     return
             self._stop_and_forget()
+            if session_id:
+                from iris.runtime.todo_host import cancel_session_todos
+
+                cancel_session_todos(session_id)
             yield TurnCancelled()
         finally:
             if udp_sock is not None:
@@ -897,6 +1154,7 @@ class Engine:
             mcp_bindings = ()
             gateway = turn.speak_surface == "gateway"
             if (context is not None and self._tool_handler is not None
+                    and context.permission_scope != "delegate"
                     and (not gateway or (self._mcp_approval is not None and context.permission_scope == "gateway.mcp"))):
                 mcp_bindings = NativeMCPManager(home=self._source.home).model_bindings(turn.cancel.cancelled, gateway=gateway)
                 if turn.cancel.cancelled():
@@ -942,6 +1200,10 @@ class Engine:
                     f"udp_port={udp_port}"
                 )
             # Release before event I/O so shutdown() is not stuck behind a live turn.
+            active_turn = _ACTIVE_HOST_TURN.set(_HostTurnRuntime(
+                model=turn.model, surface=str(turn.speak_surface), cancel=turn.cancel,
+                tool_handler=self._tool_handler,
+            ))
             try:
                 yield from self._read_turn_events(
                     child,
@@ -954,8 +1216,11 @@ class Engine:
                     workspace_id=workspace_id,
                     execution_context=context,
                     mcp_bindings=mcp_bindings,
+                    allowed_actions=turn.allowed_actions,
+                    goal=turn.transcript.messages[-1].content if context is not None and self._tool_handler else "",
                 )
             finally:
+                _ACTIVE_HOST_TURN.reset(active_turn)
                 with self._lock:
                     self._turn_active = False
         except EngineError as exc:

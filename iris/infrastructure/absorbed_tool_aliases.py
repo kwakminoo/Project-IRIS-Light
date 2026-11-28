@@ -71,7 +71,7 @@ ABSORBED_TOOLS: tuple[AbsorbedTool, ...] = (
     AbsorbedTool("manage_connections", action="connections.status"),
     AbsorbedTool("computer_use", action="computer.surfaces"),
     AbsorbedTool("image_generate", action="image.status"),
-    AbsorbedTool("text_to_speech", action="voice.tts_status"),
+    AbsorbedTool("text_to_speech", action="voice.synthesize"),
 )
 
 

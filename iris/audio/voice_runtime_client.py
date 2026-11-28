@@ -263,6 +263,7 @@ class VoiceRuntimeClient:
         tone_routing: bool = True,
         cancel_event: Any | None = None,
         response_callback: Callable[[Any | None], None] | None = None,
+        timeout_sec: float | None = None,
     ):
         payload = {
             "text": text,
@@ -288,7 +289,11 @@ class VoiceRuntimeClient:
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=max(self._timeout, 600.0)) as resp:
+            timeout = max(self._timeout, 600.0) if timeout_sec is None else max(1.0, float(timeout_sec))
+            with urllib.request.urlopen(
+                req,
+                timeout=timeout,
+            ) as resp:
                 if response_callback is not None:
                     response_callback(resp)
                 if cancel_event is not None and cancel_event.is_set():

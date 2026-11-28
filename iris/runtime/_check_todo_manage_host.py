@@ -12,6 +12,8 @@ Run:
 
 from __future__ import annotations
 
+import tempfile
+
 from iris.infrastructure.speak_capability import (
     PHASE4_ALLOWLIST,
     engine_tool_name,
@@ -34,6 +36,8 @@ def _invoke(reg: ActionRegistry, args: dict) -> dict:
 def _check_manage_path() -> None:
     sid = "todo-manage-wire-1"
     drop_session_todo_store(sid)
+    temp_dir = tempfile.TemporaryDirectory()
+    session_todo_store(sid, persist_dir=temp_dir.name)
     ctx = make_execution_context(
         session_id=sid,
         conversation_id=sid,
@@ -52,6 +56,7 @@ def _check_manage_path() -> None:
                 "id": "t1",
                 "content": "write note",
                 "status": "in_progress",
+                "expected_action": "wiki.write_user_note",
             },
         )
         assert up.get("ok") is True, up
@@ -76,7 +81,11 @@ def _check_manage_path() -> None:
             call_id_or_run_id="call-wiki-1",
             tool_name="wiki.write_user_note",
             ok=True,
+            session_id=sid,
+            item_id="t1",
+            turn_id="turn-todo-1",
         )
+        assert proof is not None
         assert proof.kind == "tool_result"
         assert proof.token
 
@@ -90,6 +99,9 @@ def _check_manage_path() -> None:
         )
         assert done.get("ok") is True, done
         assert done.get("result", {}).get("item", {}).get("status") == "completed", done
+
+        replay = _invoke(reg, {"operation": "complete", "item_id": "t1", "evidence_token": proof.token})
+        assert replay.get("ok") is False, replay
 
         listed = _invoke(reg, {"operation": "list"})
         assert listed.get("ok") is True, listed
@@ -111,6 +123,7 @@ def _check_manage_path() -> None:
         assert statuses["t2"] == "pending", statuses
 
     drop_session_todo_store(sid)
+    temp_dir.cleanup()
 
 
 def _check_schema_absorb() -> None:

@@ -330,7 +330,8 @@ def gui_chat(out, recover_model=False, product_tools=False, product_memory=False
             registry.set_human_confirm(approve_fixture)
 
             def successful(action, start=0):
-                return any("TOOL_RESULT" in line and f"action={action} ok=true" in line
+                return any(("TOOL_RESULT" in line or "TOOL_RECOVERY" in line)
+                           and f"action={action} ok=true" in line
                            for line in (root / "engine.log").read_text(encoding="utf-8")[start:].splitlines())
 
             markers = []
@@ -356,7 +357,8 @@ def gui_chat(out, recover_model=False, product_tools=False, product_memory=False
             if not mixed_only:
                 answer = send(window, f'Run this exact terminal command in Iris Shell with working directory "{workspace}":\n'
                               f'`{shell_command}`\nWait for approval and return the actual stdout.')
-                evidence["shell"] = {"grounded": shell_marker in answer, "approved": ("shell.run", True) in approvals,
+                evidence["shell"] = {"grounded": shell_marker in answer and successful("shell.run"),
+                                     "approved": ("shell.run", True) in approvals,
                                      "executed": successful("shell.run")}
                 write_json(out / "gui-chat.json", proof)
             assert all(all(row.values()) for row in evidence.values()), evidence

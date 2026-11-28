@@ -17,7 +17,7 @@ def _trusted_store():
     sid = context.effective_session_id()
     if not sid:
         raise ValueError("todo.manage requires session scope")
-    return session_todo_store(sid), context
+    return session_todo_store(sid, persist=True), context
 
 
 def _item_payload(item: TodoItem) -> dict[str, Any]:
@@ -26,6 +26,7 @@ def _item_payload(item: TodoItem) -> dict[str, Any]:
         "content": item.content,
         "status": item.status,
         "depends_on": list(item.depends_on),
+        "expected_action": item.expected_action,
         "evidence": [
             {"kind": ev.kind, "detail": ev.detail, "token": ev.token}
             for ev in item.evidence
@@ -79,6 +80,7 @@ def register_todo_actions(registry: ActionRegistry) -> None:
                     status=status,
                     turn_id=str(context.turn_id or ""),
                     depends_on=_deps(raw.get("depends_on")),
+                    expected_action=str(raw.get("expected_action") or ""),
                 )
                 return ok_result("todo.manage", {"item": _item_payload(item)})
 
@@ -109,7 +111,7 @@ def register_todo_actions(registry: ActionRegistry) -> None:
                         "complete requires item_id and evidence_token",
                     )
                 # Host rebuilds evidence from mint metadata; forged token fails here.
-                evidence = store.ledger.resolve_token(token)
+                evidence = store.ledger.resolve_token(token, session_id=store.session_id, item_id=item_id)
                 item = store.complete(
                     item_id,
                     evidence=evidence,
