@@ -10,11 +10,13 @@ from __future__ import annotations
 
 import dataclasses
 import math
+import sys
 import tempfile
+import types
 import wave
 from pathlib import Path
 from unittest import TestCase, skipIf
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from services.voice_runtime import tts_service as tts_module
 from services.voice_runtime.model_manager import VoiceModelManager
@@ -30,14 +32,28 @@ MODEL_NAME = "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
 SAMPLE_RATE = 24000
 
 
+def _fake_huggingface_hub(*, snapshot_download):
+    """Inject optional hub without installing huggingface_hub into product Python."""
+    module = types.ModuleType("huggingface_hub")
+    module.snapshot_download = snapshot_download
+    return module
+
+
 class CachedModelResolveTests(TestCase):
     def test_cached_model_uses_local_snapshot_without_network(self) -> None:
-        with patch("huggingface_hub.snapshot_download", return_value="C:/cached/qwen") as download:
+        download = MagicMock(return_value="C:/cached/qwen")
+        with patch.dict(sys.modules, {"huggingface_hub": _fake_huggingface_hub(snapshot_download=download)}):
             self.assertEqual(resolve_cached_tts_model(MODEL_NAME), "C:/cached/qwen")
         download.assert_called_once_with(MODEL_NAME, local_files_only=True)
 
     def test_uncached_model_keeps_repository_id(self) -> None:
-        with patch("huggingface_hub.snapshot_download", side_effect=FileNotFoundError):
+        download = MagicMock(side_effect=FileNotFoundError)
+        with patch.dict(sys.modules, {"huggingface_hub": _fake_huggingface_hub(snapshot_download=download)}):
+            self.assertEqual(resolve_cached_tts_model(MODEL_NAME), MODEL_NAME)
+
+    def test_missing_hub_keeps_repository_id(self) -> None:
+        # None in sys.modules → import raises ModuleNotFoundError (caught by product).
+        with patch.dict(sys.modules, {"huggingface_hub": None}):
             self.assertEqual(resolve_cached_tts_model(MODEL_NAME), MODEL_NAME)
 
 

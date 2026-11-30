@@ -170,6 +170,16 @@ def _schema_bytes(rows: list[dict[str, Any]]) -> int:
     return len(json.dumps(rows, ensure_ascii=False).encode("utf-8"))
 
 
+def _ordered_unique(names: list[str]) -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for name in names:
+        if name not in seen:
+            seen.add(name)
+            ordered.append(name)
+    return ordered
+
+
 def assemble_iris_model_tools(
     iris_tools: list[dict[str, Any]],
     *,
@@ -188,14 +198,18 @@ def assemble_iris_model_tools(
     # The attachment block includes generic tool instructions; select from the
     # user's request so those instructions cannot shadow the requested action.
     user_message = user_message.split("IRIS supplied attachment data", 1)[0]
-    words = set(re.findall(r"[^\W_]+", user_message[:8000].casefold()))
+    clipped_message = user_message[:8000]
+    words = set(re.findall(r"[^\W_]+", clipped_message.casefold()))
+    exact_tokens = set(re.findall(r"\b[a-z][a-z0-9_]*\b", clipped_message.casefold()))
     relevant = []
     for name, row in tools.items():
         if row.get("source") == "mcp":
             service_words = set(re.findall(r"[^\W_]+", str(row.get("source_name", "")).casefold()))
             if service_words & words:
                 relevant.append(name)
-    preferred = _COMPACT_TOOLS if compact else tuple(name for name in tools if name in IRIS_EAGER_MODEL_TOOLS)
+    explicit_named = [name for name in tools if name.casefold() in exact_tokens]
+    preferred = (("get_state", *_COMPACT_TOOLS)
+                 if compact else tuple(name for name in tools if name in IRIS_EAGER_MODEL_TOOLS))
     if words & {"shell", "command", "terminal", "stdout"} or "명령" in user_message:
         preferred = ("terminal", "process_manage")
     elif compact and (words & {"todo", "todos"} or "할 일 목록" in user_message):
@@ -239,7 +253,14 @@ def assemble_iris_model_tools(
             memory = (*memory, "memory_update")
         elif words & {"remember", "save", "store"} or "저장" in user_message:
             memory = ("memory_save", *memory)
-    names = [*relevant[:2], *(name for name in (*memory, *preferred) if name in tools)]
+    # Intent branches may replace preferred; keep get_state ambient in compact.
+    if compact and "get_state" in tools:
+        preferred = ("get_state", *(name for name in preferred if name != "get_state"))
+    names = _ordered_unique([
+        *relevant[:2],
+        *explicit_named,
+        *(name for name in (*memory, *preferred) if name in tools),
+    ])
 
     # ponytail: UTF-8 size is a conservative schema proxy until providers expose token counts.
     bridge_bytes = _schema_bytes(_bridge_tools(len(tools), ""))

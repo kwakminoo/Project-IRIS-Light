@@ -60,3 +60,17 @@ Research trajectory / headless batch / dataset export는 Wave 3 브리프 목적
 ## 조치
 
 Wave 2 ENTRY가 NO-GO이므로 신규 U07–U11 구현을 시작하지 않는다. 브리프 초안에 BLOCKED를 명시한다.
+
+## 2026-11-30 Hotfix RV-07 independent update
+
+This appendix preserves the original reconciliation above and records the later Hotfix fingerprint (`fed0c882` plus dirty source in `.tmp/wave18-hotfix-verification/rv-00/source-fingerprint.json`). The independent outcome remains **Wave 2 NO-GO**; see `wave18-hotfix-final-verdict.md` and `wave18-hotfix-wave2-handoff.md`. No U07–U11 code was started.
+
+| Unit | Independent update | Entry dependency |
+|---|---|---|
+| U07 | Native/MCP/Mixed local 10/10; effective loaded context 4096. Advanced dynamic profiles, compression and performance work remains Wave 2. | Product-boundary deterministic E2E and matched-context baseline. |
+| U08 | GUI Memory CRUD 1/1; focused Skill contracts green. Semantic/procedural improvement remains Wave 2. | Live Memory exit ×10 and independent Skill reuse product proof. |
+| U09 | Todo 4/5, Clarify 5/5, Delegate 3/5; safe rejection of bad arguments. Advanced planning remains Wave 2. | Model/system attribution and live Delegate exit ×10. |
+| U10 | Gateway/MCP checks PASS; free Nemotron Engine Native 1/1 and Mixed 2/2. Broad interoperability remains Wave 2. | IDE product Control and full provider/transport/security matrix; optional NVIDIA Cloud20B catalog absence tracked separately. |
+| U11 | Existing capabilities preserved; full suite 1431P/3S. Selective deferred Hermes rows remain Wave 2. | Routine live exit ×10, essential parity and media product proof. |
+
+Wave 3 Headless/Sandbox/Trajectory/Batch Evaluation/Dataset Export purpose remains as stated in the original brief.

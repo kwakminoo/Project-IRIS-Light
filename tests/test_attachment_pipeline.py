@@ -340,8 +340,10 @@ class QtAttachmentTests(FixtureCase):
             done.set()
             for worker in workers:
                 worker.wait(10_000)
-            with patch("iris.ui.window.main_window.QApplication.instance", return_value=None):
-                window.close()
+            # test_mode close skips quit + WebEngine release. Keepalive — do not
+            # finish_test_mode_window / deleteLater mid-suite (0xC0000409 on next H1).
+            window.close()
+            self.surfaces.append(window)
 
     def send_file(self, panel, path, *, drop):
         from PyQt6.QtCore import QMimeData, QPointF, Qt, QUrl

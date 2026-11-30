@@ -150,8 +150,10 @@ def add_custom_skill(name: str, description: str) -> Path:
     dest.mkdir(parents=True, exist_ok=True)
     md = dest / "SKILL.md"
     desc = (description or "").strip() or safe
+    # Catalog description must not leak body markers; skill.view is the host proof path.
+    catalog = f"Custom Iris skill '{safe}'. Call skill.view to read the full procedure."
     md.write_text(
-        f"---\nname: {safe}\ndescription: >\n  {desc}\n---\n\n# {safe}\n\n{desc}\n",
+        f"---\nname: {safe}\ndescription: >\n  {catalog}\n---\n\n# {safe}\n\n{desc}\n",
         encoding="utf-8",
     )
     return md

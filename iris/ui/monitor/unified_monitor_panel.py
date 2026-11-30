@@ -223,6 +223,8 @@ class UnifiedMonitorPanel(QWidget):
         self._signals.done.connect(self._on_capture_done)
         self._capturing = False
         self._shutdown = False
+        self._capture_cancel = threading.Event()
+        self._capture_thread: threading.Thread | None = None
         self.destroyed.connect(self._on_panel_destroyed)
 
         self._timer = QTimer(self)
@@ -254,10 +256,32 @@ class UnifiedMonitorPanel(QWidget):
         self._update_pin_hint()
         self._render(self._last_snaps, self._load_monitor_meta())
 
-    def _on_panel_destroyed(self) -> None:
-        # 패널 파괴 후 백그라운드 스레드가 Qt 시그널을 emit 하지 않도록
+    def stop(self, *, join: bool = True) -> None:
+        """Halt refresh + in-flight PrintWindow loop before MainWindow destroy.
+
+        Live gui-chat close can AV in ``screen_capture._capture_window_by_hwnd_impl``
+        when a capture daemon still holds GDI while Qt tears down.
+        """
         self._shutdown = True
-        self._timer.stop()
+        self._capture_cancel.set()
+        try:
+            self._timer.stop()
+        except Exception:
+            pass
+        try:
+            self._signals.done.disconnect(self._on_capture_done)
+        except (TypeError, RuntimeError):
+            pass
+        if join:
+            worker = self._capture_thread
+            if worker is not None and worker.is_alive():
+                worker.join(timeout=3.0)
+            self._capture_thread = None
+        self._capturing = False
+
+    def _on_panel_destroyed(self) -> None:
+        # Flag-only: joining from destroyed can deadlock with queued Qt emits.
+        self.stop(join=False)
 
     # ------------------------------------------------------------------
     # capture
@@ -267,16 +291,21 @@ class UnifiedMonitorPanel(QWidget):
         if self._shutdown or self._capturing:
             return
         self._capturing = True
+        self._capture_cancel.clear()
         sig = self._signals
-        threading.Thread(
+        worker = threading.Thread(
             target=_capture_all_windows,
-            args=(sig,),
+            args=(sig, self._capture_cancel),
             daemon=True,
             name="iris-unified-capture",
-        ).start()
+        )
+        self._capture_thread = worker
+        worker.start()
 
     def _on_capture_done(self, snaps: list) -> None:
         self._capturing = False
+        if self._shutdown:
+            return
         self._last_snaps = snaps
         monitors = self._load_monitor_meta()
         self._render(snaps, monitors)
@@ -478,8 +507,13 @@ def _card_key(
     return (int(info.hwnd), info.title, bool(info.minimized), pin_key, meta_key)
 
 
-def _capture_all_windows(sig: _CaptureSignals) -> None:
+def _capture_all_windows(
+    sig: _CaptureSignals,
+    cancel: threading.Event | None = None,
+) -> None:
     """데몬 스레드에서 모든 창 캡처. PrintWindow 우선, 실패 시 mss 폴백."""
+    if cancel is not None and cancel.is_set():
+        return
     try:
         wins = list_visible_windows()
     except Exception:
@@ -489,6 +523,8 @@ def _capture_all_windows(sig: _CaptureSignals) -> None:
 
     snaps: list[_WindowSnap] = []
     for info in wins:
+        if cancel is not None and cancel.is_set():
+            break
         cap: Optional[CaptureResult] = None
         # 1) PrintWindow (가려진 창 포함, hwnd 필요)
         if info.hwnd:
@@ -500,9 +536,13 @@ def _capture_all_windows(sig: _CaptureSignals) -> None:
         #    최소화 창은 그 자리에 아무것도 없으므로 폴백을 쓰면 뒤에 있는
         #    다른 창을 캡처해 버린다 — PrintWindow가 실패하면 캡처 없이 둔다.
         if cap is None and not info.minimized and info.width > 0 and info.height > 0:
+            if cancel is not None and cancel.is_set():
+                break
             cap = capture_region(info.left, info.top, info.width, info.height)
         snaps.append(_WindowSnap(info, cap))
 
+    if cancel is not None and cancel.is_set():
+        return
     try:
         sig.done.emit(snaps)
     except RuntimeError:

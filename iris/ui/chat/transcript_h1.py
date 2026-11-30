@@ -669,6 +669,55 @@ class H1TranscriptHost(QWidget):
         """QWebEngineView once created (checks / probes)."""
         return self._ensure_view()
 
+    def release_webengine(self) -> None:
+        """Drop Chromium view before MainWindow destroy (post-close 0xC0000005).
+
+        Product close without chat never creates ``_view`` and stays clean.
+        Live gui-chat paints H1 → Chromium lives past ``destroyed`` unless we
+        disconnect load/typography callbacks and deleteLater the view first.
+        """
+        try:
+            manager.changed.disconnect(self._update_typography)
+        except (TypeError, RuntimeError):
+            pass
+        view = self._view
+        self._view = None
+        self._page_ready = False
+        self._page_loading = False
+        self._paint_pending = False
+        if view is None:
+            return
+        try:
+            view.removeEventFilter(self)
+        except Exception:
+            pass
+        try:
+            view.loadFinished.disconnect(self._on_page_load_finished)
+        except (TypeError, RuntimeError):
+            pass
+        try:
+            # Stop in-flight navigations / JS before the parent SIP object dies.
+            view.setHtml("", QUrl("about:blank"))
+        except Exception:
+            pass
+        try:
+            view.setPage(None)
+        except Exception:
+            pass
+        try:
+            view.deleteLater()
+        except Exception:
+            pass
+        app = QCoreApplication.instance()
+        if app is not None:
+            process = getattr(app, "processEvents", None)
+            if callable(process):
+                for _ in range(3):
+                    try:
+                        process()
+                    except Exception:
+                        break
+
     def _run_js_sync(self, script: str, *, timeout_ms: int = 3000) -> Any:
         """runJavaScript with a short event-loop wait (scroll probes)."""
         view = self._view

@@ -139,6 +139,9 @@ def _explicit_completion_requirement(goal: str, surface: object | None) -> tuple
         return "local.search_files+local.read_file", "", bool(re.search(
             r"(?i)\bexact\s+content\b|\bunchanged\s+(?:file\s+)?content\b|정확한\s*내용|원문\s*그대로", text,
         ))
+    skill_view_goal = re.search(r"(?i)\bskill(?:[._])view\b", text)
+    if skill_view_goal and (re.search(r"(?i)\b(?:read|open|view)\b", text) or "읽" in text):
+        return "skill.view", "", bool(re.search(r"(?i)\bexact\b.*\b(?:phrase|text|marker|result)\b|정확", text))
     return None
 
 
@@ -175,6 +178,17 @@ def _missing_completion_evidence(requirement: tuple[str, str, bool] | None, evid
                 stdout = str(row.get("stdout") or "").strip()
                 return "" if not needs_stdout or not stdout or stdout in answer else "shell.run stdout"
         return "shell.run"
+    if action == "skill.view":
+        views = [
+            row for row in evidence
+            if row.get("action") == "skill.view" and row.get("ok") is True
+        ]
+        if not views:
+            return "skill.view result"
+        if needs_stdout:
+            text = str(views[-1].get("skill_text") or "").strip()
+            return "" if text and text in answer else "skill.view exact result"
+        return ""
     for index, search in enumerate(evidence):
         if search.get("action") != "local.search_files" or search.get("ok") is not True:
             continue
@@ -835,6 +849,7 @@ class Engine:
                 "action": action,
                 "ok": mcp_ok or (ok and result.get("action") == action and result.get("status") == "success"),
                 "mcp_text": mcp_text,
+                "skill_text": payload.get("text") if action == "skill.view" else None,
                 "command": args.get("command") if isinstance(args, dict) else None,
                 "result_command": payload.get("command"),
                 "exit_code": payload.get("exit_code"),
@@ -1229,14 +1244,11 @@ class Engine:
             yield TurnFailed(EngineError(EngineErrorCode.UNKNOWN, str(exc)))
 
     def shutdown(self) -> None:
+        """Stop the owned sidecar (cooperative → taskkill) and reap hello_pid."""
         try:
-            with self._lock:
-                child = self._child
-                self._child = None
-                self._child_hello_pid = None
-                if child is not None:
-                    _wait_for_cooperative_stop(child)
-                    _terminate_child(child)
+            # _stop_and_forget joins Popen and kills the real _sidecar_main pid
+            # (venv stub Popen.pid can outlive the agent child on Windows).
+            self._stop_and_forget()
         except Exception:
             return
 

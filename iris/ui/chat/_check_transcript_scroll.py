@@ -18,6 +18,10 @@ _APP = QApplication.instance() or QApplication(sys.argv)
 from iris.core.message_parts import TextPart
 from iris.ui.chat.chat_panel import ChatPanel
 
+# ponytail: retain closed H1 panels until process exit. Mid-session destroy of a
+# QWebEngineView then creating another aborts Windows pytest (0xC0000409).
+_KEEPALIVE: list = []
+
 _TALL = "# Scroll\n\n" + ("tall line for body scroll height.\n\n" * 50)
 
 _SCROLL_PROBE = (
@@ -109,6 +113,7 @@ def _check_failed_load_keeps_ready(app: QApplication) -> None:
     assert host._page_ready, "failed loadFinished must not clear _page_ready"
     print("transcript_scroll loadFinished(False) keeps ready ok")
     panel.close()
+    _KEEPALIVE.append(panel)
 
 
 def _check_scroll_hold_follow(app: QApplication, panel: ChatPanel | None = None) -> None:
@@ -205,6 +210,7 @@ def _check_scroll_hold_follow(app: QApplication, panel: ChatPanel | None = None)
     print("transcript_scroll hold/follow ok", {"hold": hold, "max_y": max_y})
     if owns_panel:
         panel.close()
+        _KEEPALIVE.append(panel)
 
 
 def _check_dom_patch_preserves_hold(app: QApplication) -> None:
@@ -291,6 +297,7 @@ def _check_dom_patch_preserves_hold(app: QApplication) -> None:
         {"hold": hold, "after": after_y},
     )
     panel.close()
+    _KEEPALIVE.append(panel)
 
 
 def main() -> int:

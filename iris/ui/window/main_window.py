@@ -139,6 +139,15 @@ from iris.ui.chat.chat_panel import ChatPanel
 from iris.ui.chat.no_toolcalls_gate import turn_notice
 from iris.ui.widgets.context_ring import estimate_messages_tokens
 from iris.ui.window.cyberspace_background import CyberspaceBackground
+from iris.ui.window.lifecycle_close import (
+    disconnect_run_slot_workers,
+    drain_delete_later,
+    join_run_slot_workers,
+    release_chat_transcript,
+    release_window_audio,
+    run_close_phases,
+    stop_lifecycle_timers,
+)
 from iris.ui.shared.cyberspace_theme import apply_cyberspace_theme
 from iris.ui.widgets.drag_tab import DragTab
 from iris.ui.window.frameless_chrome import (
@@ -345,6 +354,8 @@ class MainWindow(QMainWindow):
             test_db_dir = Path.cwd() / ".iris_light_test_tmp"
             test_db_dir.mkdir(parents=True, exist_ok=True)
             self._db = Database(test_db_dir / "main_window_test.db")
+            # Shared QApplication: do not WA_DeleteOnClose. Mid-session H1
+            # QWebEngineView destroy aborts later creates (0xC0000409).
         else:
             self._db = Database()
 
@@ -371,6 +382,7 @@ class MainWindow(QMainWindow):
         self._chat_activity = ChatActivityMap()
         self._new_chat_shortcut = None
         self._sending_followthrough = False
+        self._app_closing = False
         self._terminal_land_armed = False
         self._turn_is_followthrough = False
         self._followthrough_goal = ""
@@ -2111,21 +2123,44 @@ class MainWindow(QMainWindow):
         self._live_activity.append_instant_line("Ollama usage refresh…")
         self._maybe_refresh_ollama_quota(force=True)
 
+    def _context_layers_for(self, model: str):
+        """Ollama ContextWindowLayers (모델당 캐시). 조회 실패 시 None."""
+        cache = getattr(self, "_context_layers_cache", None)
+        if cache is None:
+            self._context_layers_cache = {}
+            cache = self._context_layers_cache
+        if model in cache:
+            return cache[model]
+        layers = None
+        try:
+            from iris.infrastructure.ollama_client import OllamaClient
+
+            client = OllamaClient(self._settings.ollama_base_url)
+            layers = client.context_window_layers(model)
+        except Exception:
+            layers = None
+        cache[model] = layers
+        return layers
+
     def _context_limit_for(self, model: str) -> int:
-        """모델 컨텍스트 한도(토큰). 모델당 1회만 조회하고 캐시한다."""
+        """모델 컨텍스트 한도(토큰). Ollama는 safe_usable_budget, 그 외는 광고값/폴백."""
         cache = getattr(self, "_context_limit_cache", None)
         if cache is None:
             self._context_limit_cache = {}
             cache = self._context_limit_cache
         limit = cache.get(model)
         if limit is None:
-            try:
-                from iris.infrastructure.ollama_client import OllamaClient
+            layers = self._context_layers_for(model)
+            if layers is not None:
+                limit = layers.safe_usable_budget
+            else:
+                try:
+                    from iris.infrastructure.ollama_client import OllamaClient
 
-                client = OllamaClient(self._settings.ollama_base_url)
-                limit = client.model_context_length(model)
-            except Exception:
-                limit = 128_000
+                    client = OllamaClient(self._settings.ollama_base_url)
+                    limit = client.model_context_length(model)
+                except Exception:
+                    limit = 128_000
             cache[model] = limit
         return int(limit)
 
@@ -2138,14 +2173,16 @@ class MainWindow(QMainWindow):
         if not model:
             self._chat.set_context_usage(0, 128_000)
             return
+        layers = self._context_layers_for(model)
         limit = self._context_limit_for(model)
+        advertised = layers.advertised if layers is not None else None
         # history만이 아니라 시스템/프로젝트 컨텍스트 포함 — 호출마다 실제 페이로드 반영
         try:
             payload = self._chat_messages_with_project_context()
         except Exception:
             payload = list(self._history)
         used = estimate_messages_tokens(payload)
-        self._chat.set_context_usage(used, limit)
+        self._chat.set_context_usage(used, limit, advertised=advertised)
 
     # ------------------------------------------------------------------
     # 대화 세션·턴 점유 — 저장/식별은 세션·게이트, 화면은 여기
@@ -2524,6 +2561,8 @@ class MainWindow(QMainWindow):
 
     def _tick_routines(self) -> None:
         """1분마다 — 지금 돌릴 루틴이 있으면 하나 돌린다."""
+        if getattr(self, "_app_closing", False):
+            return
         if self._db is None:
             return
         from iris.runtime.routine_runner import collect_due, record_missed
@@ -3197,6 +3236,8 @@ class MainWindow(QMainWindow):
 
     def _kick_history_embed(self) -> None:
         """밀린 History 임베딩을 백그라운드로 처리한다. 이미 돌고 있으면 건너뛴다."""
+        if getattr(self, "_app_closing", False):
+            return
         worker = self._history_embed_worker
         if worker is not None and worker.isRunning():
             return
@@ -5811,6 +5852,8 @@ class MainWindow(QMainWindow):
 
     def _finish_current_turn(self, turn_id: str | None = None, *, open_followup: bool = False) -> None:
         # 기본 False. 슬롯에서 키워드 누락 → TypeError → PyQt 6 qFatal(0xC0000409)로 IRIS가 죽는다.
+        if getattr(self, "_app_closing", False):
+            return
         self._stop_agent_log_activity()
         finish_cid = int(self._slot_now().conversation_id)
         current_id = self._turn_gate.finish(turn_id)
@@ -5840,6 +5883,8 @@ class MainWindow(QMainWindow):
             finish_id = self._turn_dispatcher.active_turn.id
         if finish_id:
             def _finish_then_sync(fid: str = finish_id, do_sync: bool = showing) -> None:
+                if getattr(self, "_app_closing", False):
+                    return
                 self._turn_dispatcher.finish_active_turn(fid)
                 if do_sync:
                     self._sync_voice_conversation_state()
@@ -6071,6 +6116,8 @@ class MainWindow(QMainWindow):
         self._live_activity.append_instant_line("Stopped.")
 
     def _relay_foreground_turn(self, turn_id: str, fn) -> None:
+        if getattr(self, "_app_closing", False):
+            return
         slot = self._runs.owning(turn_id)
         if slot is None or slot.conversation_id != int(self._conversation_id):
             self._watch_turn_land(f"relay_drop turn={turn_id[:8]}")
@@ -6121,6 +6168,8 @@ class MainWindow(QMainWindow):
         self._relay_foreground_turn(turn_id, self._on_thinking_done)
 
     def _on_content_chunk_for_turn(self, chunk: str, turn_id: str) -> None:
+        if getattr(self, "_app_closing", False):
+            return
         slot = self._runs.owning(turn_id)
         if slot is None:
             return
@@ -6190,6 +6239,8 @@ class MainWindow(QMainWindow):
             self._chat.append_message("Iris", text)
 
     def _on_chat_finished_for_turn(self, content: str, turn_id: str) -> None:
+        if getattr(self, "_app_closing", False):
+            return
         try:
             from iris.runtime.clarify_host import (
                 finish_session_clarify_continuation,
@@ -6256,6 +6307,8 @@ class MainWindow(QMainWindow):
                 self._refresh_chat_history_panel()
 
     def _on_chat_failed_for_turn(self, err: str, turn_id: str) -> None:
+        if getattr(self, "_app_closing", False):
+            return
         slot = self._runs.owning(turn_id)
         if slot is None:
             return
@@ -8708,6 +8761,8 @@ class MainWindow(QMainWindow):
         return notes
 
     def _check_calendar_reminders(self) -> None:
+        if getattr(self, "_app_closing", False):
+            return
         from datetime import timedelta
 
         from iris.storage.calendar_events import (
@@ -11751,6 +11806,21 @@ class MainWindow(QMainWindow):
                 event.ignore()
                 return
             wiz.abort_and_close()
+
+        # Committed close: block late timer slots, stop periodic timers before
+        # remaining cleanup so teardown cannot race calendar/routine ticks.
+        self._app_closing = True
+        stop_lifecycle_timers(self)
+        # Stop PrintWindow capture ASAP — long engine/chat joins otherwise leave
+        # iris-unified-capture running into Qt destroy (0xC0000005 in GDI).
+        try:
+            monitor = getattr(self, "_monitor", None)
+            stop = getattr(monitor, "stop", None)
+            if callable(stop):
+                stop()
+        except Exception:
+            pass
+
         from iris.ui.chat.shell_gate import cancel_pending_approvals
 
         try:
@@ -11771,13 +11841,26 @@ class MainWindow(QMainWindow):
                     cancel()
         except Exception:
             pass
+        # Drop queued worker→UI edges before engine/Qt teardown (chat+sidecar path).
+        try:
+            disconnect_run_slot_workers(self)
+        except Exception:
+            pass
         try:
             from iris.engine import shared_engine
 
             shared_engine().shutdown()
         except Exception:
             pass
-        try:
+
+        def _phase_monitors() -> None:
+            try:
+                monitor = getattr(self, "_monitor", None)
+                stop = getattr(monitor, "stop", None)
+                if callable(stop):
+                    stop()
+            except Exception:
+                pass
             try:
                 self._pinned_monitor.stop()
             except Exception:
@@ -11787,6 +11870,8 @@ class MainWindow(QMainWindow):
                 self._alert_speaker.stop()
             except Exception:
                 pass
+
+        def _phase_learning() -> None:
             try:
                 self._learning.interrupt_on_shutdown()
             except Exception:
@@ -11796,6 +11881,8 @@ class MainWindow(QMainWindow):
                 if callable(cancel):
                     cancel()
                 self._learning_worker.wait(2000)
+
+        def _phase_mic_tts() -> None:
             self._stop_mic_listen()
             self._stop_tts_playback()
             for worker in list(self._tts_cancelled_workers):
@@ -11810,19 +11897,30 @@ class MainWindow(QMainWindow):
             if self._mic_bootstrap_worker is not None and self._mic_bootstrap_worker.isRunning():
                 self._mic_bootstrap_worker.request_cancel()
                 self._mic_bootstrap_worker.wait(2000)
-            for slot in self._runs.all_slots():
-                worker = slot.worker
-                if worker is None or not getattr(worker, "isRunning", lambda: False)():
-                    continue
-                wait = getattr(worker, "wait", None)
-                if callable(wait):
-                    wait(1500)
+
+        def _phase_chat_workers() -> None:
+            join_run_slot_workers(self, timeout_ms=3000)
             if self._stt_queue.is_busy():
                 self._stt_queue.clear_pending()
             if self._tts_worker is not None and self._tts_worker.isRunning():
                 self._tts_worker.wait(1500)
-            self._media_player.stop()
-            self._pcm_player.stop()
+
+        def _phase_voice() -> None:
+            # Subprocess first: stop late TTS/STT feeds before Qt audio objects die.
+            self._voice_runtime.shutdown(timeout_sec=2.0)
+
+        def _phase_audio() -> None:
+            release_window_audio(self)
+
+        def _phase_transcript() -> None:
+            # Chat path creates H1 QWebEngineView; empty product-close does not.
+            # test_mode shares this QApplication with later pytest cases — mid-session
+            # release_webengine + deleteLater aborts the next H1 create (0xC0000409).
+            if self._test_mode:
+                return
+            release_chat_transcript(self)
+
+        def _phase_sidecar_workers() -> None:
             if self._email_chat_worker is not None and self._email_chat_worker.isRunning():
                 self._email_chat_worker.request_cancel()
                 self._email_chat_worker.wait(1500)
@@ -11847,6 +11945,8 @@ class MainWindow(QMainWindow):
             if self._routine_worker is not None and self._routine_worker.isRunning():
                 self._routine_worker.request_cancel()
                 self._routine_worker.wait(2000)
+
+        def _phase_boot_workers() -> None:
             if (
                 self._startup_health_worker is not None
                 and self._startup_health_worker.isRunning()
@@ -11863,25 +11963,49 @@ class MainWindow(QMainWindow):
                 if not self._hermes_health_worker.wait(3000):
                     self._hermes_health_worker.terminate()
                     self._hermes_health_worker.wait(2000)
+
+        def _phase_metrics() -> None:
             self._metrics_worker.request_stop()
             self._metrics_worker.wait(2000)
             self._api_quota_worker.request_stop()
             self._api_quota_worker.wait(2000)
-            self._voice_runtime.shutdown(timeout_sec=2.0)
+
+        def _phase_iris_ide() -> None:
             if (
                 self._iris_ide_window is not None
                 or self._ide_session.ide_id == "iris_ide"
                 or is_iris_ide(load_user_profile(self._db).preferred_ide)
             ):
                 self._close_iris_ide_window()
-        except Exception:
-            pass
+
+        run_close_phases(
+            [
+                ("monitors", _phase_monitors),
+                ("learning", _phase_learning),
+                ("mic_tts", _phase_mic_tts),
+                ("chat_workers", _phase_chat_workers),
+                ("voice", _phase_voice),
+                ("audio", _phase_audio),
+                ("transcript", _phase_transcript),
+                ("sidecar_workers", _phase_sidecar_workers),
+                ("boot_workers", _phase_boot_workers),
+                ("metrics", _phase_metrics),
+                ("iris_ide", _phase_iris_ide),
+            ]
+        )
+        # Child teardown only — never DeferredDelete *self* on this stack.
+        drain_delete_later(rounds=5, deferred=False)
         super().closeEvent(event)
-        # QuitOnLastWindowClosed(False) — 메인이 실제로 닫힐 때만 앱 종료
+        # QuitOnLastWindowClosed(False) — 메인이 실제로 닫힐 때만 앱 종료.
+        # test_mode shares the process QApplication with later tests; never quit it.
         if event.isAccepted():
             from iris.runtime.clarify_host import unbind_clarify_persistence
 
             unbind_clarify_persistence(self._db)
-            app = QApplication.instance()
-            if app is not None:
-                app.quit()
+            # Lifecycle stubs may omit __init__; default False keeps real quit.
+            if not getattr(self, "_test_mode", False):
+                app = QApplication.instance()
+                if app is not None:
+                    app.quit()
+                drain_delete_later(rounds=3)
+            # test_mode: keep window + H1 WebEngine alive for later pytest cases.

@@ -56,12 +56,15 @@ class ContextRingWidget(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, False)
         self.setToolTip("Context 0%")
 
-    def set_usage(self, used: int, limit: int) -> None:
+    def set_usage(self, used: int, limit: int, *, advertised: int | None = None) -> None:
         lim = max(1, int(limit))
         u = max(0, int(used))
         self._ratio = max(0.0, min(1.0, u / lim))
         pct = self._ratio * 100.0
-        self.setToolTip(f"Context {format_context_pair(u, lim)} ({pct:.0f}%)")
+        tip = f"Context {format_context_pair(u, lim)} ({pct:.0f}%)"
+        if advertised is not None and int(advertised) != lim:
+            tip += f"\nAdvertised {int(advertised):,}; usable {lim:,}"
+        self.setToolTip(tip)
         self.update()
 
     def paintEvent(self, _event) -> None:  # noqa: N802

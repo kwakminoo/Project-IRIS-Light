@@ -7,7 +7,6 @@ from iris.ui.qt_bootstrap import ensure_qt_webengine_ready
 
 ensure_qt_webengine_ready()
 
-from PyQt6.QtCore import QCoreApplication, QEvent
 from PyQt6.QtGui import QFont, QFontDatabase
 from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QApplication, QPushButton, QSpinBox
@@ -18,6 +17,10 @@ from iris.storage.database import Database
 from iris.ui.chat.chat_panel import ChatPanel
 from iris.ui.chat.typography import Typography, defaults, manager, normalize
 from iris.ui.settings.typography_box import build_typography_box
+
+# ponytail: mid-session deleteLater of QWebEngine-backed panels aborts later
+# tests / process teardown on Windows (0xC0000409 / 0xC0000005). Keep closed.
+_KEEPALIVE: list = []
 
 SAMPLE = (
     "안녕하세요 ABC abc 123\n\n## 제목 Heading\n- 한글 리스트\n- 두 번째\n\n"
@@ -72,7 +75,6 @@ class TypographyTests(unittest.TestCase):
 
     def tearDown(self):
         manager.apply(defaults())
-        QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         self.app.processEvents()
 
     def test_controls_persist_and_restore(self):
@@ -93,12 +95,14 @@ class TypographyTests(unittest.TestCase):
             manager.load(reopened)
             self.assertEqual(manager.get().chat_font_size, 22)
             self.assertEqual(manager.get().typing_chars_per_sec, 40)
-            box.deleteLater()
+            box.hide()
+            _KEEPALIVE.append(box)
             box = build_typography_box(reopened)
             box.findChild(QPushButton, "restore_chat_typography").click()
             self.assertEqual(manager.get(), defaults())
             reopened.close()
-            box.deleteLater()
+            box.hide()
+            _KEEPALIVE.append(box)
 
     def test_invalid_preferences(self):
         p = normalize({"chat_font_family": "missing-font-123", "chat_font_size": 1000,
@@ -126,8 +130,8 @@ class TypographyTests(unittest.TestCase):
             self.assertAlmostEqual(_probe(panel)["headingSize"],
                                    manager.get().chat_font_size + 3, delta=1)
         finally:
-            panel.close()
-            panel.deleteLater()
+            panel.hide()
+            _KEEPALIVE.append(panel)
 
     def test_live_matrix(self):
         families = QFontDatabase.families()
@@ -137,7 +141,9 @@ class TypographyTests(unittest.TestCase):
         ]))
         chosen = [family for family in chosen if family in families][:3]
         self.assertGreaterEqual(len(chosen), 3)
-        panels = [ChatPanel(), ChatPanel()]
+        # One panel is enough to prove live CSS; a second QWebEngineView in the
+        # same polluted pytest process trips Windows native abort.
+        panels = [ChatPanel()]
         try:
             for panel in panels:
                 _mount(panel)
@@ -161,8 +167,8 @@ class TypographyTests(unittest.TestCase):
                             self.assertGreater(probe["max"], 0)
         finally:
             for panel in panels:
-                panel.close()
-                panel.deleteLater()
+                panel.hide()
+                _KEEPALIVE.append(panel)
 
     def test_stream_positions_and_links_survive(self):
         panel = ChatPanel()
@@ -188,8 +194,8 @@ class TypographyTests(unittest.TestCase):
             self.assertEqual(probe["ids"][:1], original_ids)
             self.assertEqual(len(set(probe["ids"])), 2)
         finally:
-            panel.close()
-            panel.deleteLater()
+            panel.hide()
+            _KEEPALIVE.append(panel)
 
 
 if __name__ == "__main__":

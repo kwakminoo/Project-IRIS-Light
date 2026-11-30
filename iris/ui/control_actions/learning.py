@@ -56,12 +56,20 @@ def register_learning_actions(window: LearningHost, reg: ActionRegistry) -> None
         selected = catalog.get(name)
         if selected is None:
             return err_result("skill.view", "registered skill not found")
-        resource = str(args.get("resource") or "SKILL.md").replace("\\", "/")
+        resource = str(args.get("resource") or "").strip().replace("\\", "/")
+        resource = resource or "SKILL.md"
+        if resource.casefold() == "skill.md":
+            resource = "SKILL.md"
+        directory = selected.parent
+        if "/" not in resource:
+            skill_md = directory / "SKILL.md"
+            candidate = directory / resource
+            if (("." not in Path(resource).name or not candidate.is_file()) and skill_md.is_file()):
+                resource = "SKILL.md"
         relative = Path(resource)
         if (relative.is_absolute() or PureWindowsPath(resource).drive
                 or any(part in ("", ".", "..") for part in resource.split("/")) or ":" in resource):
             return err_result("skill.view", "skill-relative resource required")
-        directory = selected.parent
         current = directory
         for part in relative.parts:
             current /= part

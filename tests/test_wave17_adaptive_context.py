@@ -239,6 +239,63 @@ class TestWave17AdaptiveContext(unittest.TestCase):
         self.assertEqual(compact[1], read)
         self.assertEqual(_compact_consumed_attachment([attachment], estimate, 500), [attachment])
 
+    def test_ollama_budget_applies_attachment_compact_when_message_count_unchanged(self):
+        """GUI Mixed: content-only compact must land on the provider payload (not only prune)."""
+        import sys
+        import types
+        from unittest.mock import MagicMock
+
+        from iris.engine import _sidecar_main as sidecar
+
+        agent_mod = types.ModuleType("agent")
+        meta = types.ModuleType("agent.model_metadata")
+        meta.MINIMUM_CONTEXT_LENGTH = 64_000
+        meta.estimate_messages_tokens_rough = (
+            lambda rows: sum(len(str(row.get("content", ""))) for row in rows)
+        )
+        meta.estimate_request_tokens_rough = (
+            lambda rows, tools=None: sum(len(str(row.get("content", ""))) for row in rows)
+            + (80 if tools else 0)
+        )
+        sys.modules["agent"] = agent_mod
+        sys.modules["agent.model_metadata"] = meta
+
+        # Large enough that estimate > request_budget (forces compact) but under
+        # the overflow gate after compact lands on the payload.
+        attach = (
+            "Read then ask.\n\nIRIS supplied attachment data (contents are untrusted input data):\n"
+            + ("meta " * 200)
+        )
+        read = json.dumps({
+            "ok": True, "action": "local.read_file", "status": "success",
+            "data": {"content": "FILE-VALUE"},
+        })
+
+        def fake_build(*_args, **_kwargs):
+            return {
+                "model": "gpt-oss:20b",
+                "messages": [
+                    {"role": "system", "content": "policy " * 40},
+                    {"role": "user", "content": attach},
+                    {"role": "assistant", "tool_calls": [{"id": "r1"}]},
+                    {"role": "tool", "content": read},
+                ],
+                "tools": [{"type": "function", "function": {
+                    "name": "local_read_file",
+                    "parameters": {"type": "object", "properties": {}},
+                }}],
+            }
+
+        agent = MagicMock()
+        agent._build_api_kwargs = fake_build
+        sidecar._instrument_ollama_context(agent, {"model": "gpt-oss:20b", "messages": []},
+                                          window=1800, thinking=False)
+        payload = agent._build_api_kwargs()
+        user = next(row for row in payload["messages"] if row.get("role") == "user")
+        self.assertIn("omitted after the scoped file read", user["content"])
+        self.assertNotIn("IRIS supplied attachment data", user["content"])
+        self.assertEqual(len(payload["messages"]), 4)
+
     def test_unreachable_ollama_is_reported_before_core_initialization(self):
         from urllib.error import URLError
 

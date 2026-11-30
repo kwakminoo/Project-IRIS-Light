@@ -722,11 +722,14 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         tools = payload.get("tools")
         schema_tokens = estimate_request_tokens_rough([], tools=tools)
         request_budget = window - reserve - schema_tokens
-        compact = _prune_request_history(messages, estimate_messages_tokens_rough, request_budget)
+        # Content-only compact (attachment / prior tool) keeps len; apply whenever
+        # the list identity changes — `if removed` discarded GUI Mixed recovery.
+        before = messages
+        compact = _prune_request_history(before, estimate_messages_tokens_rough, request_budget)
         compact = _compact_prior_tool_results(compact, estimate_messages_tokens_rough, request_budget)
         compact = _compact_consumed_attachment(compact, estimate_messages_tokens_rough, request_budget)
-        removed = len(messages) - len(compact)
-        if removed:
+        removed = len(before) - len(compact)
+        if compact is not before:
             payload["messages"] = messages = compact
         groups: dict[str, list[dict]] = {}
         for row in messages:

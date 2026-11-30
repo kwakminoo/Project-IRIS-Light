@@ -23,6 +23,9 @@ from iris.core.message_parts import TextPart
 from iris.ui.chat.chat_panel import ChatPanel
 from iris.ui.workspaces.ide_companion_page import IdeCompanionPage, IdeUnifiedShell
 
+# ponytail: keep closed shell+H1 until process exit (Windows WebEngine 0xC0000409).
+_KEEPALIVE: list = []
+
 _TALL = "# Wheel\n\n" + ("tall line for body scroll height.\n\n" * 60)
 _SHELL_W = 960
 _SHELL_H = 900
@@ -157,6 +160,7 @@ def _check_host_wheel_moves_scroll(app: QApplication) -> None:
         },
     )
     shell.close()
+    _KEEPALIVE.append(shell)
 
 
 def main() -> int:

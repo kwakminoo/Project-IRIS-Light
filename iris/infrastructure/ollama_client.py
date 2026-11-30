@@ -8,7 +8,7 @@ import re
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -16,6 +16,22 @@ from urllib.request import Request, urlopen
 OLLAMA_CLOUD_CATALOG_URL = "https://ollama.com/api/tags"
 OLLAMA_HTTP_USER_AGENT = "Iris-Light/1.0"
 OLLAMA_CHAT_CONTEXT_CAP = 64_000
+_CONSERVATIVE_CONTEXT_BUDGET = 4096
+
+
+@dataclass(frozen=True)
+class ContextWindowLayers:
+    """Advertised vs safe-usable context layers for local Ollama /v1 honesty."""
+
+    advertised: int | None
+    user_configured: int | None
+    requested: int | None
+    effective_loaded: int | None
+    safe_usable_budget: int
+    reserved_output: int | None
+    tool_schema_budget: int | None
+    loaded_status: Literal["OBSERVED", "UNKNOWN"]
+    budget_source: str
 
 
 @dataclass(frozen=True)
@@ -376,25 +392,62 @@ class OllamaClient:
                     continue
         return None
 
-    def openai_context_budget(
-        self, model: str, *, requested: int | None = None,
+    def context_window_layers(
+        self,
+        model: str,
+        *,
+        requested: int | None = None,
+        user_configured: int | None = None,
         metadata: dict[str, Any] | None = None,
-    ) -> tuple[int | None, int | None, int, bool | None] | None:
-        """Report advertised, observed, and conservatively budgeted windows for local /v1 chat."""
+    ) -> ContextWindowLayers | None:
+        """Single source of truth for advertised / requested / loaded / safe usable budget.
+
+        requested and user_configured are recorded even when /v1 cannot apply them.
+        """
         if metadata is None:
             metadata = self.show_model(model, timeout_sec=self.timeout_sec)
         if not metadata:
             return None
-        maximum = self._advertised_context(metadata)
+        advertised = self._advertised_context(metadata)
         override = re.search(r"^num_ctx\s+([1-9]\d*)\s*$", str(metadata.get("parameters", "")), re.M)
-        # ponytail: /v1 cannot contract num_ctx per request; budget from the model's
-        # configured window (or the conservative default), not an unverified wish.
-        budget = int(override[1]) if override else 4096
-        if maximum is not None:
-            budget = min(budget, maximum)
+        # ponytail: /v1 cannot contract num_ctx per request; budget from Modelfile
+        # or the conservative default, never an unverified wish.
+        if override:
+            budget = int(override[1])
+            budget_source = "modelfile"
+        else:
+            budget = _CONSERVATIVE_CONTEXT_BUDGET
+            budget_source = "conservative_default"
+        if advertised is not None:
+            budget = min(budget, advertised)
+        loaded = self.loaded_context_length(model)
+        return ContextWindowLayers(
+            advertised=advertised,
+            user_configured=user_configured,
+            requested=requested,
+            effective_loaded=loaded,
+            safe_usable_budget=budget,
+            reserved_output=None,
+            tool_schema_budget=None,
+            loaded_status="OBSERVED" if loaded is not None else "UNKNOWN",
+            budget_source=budget_source,
+        )
+
+    def openai_context_budget(
+        self, model: str, *, requested: int | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> tuple[int | None, int | None, int, bool | None] | None:
+        """Tuple view of context_window_layers for existing callers."""
+        if metadata is None:
+            metadata = self.show_model(model, timeout_sec=self.timeout_sec)
+        if not metadata:
+            return None
+        layers = self.context_window_layers(model, requested=requested, metadata=metadata)
+        if layers is None:
+            return None
         capabilities = metadata.get("capabilities")
         tools = supports_tools_capability(capabilities) if isinstance(capabilities, list) else None
-        return maximum, self.loaded_context_length(model), budget, tools
+        return layers.advertised, layers.effective_loaded, layers.safe_usable_budget, tools
 
     def loaded_context_length(self, model: str) -> int | None:
         try:

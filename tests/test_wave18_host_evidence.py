@@ -296,3 +296,21 @@ def test_cancelled_turn_does_not_dispatch_or_report_success(tmp_path):
                         [("terminal", {"command": "echo ready"})], handler, cancelled=True)
     assert events == [TurnCancelled()]
     handler.assert_not_called()
+
+
+def test_explicit_skill_view_goal_requires_successful_host_evidence(tmp_path):
+    goal = "Use Iris skill_view to read iris-check SKILL.md, then answer with the exact phrase READY-MARKER."
+    result = ok_result("skill.view", {"name": "iris-check", "resource": "SKILL.md", "text": "READY-MARKER"})
+    handler = Mock(return_value=result)
+
+    assert isinstance(_events(tmp_path, goal)[0][-1], TurnFailed)
+
+    missing_phrase = _events(
+        tmp_path, goal, [("skill_view", {"name": "iris-check"})], handler, answer="I read it.",
+    )[0][-1]
+    assert isinstance(missing_phrase, TurnFailed)
+
+    landed = _events(
+        tmp_path, goal, [("skill_view", {"name": "iris-check"})], handler, answer="READY-MARKER",
+    )[0][-1]
+    assert landed == TurnFinished("READY-MARKER")

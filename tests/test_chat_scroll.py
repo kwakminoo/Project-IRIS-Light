@@ -7,7 +7,6 @@ from iris.ui.qt_bootstrap import ensure_qt_webengine_ready
 
 ensure_qt_webengine_ready()
 
-from PyQt6.QtCore import QCoreApplication, QEvent
 from PyQt6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
 _APP = QApplication.instance() or QApplication(sys.argv)
@@ -18,6 +17,11 @@ from iris.ui.chat._check_transcript_scroll import (
     _check_scroll_hold_follow,
 )
 from iris.ui.workspaces.workspace_iris_chat import WorkspaceIrisPanel
+
+# ponytail: mid-session deleteLater+DeferredDelete of a WebEngine host, then
+# creating the next WorkspaceIrisPanel, aborts Windows pytest (0xC0000409).
+# Keep closed companion windows for process lifetime (see response_end).
+_KEEPALIVE: list[QWidget] = []
 
 
 class ChatScrollTests(unittest.TestCase):
@@ -41,9 +45,10 @@ class ChatScrollTests(unittest.TestCase):
                 try:
                     _check_scroll_hold_follow(self.app, workspace.chat)
                 finally:
-                    window.close()
-                    window.deleteLater()
-                    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+                    # Keep closed windows alive for the rest of the process; do not
+                    # deleteLater between modes (Windows WebEngine 0xC0000409).
+                    window.hide()
+                    _KEEPALIVE.append(window)
 
 
 if __name__ == "__main__":

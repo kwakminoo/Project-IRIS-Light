@@ -40,8 +40,8 @@ Evidence: `.tmp/wave18-verification/v18-01/01-provenance.json`
 
 | ID | Finding | Status |
 |---|---|---|
-| G-KANBAN-COUNT | Inventory prose “15 Kanban” vs core 14 | FAIL (doc) |
-| G-T18-SYMBOL | Matrix `voice.tts_status` vs aliases `voice.synthesize` | PARTIAL |
+| G-KANBAN-COUNT | Inventory prose “15 Kanban” vs core 14 | **CLOSED** in HF-05 (prose → 14) |
+| G-T18-SYMBOL | Matrix `voice.tts_status` vs aliases `voice.synthesize` | **CLOSED** symbols in HF-05 (`voice.synthesize; voice.play; voice.tts_status`); status remains PARTIAL |
 | G-CLASS-VS-PARITY | Classification ≠ live parity | PASS distinction |
 | G-RESIDUAL-CODE | hermes_cli / :8642 diagnostic paths remain; product no-gateway contracts PASS | PARTIAL residual |
 | Status-only | T10 image_generate, T40 computer_use deferred; not absorbed | PASS disposition |

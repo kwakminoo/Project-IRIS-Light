@@ -136,6 +136,206 @@ def test_cancelled_pdf_export_callback_cannot_land_late_success():
     window._restore_after_pdf_slot.assert_not_called()
 
 
+def test_close_stops_lifecycle_timers():
+    from PyQt6.QtCore import QTimer
+    from PyQt6.QtWidgets import QApplication
+    from iris.ui.window.lifecycle_close import LIFECYCLE_TIMER_ATTRS, stop_lifecycle_timers
+
+    app = QApplication.instance() or QApplication([])
+    host = SimpleNamespace()
+    for name in LIFECYCLE_TIMER_ATTRS:
+        timer = QTimer()
+        timer.setInterval(60_000)
+        timer.start()
+        assert timer.isActive()
+        setattr(host, name, timer)
+    stopped = stop_lifecycle_timers(host)
+    assert set(stopped) == set(LIFECYCLE_TIMER_ATTRS)
+    for name in LIFECYCLE_TIMER_ATTRS:
+        assert not getattr(host, name).isActive()
+    del app
+
+
+def test_close_phases_continue_after_mid_failure():
+    from iris.ui.window.lifecycle_close import run_close_phases
+
+    ran: list[str] = []
+
+    def boom() -> None:
+        raise RuntimeError("mid phase failed")
+
+    failed = run_close_phases(
+        [
+            ("early", lambda: ran.append("early")),
+            ("mid", boom),
+            ("audio", lambda: ran.append("audio")),
+        ]
+    )
+    assert failed == ["mid"]
+    assert ran == ["early", "audio"]
+
+
+def test_pcm_player_stop_idempotent():
+    from PyQt6.QtWidgets import QApplication
+    from iris.audio.pcm_player import PcmPlayer
+
+    app = QApplication.instance() or QApplication([])
+    player = PcmPlayer()
+    player.stop()
+    player.stop()
+    assert not player.is_open()
+    assert not player.is_busy()
+    player.deleteLater()
+    app.processEvents()
+
+
+def test_release_window_audio_clears_echo_disconnects_and_drains():
+    from iris.ui.window.lifecycle_close import release_window_audio
+
+    echo = Mock()
+    pcm_disc = Mock()
+    media_disc = Mock()
+    pcm = SimpleNamespace(
+        stop=Mock(),
+        speakers_opened=SimpleNamespace(disconnect=pcm_disc),
+        drained=SimpleNamespace(disconnect=pcm_disc),
+        failed=SimpleNamespace(disconnect=pcm_disc),
+    )
+    media = SimpleNamespace(
+        stop=Mock(),
+        setAudioOutput=Mock(),
+        setSource=Mock(),
+        playbackStateChanged=SimpleNamespace(disconnect=media_disc),
+    )
+    alert_player = SimpleNamespace(
+        stop=Mock(),
+        speakers_opened=SimpleNamespace(disconnect=Mock()),
+        drained=SimpleNamespace(disconnect=Mock()),
+        failed=SimpleNamespace(disconnect=Mock()),
+    )
+    host = SimpleNamespace(
+        _mic=SimpleNamespace(set_echo_source=echo),
+        _pcm_player=pcm,
+        _media_player=media,
+        _alert_speaker=SimpleNamespace(stop=Mock(), _player=alert_player),
+    )
+    with patch(
+        "iris.ui.window.lifecycle_close.drain_delete_later",
+        Mock(return_value=None),
+    ) as drain:
+        steps = release_window_audio(host)
+    assert steps == ["mic_echo", "alert", "pcm", "media", "drain"]
+    echo.assert_called_once_with(None)
+    host._alert_speaker.stop.assert_called_once()
+    alert_player.stop.assert_called_once()
+    pcm.stop.assert_called_once()
+    media.stop.assert_called_once()
+    media.setAudioOutput.assert_called_once_with(None)
+    media_disc.assert_called_once()
+    assert pcm_disc.call_count == 3
+    drain.assert_called_once()
+
+
+def test_disconnect_run_slot_workers_and_join_are_idempotent():
+    from iris.ui.window.lifecycle_close import (
+        disconnect_run_slot_workers,
+        disconnect_worker_signals,
+        join_run_slot_workers,
+    )
+
+    assert disconnect_worker_signals(None) == 0
+    disc = Mock()
+    worker = SimpleNamespace(
+        isRunning=lambda: True,
+        request_cancel=Mock(),
+        wait=Mock(),
+        finished_ok=SimpleNamespace(disconnect=disc),
+        failed=SimpleNamespace(disconnect=disc),
+        content_chunk=SimpleNamespace(disconnect=disc),
+    )
+    assert disconnect_worker_signals(worker) >= 3
+    host = SimpleNamespace(_runs=SimpleNamespace(all_slots=lambda: [SimpleNamespace(worker=worker)]))
+    assert disconnect_run_slot_workers(host) >= 3
+    join_run_slot_workers(host, timeout_ms=10)
+    worker.request_cancel.assert_called()
+    worker.wait.assert_called()
+    assert disconnect_run_slot_workers(SimpleNamespace(_runs=None)) == 0
+    join_run_slot_workers(SimpleNamespace(_runs=None))
+
+
+def test_release_chat_transcript_calls_h1_release_and_drains():
+    from iris.ui.window.lifecycle_close import release_chat_transcript
+
+    release = Mock()
+    host = SimpleNamespace(
+        _chat=SimpleNamespace(transcript=lambda: SimpleNamespace(release_webengine=release))
+    )
+    with patch(
+        "iris.ui.window.lifecycle_close.drain_delete_later",
+        Mock(return_value=None),
+    ) as drain:
+        assert release_chat_transcript(host) is True
+    release.assert_called_once()
+    drain.assert_called_once()
+    assert release_chat_transcript(SimpleNamespace(_chat=None)) is False
+
+
+def test_drain_delete_later_posts_deferred_delete_events():
+    from PyQt6.QtCore import QCoreApplication, QEvent, Qt
+    from PyQt6.QtWidgets import QApplication, QWidget
+
+    from iris.ui.window.lifecycle_close import (
+        finish_test_mode_window,
+        qobject_alive,
+        wait_until_qobject_destroyed,
+    )
+
+    app = QApplication.instance() or QApplication([])
+    app.setQuitOnLastWindowClosed(False)
+    widget = QWidget()
+    widget.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose, True)
+    widget.deleteLater()
+    assert wait_until_qobject_destroyed(widget, rounds=40)
+    assert not qobject_alive(widget)
+
+    other = QWidget()
+    assert finish_test_mode_window(other)
+    assert not qobject_alive(other)
+    # Ensure helper still no-ops on already-dead refs.
+    assert finish_test_mode_window(other) is True
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    app.processEvents()
+
+
+def test_safe_disconnect_and_release_helpers_are_idempotent():
+    from iris.ui.window.lifecycle_close import (
+        clear_mic_echo_source,
+        release_media_player,
+        release_pcm_player,
+        safe_disconnect,
+    )
+
+    assert safe_disconnect(SimpleNamespace(), "missing") is False
+    clear_mic_echo_source(None)
+    release_pcm_player(None)
+    release_media_player(None)
+    boom = SimpleNamespace(
+        stop=Mock(side_effect=RuntimeError("already gone")),
+        setAudioOutput=Mock(side_effect=RuntimeError("gone")),
+        setSource=Mock(side_effect=RuntimeError("gone")),
+        playbackStateChanged=SimpleNamespace(
+            disconnect=Mock(side_effect=TypeError("no connections"))
+        ),
+        speakers_opened=SimpleNamespace(disconnect=Mock(side_effect=TypeError("x"))),
+        drained=SimpleNamespace(disconnect=Mock(side_effect=TypeError("x"))),
+        failed=SimpleNamespace(disconnect=Mock(side_effect=TypeError("x"))),
+    )
+    release_pcm_player(boom)
+    release_media_player(boom)
+    release_pcm_player(boom)
+    release_media_player(boom)
+
+
 @pytest.mark.parametrize("fault", ["control", "approval", "pinned", "slot_scan"])
 def test_close_still_shuts_down_engine_when_early_cleanup_raises(fault):
     from PyQt6.QtGui import QCloseEvent
@@ -150,6 +350,7 @@ def test_close_still_shuts_down_engine_when_early_cleanup_raises(fault):
     chat_worker = SimpleNamespace(isRunning=lambda: True, request_cancel=Mock(), wait=Mock())
     window._db = None
     window._setup_wizard = None
+    window._app_closing = False
     window._runs = SimpleNamespace(
         all_slots=Mock(side_effect=RuntimeError("scan failed") if fault == "slot_scan" else None,
                        return_value=[SimpleNamespace(worker=chat_worker)]),
@@ -172,7 +373,9 @@ def test_close_still_shuts_down_engine_when_early_cleanup_raises(fault):
             window.closeEvent(event)
         engine.shutdown.assert_called_once()
         if fault != "slot_scan":
-            chat_worker.request_cancel.assert_called_once()
+            # Early cancel + join_run_slot_workers cancel (chat+sidecar close path).
+            assert chat_worker.request_cancel.call_count >= 1
+            chat_worker.wait.assert_called()
     finally:
         window.deleteLater()
         app.processEvents()

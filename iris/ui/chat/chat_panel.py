@@ -2449,11 +2449,15 @@ class ChatPanel(QWidget):
         self._model_guard_prev_index = 0
         self._input_area.input_bar.fit_model_picker()
 
-    def set_context_usage(self, used: int, limit: int) -> None:
+    def set_context_usage(
+        self, used: int, limit: int, *, advertised: int | None = None,
+    ) -> None:
         """모델 선택 박스 안 원형 컨텍스트 게이지 갱신."""
         self._context_used = max(0, int(used))
         self._context_limit = max(1, int(limit))
-        self._context_ring.set_usage(self._context_used, self._context_limit)
+        self._context_ring.set_usage(
+            self._context_used, self._context_limit, advertised=advertised,
+        )
 
     def _update_model_tooltip(self) -> None:
         """콤보 툴팁을 현재 선택 모델의 설명으로 갱신(없으면 기본 안내)."""
