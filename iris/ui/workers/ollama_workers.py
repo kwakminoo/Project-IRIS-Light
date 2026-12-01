@@ -155,6 +155,7 @@ class OllamaModelsVerifyWorker(QThread):
         client = OllamaClient(self._base_url)
         cancelled = threading.Event()
         listing: Queue[list[OllamaModelInfo] | None] = Queue()
+        workers: list[threading.Thread] = []
 
         def take(results: Queue):
             while not self.isInterruptionRequested():
@@ -170,36 +171,40 @@ class OllamaModelsVerifyWorker(QThread):
             except Exception:
                 listing.put(None)
 
-        threading.Thread(target=load_models, daemon=True, name="iris-model-cleanup-list").start()
-        models = take(listing)
-        if self.isInterruptionRequested():
-            return
-        if models is None:
-            self.finished_all.emit([], 0, 0, False)
-            return
-
-        jobs: Queue[str] = Queue()
-        results: Queue[tuple[str, str, str]] = Queue()
-        for model in models:
-            jobs.put(model.name)
-
-        def probe() -> None:
-            while not cancelled.is_set():
-                try:
-                    name = jobs.get_nowait()
-                except Empty:
-                    return
-                try:
-                    state, tool = client.classify_model(name)
-                except Exception:
-                    state, tool = "unverified", "unknown"
-                results.put((name, state, tool))
-
-        total = len(models)
-        usable = 0
-        for _ in range(min(total, 6)):
-            threading.Thread(target=probe, daemon=True, name="iris-model-cleanup-probe").start()
         try:
+            listing_worker = threading.Thread(target=load_models, name="iris-model-cleanup-list")
+            workers.append(listing_worker)
+            listing_worker.start()
+            models = take(listing)
+            if self.isInterruptionRequested():
+                return
+            if models is None:
+                self.finished_all.emit([], 0, 0, False)
+                return
+
+            jobs: Queue[str] = Queue()
+            results: Queue[tuple[str, str, str]] = Queue()
+            for model in models:
+                jobs.put(model.name)
+
+            def probe() -> None:
+                while not cancelled.is_set():
+                    try:
+                        name = jobs.get_nowait()
+                    except Empty:
+                        return
+                    try:
+                        state, tool = client.classify_model(name)
+                    except Exception:
+                        state, tool = "unverified", "unknown"
+                    results.put((name, state, tool))
+
+            total = len(models)
+            usable = 0
+            for _ in range(min(total, 6)):
+                worker = threading.Thread(target=probe, name="iris-model-cleanup-probe")
+                workers.append(worker)
+                worker.start()
             for done in range(1, total + 1):
                 result = take(results)
                 if result is None or self.isInterruptionRequested():
@@ -209,9 +214,11 @@ class OllamaModelsVerifyWorker(QThread):
                     usable += 1
                 self.verified_one.emit(name, state, tool)
                 self.progress.emit(done, total, usable)
+            self.finished_all.emit(models, usable, total, True)
         finally:
             cancelled.set()
-        self.finished_all.emit(models, usable, total, True)
+            for worker in workers:
+                worker.join()
 
 
 class OllamaChatWorker(QThread):

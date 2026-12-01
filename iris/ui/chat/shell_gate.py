@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 from iris.ui.chat.run_visibility import card_from_control_result, insert_visibility_card
-from iris.ui.chat.shell_approval import ApprovalState, preview_command, should_auto_run
+from iris.ui.chat.shell_approval import ApprovalState, preview_command, should_auto_run, should_auto_run_scope
 from iris.ui.chat.shell_controller import bind_block, get_by_request, new_request
 
 _log = logging.getLogger(__name__)
@@ -26,6 +26,7 @@ class CardConfirmResult:
 
     approved: bool | None
     block_id: str = ""
+    decision: str = ""
 
 
 @dataclass
@@ -159,6 +160,7 @@ def _insert_pending_shell_box(
     on_ui: Callable[[Callable[[], Any]], Any] | None,
     arm_wait: bool,
     allow_always: bool = True,
+    approval_key: str = "",
 ) -> str:
     """Insert a pending Shell Box. arm_wait=True only for manual Run/Skip."""
 
@@ -176,6 +178,7 @@ def _insert_pending_shell_box(
                 status="ok",
                 phase="pending",
                 allow_always=allow_always,
+                approval_key=approval_key,
             )
             or ""
         ).strip()
@@ -201,6 +204,8 @@ def try_card_confirm(
     on_attention: Callable[[], None] | None = None,
     allow_auto: bool = True,
     allow_always: bool | None = None,
+    approval_key: str = "",
+    scoped_only: bool = False,
 ) -> CardConfirmResult:
     """채팅 pending 카드로 승인.
 
@@ -215,7 +220,7 @@ def try_card_confirm(
     can_insert = chat is not None and callable(getattr(chat, "insert_tool_block", None))
     if not can_insert:
         return CardConfirmResult(None)
-    if allow_auto and should_auto_run(approval, command):
+    if allow_auto and (approval.mode_id == "run_everything" or (should_auto_run_scope(approval, approval_key) if scoped_only else should_auto_run(approval, command))):
         # FPR-01: Box always; approval wait skipped. Insert miss → log, still approve.
         block_id = _insert_pending_shell_box(
             chat,
@@ -224,6 +229,7 @@ def try_card_confirm(
             on_ui=on_ui,
             arm_wait=False,
             allow_always=show_always,
+            approval_key=approval_key,
         )
         if not block_id:
             _log.error(
@@ -231,7 +237,7 @@ def try_card_confirm(
                 title,
                 command,
             )
-        return CardConfirmResult(True, block_id)
+        return CardConfirmResult(True, block_id, "auto")
 
     def _ui(fn: Callable[[], Any]) -> Any:
         if on_ui is None:
@@ -245,6 +251,7 @@ def try_card_confirm(
         on_ui=on_ui,
         arm_wait=True,
         allow_always=show_always,
+        approval_key=approval_key,
     )
     if not block_id:
         return CardConfirmResult(None)
@@ -255,7 +262,7 @@ def try_card_confirm(
             pass
     decision = wait(block_id)
     approved = decision in ("run", "always")
-    return CardConfirmResult(approved, block_id)
+    return CardConfirmResult(approved, block_id, decision)
 
 
 def _skipped() -> dict[str, Any]:

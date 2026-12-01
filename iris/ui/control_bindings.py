@@ -590,6 +590,7 @@ def start_control_surface(window: MainWindow) -> ControlSurface | None:
             gateway = NativeGateway(
                 resolve_gateway_target,
                 allow_control_token=os.environ.get("IRIS_NATIVE_GATEWAY_ALLOW_CONTROL_TOKEN", "1") != "0",
+                execution_history=getattr(window, "_execution_history", None),
             )
         except (OSError, StorageError):
             window._live_activity.append_instant_line("Iris Gateway: 저장소를 열지 못했습니다.")
@@ -779,14 +780,24 @@ def _card_preview_command(name: str, args: dict[str, Any]) -> str:
         if risk:
             bits.append(f"risk={risk}")
         return "\n".join(bits)[:800] if len(bits) > 1 else name
+    if name == "mcp.call":
+        return "\n".join(
+            f"{key}={payload[key]}" for key in ("connector", "tool", "permission_scope") if payload.get(key)
+        )[:800]
+    if name not in {"shell.run", "project.run"}:
+        bits = [name]
+        for key in ("project_root", "workspace", "rel_path", "file", "path", "source", "destination", "operation"):
+            if payload.get(key):
+                bits.append(f"{key}={payload[key]}")
+        return "\n".join(bits)[:800]
     from iris.ui.chat.shell_approval import preview_command
 
     return preview_command(payload)
 
 
 def _card_title(name: str, spec: Any) -> str:
-    if "write" in name:
-        base = "Write"
+    if name.startswith(("project.", "local.", "memory.", "mcp.")):
+        base = name
     elif name.startswith("email."):
         base = "Email"
     elif name.startswith("browser."):
@@ -800,17 +811,17 @@ def _card_title(name: str, spec: Any) -> str:
 
 
 def _uses_card_confirm(name: str) -> bool:
-    return name in _CARD_CONFIRM_ACTIONS or name.startswith("browser.")
+    return bool(name)
 
 
 def _fail_closed_card(name: str) -> bool:
     """No HUD fallback when card insert fails (EXTERNAL / SENSITIVE / shell)."""
-    return name in _SHELL_NO_HUD_ACTIONS or name.startswith("browser.")
+    return bool(name)
 
 
 def _allow_card_auto(name: str) -> bool:
     """Shell Run Everything must not auto-approve EXTERNAL_EFFECT / SENSITIVE."""
-    if name.startswith("email.") or name.startswith("browser."):
+    if name.startswith(("email.", "browser.", "memory.", "mcp.")):
         return False
     return True
 
@@ -822,6 +833,9 @@ _CARD_CONFIRM_ACTIONS = frozenset(
         "project.run",
         "local.write_file",
         "project.write_file",
+        "project.apply_patch",
+        "project.rename_file",
+        "project.create_scaffold",
         "email.send",
         "email.add_account",
         "email.remove_account",
@@ -850,11 +864,12 @@ def human_confirm_decision(
     wait: Callable[[str], str] | None = None,
     load_approval: Callable[[], Any] | None = None,
     on_attention: Callable[[], None] | None = None,
+    workspace_root: str = "",
 ) -> bool:
     """ConfirmPath: card gate for shell/run/email/browser; write may HUD; fail-closed set never HUD."""
     name = str(getattr(spec, "name", "") or "")
     if _uses_card_confirm(name):
-        from iris.ui.chat.shell_approval import load
+        from iris.ui.chat.shell_approval import load, scoped_key
         from iris.ui.chat.shell_gate import stash_shell_confirm_block, take, try_card_confirm
 
         approval_fn = load if load_approval is None else load_approval
@@ -862,6 +877,7 @@ def human_confirm_decision(
         payload = args if isinstance(args, dict) else {}
         command = _card_preview_command(name, payload)
         title = _card_title(name, spec)
+        approval_key = scoped_key(name, payload, workspace_root) if workspace_root else ""
         decided = try_card_confirm(
             chat=chat,
             command=command,
@@ -871,8 +887,17 @@ def human_confirm_decision(
             on_ui=on_ui,
             on_attention=on_attention,
             allow_auto=_allow_card_auto(name),
+            allow_always=_allow_card_auto(name) and bool(approval_key),
+            approval_key=approval_key,
+            scoped_only=True,
         )
         if decided.approved is not None:
+            if isinstance(args, dict):
+                args["_iris_approval_decision"] = decided.decision
+            if approval_key and approval_key != scoped_key(name, payload, workspace_root):
+                return False
+            if decided.approved and isinstance(args, dict):
+                args["_iris_approval_block_id"] = decided.block_id
             if name in ("shell.run", "project.run") and decided.approved:
                 rid = stash_shell_confirm_block(
                     chat, decided.block_id, command=command
@@ -884,8 +909,11 @@ def human_confirm_decision(
         if _fail_closed_card(name):
             if isinstance(args, dict):
                 args["_iris_confirm_deny"] = "approval_ui_unavailable"
+                args["_iris_approval_decision"] = "ui_unavailable"
             return False
-    return bool(ask_hud())
+    if isinstance(args, dict):
+        args["_iris_confirm_deny"] = "approval_ui_unavailable"
+    return False
 
 
 def _register_actions(window: MainWindow, surface: ControlSurface) -> None:
@@ -978,14 +1006,25 @@ def _register_actions(window: MainWindow, surface: ControlSurface) -> None:
 
         from iris.ui.chat.shell_gate import _raise_attention
 
-        return human_confirm_decision(
+        approved = human_confirm_decision(
             spec,
             args,
             chat=getattr(window, "_chat", None),
             ask_hud=lambda: bool(_call_on_ui_unbounded(window, _ask)),
             on_ui=lambda fn: _call_on_ui_unbounded(window, fn),
             on_attention=lambda: _raise_attention(window),
+            workspace_root=str(trusted_execution_context(window).workspace_root or ""),
         )
+        decision = str(args.pop("_iris_approval_decision", "") or ("run" if approved else "skip"))
+        try:
+            context = trusted_execution_context(window)
+            window._execution_history.event(str(context.turn_id or ""), "approval_decision", {
+                "action": spec.name, "decision": decision,
+                "scope": "persistent" if decision == "always" else "once",
+            })
+        except Exception:
+            pass
+        return approved
 
     reg.set_human_confirm(_human_confirm)
     names = [a["name"] for a in reg.catalog()]

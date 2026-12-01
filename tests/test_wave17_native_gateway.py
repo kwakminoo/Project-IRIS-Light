@@ -97,6 +97,13 @@ def test_gateway_token_scope_ownership_rotation_and_revocation(tmp_path):
 
 
 def test_gateway_approval_requires_control_bearer(tmp_path):
+    from iris.knowledge.iris_wiki import IrisWiki
+    from iris.storage.database import Database
+    from iris.storage.execution_history import ExecutionHistory, ExecutionHistorySettings, save_execution_settings
+
+    history_db = Database(tmp_path / "iris.db")
+    save_execution_settings(history_db, ExecutionHistorySettings(enabled=True))
+    history = ExecutionHistory(history_db, IrisWiki(docs_root=tmp_path / "docs", user_root=tmp_path / "wiki"))
     class FixtureEngine:
         def bind_tool_handler(self, handler):
             pass
@@ -105,14 +112,15 @@ def test_gateway_approval_requires_control_bearer(tmp_path):
             self.confirm = handler
 
         def run_turn(self, turn):
-            accepted = self.confirm(ActionSpec("MCP", "fixture → write", confirm_required=True), {"text": "{}"})
+            accepted = self.confirm(ActionSpec("mcp.call", "fixture → write", confirm_required=True),
+                                    {"connector": "fixture", "tool": "write", "arguments": "{}", "binding_fingerprint": "binding-1"})
             yield TurnFinished("accepted" if accepted else "denied")
 
         def shutdown(self):
             pass
 
     base = "/v1/agent"
-    gateway = NativeGateway(lambda: IrisAgentInferenceTarget("local", "custom"), db_path=tmp_path / "gateway.db")
+    gateway = NativeGateway(lambda: IrisAgentInferenceTarget("local", "custom"), db_path=tmp_path / "gateway.db", execution_history=history)
     surface = ControlSurface(invoker=MainThreadInvoker(), port=0, token="test-key", gateway=gateway)
     with (
         patch("iris.system.native_gateway.shared_engine") as shared,
@@ -139,12 +147,15 @@ def test_gateway_approval_requires_control_bearer(tmp_path):
                     break
                 sleep(0.02)
             assert code == 200 and pending["summary"] == "fixture → write"
+            assert '"connector": "fixture"' in pending["arguments_preview"]
+            assert '"arguments": "{}"' in pending["arguments_preview"]
             decision = {"approval_id": pending["approval_id"], "decision": "approve"}
             assert _request(surface, path, decision, token=client)[0] == 401
             assert _request(surface, path, decision)[0] == 200
             events = _request(surface, run_path + "/events", token=client)[1]
             assert [row["type"] for row in events] == ["approval_required", "approval_resolved", "finished"]
             assert events[-1]["text"] == "accepted"
+            assert [row["type"] for row in history.events(run["run_id"])] == ["request", "approval_requested", "approval_decision", "final_response"]
             assert _request(surface, path, decision)[0] == 404
         finally:
             surface.stop()

@@ -721,6 +721,9 @@ class MainWindow(QMainWindow):
         self._body_stack.addWidget(self._unified_shell)
 
         self._iris_wiki = IrisWiki(Path(__file__).resolve().parents[3] / "obsidian-vault")
+        from iris.storage.execution_history import ExecutionHistory
+
+        self._execution_history = ExecutionHistory(self._db, self._iris_wiki)
         # History 기록·모델 전환. 임베더는 여기서 붙이지 않는다 — Ollama 조회가
         # 네트워크라 UI 스레드를 막는다. 벡터 색인은 HistoryEmbedWorker 가 맡는다.
         self._model_switch = ModelSwitchService(self._db, wiki=self._iris_wiki)
@@ -753,11 +756,13 @@ class MainWindow(QMainWindow):
 
         self._title_requests = TitleRequests()
         self._routine_worker = None
+        self._routine_execution_id = ""
         self._routine_in_flight = None
         self._iris_state_cache: dict[str, str] = {}
         self._routine_wake_wanted = None
         self._hermes_login_warm_wanted = None
         self._obsidian_page.set_wiki(self._iris_wiki)
+        self._obsidian_page.set_execution_history(self._execution_history)
         self._left_sidebar.obsidian_detail.set_wiki(self._iris_wiki)
         self._left_sidebar.obsidian_detail.note_selected.connect(self._obsidian_page.show_note)
         self._obsidian_page.note_focused.connect(self._left_sidebar.obsidian_detail.select_note)
@@ -2606,6 +2611,7 @@ class MainWindow(QMainWindow):
 
     def _start_routine(self, due: object) -> bool:
         from iris.runtime.routine_runner import build_run_messages
+        from uuid import uuid4
 
         routine = due.routine
         # 루틴에 모델을 고정해 뒀으면 그걸 쓴다. 안 그러면 지금 선택된 모델.
@@ -2636,8 +2642,13 @@ class MainWindow(QMainWindow):
                 tools_available=tools_available,
             )
 
+        execution_id = uuid4().hex
+        history = getattr(self, "_execution_history", None)
         try:
-            worker = RoutineRunWorker(routine.id, route, prepare=prepare, parent=self)
+            worker = RoutineRunWorker(
+                routine.id, route, prepare=prepare, parent=self,
+                on_event=(lambda kind, payload: history.event(execution_id, kind, payload)) if history is not None else None,
+            )
         except Exception as exc:  # noqa: BLE001
             self._live_activity.append_instant_line(f"루틴 시작 실패: {str(exc)[:80]}")
             return False
@@ -2646,6 +2657,13 @@ class MainWindow(QMainWindow):
         worker.note.connect(self._live_activity.append_instant_line)
         self._routine_worker = worker
         self._routine_in_flight = due
+        self._routine_execution_id = execution_id
+        if history is not None:
+            try:
+                history.start(execution_id, conversation_id=0, session_id=f"routine:{routine.id}",
+                              request=routine.task, model=route.model, provider=route.backend, source="routine")
+            except Exception:
+                pass
         self._live_activity.append_instant_line(f"루틴 실행 중 — {routine.name}")
         worker.start()
         return True
@@ -2699,6 +2717,7 @@ class MainWindow(QMainWindow):
         due = self._take_routine_flight(routine_id)
         if due is None:
             return
+        MainWindow._finish_routine_execution(self, "success", text)
         updated = record_result(self._db, due, text=text)
         self._deliver_routine(updated or due.routine, text, due.check)
         self._sync_iris_wiki(routine=updated or due.routine)
@@ -2709,6 +2728,7 @@ class MainWindow(QMainWindow):
         due = self._take_routine_flight(routine_id)
         if due is None:
             return
+        MainWindow._finish_routine_execution(self, "failed", error)
         updated = record_result(self._db, due, error=error)
         self._live_activity.append_instant_line(
             f"루틴 '{due.routine.name}' 실패: {error[:80]}"
@@ -2718,6 +2738,15 @@ class MainWindow(QMainWindow):
                 0, "routine_failed", f"{due.routine.name} 실패", error[:120], "routine"
             )
         self._sync_iris_wiki(routine=updated or due.routine)
+
+    def _finish_routine_execution(self, status: str, text: str) -> None:
+        execution_id = getattr(self, "_routine_execution_id", "")
+        self._routine_execution_id = ""
+        if execution_id:
+            try:
+                self._execution_history.finish(execution_id, status, text)
+            except Exception:
+                pass
 
     def _deliver_routine(self, routine: object, text: str, check: object) -> None:
         """루틴마다 정해 둔 방식으로 결과를 전한다. 기본은 채팅 + 알림."""
@@ -5623,6 +5652,22 @@ class MainWindow(QMainWindow):
         except Exception:  # noqa: BLE001
             pass
 
+    def _start_execution_run(self, turn: UserTurn, model: str, provider: str) -> None:
+        try:
+            self._execution_history.start(
+                turn.id, conversation_id=int(turn.session_id or self._conversation_id),
+                session_id=str(turn.session_id or self._conversation_id),
+                request=turn.text or "", model=model, provider=provider,
+            )
+        except Exception:
+            pass  # ponytail: diagnostics cannot fail chat.
+
+    def _finish_execution_run(self, turn_id: str, status: str, text: str) -> None:
+        try:
+            self._execution_history.finish(turn_id, status, text)
+        except Exception:
+            pass
+
     def _launch_chat_turn(self, turn: UserTurn, model: str) -> None:
         if not self._enter_owning(turn.id):
             return
@@ -5683,6 +5728,7 @@ class MainWindow(QMainWindow):
                 _fail(str(exc))
                 return
             self._slot_now().inference_provider = target.provider
+            self._start_execution_run(turn, model, target.provider)
             attempts = self._hermes_fallback_attempts(model, messages, target)
             if not attempts:
                 _fail("모든 모델이 할당량 제한 대기 중입니다. 잠시 후 다시 시도해 주세요.")
@@ -5697,6 +5743,7 @@ class MainWindow(QMainWindow):
                 execution_context=replace(_ctx, source="desktop", principal="iris.desktop"),
                 memory_db=self._db,
                 memory_query=turn.text,
+                execution_history=self._execution_history,
                 parent=self,
             )
             self._start_chat_worker(worker, turn.id)
@@ -5709,6 +5756,7 @@ class MainWindow(QMainWindow):
             if provider is None or not provider.base_url:
                 _fail("선택한 API가 설정에서 삭제되었거나 Base URL이 없습니다. 설정을 확인하세요.")
                 return
+            self._start_execution_run(turn, model, provider.name)
             attempts = self._api_fallback_attempts(
                 model, messages, provider, api_model
             )
@@ -5732,6 +5780,7 @@ class MainWindow(QMainWindow):
         if not attempts:
             _fail("모든 모델이 할당량 제한 대기 중입니다. 잠시 후 다시 시도해 주세요.")
             return
+        self._start_execution_run(turn, model, "ollama")
         worker = OllamaChatWorker(
             self._settings.ollama_base_url,
             model,
@@ -5948,6 +5997,7 @@ class MainWindow(QMainWindow):
         text = (body or "").strip()
         if not text:
             return
+        self._finish_execution_run(turn_id, "cancelled", text)
         if turn_id and turn_id in self._landed_turn_ids:
             return
         landed = self._land_assistant_db(
@@ -6242,6 +6292,7 @@ class MainWindow(QMainWindow):
     def _on_chat_finished_for_turn(self, content: str, turn_id: str) -> None:
         if getattr(self, "_app_closing", False):
             return
+        MainWindow._finish_execution_run(self, turn_id, "success", content)
         try:
             from iris.runtime.clarify_host import (
                 finish_session_clarify_continuation,
@@ -6310,6 +6361,7 @@ class MainWindow(QMainWindow):
     def _on_chat_failed_for_turn(self, err: str, turn_id: str) -> None:
         if getattr(self, "_app_closing", False):
             return
+        MainWindow._finish_execution_run(self, turn_id, "failed", err)
         slot = self._runs.owning(turn_id)
         if slot is None:
             return
@@ -11745,7 +11797,7 @@ class MainWindow(QMainWindow):
         # Cancelled title workers can already be absent from the conversation map.
         return [
             child
-            for worker_type in (AttachmentWorker, ChatTitleWorker, WikiSessionWorker, PdfExportWorker, RoutineRunWorker)
+            for worker_type in (AttachmentWorker, ChatTitleWorker, WikiSessionWorker, PdfExportWorker, RoutineRunWorker, HistoryEmbedWorker, OllamaModelsVerifyWorker)
             for child in self.findChildren(worker_type)
             if child.isRunning()
         ]
@@ -11765,11 +11817,17 @@ class MainWindow(QMainWindow):
             if not getattr(self, "_worker_close_pending", False):
                 self._worker_close_pending = True
                 self.setEnabled(False)
+                from iris.ui.chat.shell_gate import cancel_pending_approvals
+
+                cancel_pending_approvals()
+                self._history_embed_timer.stop()
                 self._pdf_export_turn_id = ""
                 for worker in workers:
                     cancel = getattr(worker, "request_cancel", None)
                     if cancel is not None:
                         cancel()
+                    elif isinstance(worker, OllamaModelsVerifyWorker):
+                        worker.requestInterruption()
                 self._close_after_background_workers()
             return
 
@@ -11811,6 +11869,9 @@ class MainWindow(QMainWindow):
         # Committed close: block late timer slots, stop periodic timers before
         # remaining cleanup so teardown cannot race calendar/routine ticks.
         self._app_closing = True
+        for turn_id in list(getattr(self, "_turn_execution_meta", {})):
+            MainWindow._finish_execution_run(self, turn_id, "interrupted", "Application closed during execution")
+        MainWindow._finish_routine_execution(self, "interrupted", "Application closed during routine execution")
         stop_lifecycle_timers(self)
         # Stop PrintWindow capture ASAP — long engine/chat joins otherwise leave
         # iris-unified-capture running into Qt destroy (0xC0000005 in GDI).

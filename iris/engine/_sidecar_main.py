@@ -751,7 +751,7 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         options = dict(extra.get("options") or {})
         if payload.get("model") == raw.get("model"):
             if window < MINIMUM_CONTEXT_LENGTH and estimates > window - min(reserve, 256):
-                raise _IrisContextOverflow("Estimated prompt and schemas exceed the budgeted Ollama window")
+                raise _IrisContextOverflow("context window exceeded: estimated prompt and schemas exceed the budgeted Ollama window")
             options.pop("num_ctx", None)
             if options:
                 extra["options"] = options

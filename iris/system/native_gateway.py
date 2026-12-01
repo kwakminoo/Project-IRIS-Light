@@ -73,12 +73,14 @@ class NativeGateway:
     def __init__(
         self, resolve_target: Callable[[], IrisAgentInferenceTarget], *, db_path: Path | None = None,
         allow_control_token: bool = True,
+        execution_history=None,
     ) -> None:
         self._resolve_target = resolve_target
         self._changed = Condition()
         self._runs: dict[str, _Run] = {}
         self._store = GatewayStore(db_path, max_events=_MAX_EVENTS)
         self._allow_control_token = allow_control_token
+        self._execution_history = execution_history
         self._closed = False
 
     def authorize(self, authorization: str, *, control: bool, scope: str) -> tuple[int, str]:
@@ -241,10 +243,15 @@ class NativeGateway:
         with self._changed:
             if self._closed or run.cancel.cancelled() or run.approval is not None:
                 return False
-            entry = _Approval(uuid4().hex, spec.summary, str(preview.get("text", "")),
+            entry = _Approval(uuid4().hex, spec.summary, json.dumps(preview, ensure_ascii=False, sort_keys=True),
                               monotonic() + _APPROVAL_TTL_SEC, time() + _APPROVAL_TTL_SEC)
             run.approval = entry
             try:
+                if self._execution_history is not None:
+                    try:
+                        self._execution_history.event(run.run_id, "approval_requested", {"action": spec.name, "preview": preview})
+                    except Exception:
+                        pass
                 self._publish(run, {"type": "approval_required", "approval_id": entry.identity,
                                     "summary": entry.summary, "expires_at": entry.expires_at})
                 while not entry.decision and not run.cancel.cancelled() and monotonic() < entry.deadline:
@@ -252,6 +259,11 @@ class NativeGateway:
                 status = "cancelled" if run.cancel.cancelled() else entry.decision or "expired"
                 if run.status == "running":
                     self._publish(run, {"type": "approval_resolved", "approval_id": entry.identity, "status": status})
+                if self._execution_history is not None:
+                    try:
+                        self._execution_history.event(run.run_id, "approval_decision", {"action": spec.name, "decision": status})
+                    except Exception:
+                        pass
                 return status == "approved"
             finally:
                 run.approval = None
@@ -355,10 +367,21 @@ class NativeGateway:
                 return 503, {"error": "gateway storage unavailable"}
             run = _Run(run_id, sid, cid, principal, allow_mcp)
             self._runs[run.run_id] = run
+            if self._execution_history is not None:
+                try:
+                    self._execution_history.start(run_id, conversation_id=cid, session_id=sid, request=message,
+                                                  model=target.model, provider=target.provider, source="gateway")
+                except Exception:
+                    pass
             run.thread = Thread(target=self._execute, args=(run, transcript, target, user), daemon=True)
             try:
                 run.thread.start()
             except RuntimeError:
+                if self._execution_history is not None:
+                    try:
+                        self._execution_history.finish(run_id, "failed", "could not start agent run")
+                    except Exception:
+                        pass
                 self._publish(run, {"type": "failed", "error": "could not start agent run"})
                 return 503, {"error": "could not start agent run"}
             return 202, run.describe()
@@ -378,6 +401,9 @@ class NativeGateway:
         try:
             engine = shared_engine().fork()
             engine.bind_tool_handler(speak_invoke_agent_tool)
+            bind_recorder = getattr(engine, "bind_execution_recorder", None)
+            if self._execution_history is not None and callable(bind_recorder):
+                bind_recorder(lambda kind, payload: self._execution_history.event(run.run_id, kind, payload))
             if run.allow_mcp:
                 engine.bind_mcp_approval(lambda spec, preview: self._approve_mcp(run, spec, preview))
             for event in engine.run_turn(turn):
@@ -406,6 +432,13 @@ class NativeGateway:
                         finished_turn = ((run.conversation_id, user["content"], terminal["text"])
                                          if terminal["type"] == "finished" else None)
                         self._publish(run, terminal, finished_turn=finished_turn)
+                if self._execution_history is not None:
+                    try:
+                        self._execution_history.finish(run.run_id,
+                                                       {"finished": "success", "cancelled": "cancelled"}.get(terminal["type"], "failed"),
+                                                       terminal.get("text") or terminal.get("error") or "")
+                    except Exception:
+                        pass
 
     def _publish(self, run: _Run, details: dict, *, finished_turn: tuple[int, str, str] | None = None) -> None:
         seq = run.events[-1]["seq"] + 1 if run.events else 1

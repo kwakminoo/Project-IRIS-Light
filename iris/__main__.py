@@ -182,7 +182,17 @@ def main() -> None:
     win.show()
     for _ in range(3):
         app.processEvents()
-    sys.exit(app.exec())
+    code = app.exec()
+    from iris.ui.window.lifecycle_close import qobject_alive, wait_until_qobject_destroyed
+
+    if qobject_alive(win):
+        win.deleteLater()
+        wait_until_qobject_destroyed(win)
+    del win
+    import gc
+
+    gc.collect()
+    sys.exit(code)
 
 
 if __name__ == "__main__":

@@ -588,6 +588,7 @@ class Engine:
         # True while a turn owns the child for I/O outside _lock. Shutdown ignores it.
         self._turn_active = False
         self._tool_handler: Callable[[str, dict[str, object]], dict[str, object]] | None = None
+        self._execution_recorder: Callable[[str, dict[str, object]], None] | None = None
         self._mcp_approval: Callable[[ActionSpec, dict], bool] | None = None
 
     @property
@@ -606,6 +607,16 @@ class Engine:
 
     def bind_mcp_approval(self, handler: Callable[[ActionSpec, dict], bool]) -> None:
         self._mcp_approval = handler
+
+    def bind_execution_recorder(self, handler: Callable[[str, dict[str, object]], None]) -> None:
+        self._execution_recorder = handler
+
+    def _record_execution(self, kind: str, payload: dict[str, object]) -> None:
+        if self._execution_recorder is not None:
+            try:
+                self._execution_recorder(kind, payload)
+            except Exception:
+                pass  # ponytail: diagnostics cannot fail the agent turn.
 
     def ensure_ready(self) -> EngineEnsureResult:
         try:
@@ -759,6 +770,11 @@ class Engine:
         schema_fingerprint = ""
         action = name
         model_tool_name = str(raw.get("model_tool_name") or "").strip()
+        evidence_before = len(host_evidence) if host_evidence is not None else 0
+        self._record_execution("tool_call", {
+            "action": action, "model_tool_name": model_tool_name,
+            "tool_call_id": tool_call_id, "request_id": request_id, "args": args,
+        })
         if surface is not None and bindings is None:
             from iris.infrastructure.speak_capability import engine_tool_bindings
 
@@ -946,6 +962,11 @@ class Engine:
                                               "path": read_data.get("path"), "content": read_data.get("content")})
                         result = {**result, "data": {**payload, "bounded_read": read_data}}
                         _watch_trace(f"TOOL_RECOVERY request_id={recovery_id} action=local.read_file ok=true")
+        self._record_execution("tool_result", {
+            "action": action, "tool_call_id": tool_call_id, "request_id": request_id,
+            "ok": ok, "error_code": error_code, "result": result,
+            "host_evidence": bool(host_evidence is not None and any(row.get("ok") for row in host_evidence[evidence_before:])),
+        })
         if child.stdin is None:
             raise OSError("sidecar stdin is missing")
         child.stdin.write(

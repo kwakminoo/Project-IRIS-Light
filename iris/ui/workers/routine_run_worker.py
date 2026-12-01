@@ -44,6 +44,7 @@ class RoutineRunWorker(QThread):
         messages: list[dict[str, str]] | None = None,
         *,
         prepare: Prepare | None = None,
+        on_event: Callable[[str, dict], None] | None = None,
         timeout_sec: float = DEFAULT_TIMEOUT_SEC,
         parent=None,
     ) -> None:
@@ -52,6 +53,7 @@ class RoutineRunWorker(QThread):
         self._route = route
         self._messages = list(messages or [])
         self._prepare = prepare
+        self._on_event = on_event
         self._timeout_sec = float(timeout_sec)
         self._cancel = False
 
@@ -61,6 +63,13 @@ class RoutineRunWorker(QThread):
 
     def request_cancel(self) -> None:
         self._cancel = True
+
+    def _record(self, kind: str, payload: dict) -> None:
+        if self._on_event is not None:
+            try:
+                self._on_event(kind, payload)
+            except Exception:
+                pass
 
     def run(self) -> None:
         if self._prepare is not None:
@@ -73,6 +82,7 @@ class RoutineRunWorker(QThread):
             if self._cancel:
                 return
         try:
+            self._record("model_request", {"messages": self._messages, "model": self._route.model, "provider": self._route.backend})
             text = collect_reply(
                 self._route,
                 self._messages,
@@ -81,11 +91,13 @@ class RoutineRunWorker(QThread):
                 think=False,
             )
         except Exception as exc:  # noqa: BLE001
+            self._record("model_error", {"error": str(exc)})
             if not self._cancel:
                 self.failed.emit(self._routine_id, str(exc))
             return
         if self._cancel:
             return
+        self._record("model_response", {"text": text})
         cleaned = (text or "").strip()
         if not cleaned:
             self.failed.emit(self._routine_id, "모델이 빈 응답을 주었습니다")

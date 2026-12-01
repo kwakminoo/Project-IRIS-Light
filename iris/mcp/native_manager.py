@@ -217,9 +217,15 @@ class NativeMCPManager:
         if not gateway:
             registry = getattr(_live_control_surface(), "registry", None)
             human_confirm = registry.ask_human if registry else None
-        spec = ActionSpec(name="MCP", summary=f"{binding.source_name} → {binding.external_name}",
+        spec = ActionSpec(name="mcp.call", summary=f"{binding.source_name} → {binding.external_name}",
                           risk=binding.risk, confirm_required=True)
-        decision = check_action_approval(spec, {"text": preview}, human_confirm)
+        decision = check_action_approval(spec, {
+            "connector": binding.source_name,
+            "tool": binding.external_name,
+            "permission_scope": binding.permission_scope,
+            "binding_fingerprint": binding.fingerprint,
+            "arguments": preview,
+        }, human_confirm)
         if not decision.allowed:
             return rejected("approval_required" if decision.reason == "human confirm required" else "approval_denied")
         if host_tool_cancelled():

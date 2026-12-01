@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,6 +43,44 @@ _UNSAFE_SHELL_RE = re.compile(r"[&;|<>`\n\r]|\$\(|\$\{")
 class ApprovalState:
     mode_id: str = _DEFAULT_MODE_ID
     allowlist: tuple[str, ...] = ()
+    tool_scopes: tuple[str, ...] = ()
+
+
+def scoped_key(action: str, args: dict, workspace_root: str) -> str:
+    """Exact, trusted workspace and request scope for non-shell Always Allow."""
+    try:
+        workspace = str(Path(workspace_root).expanduser().resolve(strict=True))
+        if not workspace or not action or not isinstance(args, dict):
+            return ""
+        root = Path(workspace)
+        requested_root = args.get("project_root")
+        if requested_root and Path(str(requested_root)).expanduser().resolve() != root:
+            return ""
+        for field in ("rel_path", "file", "path", "destination"):
+            value = args.get(field)
+            if isinstance(value, str) and value.strip():
+                target = Path(value)
+                resolved = (target if target.is_absolute() else root / target).resolve()
+                if not resolved.is_relative_to(root):
+                    return ""
+        payload = json.dumps(
+            [action, workspace, {k: v for k, v in args.items() if not k.startswith("_iris_")}],
+            sort_keys=True, ensure_ascii=False, separators=(",", ":"), default=str,
+        )
+    except (OSError, TypeError, ValueError):
+        return ""
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def should_auto_run_scope(state: ApprovalState, key: str) -> bool:
+    return bool(key) and state.mode_id == "use_allowlist" and key in state.tool_scopes
+
+
+def choose_scope(state: ApprovalState, key: str) -> ApprovalState:
+    if not key:
+        return state
+    scopes = state.tool_scopes if key in state.tool_scopes else (*state.tool_scopes, key)
+    return ApprovalState("use_allowlist", state.allowlist, scopes)
 
 
 def default_approval_path() -> Path:
@@ -119,14 +158,14 @@ def choose(state: ApprovalState, action: str, command: str) -> ApprovalState:
     if act in _MODE_IDS:
         if act == state.mode_id:
             return state
-        return ApprovalState(mode_id=act, allowlist=state.allowlist)
+        return ApprovalState(mode_id=act, allowlist=state.allowlist, tool_scopes=state.tool_scopes)
     if act == "always":
         # Compound/unsafe → no allowlist widen (do not fall back to bare prefix).
         key = allowlist_key(command)
         if not key:
             return state
         allowlist = state.allowlist if key in state.allowlist else (*state.allowlist, key)
-        next_state = ApprovalState(mode_id="use_allowlist", allowlist=allowlist)
+        next_state = ApprovalState(mode_id="use_allowlist", allowlist=allowlist, tool_scopes=state.tool_scopes)
         return state if next_state == state else next_state
     return state
 
@@ -148,7 +187,9 @@ def load(path: Path | None = None) -> ApprovalState:
         for item in allow:
             if isinstance(item, str) and item and item not in found:
                 found.append(item)
-    return ApprovalState(mode_id=mode, allowlist=tuple(found))
+    scopes = raw.get("tool_scopes")
+    tool_scopes = tuple(x for x in scopes if isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x)) if isinstance(scopes, list) else ()
+    return ApprovalState(mode_id=mode, allowlist=tuple(found), tool_scopes=tool_scopes)
 
 
 def save(state: ApprovalState, path: Path | None = None) -> None:
@@ -156,7 +197,7 @@ def save(state: ApprovalState, path: Path | None = None) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     payload = (
         json.dumps(
-            {"mode_id": state.mode_id, "allowlist": list(state.allowlist)},
+            {"mode_id": state.mode_id, "allowlist": list(state.allowlist), "tool_scopes": list(state.tool_scopes)},
             ensure_ascii=False,
             indent=2,
         )

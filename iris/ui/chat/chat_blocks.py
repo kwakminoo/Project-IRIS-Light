@@ -107,6 +107,7 @@ class ToolShellBlock:
     phase: str = "done"
     # Sensitive/EXTERNAL cards: hide Always Allow (Run/Skip only).
     allow_always: bool = True
+    approval_key: str = ""
 
 
 def apply_code_to_root(root: Path, rel: str, body: str) -> Path | None:
@@ -227,7 +228,7 @@ def handle_shell_approval_click(
     *,
     approval_path: Path | None = None,
 ) -> bool:
-    from iris.ui.chat.shell_approval import choose, load, save
+    from iris.ui.chat.shell_approval import choose, choose_scope, load, save
     from iris.ui.chat.shell_gate import decide
 
     parsed = parse_shell_approval_anchor(anchor)
@@ -246,7 +247,9 @@ def handle_shell_approval_click(
             decide(block_id, "run")
             return True
         try:
-            save(choose(load(approval_path), "always", block.command or ""), approval_path)
+            state = load(approval_path)
+            key = str(getattr(block, "approval_key", "") or "")
+            save(choose_scope(state, key) if key else choose(state, "always", block.command or ""), approval_path)
         except OSError:
             pass
         decide(block_id, "always")

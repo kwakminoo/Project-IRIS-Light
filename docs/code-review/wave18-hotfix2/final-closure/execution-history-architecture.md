@@ -1,0 +1,7 @@
+# Execution History architecture
+
+The opt-in setting defaults OFF. On enable, `ExecutionHistory` creates `execution_runs` and ordered `execution_events` in the existing SQLite DB with schema version 1 and `training_eligible=false`. The SQLite rows are canonical; `history/executions/YYYY-MM-DD/<id>.md` is an atomic Wiki reading copy. The existing Wiki page explicitly includes these notes for human viewing, with individual/all deletion controls. Default Wiki note listing and reading exclude them from agent context. Retention defaults to 30 days/500 runs and is configurable in Settings.
+
+MainWindow starts/finishes a record around chat turns and Routine runs; Native Gateway starts/finishes its run ID in the same optional store. The IrisAgentChatWorker records model request/response boundaries, RoutineRunWorker records actual prepared requests/responses, and Engine records actual tool calls/results and Host Evidence state for chat/Gateway. Approval decisions are recorded from the Control/Process cards and Gateway MCP decision path. Interrupted close and incomplete `running` rows remain distinguishable. Recorder exceptions are isolated from normal execution. No long-lived recorder worker or new dependency was added.
+
+The current implementation does not yet capture every requested field. Context compaction/retry counters, trusted workspace identity, complete token usage and source fingerprint are not complete fields. These are implementation gaps, not schema PASS claims. See `deferred-obligations.md`.

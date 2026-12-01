@@ -261,7 +261,7 @@ def main() -> int:
     assert hud_calls == []
     assert browser_deny.get("_iris_confirm_deny") == "approval_ui_unavailable"
 
-    # write_file may still HUD when card unavailable
+    # write_file must fail closed when the Shell Box is unavailable.
     write_spec = SimpleNamespace(name="project.write_file", summary="write")
     write_ok = human_confirm_decision(
         write_spec,
@@ -272,8 +272,8 @@ def main() -> int:
         wait=lambda _bid: (_ for _ in ()).throw(AssertionError("no write card")),
         load_approval=lambda: ApprovalState(),
     )
-    assert write_ok is True
-    assert hud_calls == ["hud"]
+    assert write_ok is False
+    assert hud_calls == []
 
     assert "shell.run" in _CARD_CONFIRM_ACTIONS
     assert "project.write_file" in _CARD_CONFIRM_ACTIONS

@@ -3223,6 +3223,7 @@ class ChatPanel(QWidget):
         block_id: str | None = None,
         phase: str | None = None,
         allow_always: bool = True,
+        approval_key: str = "",
         **_kwargs,
     ) -> str:
         """Cursor식 도구/셸 실행 카드를 H1 transcript에 인라인 삽입."""
@@ -3238,6 +3239,7 @@ class ChatPanel(QWidget):
             collapsed=False,
             phase=(phase or "done").strip() or "done",
             allow_always=bool(allow_always),
+            approval_key=approval_key,
         )
         self._shell_tool_blocks[bid] = block
         self._log._tool_blocks[bid] = block
@@ -3288,6 +3290,7 @@ class ChatPanel(QWidget):
             allow_always=(
                 prev.allow_always if allow_always is None else bool(allow_always)
             ),
+            approval_key=prev.approval_key,
         )
         self._shell_tool_blocks[bid] = block
         self._log._tool_blocks[bid] = block

@@ -276,8 +276,11 @@ def sync_knowledge_notes(db: Database, wiki: IrisWiki) -> int:
 
 
 def embed_pending_notes(
-    db: Database, wiki: IrisWiki, embedder: Embedder, *, limit: int = 8
+    db: Database, wiki: IrisWiki, embedder: Embedder, *, limit: int = 8,
+    cancelled=None,
 ) -> int:
+    if cancelled is not None and cancelled():
+        return 0
     ensure_note_schema(db)
     try:
         sync_knowledge_notes(db, wiki)
@@ -296,6 +299,8 @@ def embed_pending_notes(
     ).fetchall()
     done = 0
     for row in rows:
+        if cancelled is not None and cancelled():
+            break
         if embed_note(db, int(row["id"]), str(row["title"]), str(row["body"]), embedder) > 0:
             done += 1
     return done

@@ -98,7 +98,10 @@ class IrisWiki:
         for folder in KNOWLEDGE_FOLDERS:
             (self.user_root / folder).mkdir(parents=True, exist_ok=True)
 
-    def list_notes(self) -> list[IrisWikiNote]:
+    def _is_execution_path(self, path: Path) -> bool:
+        return (self.user_root / "history" / "executions").resolve() in path.parents
+
+    def list_notes(self, *, include_executions: bool = False) -> list[IrisWikiNote]:
         notes: list[IrisWikiNote] = []
         for note in self._docs.list_notes():
             folder = f"{DOCS_PREFIX}{note.folder}" if note.folder else DOCS_PREFIX.rstrip("/")
@@ -114,6 +117,11 @@ class IrisWiki:
             if path.name.startswith("."):
                 continue
             rel = path.relative_to(self.user_root).as_posix()
+            resolved = path.resolve()
+            if not resolved.is_relative_to(self.user_root):
+                continue
+            if (rel.startswith("history/executions/") or self._is_execution_path(resolved)) and not include_executions:
+                continue
             folder = path.parent.relative_to(self.user_root).as_posix()
             if folder == ".":
                 folder = USER_PREFIX.rstrip("/")
@@ -146,12 +154,14 @@ class IrisWiki:
     def delete_user_note(self, rel_path: str) -> Path:
         """사용자 위키 노트만 지운다. docs 볼트는 지우지 않는다."""
         path = self.resolve_user_note(rel_path)
+        if self._is_execution_path(path):
+            raise ValueError("delete execution history through its store")
         if not path.is_file():
             raise FileNotFoundError(rel_path)
         path.unlink()
         return path
 
-    def read_note(self, rel_path: str) -> str:
+    def read_note(self, rel_path: str, *, allow_executions: bool = False) -> str:
         rel_path = (rel_path or "").strip()
         if rel_path.startswith(DOCS_PREFIX):
             return self._docs.read_note(rel_path[len(DOCS_PREFIX) :])
@@ -160,6 +170,8 @@ class IrisWiki:
         path = (self.user_root / rel_path).resolve()
         root = self.user_root.resolve()
         if root not in path.parents and path != root:
+            raise FileNotFoundError(rel_path)
+        if self._is_execution_path(path) and not allow_executions:
             raise FileNotFoundError(rel_path)
         if not path.is_file():
             raise FileNotFoundError(rel_path)
@@ -171,6 +183,8 @@ class IrisWiki:
         root = self.user_root.resolve()
         if root not in path.parents and path != root:
             raise ValueError("invalid user wiki path")
+        if self._is_execution_path(path):
+            raise ValueError("execution history is managed by its store")
         if path.suffix.lower() != ".md":
             path = path.with_suffix(".md")
             rel_path = path.relative_to(root).as_posix()

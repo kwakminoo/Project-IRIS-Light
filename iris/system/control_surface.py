@@ -341,6 +341,7 @@ class ActionRegistry:
 
     def invoke(self, name: str, args: dict[str, Any] | None = None) -> dict[str, Any]:
         args = dict(args or {})
+        approval_record = None
         if host_tool_cancelled():
             return err_result(name, "agent turn cancelled", status="cancelled")
         spec = self._specs.get(name)
@@ -362,14 +363,38 @@ class ActionRegistry:
                 return err_result(name, reason, deny)
             if host_tool_cancelled():
                 return err_result(name, "agent turn cancelled", status="cancelled")
+            from iris.system.execution_context import host_execution_context
+            from iris.system.request_approval import default_approval_ledger, fingerprint_from_action_args
+            import uuid
+
+            context = host_execution_context()
+            scope = {
+                "fingerprint": fingerprint_from_action_args(name, args, str(context.workspace_root or "") if context else ""),
+                "session_id": context.effective_session_id() if context and context.effective_session_id() else uuid.uuid4().hex,
+                "workspace_id": str(context.workspace_id or "") if context else "",
+                "tool_call_id": str(context.tool_call_id or "") if context else "",
+            }
+            ledger = default_approval_ledger()
+            approval_record = ledger.grant(**scope, block_id=str(args.pop("_iris_approval_block_id", "") or ""))
+            valid, reason = ledger.consume(**scope, request_id=approval_record.request_id)
+            if not valid:
+                return err_result(name, reason, {"approval_required": True})
         handler = self._handlers[name]
         try:
             out = handler(args)
         except Exception as exc:  # noqa: BLE001 — 제어면 경계
-            return err_result(name, str(exc) or type(exc).__name__)
+            result = err_result(name, str(exc) or type(exc).__name__)
+            if approval_record is not None:
+                result["approval_request_id"] = approval_record.request_id
+            return result
         if isinstance(out, dict) and "ok" in out and "action" in out:
+            if approval_record is not None:
+                out = {**out, "approval_request_id": approval_record.request_id}
             return out
-        return ok_result(name, out if isinstance(out, dict) else {"value": out})
+        result = ok_result(name, out if isinstance(out, dict) else {"value": out})
+        if approval_record is not None:
+            result["approval_request_id"] = approval_record.request_id
+        return result
 
 
 class MainThreadInvoker:

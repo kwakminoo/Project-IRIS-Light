@@ -163,10 +163,11 @@ def _process(win, root: Path) -> None:
         closing_args = {**start_args, "env": {"IRIS_FPR_PROCESS_MARKER": "UNAPPROVED"}}
         pending = pool.submit(invoke, "start", **closing_args)
         click_pending("iris-run://", pending, click=False)
-        assert win.close(), "Window refused to close with an approval pending"
+        win.close()
         _until(pending.done, timeout=3)
         cancelled = pending.result()
         assert not cancelled["ok"] and cancelled["error"] == "cancelled", cancelled
+        _until(lambda: not win.isVisible(), timeout=120)
     assert result_file.read_text(encoding="utf-8") == marker
     print("Product Control process start: Skip refused, Run consumed approval, close cancelled pending approval")
 
@@ -243,6 +244,16 @@ def _run(root: Path, check) -> None:
         finally:
             if win.isVisible():
                 win.close()
+                _until(lambda: not win.isVisible(), timeout=120)
+            from iris.ui.window.lifecycle_close import qobject_alive, wait_until_qobject_destroyed
+
+            if qobject_alive(win):
+                win.deleteLater()
+                assert wait_until_qobject_destroyed(win), "MainWindow QObject survived GUI harness cleanup"
+            del win
+            import gc
+
+            gc.collect()
 
 
 def _ide(win, root: Path) -> None:

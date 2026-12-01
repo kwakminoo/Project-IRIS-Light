@@ -71,6 +71,14 @@ def fingerprint_from_shell_args(args: Mapping[str, Any] | None) -> str:
     )
 
 
+def fingerprint_from_action_args(action: str, args: Mapping[str, Any], workspace_root: str = "") -> str:
+    payload = json.dumps(
+        [action, workspace_root, {k: v for k, v in args.items() if not k.startswith("_iris_")}],
+        sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False, default=str,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 @dataclass(frozen=True)
 class ApprovalRecord:
     request_id: str

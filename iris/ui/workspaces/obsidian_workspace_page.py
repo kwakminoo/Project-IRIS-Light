@@ -23,6 +23,7 @@ from PyQt6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QListWidgetItem,
+    QMessageBox,
     QPushButton,
     QScrollArea,
     QSizePolicy,
@@ -180,6 +181,7 @@ class ObsidianWorkspacePage(QWidget):
         super().__init__(parent)
         self.setObjectName("ObsidianWorkspacePage")
         self._wiki: IrisWiki | None = None
+        self._execution_history = None
         self._current_rel = ""
         self._split_ready = False
         self._chat_list_extra = 0
@@ -335,6 +337,14 @@ class ObsidianWorkspacePage(QWidget):
         note_lay.setContentsMargins(0, 0, 0, 0)
         note_lay.setSpacing(12)
         note_lay.addWidget(self._body, 0)
+        self._delete_execution_btn = QPushButton("이 실행 기록 삭제")
+        self._delete_execution_btn.hide()
+        self._delete_execution_btn.clicked.connect(self._delete_execution)
+        note_lay.addWidget(self._delete_execution_btn, 0)
+        self._delete_all_executions_btn = QPushButton("전체 실행 기록 삭제")
+        self._delete_all_executions_btn.hide()
+        self._delete_all_executions_btn.clicked.connect(self._delete_all_executions)
+        note_lay.addWidget(self._delete_all_executions_btn, 0)
         self._original_cap = QLabel("원본 문서")
         self._original_cap.setObjectName("WikiOriginalCaption")
         self._original_cap.hide()
@@ -410,6 +420,36 @@ class ObsidianWorkspacePage(QWidget):
         self._wiki = wiki
         self._graph.build(wiki)
 
+    def set_execution_history(self, store) -> None:
+        self._execution_history = store
+
+    def _delete_execution(self) -> None:
+        rel = self._current_rel.replace("\\", "/")
+        if self._execution_history is None or not rel.startswith("user/history/executions/"):
+            return
+        if QMessageBox.question(self, "실행 기록 삭제", "이 실행 기록과 관련 이벤트를 삭제할까요?") != QMessageBox.StandardButton.Yes:
+            return
+        if self._execution_history.delete(Path(rel).stem):
+            self._current_rel = ""
+            self._title.setText("")
+            self._body.setHtml("")
+            self.reload_graph()
+            self._delete_execution_btn.hide()
+            self._delete_all_executions_btn.hide()
+
+    def _delete_all_executions(self) -> None:
+        if self._execution_history is None:
+            return
+        if QMessageBox.question(self, "전체 실행 기록 삭제", "모든 상세 실행 기록을 삭제할까요?") != QMessageBox.StandardButton.Yes:
+            return
+        self._execution_history.delete_all()
+        self._current_rel = ""
+        self._title.setText("")
+        self._body.setHtml("")
+        self.reload_graph()
+        self._delete_execution_btn.hide()
+        self._delete_all_executions_btn.hide()
+
     def reload_graph(self) -> None:
         self._graph.build(self._wiki)
 
@@ -420,11 +460,14 @@ class ObsidianWorkspacePage(QWidget):
         if not rel_path:
             return
         try:
-            text = self._wiki.read_note(rel_path)
+            text = self._wiki.read_note(rel_path, allow_executions=True)
         except OSError:
             self._body.setHtml("<p>노트를 읽을 수 없습니다.</p>")
             return
         self._current_rel = rel_path
+        execution_note = rel_path.replace("\\", "/").startswith("user/history/executions/")
+        self._delete_execution_btn.setVisible(execution_note and self._execution_history is not None)
+        self._delete_all_executions_btn.setVisible(execution_note and self._execution_history is not None)
         title = markdown_heading(text) or rel_path.rsplit("/", 1)[-1].removesuffix(".md")
         self._title.setText(title)
         self._body.set_note_meta(rel_path, title)
@@ -794,7 +837,7 @@ class ObsidianWorkspacePage(QWidget):
         if not query or self._wiki is None:
             self._results.hide()
             return
-        hits = match_wiki_notes(self._wiki.list_notes(), query, limit=_RESULT_LIMIT)
+        hits = match_wiki_notes(self._wiki.list_notes(include_executions=True), query, limit=_RESULT_LIMIT)
         if not hits:
             item = QListWidgetItem("검색 결과가 없습니다.")
             item.setFlags(Qt.ItemFlag.NoItemFlags)

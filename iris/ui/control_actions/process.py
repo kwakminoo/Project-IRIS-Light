@@ -54,24 +54,24 @@ def _insert_process_shell_box(window: Any, preview: str, *, phase: str = "pendin
 
 
 def _approve_start_nonblocking(
-    window: Any, preview: str
-) -> tuple[bool | None, str]:
+    window: Any, preview: str, approval_key: str
+) -> tuple[bool | None, str, str]:
     """shell.run-class gate without HUD.
 
     Returns (approved, block_id). approved=None → approval_ui_unavailable.
     process.manage is off-UI; never ask_hud (HUD wedges /v1/invoke).
     """
-    from iris.ui.chat.shell_approval import load, should_auto_run
+    from iris.ui.chat.shell_approval import load, should_auto_run_scope
     from iris.ui.chat.shell_gate import take, try_card_confirm
     from iris.ui.control_bindings import _call_on_ui
 
     approval = load()
-    if should_auto_run(approval, preview):
-        return True, _insert_process_shell_box(window, preview, phase="pending")
+    if approval.mode_id == "run_everything" or should_auto_run_scope(approval, approval_key):
+        return True, _insert_process_shell_box(window, preview, phase="pending"), "auto"
 
     chat = getattr(window, "_chat", None)
     if chat is None or not callable(getattr(chat, "insert_tool_block", None)):
-        return None, ""
+        return None, "", "ui_unavailable"
 
     decided = try_card_confirm(
         chat=chat,
@@ -81,10 +81,13 @@ def _approve_start_nonblocking(
         wait=take,
         on_ui=lambda fn: _call_on_ui(window, fn),
         on_attention=None,
+        approval_key=approval_key,
+        allow_always=bool(approval_key),
+        scoped_only=True,
     )
     if decided.approved is None:
-        return None, ""
-    return bool(decided.approved), str(decided.block_id or "").strip()
+        return None, "", "ui_unavailable"
+    return bool(decided.approved), str(decided.block_id or "").strip(), decided.decision
 
 
 def _trusted_ctx(window: Any) -> Any:
@@ -118,7 +121,16 @@ def register_process_actions(window: Any, reg: ActionRegistry) -> None:
                 )
             assert isinstance(plan, FinalizedStartPlan)
             preview = plan.preview()
-            approved, block_id = _approve_start_nonblocking(window, preview)
+            from iris.ui.chat.shell_approval import scoped_key
+
+            approval_key = scoped_key("process.manage.start", {"plan_fingerprint": plan.fingerprint()}, str(ctx.workspace_root or ""))
+            approved, block_id, approval_decision = _approve_start_nonblocking(window, preview, approval_key)
+            try:
+                window._execution_history.event(str(ctx.turn_id or ""), "approval_decision", {
+                    "action": "process.manage", "decision": approval_decision, "scope": "persistent" if approval_decision == "always" else "once",
+                })
+            except Exception:
+                pass
             if approved is None:
                 return err_result(
                     "process.manage",

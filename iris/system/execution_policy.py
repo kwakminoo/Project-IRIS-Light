@@ -7,6 +7,7 @@ semantics: model-supplied confirm is discarded; only human_confirm may approve.
 from __future__ import annotations
 
 import os
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -103,6 +104,15 @@ def check_action_approval(
     if not spec.confirm_required:
         return PolicyDecision(True)
     args.pop("confirm", None)
+    def request_state() -> str:
+        return json.dumps(
+            {k: v for k, v in args.items() if not k.startswith("_iris_")},
+            sort_keys=True, ensure_ascii=False, allow_nan=False, default=str,
+        )
+    try:
+        before = request_state()
+    except (TypeError, ValueError):
+        return PolicyDecision(False, "invalid arguments")
     if human_confirm is None:
         return PolicyDecision(False, "human confirm required")
     if not bool(human_confirm(spec, args)):
@@ -112,6 +122,11 @@ def check_action_approval(
             if tagged:
                 reason = tagged
         return PolicyDecision(False, reason)
+    try:
+        if request_state() != before:
+            return PolicyDecision(False, "approval arguments changed")
+    except (TypeError, ValueError):
+        return PolicyDecision(False, "approval arguments changed")
     return PolicyDecision(True)
 
 

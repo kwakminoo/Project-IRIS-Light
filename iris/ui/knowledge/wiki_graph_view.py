@@ -119,7 +119,7 @@ class WikiGraphView(QWidget):
             self.update()
             return
         try:
-            notes = wiki.list_notes()
+            notes = wiki.list_notes(include_executions=True)
         except Exception:  # noqa: BLE001
             notes = []
 
@@ -217,7 +217,7 @@ class WikiGraphView(QWidget):
         bodies: dict[str, str] = {}
         for note in notes:
             try:
-                bodies[note.rel_path] = wiki.read_note(note.rel_path)
+                bodies[note.rel_path] = wiki.read_note(note.rel_path, allow_executions=True)
             except (OSError, FileNotFoundError, ValueError):
                 continue
         index = extend_link_index(link_to_idx, notes)

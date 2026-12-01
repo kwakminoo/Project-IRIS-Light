@@ -18,6 +18,7 @@ from PyQt6.QtWidgets import (
 )
 
 from iris.storage.database import Database
+from iris.storage.execution_history import ExecutionHistorySettings, load_execution_settings, save_execution_settings
 from iris.storage.failover_prefs import (
     HistorySettings,
     load_history_settings,
@@ -34,6 +35,7 @@ from iris.ui.settings.hud_dialog import (
 def build_history_failover_box(db: Database) -> QGroupBox:
     """History 기록·검색 설정."""
     history = load_history_settings(db)
+    execution = load_execution_settings(db)
 
     box = QGroupBox("대화 기록 (History)")
     lay = QVBoxLayout(box)
@@ -93,6 +95,21 @@ def build_history_failover_box(db: Database) -> QGroupBox:
             "한국어 의미 검색을 켤 수 있습니다."
         )
     )
+    execution_enabled = QCheckBox("상세 실행 기록 저장 (기본 꺼짐, 로컬 Wiki에서만 조회)")
+    execution_enabled.setChecked(execution.enabled)
+    lay.addWidget(execution_enabled)
+    lay.addWidget(make_hint("요청·도구 인자·결과의 안전하게 기록 가능한 부분만 보관합니다. 일반 검색과 모델 맥락에는 포함하지 않습니다."))
+    execution_days = QSpinBox()
+    execution_days.setRange(1, 365)
+    execution_days.setValue(execution.retention_days)
+    execution_count = QSpinBox()
+    execution_count.setRange(1, 10000)
+    execution_count.setValue(execution.max_runs)
+    execution_form = QFormLayout()
+    configure_form(execution_form)
+    execution_form.addRow(make_form_label("실행 기록 보관 일수"), execution_days)
+    execution_form.addRow(make_form_label("최대 실행 기록 수"), execution_count)
+    lay.addLayout(execution_form)
 
     def _sync_enabled() -> None:
         on = enabled.isChecked()
@@ -122,6 +139,9 @@ def build_history_failover_box(db: Database) -> QGroupBox:
     box.reference_past_chats = past_chats  # type: ignore[attr-defined]
     box.embed_enabled = embed_enabled  # type: ignore[attr-defined]
     box.embed_model = embed_model  # type: ignore[attr-defined]
+    box.execution_enabled = execution_enabled  # type: ignore[attr-defined]
+    box.execution_days = execution_days  # type: ignore[attr-defined]
+    box.execution_count = execution_count  # type: ignore[attr-defined]
     return box
 
 
@@ -141,3 +161,8 @@ def save_history_failover(db: Database, box: QGroupBox) -> None:
             reference_past_chats=box.reference_past_chats.isChecked(),  # type: ignore[attr-defined]
         ),
     )
+    save_execution_settings(db, ExecutionHistorySettings(
+        enabled=box.execution_enabled.isChecked(),  # type: ignore[attr-defined]
+        retention_days=box.execution_days.value(),  # type: ignore[attr-defined]
+        max_runs=box.execution_count.value(),  # type: ignore[attr-defined]
+    ))

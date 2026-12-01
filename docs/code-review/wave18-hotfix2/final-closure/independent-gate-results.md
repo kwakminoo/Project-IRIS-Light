@@ -1,0 +1,23 @@
+# Independent D01–D15 / 15-gate evaluation — 2026-12-01 KST
+
+The numbered development conditions map one-to-one to the inherited fifteen Gates. A = deterministic product correctness; B = live model behavior; C = environment/lifecycle. `P` = PARTIAL, `U` = UNVERIFIED, `F` = FAIL, `S` = sampled PASS. Sampled PASS is not a whole-Gate PASS. The implementation-session matrix was reviewed but not copied as a verdict.
+
+| Gate / D requirement | Development requirement | Release requirement | Current / reused evidence | A/B/C | Remaining risk; current status | Dev / release block |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 Product Execution / Context / D01 | Safe Engine+GUI/DB execution and usable context | Installed context acceptance | Provider cases; L overflow safe / prior 55 native cases | P/P/P | Full GUI chain and usable budget open; **PARTIAL** | Yes / Yes |
+| 02 Runtime Independence / D02 | Owned Core works without external Hermes | Packaged independence | Current source guards / prior successful local turn and PIN checks | P/P/P | Current L rerun blocked by Ollama CUDA abort; packaged matrix open; **PARTIAL** | Review / Yes |
+| 03 Memory / D03 | Safe memory and session lifecycle | Multi-session migration | Current full suite / historical GUI 10/10 | P/P/P | Adverse current GUI path open; **PARTIAL** | Review / Yes |
+| 04 Wiki Separation / D04 | History excluded from ordinary RAG and private | Export/index privacy proof | Current index probe zero, default listing exclusion / old Wiki checks | F/U/P | Credential plaintext in Wiki copy; **FAIL** | **Yes / Yes** |
+| 05 Functional Absorption / D05 | Seven essential product callers resolved | Complete required compatibility | Current IDE source smoke / 202-row inventory | P/U/P | Browser/Hook semantics open; **PARTIAL** | Yes for required rows / Yes |
+| 06 Basic Agent Intelligence / D06 | Supported core task and honest failure | Broader quality acceptance | Current L/F diagnostic logs / old Todo/Delegate cohorts | P/P/P | Model attribution incomplete; **PARTIAL** | Review / Yes |
+| 07 Gateway / D07 | Auth, approval, Host/history consistency | Installed remote acceptance | Current Gateway history tests / earlier restart probe | P/U/P | Human card/reconnect open; **PARTIAL** | Yes / Yes |
+| 08 MCP / D08 | Real Tool Result and approval | Transport/credential acceptance | Current Provider real STDIO, F/L calls / old transport checks | P/P/P | Human deny/revoke and exact attribution open; **PARTIAL** | Yes / Yes |
+| 09 Document & Media / D09 | Changed safety paths no regression | Real media hardware/accounts | Current full suite / prior 137 focused | P/U/P | Real devices/accounts deferred; **PARTIAL** | Review / Yes |
+| 10 Composite Task Quality / D10 | Grounded multi-tool and failure recovery | Wider model quality | Independent F MCP Host PASS/exact FAIL; L blocked / prior 8 L/5 F slots and old 110-run matrix | P/P/P | Context, F exact/Todo and local availability unresolved; **PARTIAL** | Review / Yes |
+| 11 GUI Stability / D11 | No current fatal close, actual cards work | Installed GUI endurance | Current independent IDE 3-run result, prior final 10/10 / old crash logs | P/P/P | In-flight card and other close paths open; **PARTIAL** | Yes for approval path / Yes |
+| 12 Compatibility & Regression / D12 | First-party suite clean, changed FPR paths | Packaged cross-version checks | Independent 1479P/3S/exit0, Process GUI / FPR-13 24P/1U | S/U/P | IDE FPR original row still U; **PARTIAL** | Review / Yes |
+| 13 Extensibility / D13 | Existing skill/MCP contracts preserved | Installed extension lifecycle | Current Provider MCP / prior Skill 13/13 | P/U/P | Hook/extension parity open; **PARTIAL** | Review / Yes |
+| 14 Lifecycle / D14 | Current close/relaunch, children/DB safe | Clean Windows install/update/rollback | Current IDE repeats, Process/OCR/Browser logs / old lifecycle | P/P/P | Full in-flight and installed matrix open; **PARTIAL** | Review if no current crash / Yes |
+| 15 Final Defect / D15 | No core safety defect or blocking proof gap | All release gates closed | Confirmed privacy failure and full GUI gap / historical issues | F/P/P | HF2-IND-PRIVACY-01; **FAIL** | **Yes / Yes** |
+
+The seven required Hermes rows remain T15/T16/T17 UNVERIFIED, X06/X07/X08 PARTIAL and D08 Hooks UNVERIFIED; no behaviorally unproven row became PASS. `DEFERRED_RELEASE` applies to Clean Windows and real hardware/account certification only. It is neither PASS nor N/A. Wave 2 entry is **NO-GO** because D04/D15 fail and the required D01/D07/D08/D11 approval/E2E proof is incomplete; the clean Windows deferral does not drive that decision.

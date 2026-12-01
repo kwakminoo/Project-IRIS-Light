@@ -25,6 +25,8 @@ from iris.mcp.native_manager import NativeMCPManager
 from iris.runtime.clarify_host import clear_clarify_pending, session_clarify_store
 from iris.runtime.todo_host import drop_session_todo_store, session_todo_store
 from iris.storage.database import Database
+from iris.storage.execution_history import ExecutionHistory, ExecutionHistorySettings, save_execution_settings
+from iris.knowledge.iris_wiki import IrisWiki
 from iris.storage.local_access_prefs import SYSTEM, save_local_read_scope
 from iris.system.control_surface import ActionRegistry, MainThreadInvoker
 from iris.system.execution_context import ExecutionContext
@@ -129,6 +131,12 @@ def test_provider_boundary_native_read_has_real_host_evidence(tmp_path: Path, sc
             home.mkdir()
             (home / "config.yaml").write_text("agent:\n  tool_choice: auto\n", encoding="utf-8")
             engine = Engine(InternalSidecar(home=EngineHome(home)), staged_python=python)
+            recorder = None
+            if scenario == "read":
+                save_execution_settings(db, ExecutionHistorySettings(enabled=True))
+                recorder = ExecutionHistory(db, IrisWiki(docs_root=tmp_path / "docs", user_root=tmp_path / "wiki"))
+                assert recorder.start("scripted-turn", conversation_id=1, session_id="scripted-session", request="read fixture", model="gpt-oss:20b", provider="scripted")
+                engine.bind_execution_recorder(lambda kind, payload: recorder.event("scripted-turn", kind, payload))
             def invoke(action: str, args: dict) -> dict:
                 invoked.append(action)
                 return speak_invoke_agent_tool(action, args)
@@ -160,6 +168,10 @@ def test_provider_boundary_native_read_has_real_host_evidence(tmp_path: Path, sc
     if scenario in ("read", "recovery", "duplicate", "shell_approved"):
         assert isinstance(events[-1], TurnFinished), events
         assert events[-1].text == marker
+        if scenario == "read":
+            assert recorder is not None
+            assert [row["type"] for row in recorder.events("scripted-turn")].count("tool_call") == 1
+            assert [row["type"] for row in recorder.events("scripted-turn")].count("tool_result") == 1
         assert len(requests) == (3 if scenario == "recovery" else 2)
         assert any(row.get("role") == "tool" and marker in str(row.get("content"))
                    for row in requests[-1].get("messages", []))

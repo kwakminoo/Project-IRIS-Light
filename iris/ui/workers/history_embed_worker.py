@@ -70,7 +70,7 @@ class HistoryEmbedWorker(QThread):
                         done += 1
                 from iris.knowledge.wiki_note_index import embed_pending_notes
 
-                embed_pending_notes(self._db, self._wiki, embedder, limit=8)
+                embed_pending_notes(self._db, self._wiki, embedder, limit=8, cancelled=lambda: self._cancel)
             else:
                 from iris.knowledge.wiki_note_index import sync_knowledge_notes
 

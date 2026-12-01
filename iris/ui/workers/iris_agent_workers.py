@@ -218,6 +218,7 @@ class IrisAgentChatWorker(QThread):
         execution_context: ExecutionContext | None = None,
         memory_db=None,
         memory_query: str = "",
+        execution_history=None,
         parent=None,
     ) -> None:
         super().__init__(parent)
@@ -229,6 +230,7 @@ class IrisAgentChatWorker(QThread):
         self._execution_context = execution_context
         self._memory_db = memory_db
         self._memory_query = memory_query
+        self._execution_history = execution_history
         self._speak_surface = current_speak_surface()
         self._cancel = False
         self._cancel_token = CancelToken()
@@ -336,6 +338,11 @@ class IrisAgentChatWorker(QThread):
         shared = shared_engine()
         fork = getattr(shared, "fork", None)
         engine = fork() if callable(fork) else shared
+        run_id = str(self._execution_context.turn_id or "") if self._execution_context else ""
+        if self._execution_history is not None and run_id:
+            bind_recorder = getattr(engine, "bind_execution_recorder", None)
+            if callable(bind_recorder):
+                bind_recorder(lambda kind, payload: self._execution_history.event(run_id, kind, payload))
         bind_tools = getattr(engine, "bind_tool_handler", None)
         if callable(bind_tools):
             bind_tools(self.invoke_native_tool)
@@ -345,6 +352,11 @@ class IrisAgentChatWorker(QThread):
                     break
                 self._final_model = attempt.model
                 target = self._resolve_target(attempt)
+                if self._execution_history is not None and run_id:
+                    try:
+                        self._execution_history.event(run_id, "model_request", {"model": target.model, "provider": target.provider, "attempt": index + 1})
+                    except Exception:
+                        pass
                 self.connecting.emit(target.label or attempt.label, "engine")
                 content_parts: list[str] = []
                 try:
@@ -394,6 +406,11 @@ class IrisAgentChatWorker(QThread):
                         joined = "".join(content_parts)
                         done = event.text or ""
                         text = done if done.strip() else joined
+                        if self._execution_history is not None and run_id:
+                            try:
+                                self._execution_history.event(run_id, "model_response", {"text": text})
+                            except Exception:
+                                pass
                         _watch_trace(f"finished_ok text_len={len(text or '')}")
                         self.finished_ok.emit(text)
                         _watch_trace(f"finished_ok returned text_len={len(text or '')}")
