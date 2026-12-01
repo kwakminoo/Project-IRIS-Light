@@ -13,5 +13,6 @@ def safety_margin(window: int) -> int:
     return max(32, window // 32)
 
 
-def input_budget(window: int, schema_tokens: int = 0) -> int:
-    return max(0, window - generation_reserve(window) - safety_margin(window) - schema_tokens)
+def input_budget(window: int, schema_tokens: int = 0, *, generation_tokens: int | None = None) -> int:
+    reserve = generation_reserve(window) if generation_tokens is None else generation_tokens
+    return max(0, window - reserve - safety_margin(window) - schema_tokens)

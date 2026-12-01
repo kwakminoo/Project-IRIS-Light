@@ -9,7 +9,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from iris.context_budget import generation_reserve
+from iris.context_budget import generation_reserve, input_budget
 from iris.engine.types import CancelToken, ChatTranscript, StatelessTurn
 from iris.infrastructure.iris_agent_client import IrisAgentInferenceTarget
 
@@ -19,9 +19,10 @@ def _code_version() -> str:
     try:
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True,
                                        stderr=subprocess.DEVNULL, timeout=2).strip()
-        diff = subprocess.check_output(["git", "diff", "HEAD", "--binary"], cwd=root,
+        source_paths = ("iris", "vendor/iris-agent-core")
+        diff = subprocess.check_output(["git", "diff", "HEAD", "--binary", "--", *source_paths], cwd=root,
                                        stderr=subprocess.DEVNULL, timeout=3)
-        untracked = subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "--", "iris"],
+        untracked = subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "--", *source_paths],
                                             cwd=root, text=True, stderr=subprocess.DEVNULL, timeout=3).splitlines()
         digest = hashlib.sha256(diff)
         for rel in sorted(untracked):
@@ -34,11 +35,15 @@ def _code_version() -> str:
 
 def capture_profile(client: Any, *, model: str, kv_cache: str | None,
                     concurrency: int, max_model_calls: int, max_tool_calls: int,
-                    max_seconds: int, temperature: float | None = None,
+                    max_seconds: int, max_generation_tokens: int | None = None,
+                    temperature: float | None = None,
                     seed: int | None = None, temperature_supported: bool | None = None,
                     seed_supported: bool | None = None, kv_cache_verified: bool = False,
                     concurrency_verified: bool = False,
-                    compression_policy: str = "off") -> dict[str, Any]:
+                    compression_policy: str = "off", top_p: float | None = None,
+                    top_p_status: str = "unverified", top_k_status: str = "unsupported_v1",
+                    sampling_evidence: str | None = None,
+                    max_total_generation_tokens: int | None = None) -> dict[str, Any]:
     """Capture provider facts and label settings that Ollama cannot report via HTTP."""
     if not model.lower().startswith("gpt-oss:"):
         raise ValueError("benchmark profile requires local GPT-OSS")
@@ -55,18 +60,38 @@ def capture_profile(client: Any, *, model: str, kv_cache: str | None,
         raise RuntimeError("benchmark profile metadata lookup incomplete")
     if layers.effective_loaded is None or layers.effective_loaded != layers.safe_usable_budget:
         raise RuntimeError("allocated_context unavailable or silently reduced")
+    generation = (generation_reserve(layers.effective_loaded)
+                  if max_generation_tokens is None else max_generation_tokens)
+    if type(generation) is not int or generation < 1 or not input_budget(
+            layers.effective_loaded, generation_tokens=generation):
+        raise ValueError("generation limit leaves no input budget")
+    total_generation = (generation * max_model_calls if max_total_generation_tokens is None
+                        else max_total_generation_tokens)
+    if type(total_generation) is not int or total_generation < generation:
+        raise ValueError("total generation budget must cover one model call")
+    if top_p is not None and not 0 < top_p <= 1:
+        raise ValueError("top_p must be between 0 and 1")
+    if top_p_status not in {"unverified", "documented_unverified", "verified", "unsupported_v1"} or top_k_status != "unsupported_v1":
+        raise ValueError("unsupported or unverified sampling policy")
     return {
-        "profile_version": 1, "model": model, "model_tag": model.partition(":")[2],
+        "profile_version": 2, "model": model, "model_tag": model.partition(":")[2],
         "model_digest": models[0].digest, "ollama_version": str(version),
         "quantization": str(quantization), "advertised_context": layers.advertised,
         "allocated_context": layers.effective_loaded,
         "requested_context": None, "requested_context_status": "Ollama /v1 has no per-request num_ctx",
         "kv_cache": kv_cache, "kv_cache_source": ("operator_verified" if kv_cache_verified
                                                  else "operator_declared_unverified"),
-        "max_generation_tokens": generation_reserve(layers.effective_loaded),
+        "max_generation_tokens": generation,
+        "max_total_generation_tokens": total_generation,
         "reasoning_effort": "high", "temperature": temperature,
         "temperature_supported": temperature_supported, "seed": seed,
-        "seed_supported": seed_supported, "concurrency": concurrency,
+        "seed_supported": seed_supported, "top_p": top_p,
+        "seed_backend_verified": False,
+        "top_p_status": top_p_status, "top_k": None, "top_k_status": top_k_status,
+        "min_p": None, "frequency_penalty": None, "presence_penalty": None,
+        "other_sampling_status": "unverified",
+        "sampling_evidence": sampling_evidence,
+        "concurrency": concurrency,
         "concurrency_source": ("operator_verified" if concurrency_verified
                                else "operator_declared_unverified"),
         "max_model_calls": max_model_calls, "max_tool_calls": max_tool_calls,
@@ -83,13 +108,19 @@ def verify_profile(client: Any, profile: dict[str, Any], *, kv_cache: str | None
         client, model=profile["model"], kv_cache=kv_cache,
         concurrency=profile["concurrency"] if concurrency is None else concurrency,
         max_model_calls=profile["max_model_calls"], max_tool_calls=profile["max_tool_calls"],
-        max_seconds=profile["max_seconds"], temperature=profile["temperature"],
+        max_seconds=profile["max_seconds"], max_generation_tokens=profile["max_generation_tokens"],
+        temperature=profile["temperature"],
         seed=profile["seed"], temperature_supported=profile["temperature_supported"],
         seed_supported=profile["seed_supported"],
         compression_policy=profile["compression_policy"],
+        top_p=profile.get("top_p"), top_p_status=profile.get("top_p_status", "unverified"),
+        top_k_status=profile.get("top_k_status", "unsupported_v1"),
+        sampling_evidence=profile.get("sampling_evidence"),
+        max_total_generation_tokens=profile.get("max_total_generation_tokens"),
     )
     observed = ("model_digest", "ollama_version", "quantization", "advertised_context",
-                "allocated_context", "max_generation_tokens", "iris_code_version")
+                "allocated_context", "max_generation_tokens", "max_total_generation_tokens",
+                "iris_code_version", "seed_backend_verified", "other_sampling_status")
     changed = [key for key in observed if current[key] != profile.get(key)]
     if kv_cache is not None and kv_cache != profile.get("kv_cache"):
         changed.append("kv_cache")
@@ -99,12 +130,36 @@ def verify_profile(client: Any, profile: dict[str, Any], *, kv_cache: str | None
         raise RuntimeError("benchmark profile mismatch: " + ", ".join(changed))
 
 
-def assert_profile_ready(profile: dict[str, Any]) -> None:
-    """Block formal use while daemon-only facts or sampling support are unknown."""
+def assert_profile_observable(profile: dict[str, Any]) -> None:
+    """Permit isolated synthetic observations with verified runtime bounds."""
+    if profile.get("profile_version") != 2 or any(
+            not profile.get(key) for key in ("model_digest", "ollama_version", "quantization", "iris_code_version")):
+        raise RuntimeError("benchmark model or code identity is incomplete")
     if not profile.get("kv_cache") or profile.get("kv_cache_source") != "operator_verified":
         raise RuntimeError("KV Cache setting has no verified Ollama-daemon evidence")
     if profile.get("concurrency_source") != "operator_verified":
         raise RuntimeError("concurrent inference setting has no verified Ollama-daemon evidence")
+    if profile.get("concurrency") != 1:
+        raise RuntimeError("benchmark Parallel must be 1")
+    if profile.get("compression_policy") != "off" or profile.get("max_tool_calls") != 0:
+        raise RuntimeError("synthetic observation requires isolated, tool-free turns")
+    if profile.get("reasoning_effort") != "high" or not profile.get("allocated_context"):
+        raise RuntimeError("benchmark context or reasoning effort is not fixed")
+    if (type(profile.get("max_model_calls")) is not int or profile["max_model_calls"] < 1
+            or type(profile.get("max_seconds")) is not int or profile["max_seconds"] < 1):
+        raise RuntimeError("benchmark task limits are incomplete")
+    generation = profile.get("max_generation_tokens")
+    if type(generation) is not int or generation < 1 or not input_budget(
+            profile["allocated_context"], generation_tokens=generation):
+        raise RuntimeError("generation reserve leaves no input budget")
+    total = profile.get("max_total_generation_tokens")
+    if type(total) is not int or total < generation:
+        raise RuntimeError("total generation budget is missing")
+
+
+def assert_profile_ready(profile: dict[str, Any]) -> None:
+    """Block formal use while sampling or adapter evidence is unknown."""
+    assert_profile_observable(profile)
     if profile.get("temperature_supported") is None or profile.get("seed_supported") is None:
         raise RuntimeError("temperature/seed support is unverified")
     if profile.get("temperature_supported") and profile.get("temperature") is None:
@@ -115,14 +170,22 @@ def assert_profile_ready(profile: dict[str, Any]) -> None:
         raise RuntimeError("seed setting is missing")
     if profile.get("seed_supported") is False and profile.get("seed") is not None:
         raise RuntimeError("seed is set although unsupported")
-    if profile.get("compression_policy") != "off":
-        raise RuntimeError("benchmark compression policy must be off until an adapter fixes it")
-    if profile.get("reasoning_effort") != "high" or not profile.get("allocated_context"):
-        raise RuntimeError("benchmark context or reasoning effort is not fixed")
-    if profile.get("max_tool_calls") != 0:
-        raise RuntimeError("this isolated benchmark profile permits no external tools")
-    if profile.get("max_generation_tokens", 0) > generation_reserve(profile["allocated_context"]):
-        raise RuntimeError("generation reserve exceeds the allocated context budget")
+    if (profile.get("top_p_status") != "verified" or profile.get("top_p") is None
+            or profile.get("top_k_status") != "unsupported_v1"
+            or profile.get("other_sampling_status") != "verified"
+            or not profile.get("sampling_evidence")
+            or (profile.get("seed_supported") is not False
+                and not profile.get("seed_backend_verified"))):
+        raise RuntimeError("sampling and seed backend application are unverified")
+    if profile.get("run_budget_source") != "enforced_adapter":
+        raise RuntimeError("formal benchmark adapter does not enforce task limits")
+
+
+def assert_profile_for_turn(profile: dict[str, Any]) -> None:
+    if profile.get("run_budget_source") == "planned_adapter_limits":
+        assert_profile_observable(profile)
+    else:
+        assert_profile_ready(profile)
 
 
 def write_profile(path: Path, profile: dict[str, Any]) -> None:
@@ -140,7 +203,7 @@ def isolated_turn(problem: str, target: IrisAgentInferenceTarget,
         raise ValueError("benchmark turn needs a local GPT-OSS model and one problem")
     if profile is None:
         raise RuntimeError("benchmark turn needs a verified profile")
-    assert_profile_ready(profile)
+    assert_profile_for_turn(profile)
     if target.model != profile.get("model"):
         raise RuntimeError("benchmark model does not match profile")
     return StatelessTurn(
@@ -167,10 +230,15 @@ if __name__ == "__main__":
     parser.add_argument("--max-model-calls", type=int, default=8)
     parser.add_argument("--max-tool-calls", type=int, default=0)
     parser.add_argument("--max-seconds", type=int, default=120)
+    parser.add_argument("--max-generation-tokens", type=int)
     parser.add_argument("--temperature", type=float)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--temperature-supported", choices=("yes", "no", "unknown"), default="unknown")
     parser.add_argument("--seed-supported", choices=("yes", "no", "unknown"), default="unknown")
+    parser.add_argument("--top-p", type=float)
+    parser.add_argument("--top-p-status", choices=("unverified", "documented_unverified", "verified", "unsupported_v1"), default="unverified")
+    parser.add_argument("--sampling-evidence")
+    parser.add_argument("--max-total-generation-tokens", type=int)
     args = parser.parse_args()
     client = OllamaClient(args.base_url)
     if args.action == "capture":
@@ -181,9 +249,13 @@ if __name__ == "__main__":
             concurrency=1 if args.concurrency is None else args.concurrency,
             concurrency_verified=args.concurrency_verified,
             max_model_calls=args.max_model_calls, max_tool_calls=args.max_tool_calls,
-            max_seconds=args.max_seconds, temperature=args.temperature, seed=args.seed,
+            max_seconds=args.max_seconds, max_generation_tokens=args.max_generation_tokens,
+            temperature=args.temperature, seed=args.seed,
             temperature_supported=known(args.temperature_supported),
             seed_supported=known(args.seed_supported),
+            top_p=args.top_p, top_p_status=args.top_p_status,
+            sampling_evidence=args.sampling_evidence,
+            max_total_generation_tokens=args.max_total_generation_tokens,
         )
         write_profile(args.path, profile)
         try:

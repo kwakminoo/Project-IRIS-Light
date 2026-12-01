@@ -2136,8 +2136,9 @@ class MainWindow(QMainWindow):
         if cache is None:
             self._context_layers_cache = {}
             cache = self._context_layers_cache
-        if model in cache:
-            return cache[model]
+        cached = cache.get(model)
+        if isinstance(cached, tuple) and time.monotonic() - cached[0] < 5:
+            return cached[1]
         layers = None
         try:
             from iris.infrastructure.ollama_client import OllamaClient
@@ -2146,21 +2147,21 @@ class MainWindow(QMainWindow):
             layers = client.context_window_layers(model)
         except Exception:
             layers = None
-        cache[model] = layers
+        cache[model] = (time.monotonic(), layers)
         return layers
 
     def _context_limit_for(self, model: str) -> int:
         """모델 컨텍스트 한도(토큰). Ollama는 safe_usable_budget, 그 외는 광고값/폴백."""
+        layers = self._context_layers_for(model)
+        if layers is not None:
+            return int(layers.safe_usable_budget)
         cache = getattr(self, "_context_limit_cache", None)
         if cache is None:
             self._context_limit_cache = {}
             cache = self._context_limit_cache
         limit = cache.get(model)
         if limit is None:
-            layers = self._context_layers_for(model)
-            if layers is not None:
-                limit = layers.safe_usable_budget
-            elif not is_api_runtime_model(model) and not MainWindow._is_cloud_model(model):
+            if not is_api_runtime_model(model) and not MainWindow._is_cloud_model(model):
                 # ponytail: unknown Ollama allocation must not inherit the advertised model maximum.
                 limit = 4096
             else:

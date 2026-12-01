@@ -74,7 +74,7 @@ def context_tooltip(*, model: str, effort: str, used: int, window: int,
                     request_status: str = "확인 불가",
                     system: int | None = None, protocol: int | None = None,
                     conversation: int | None = None) -> str:
-    budget = input_budget(window)
+    budget = input_budget(window, generation_tokens=reserve)
     value = lambda n: f"{n:,} 토큰 (추정)" if n is not None else "확인 불가"
     confirmed = lambda n: f"{n:,} 토큰" if n is not None else "확인 불가"
     segments = context_segments(window=window, used=used, system=system,

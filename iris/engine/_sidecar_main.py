@@ -472,7 +472,7 @@ def _install_iris_engine_tools(
     ollama_probe=None,
 ) -> tuple[str, ...]:
     """Install the Iris snapshot and direct native dispatcher for one product agent."""
-    from iris.context_budget import generation_reserve
+    from iris.context_budget import input_budget
     from types import MappingProxyType
 
     from iris.infrastructure.speak_capability import (
@@ -542,15 +542,15 @@ def _install_iris_engine_tools(
                         or loaded is None or loaded != profile.get("allocated_context")
                         or context_length != loaded
                         or type(profile.get("max_generation_tokens")) is not int
-                        or not 0 < profile["max_generation_tokens"] <= generation_reserve(context_length)
+                        or not input_budget(context_length, generation_tokens=profile["max_generation_tokens"])
                         or type(profile.get("max_model_calls")) is not int
                         or profile["max_model_calls"] < 1):
                     raise RuntimeError("benchmark allocated_context or model differs from frozen profile")
                 agent.compression_enabled = False
             agent._iris_ollama_client = client
             agent._iris_requested_context = requested
-            # ponytail: keep Ollama schemas compact until each route demonstrates its usable prompt window.
-            tool_window = min(context_length, 8192)
+            # ponytail: ordinary Ollama tools stay compact until larger routes prove their prompt budget.
+            tool_window = context_length if trusted.get("benchmark") else min(context_length, 8192)
             capabilities = metadata.get("capabilities")
             vision = "vision" in capabilities if isinstance(capabilities, list) else None
             thinking = "thinking" in capabilities if isinstance(capabilities, list) else None
@@ -761,7 +761,8 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
     from iris.context_budget import PRUNE_AT, generation_reserve, input_budget, safety_margin
 
     logger = logging.getLogger(__name__)
-    reserve = generation_reserve(window)
+    reserve = (benchmark_profile["max_generation_tokens"] if benchmark_profile is not None
+               else generation_reserve(window))
     margin = safety_margin(window)
     build = agent._build_api_kwargs
     model_calls = 0
@@ -769,18 +770,22 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
     def build_with_budget(*args, **kwargs):
         nonlocal model_calls
         payload = build(*args, **kwargs)
+        model_calls += 1
         if benchmark_profile is not None:
+            if getattr(agent, "_iris_total_generated", 0) >= benchmark_profile["max_total_generation_tokens"]:
+                raise _IrisContextOverflow("benchmark total generation budget exhausted")
+            if time.monotonic() - getattr(agent, "_iris_benchmark_started_at", time.monotonic()) >= benchmark_profile["max_seconds"]:
+                raise _IrisContextOverflow("benchmark task time budget exceeded")
             client = getattr(agent, "_iris_ollama_client", None)
             allocated = client.loaded_context_length(raw.get("model")) if client is not None else None
             if allocated != benchmark_profile.get("allocated_context"):
                 raise _IrisContextOverflow("benchmark allocated_context changed or could not be verified")
-            model_calls += 1
             if model_calls > benchmark_profile.get("max_model_calls", 0):
                 raise _IrisContextOverflow("benchmark model call budget exceeded")
         messages = payload.get("messages") or []
         tools = payload.get("tools")
         schema_tokens = estimate_request_tokens_rough([], tools=tools)
-        request_budget = input_budget(window, schema_tokens)
+        request_budget = input_budget(window, schema_tokens, generation_tokens=reserve)
         # Content-only compact (attachment / prior tool) keeps len; apply whenever
         # the list identity changes — `if removed` discarded GUI Mixed recovery.
         before = messages
@@ -824,6 +829,8 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
                     payload["temperature"] = benchmark_profile["temperature"]
                 if benchmark_profile.get("seed_supported"):
                     payload["seed"] = benchmark_profile["seed"]
+                if benchmark_profile.get("top_p_status") == "verified":
+                    payload["top_p"] = benchmark_profile["top_p"]
             if reasoning_effort in {"low", "medium", "high"}:
                 payload["reasoning_effort"] = reasoning_effort
             options.pop("num_ctx", None)
@@ -835,6 +842,14 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
                 payload["extra_body"] = extra
             else:
                 payload.pop("extra_body", None)
+        agent._iris_last_model_request = {
+            "request_id": f"{raw.get('turn_id') or 'turn'}:{model_calls}",
+            "turn_id": str(raw.get("turn_id") or ""),
+            "session_id": str(raw.get("session_id") or ""),
+            "call_index": model_calls, "model": payload.get("model"),
+            "reasoning_effort": payload.get("reasoning_effort") or "unknown",
+            "max_tokens": payload.get("max_tokens"),
+        }
         logger.info(
             "PROVIDER_REQUEST model=%s request_num_ctx=unsupported budget=%d provider_max_tokens=%s estimate=%d "
             "estimates_by_source=%s estimated_schema_tokens=%d reserved_generation=%d safety_margin=%d "
@@ -847,7 +862,40 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
 
     agent._build_api_kwargs = build_with_budget
     # The GUI system message is already in raw messages; reserve output once.
-    return input_budget(window) - estimate_messages_tokens_rough(raw.get("messages") or [])
+    return input_budget(window, generation_tokens=reserve) - estimate_messages_tokens_rough(raw.get("messages") or [])
+
+
+def _provider_call_record(request: dict, response: object, elapsed: float) -> dict:
+    """One completed Provider call; never infer a finish reason from token counts."""
+    usage = getattr(response, "usage", None)
+    def metric(name: str) -> int | None:
+        value = usage.get(name) if isinstance(usage, dict) else getattr(usage, name, None)
+        return value if type(value) is int and value >= 0 else None
+
+    choices = getattr(response, "choices", None) or []
+    choice = choices[0] if choices else None
+    raw_reason = getattr(response, "_iris_provider_finish_reason", None)
+    reason = str(raw_reason if raw_reason is not None else getattr(choice, "finish_reason", None) or "unknown")
+    generated = metric("completion_tokens")
+    maximum = request.get("max_tokens")
+    reached = reason == "length" or (type(maximum) is int and generated is not None and generated >= maximum)
+    status = ("token_limit" if reason == "length" else
+              "limit_unknown" if reached and reason == "unknown" else
+              "completed" if reason in {"stop", "tool_calls"} else "unknown")
+    overflow = bool(getattr(response, "_overflow_terminal", False))
+    if overflow:
+        status = "context_overflow"
+    message = getattr(choice, "message", None)
+    details = getattr(usage, "completion_tokens_details", None)
+    reasoning = getattr(details, "reasoning_tokens", None)
+    return {**request, "provider_response_id": (None if getattr(response, "_clean_eof", False)
+                                                 else getattr(response, "id", None)),
+            "actual_model": getattr(response, "model", None) or request.get("model"),
+            "input_tokens": metric("prompt_tokens"), "generated_tokens": generated,
+            "reasoning_tokens": reasoning if type(reasoning) is int and reasoning >= 0 else None,
+            "finish_reason": reason, "tool_calls": bool(getattr(message, "tool_calls", None)),
+            "elapsed_seconds": round(elapsed, 3), "token_limit_reached": reached,
+            "status": status, "context_overflow": overflow, "provider_error": None}
 
 
 _AGENT_CLS: type | None = None
@@ -1286,6 +1334,64 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
         wanted["api_key"] = api_key
     agent = cls(**_init_kwargs(cls, wanted))
     agent_ref["agent"] = agent
+    if raw.get("benchmark") is True:
+        agent._iris_benchmark_started_at = time.monotonic()
+    original_build = agent._build_api_kwargs
+    def build_with_call_identity(*args, **kwargs):
+        payload = original_build(*args, **kwargs)
+        agent._iris_request_index = getattr(agent, "_iris_request_index", 0) + 1
+        agent._iris_last_model_request = {
+            "request_id": f"{raw.get('turn_id') or 'turn'}:{agent._iris_request_index}",
+            "turn_id": str(raw.get("turn_id") or ""),
+            "session_id": str(raw.get("session_id") or ""),
+            "call_index": agent._iris_request_index,
+            "model": payload.get("model"),
+            "reasoning_effort": payload.get("reasoning_effort") or "unknown",
+            "max_tokens": payload.get("max_tokens"),
+        }
+        return payload
+    agent._build_api_kwargs = build_with_call_identity
+    def on_model_call(response: object, elapsed: float, call_index: int) -> None:
+        request = getattr(agent, "_iris_last_model_request", None)
+        if isinstance(request, dict):
+            record = _provider_call_record(request, response, elapsed)
+            agent._iris_completed_model_calls = getattr(agent, "_iris_completed_model_calls", 0) + 1
+            record["model_call_index"] = agent._iris_completed_model_calls
+            _emit({"t": "model_call", **record})
+            logging.getLogger(__name__).info(
+                "MODEL_CALL request_id=%s session_id=%s call=%s model=%s effort=%s max=%s input=%s generated=%s finish=%s tools=%s elapsed=%s status=%s",
+                record["request_id"], record["session_id"], record["call_index"],
+                record["actual_model"], record["reasoning_effort"], record["max_tokens"],
+                record["input_tokens"], record["generated_tokens"], record["finish_reason"],
+                record["tool_calls"], record["elapsed_seconds"], record["status"],
+            )
+            agent._iris_last_completed_index = request["call_index"]
+            if raw.get("benchmark") is True:
+                if record["generated_tokens"] is None:
+                    agent._iris_benchmark_usage_unknown = True
+                agent._iris_total_generated = (getattr(agent, "_iris_total_generated", 0)
+                                               + (record["generated_tokens"] or 0))
+                agent._iris_benchmark_budget_exceeded = (
+                    agent._iris_total_generated > raw["benchmark_profile"]["max_total_generation_tokens"])
+    agent._iris_model_call_callback = on_model_call
+    def on_model_error(exc: BaseException, elapsed: float, call_index: int) -> None:
+        request = getattr(agent, "_iris_last_model_request", None)
+        if not isinstance(request, dict):
+            return
+        overflow = "context" in str(exc).lower() and "overflow" in str(exc).lower()
+        _emit({"t": "model_call", **request, "model_call_index": None, "actual_call": "unknown",
+               "actual_model": None, "input_tokens": None, "generated_tokens": None,
+               "reasoning_tokens": None, "finish_reason": "unknown", "tool_calls": False,
+               "elapsed_seconds": round(elapsed, 3), "token_limit_reached": False,
+               "status": "context_overflow" if overflow else "provider_error",
+               "context_overflow": overflow, "provider_error": type(exc).__name__})
+        logging.getLogger(__name__).warning(
+            "MODEL_CALL_ERROR request_id=%s session_id=%s call=%s elapsed=%.3f status=%s error=%s",
+            request["request_id"], request["session_id"], request["call_index"], elapsed,
+            "context_overflow" if overflow else "provider_error", type(exc).__name__,
+        )
+        agent._iris_last_error_index = request["call_index"]
+    agent._iris_model_call_error_callback = on_model_error
     _install_iris_engine_tools(agent, surface=raw.get("speak_surface"),
                                bridge_context=raw, ollama_probe=ollama_probe)
     agent._persist_disabled = True
@@ -1321,6 +1427,20 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
             )
         except Exception as exc:
             outcome["exc"] = exc
+            request = getattr(agent, "_iris_last_model_request", None)
+            if (isinstance(request, dict)
+                    and request.get("call_index") not in {
+                        getattr(agent, "_iris_last_completed_index", None),
+                        getattr(agent, "_iris_last_error_index", None)}):
+                overflow = isinstance(exc, _IrisContextOverflow)
+                _emit({"t": "model_call", **request, "model_call_index": None,
+                       "actual_call": False if overflow else "unknown",
+                       "actual_model": None, "input_tokens": None, "generated_tokens": None,
+                       "reasoning_tokens": None, "finish_reason": "unknown", "tool_calls": False,
+                       "elapsed_seconds": None, "token_limit_reached": False,
+                       "status": "preflight_rejected" if overflow else "provider_error",
+                       "context_overflow": overflow,
+                       "provider_error": None if overflow else type(exc).__name__})
         finally:
             returned.set()
             stop_poll.set()
@@ -1381,6 +1501,12 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
             )
     if budget.reason:
         fail = ("tool_error_budget", budget.reason)
+    if getattr(agent, "_iris_benchmark_budget_exceeded", False):
+        fail = ("generation_budget", "benchmark total generation budget exceeded")
+    if getattr(agent, "_iris_benchmark_usage_unknown", False):
+        fail = ("usage_unknown", "benchmark Provider omitted generated token usage")
+    if raw.get("benchmark") is True and time.monotonic() - agent._iris_benchmark_started_at > raw["benchmark_profile"]["max_seconds"]:
+        fail = ("time_budget", "benchmark task time budget exceeded")
     payload = (
         {"t": "fail", "code": fail[0], "detail": fail[1]}
         if fail is not None else {"t": "done", "text": text}
@@ -1397,10 +1523,25 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
     _watch_trace("emit terminal exhausted")
 
 
+def _validate_benchmark_turn(raw: dict) -> None:
+    if raw.get("benchmark") is not True:
+        return
+    messages = raw.get("messages")
+    if (not isinstance(messages, list) or len(messages) != 1
+            or not isinstance(messages[0], dict) or messages[0].get("role") != "user"
+            or raw.get("allowed_actions") != [] or raw.get("mcp_bindings")
+            or raw.get("execution_context") or raw.get("auto_compact") is not False):
+        raise ValueError("benchmark turn must be isolated to one problem without memory or tools")
+
+
 def _handle_turn(raw: dict) -> bool:
     global _TURN_ID, _GATEWAY_WORKER
     _TURN_ID = str(raw.get("turn_id") or "")
     try:
+        _validate_benchmark_turn(raw)
+        if raw.get("benchmark") is True:
+            from iris.runtime.benchmark_profile import assert_profile_for_turn
+            assert_profile_for_turn(raw.get("benchmark_profile") or {})
         if raw.get("speak_surface") == "gateway" and not _GATEWAY_WORKER:
             # Freeze Core config and suppress profile plugins before any Agent import.
             from agent.safe_worker_policy import _bind_safe_worker_policy

@@ -117,6 +117,13 @@ def check_api_response(
         )
 
     api_duration = time.time() - api_start_time
+    callback = getattr(agent, "_iris_model_call_callback", None)
+    if callable(callback):
+        try:
+            callback(response, api_duration, api_call_count)
+            agent._iris_model_call_recorded_response = response
+        except Exception:
+            logger.exception("IRIS model-call diagnostic failed")
 
     # Silent stop: the response box / tool messages that follow are more informative.
     thinking_spinner = stop_thinking_spinner(agent, thinking_spinner)

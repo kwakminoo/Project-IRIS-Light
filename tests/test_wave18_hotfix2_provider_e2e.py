@@ -41,7 +41,7 @@ from iris.ui.chat import skill_mcp_dialogs
 
 
 @contextmanager
-def _scripted_provider(respond, *, ollama_model=False):
+def _scripted_provider(respond, *, ollama_model=False, finish_for_request=None):
     requests: list[dict] = []
 
     class Provider(BaseHTTPRequestHandler):
@@ -71,7 +71,8 @@ def _scripted_provider(respond, *, ollama_model=False):
             request = json.loads(raw)
             requests.append(request)
             message = respond(request, len(requests))
-            finish = "tool_calls" if message.get("tool_calls") else "stop"
+            finish = (finish_for_request(request, len(requests)) if finish_for_request
+                      else "tool_calls" if message.get("tool_calls") else "stop")
             if request.get("stream"):
                 payloads = [
                     {"id": "scripted", "object": "chat.completion.chunk", "created": 1,
@@ -103,6 +104,34 @@ def _scripted_provider(respond, *, ollama_model=False):
         finally:
             server.shutdown()
             thread.join(timeout=5)
+
+
+def test_provider_call_ledger_records_length_before_recovery(tmp_path: Path) -> None:
+    python = checkout_python(iris_agent_repo_dir())
+    assert python is not None
+    home = tmp_path / "engine"
+    home.mkdir()
+    (home / "config.yaml").write_text("agent:\n  tool_choice: auto\n", encoding="utf-8")
+    with _scripted_provider(
+        lambda _request, n: {"role": "assistant", "content": "partial" if n == 1 else "READY"},
+        ollama_model=True,
+        finish_for_request=lambda _request, n: "length" if n == 1 else "stop",
+    ) as (server, requests):
+        engine = Engine(InternalSidecar(home=EngineHome(home)), staged_python=python)
+        calls = []
+        engine.bind_execution_recorder(lambda kind, payload: calls.append(payload) if kind == "model_call" else None)
+        turn = StatelessTurn(
+            ChatTranscript.parse([{"role": "user", "content": "Reply READY."}]),
+            IrisAgentInferenceTarget("gpt-oss:20b", "custom", f"http://127.0.0.1:{server.server_port}/v1", "test-token"),
+            CancelToken(), reasoning_effort="high",
+        )
+        try:
+            events = list(engine.run_turn(turn))
+        finally:
+            engine.shutdown()
+    assert requests and calls, events
+    assert calls[0]["finish_reason"] == "length" and calls[0]["token_limit_reached"] is True
+    assert any(call["finish_reason"] == "stop" for call in calls[1:]), calls
 
 
 @pytest.mark.parametrize("scenario", ("read", "high", "low", "invalid_effort", "fabricated", "invalid_arguments", "unauthorized", "recovery", "duplicate", "shell_approved", "shell_denied"))

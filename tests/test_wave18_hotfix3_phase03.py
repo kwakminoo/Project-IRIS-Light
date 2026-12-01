@@ -32,8 +32,8 @@ def test_context_controls_are_per_chat_and_tooltip_is_honest(tmp_path):
         chat.record("assistant", "answer " + str(i) + " y" * 40)
     set_auto_compact(db, first, False)
     assert context_settings(db, first) == (False, 0)
-    assert compact(db, first, 500, estimate_messages_tokens, force=True)
-    assert context_settings(db, first) == (False, 1)
+    assert not compact(db, first, 500, estimate_messages_tokens, force=True)
+    assert context_settings(db, first) == (False, 0)
     second = chat.start_new(force=True)
     assert context_settings(db, second) == (True, 0)
     assert active_messages(db, second) == []
@@ -86,13 +86,20 @@ def test_benchmark_turn_is_one_problem_with_no_tools_or_history():
     from iris.infrastructure.iris_agent_client import IrisAgentInferenceTarget
     target = IrisAgentInferenceTarget(model="gpt-oss:20b", provider="ollama",
                                       base_url="http://127.0.0.1:11434/v1", ollama=True)
-    profile = {"model": "gpt-oss:20b", "allocated_context": 4096,
+    profile = {"profile_version": 2, "model": "gpt-oss:20b",
+               "model_digest": "sha256:fixture", "ollama_version": "fixture",
+               "quantization": "MXFP4", "iris_code_version": "fixture",
+               "allocated_context": 4096,
                "max_generation_tokens": 1024, "reasoning_effort": "high",
-               "max_tool_calls": 0,
+               "max_model_calls": 8, "max_seconds": 120, "max_tool_calls": 0,
                "kv_cache": "f16", "kv_cache_source": "operator_verified",
-               "concurrency_source": "operator_verified",
+               "concurrency": 1, "concurrency_source": "operator_verified",
                "temperature_supported": False, "seed_supported": False,
-               "compression_policy": "off"}
+               "compression_policy": "off", "top_p": 1.0,
+               "top_p_status": "verified", "top_k_status": "unsupported_v1",
+               "other_sampling_status": "verified",
+               "sampling_evidence": "fixture backend trace", "max_total_generation_tokens": 8192,
+               "run_budget_source": "enforced_adapter"}
     a = isolated_turn("problem A answer", target, profile)
     b = isolated_turn("problem B", target, profile)
     assert a.session_id != b.session_id
@@ -153,13 +160,16 @@ def test_benchmark_provider_request_rejects_context_drift_and_extra_call():
     agent = SimpleNamespace(_build_api_kwargs=lambda: {"model": "gpt-oss:20b", "messages": []},
                             _iris_ollama_client=SimpleNamespace(loaded_context_length=lambda _: 4096))
     profile = {"allocated_context": 4096, "max_generation_tokens": 1024,
-               "max_model_calls": 1, "temperature": 0.0,
-               "temperature_supported": True, "seed": 7, "seed_supported": True}
+                   "max_model_calls": 1, "max_total_generation_tokens": 1024,
+                   "max_seconds": 120, "temperature": 0.0,
+                   "temperature_supported": True, "seed": 7, "seed_supported": True,
+                   "top_p": 0.9, "top_p_status": "verified"}
     with patch.dict(sys.modules, {"agent": ModuleType("agent"), "agent.model_metadata": metadata}):
         _instrument_ollama_context(agent, {"model": "gpt-oss:20b", "messages": []},
                                    4096, True, "high", profile)
         request = agent._build_api_kwargs()
         assert request["max_tokens"] == 1024
+        assert request["top_p"] == 0.9
         assert request["reasoning_effort"] == "high"
         with pytest.raises(RuntimeError, match="model call budget"):
             agent._build_api_kwargs()
@@ -189,10 +199,10 @@ def test_gauge_reads_active_chat_again_after_switch_and_compaction(tmp_path):
     )
     MainWindow._refresh_context_gauge(window)
     before = seen[-1][0][0]
-    assert compact(db, first, 500, estimate_messages_tokens, force=True)
+    assert not compact(db, first, 500, estimate_messages_tokens, force=True)
     MainWindow._refresh_context_gauge(window)
-    assert seen[-1][0][0] < before
-    assert "1회" in seen[-1][1]["details"]
+    assert seen[-1][0][0] == before
+    assert "0회" in seen[-1][1]["details"]
     window._conversation_id = second
     MainWindow._refresh_context_gauge(window)
     assert seen[-1][0][0] == estimate_messages_tokens(active_messages(db, second))

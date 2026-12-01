@@ -2404,6 +2404,7 @@ def _build_partial_stream_stub(role, full_content, full_reasoning, model_name, u
             finish_reason=FINISH_REASON_LENGTH,
         )],
         usage=usage_obj,
+        _iris_provider_finish_reason="unknown",
         _dropped_tool_names=dropped_tool_names or None,
         _overflow_terminal=overflow_terminal,
         _clean_eof=clean_eof,
@@ -3350,6 +3351,7 @@ class _StreamingCall(StreamingWaitMonitor):
         response = SimpleNamespace(id=response_id or ("stream-" + str(uuid.uuid4())), model=model_name, usage=usage_obj,
             provider=upstream_provider,
             choices=[SimpleNamespace(index=0, message=message, finish_reason=effective_finish_reason)])
+        response._iris_provider_finish_reason = finish_reason or "unknown"
         # A held router timeout shim (#68396) is rejected by validate_response and retried;
         # releasing its text here would show the provider failure as assistant output.
         if not is_router_timeout_shim(response):

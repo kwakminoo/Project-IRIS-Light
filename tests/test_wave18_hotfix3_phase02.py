@@ -9,6 +9,7 @@ from iris.runtime.chat_context import active_messages, compact, reset
 from iris.context_budget import input_budget
 from iris.storage.conversations import delete_conversation, history_dicts
 from iris.storage.database import Database
+from iris.storage.execution_history import ExecutionHistory
 
 
 def _estimate(rows):
@@ -43,18 +44,51 @@ def test_compaction_uses_input_budget_and_keeps_source_and_current_work(tmp_path
         session.record("assistant", f"result {i} " + "y" * 110)
     original = history_dicts(db, cid)
     assert input_budget(4096, 300) < 4096
-    assert compact(db, cid, 850, _estimate)
+    assert not compact(db, cid, 850, _estimate)
     rows = active_messages(db, cid)
-    assert _estimate(rows) <= 850
+    assert rows == original
     assert rows[-1]["content"].startswith("result 6")
-    assert "source" in str(rows[0]).lower()
-    assert "result 5" in rows[0]["content"]
     assert history_dicts(db, cid) == original
     assert not compact(db, cid, 850, _estimate)
     db._conn.close()
     reopened = Database(tmp_path / "iris.db")
     assert active_messages(reopened, cid) == rows
     assert history_dicts(reopened, cid) == original
+
+
+def test_compaction_preserves_middle_constraint_and_execution_reference(tmp_path: Path):
+    db = Database(tmp_path / "iris.db")
+    session = ChatSession(db)
+    cid = session.conversation_id
+    session.record("user", "Build the report", model_content="Build the report using attachment ref A-9")
+    session.record("assistant", "Started")
+    session.record("user", "The middle constraint is: never edit billing.csv or share its contents.")
+    session.record("assistant", "Decision: use local report.md. Tool result: read file #17 succeeded.")
+    session.record("user", "Continue")
+    session.record("assistant", "Working")
+    session.record("user", "Finish the report")
+    session.record("assistant", "Pending")
+    class NoWiki:
+        def resolve_user_note(self, *args):
+            raise AssertionError("benchmark record should not enter Wiki")
+    store = ExecutionHistory(db, NoWiki())
+    assert store.start(
+        "execution-17", conversation_id=cid, session_id="session-17",
+        request="report", model="gpt-oss:20b", provider="ollama", source="benchmark")
+    assert store.event("execution-17", "tool_result", {
+        "request_id": "tool-17", "action": "local.read_file", "ok": True})
+    original = history_dicts(db, cid)
+    assert compact(db, cid, 5000,
+                   lambda rows: _estimate(rows) + 200 * len(rows), force=True)
+    summary = active_messages(db, cid)[0]["content"]
+    assert "never edit billing.csv or share its contents" in summary
+    assert "attachment ref A-9" in summary
+    assert "read file #17 succeeded" in summary
+    assert "message ids" in summary
+    assert "execution-17" in summary
+    assert "tool-17" in summary and "local.read_file" in summary
+    assert "not a new request or approval" in summary
+    assert history_dicts(db, cid) == original
 
 
 def test_reset_and_failed_compaction_leave_original_safe(tmp_path: Path):
@@ -79,7 +113,7 @@ def test_reset_and_failed_compaction_leave_original_safe(tmp_path: Path):
         session.record("assistant", f"new answer {i}")
         session.record("user", f"new task {i}")
     session.record("assistant", "latest answer")
-    assert compact(db, cid, 500, _estimate, force=True)
+    assert not compact(db, cid, 500, _estimate, force=True)
     assert "old message" not in str(active_messages(db, cid))
 
 

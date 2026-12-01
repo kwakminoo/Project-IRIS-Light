@@ -363,7 +363,11 @@ def project_run(window: ProjectHost, args: dict[str, Any]) -> dict[str, Any]:
         summarize_run,
         wait_managed_run,
     )
-    from iris.system.terminal_output_mirror import advance_output_cursor, format_run_banner
+    from iris.system.terminal_output_mirror import (
+        advance_output_cursor,
+        format_run_banner,
+        terminal_display_newlines,
+    )
 
     root, root_err = resolve_bound_work_root(window, args)
     if root_err:
@@ -500,18 +504,22 @@ def project_run(window: ProjectHost, args: dict[str, Any]) -> dict[str, Any]:
     shell_used = ""
     ide_client = None
     mirror_stop = False
+    mirror_previous_cr = False
     out_off = 0
     err_off = 0
     rt = default_runtime()
 
     def _append_mirror(text: str, *, stream: str = "") -> None:
-        nonlocal ide_terminal, revealed, mirror_stop, ide_client, via
+        nonlocal ide_terminal, revealed, mirror_stop, ide_client, via, mirror_previous_cr
         if mirror_stop or ide_client is None or not text:
             return
+        display_text, next_previous_cr = terminal_display_newlines(
+            text, previous_cr=mirror_previous_cr
+        )
         try:
             term = _bridge_call_pumping(
                 lambda: ide_client.append_terminal_output(
-                    text, cwd=root_s, run_id=run_id, stream=stream
+                    display_text, cwd=root_s, run_id=run_id, stream=stream
                 ),
                 timeout=8.0,
             )
@@ -522,6 +530,7 @@ def project_run(window: ProjectHost, args: dict[str, Any]) -> dict[str, Any]:
                 mirror_stop = True
                 ide_client = None
                 return
+            mirror_previous_cr = next_previous_cr
             ide_terminal = "ok"
             revealed = bool(term.get("revealed", True))
             via = "theia_terminal"

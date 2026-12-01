@@ -17,8 +17,8 @@ _SENSITIVE = re.compile(r"(?i)(password|passwd|secret|token|api[_-]?key|authoriz
 _EMAIL = re.compile(r"\b[^\s@]+@[^\s@]+\.[^\s@]+\b")
 _ABS_PATH = re.compile(r"(?i)(?:[a-z]:\\|\\\\|/users/|/home/)")
 _WITHHELD_KEYS = {"content", "body", "command", "stdout", "stderr", "password", "secret", "api_key", "authorization", "cookie", "credentials", "env", "headers", "reasoning", "thinking"}
-_COUNT_METRICS = {"input_tokens", "generated_tokens", "reasoning_tokens", "max_generation_tokens"}
-_BOOL_METRICS = {"reasoning_tokens_separable", "token_limit_exceeded"}
+_COUNT_METRICS = {"input_tokens", "generated_tokens", "reasoning_tokens", "max_generation_tokens", "max_tokens"}
+_BOOL_METRICS = {"reasoning_tokens_separable", "token_limit_exceeded", "token_limit_reached"}
 _TERMINAL = {"success", "failed", "cancelled", "interrupted"}
 
 

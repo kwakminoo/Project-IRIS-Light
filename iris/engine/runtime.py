@@ -1117,6 +1117,11 @@ class Engine:
                 if turn_id and isinstance(raw, dict) and raw.get("turn_id") != turn_id:
                     continue
                 idle_deadline = time.monotonic() + _TURN_IDLE_SEC
+                if isinstance(raw, dict) and raw.get("t") == "model_call":
+                    self._record_execution("model_call", {
+                        key: value for key, value in raw.items() if key not in {"t", "turn_id"}
+                    })
+                    continue
                 if isinstance(raw, dict) and raw.get("t") == "tool_request":
                     request_id = str(raw.get("id") or "").strip()
                     if request_id and request_id in handled_tool_requests:

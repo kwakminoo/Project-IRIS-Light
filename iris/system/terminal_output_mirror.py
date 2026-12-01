@@ -23,6 +23,16 @@ def advance_output_cursor(chunk: dict[str, Any] | None, *, offset: int) -> tuple
     return text, start + len(text)
 
 
+def terminal_display_newlines(text: str, *, previous_cr: bool = False) -> tuple[str, bool]:
+    """Convert LF for terminal display, including CRLF split between writes."""
+    if not text:
+        return "", previous_cr
+    paired_lf = previous_cr and text.startswith("\n")
+    body = text[1:] if paired_lf else text
+    display = body.replace("\r\n", "\n").replace("\n", "\r\n")
+    return ("\n" if paired_lf else "") + display, text.endswith("\r")
+
+
 def merge_stderr_into_mirror(stdout_text: str, stderr_text: str) -> str:
     """Optional combined dump for a final flush (stderr after stdout)."""
     out = str(stdout_text or "")
