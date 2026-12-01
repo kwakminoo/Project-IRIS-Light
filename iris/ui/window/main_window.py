@@ -26,6 +26,8 @@ from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PyQt6.QtWidgets import (
     QApplication,
     QMainWindow,
+    QMenu,
+    QMessageBox,
     QSizePolicy,
     QSplitter,
     QStackedWidget,
@@ -137,7 +139,7 @@ from iris.system.iris_ide_runtime import shared_iris_ide_runtime
 from iris.system.metrics_worker import MetricsWorker
 from iris.ui.chat.chat_panel import ChatPanel
 from iris.ui.chat.no_toolcalls_gate import turn_notice
-from iris.ui.widgets.context_ring import estimate_messages_tokens
+from iris.ui.widgets.context_ring import context_tooltip, estimate_messages_tokens
 from iris.ui.window.cyberspace_background import CyberspaceBackground
 from iris.ui.window.lifecycle_close import (
     disconnect_run_slot_workers,
@@ -847,6 +849,8 @@ class MainWindow(QMainWindow):
         self._chat.stop_clicked.connect(self._on_chat_stop)
         self._chat.typing_finished.connect(self._sync_chat_stop_for_presentation)
         self._chat.model_changed.connect(self._on_model_changed)
+        self._chat._context_ring.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self._chat._context_ring.customContextMenuRequested.connect(self._open_context_menu)
         self._chat.model_favorite_toggled.connect(self._on_model_favorite_toggled)
         self._chat.files_attached.connect(self._on_composer_files)
         self._chat.skill_inserted.connect(self._on_composer_skill)
@@ -1184,8 +1188,7 @@ class MainWindow(QMainWindow):
         # UI 스레드를 붙잡아 Windows「응답하지 않음」이 나던 경로를 피한다.
         self._arm_boot_intro()
         self._intro.finished.connect(self._on_intro_finished)
-        # ponytail: prepare_hidden은 _arm_boot_intro에서 즉시(첫 show 전 플래시 방지).
-        # _begin_boot_sequence가 레이아웃 후 재-arm + start — 폭 0 arm 회귀는 여기서 막음.
+        # ponytail: prepare_hidden은 _arm_boot_intro에서 첫 show 전에 한 번만 적용한다.
         QTimer.singleShot(40, self._begin_boot_sequence)
         QTimer.singleShot(900, self._schedule_tts_runtime_bootstrap)
 
@@ -1207,7 +1210,7 @@ class MainWindow(QMainWindow):
                 chrome=[self._drag],
             )
         self._viz.particle_core().set_boot_reveal(0.0)
-        self._viz.particle_core().set_boot_glitch(1.0)
+        self._viz.particle_core().set_boot_glitch(0.0)
         self._chat.waveform.set_reveal_progress(0.0)
         self._intro.prepare_hidden()
 
@@ -1236,7 +1239,6 @@ class MainWindow(QMainWindow):
         에뮬레이터 준비 알림이 떠야 한다.
         """
         if self._intro is not None:
-            self._intro.prepare_hidden()
             self._intro.start()
         QTimer.singleShot(1500, self._start_boot_checks)
         # ponytail: 클라우드 확인이 끝나야 인트로 finished → 준비완료 텍스트.
@@ -2158,6 +2160,9 @@ class MainWindow(QMainWindow):
             layers = self._context_layers_for(model)
             if layers is not None:
                 limit = layers.safe_usable_budget
+            elif not is_api_runtime_model(model) and not MainWindow._is_cloud_model(model):
+                # ponytail: unknown Ollama allocation must not inherit the advertised model maximum.
+                limit = 4096
             else:
                 try:
                     from iris.infrastructure.ollama_client import OllamaClient
@@ -2176,18 +2181,93 @@ class MainWindow(QMainWindow):
         """
         model = self._chat.current_model()
         if not model:
-            self._chat.set_context_usage(0, 128_000)
+            self._chat.set_context_usage(0, 128_000,
+                                         details="모델을 선택하면 컨텍스트 정보를 표시합니다.")
             return
         layers = self._context_layers_for(model)
         limit = self._context_limit_for(model)
         advertised = layers.advertised if layers is not None else None
+        status = ("Context allocation unverified" if layers is None or layers.loaded_status == "UNKNOWN"
+                  else "")
         # history만이 아니라 시스템/프로젝트 컨텍스트 포함 — 호출마다 실제 페이로드 반영
+        cid = int(self._conversation_id)
         try:
-            payload = self._chat_messages_with_project_context()
+            payload = self._chat_messages_with_project_context(context_conversation_id=cid)
         except Exception:
             payload = list(self._history)
         used = estimate_messages_tokens(payload)
-        self._chat.set_context_usage(used, limit, advertised=advertised)
+        from iris.context_budget import generation_reserve
+        from iris.runtime.chat_context import active_messages, context_settings, context_summary
+
+        active = active_messages(self._db, cid)
+        summary = context_summary(self._db, cid)
+        automatic, count = context_settings(self._db, cid)
+        system = estimate_messages_tokens([m for m in payload if m.get("role") == "system"])
+        summary_used = estimate_messages_tokens(active[:1]) if summary else 0
+        conversation = estimate_messages_tokens(active) - summary_used
+        effort = self._reasoning_effort_for(model)
+        applied = f"{effort} (Provider 적용 확인 불가)" if effort else "지원/적용 확인 불가"
+        details = context_tooltip(
+            model=model, effort=f"선택 {effort or '없음'} / 요청 {applied}", used=used,
+            window=limit, advertised=advertised,
+            requested=layers.requested if layers is not None else None,
+            request_status=("요청별 num_ctx 없음 (/v1)" if self._use_hermes_backend()
+                            else "직접 요청 시 결정") if layers is not None else "확인 불가",
+            allocated=layers.effective_loaded if layers is not None else None,
+            reserve=generation_reserve(limit),
+            summary=summary_used,
+            memory=None, auto_compact=automatic, compact_count=count,
+            system=system, protocol=None, conversation=max(0, conversation),
+        )
+        self._chat.set_context_usage(used, limit, advertised=advertised, status=status,
+                                     details=details)
+
+    def _reasoning_effort_for(self, model: str) -> str | None:
+        if (not model.lower().startswith("gpt-oss:") or is_api_runtime_model(model)
+                or self._is_cloud_model(model)):
+            return None
+        value = self._db.get_preference(f"reasoning_effort_v1:{model}", "medium")
+        return value if value in {"low", "medium", "high"} else "medium"
+
+    def _open_context_menu(self, pos: QPoint) -> None:
+        from iris.runtime.chat_context import context_settings, set_auto_compact
+
+        cid = int(self._conversation_id)
+        model = self._chat.current_model()
+        ring = self._chat._context_ring
+        menu = QMenu(self)
+        auto = menu.addAction("자동 압축")
+        auto.setCheckable(True)
+        auto.setChecked(context_settings(self._db, cid)[0])
+        menu.addSeparator()
+        manual = menu.addAction("문맥 압축 (Compact)")
+        clear = menu.addAction("문맥 초기화 (Context Reset)")
+        menu.addSeparator()
+        effort_actions = {}
+        for level in ("low", "medium", "high"):
+            action = menu.addAction(f"추론 {level.title()}")
+            action.setCheckable(True)
+            action.setChecked(self._reasoning_effort_for(model) == level)
+            action.setEnabled(self._reasoning_effort_for(model) is not None)
+            effort_actions[action] = level
+        chosen = menu.exec(ring.mapToGlobal(pos))
+        if chosen is None:
+            return
+        try:
+            if chosen is auto:
+                set_auto_compact(self._db, cid, auto.isChecked())
+            elif chosen is manual:
+                if not self.compact_current_context():
+                    QMessageBox.information(self, "문맥 압축", "압축할 완료된 이전 대화가 없습니다.")
+            elif chosen is clear:
+                answer = QMessageBox.question(self, "문맥 초기화", "이 채팅의 활성 문맥을 초기화할까요? 대화 기록은 유지됩니다.")
+                if answer == QMessageBox.StandardButton.Yes:
+                    self.reset_current_context()
+            elif chosen in effort_actions:
+                self._db.set_preference(f"reasoning_effort_v1:{model}", effort_actions[chosen])
+        except Exception as exc:
+            QMessageBox.warning(self, "문맥 설정", str(exc))
+        self._refresh_context_gauge()
 
     # ------------------------------------------------------------------
     # 대화 세션·턴 점유 — 저장/식별은 세션·게이트, 화면은 여기
@@ -2363,7 +2443,10 @@ class MainWindow(QMainWindow):
         아카이브는 언제나 남긴다(나중에 원문을 되찾는 근거). 인수인계문은 원문이
         새 모델에 안 들어갈 때만 붙인다 — 들어가는데 요약을 끼우면 토큰만 버린다.
         """
-        history = list(self._history)
+        from iris.runtime.chat_context import active_messages
+
+        history = (active_messages(self._db, self._conversation_id)
+                   if getattr(self, "_chat_session", None) is not None else list(self._history))
         if not history:
             return
         try:
@@ -3389,6 +3472,11 @@ class MainWindow(QMainWindow):
         self._schedule_wiki_session_close(int(conversation_id))
         leaving = int(self._conversation_id)
         if leaving != int(conversation_id):
+            handoffs = getattr(self, "_chat_handoffs", None)
+            if handoffs is None:
+                handoffs = self._chat_handoffs = {}
+            handoffs[leaving] = (self._pending_handoff, self._pending_handoff_ctx)
+            self._pending_handoff, self._pending_handoff_ctx = handoffs.get(int(conversation_id), ("", None))
             slot = self._runs.slot(leaving)
             if slot.gate.busy:
                 partial = (getattr(self._chat, "typing_buffer_text", "") or "").strip()
@@ -3456,11 +3544,46 @@ class MainWindow(QMainWindow):
                 preserve_partial_response=False,
             )
         self._chat_session.clear_messages()
+        self._pending_handoff = ""
+        self._pending_handoff_ctx = None
+        getattr(self, "_chat_handoffs", {}).pop(int(self._conversation_id), None)
         self._wiki_last_rel = ""
         self._last_assistant_text = ""
         self._chat.clear_transcript()
         self._refresh_context_gauge()
         self._refresh_chat_history_panel()
+
+    def reset_current_context(self) -> None:
+        """Clear model context while keeping the visible transcript and execution records."""
+        from iris.runtime.chat_context import reset
+
+        cid = int(self._conversation_id)
+        busy = self._runs.slot(cid).gate.busy or self._turn_dispatcher.is_session_busy(cid)
+        reset(self._db, cid, busy=busy)
+        self._pending_handoff = ""
+        self._pending_handoff_ctx = None
+        getattr(self, "_chat_handoffs", {}).pop(cid, None)
+        self._refresh_context_gauge()
+
+    def compact_current_context(self) -> bool:
+        """Manually compact completed turns of this chat."""
+        return self._compact_chat_context(self._chat.current_model(), force=True)
+
+    def _compact_chat_context(self, model: str, *, force: bool = False) -> bool:
+        from iris.context_budget import input_budget
+        from iris.runtime.chat_context import active_messages, compact
+
+        cid = int(self._slot_now().conversation_id)
+        if force and (self._runs.slot(cid).gate.busy or self._turn_dispatcher.is_session_busy(cid)):
+            raise RuntimeError("cannot compact context during an active turn")
+        active = active_messages(self._db, cid)
+        payload = self._chat_messages_with_project_context()
+        overhead = max(0, estimate_messages_tokens(payload) - estimate_messages_tokens(active))
+        budget = input_budget(self._context_limit_for(model)) - overhead
+        changed = compact(self._db, cid, budget, estimate_messages_tokens, force=force)
+        if changed:
+            self._refresh_context_gauge()
+        return changed
 
     def _open_fresh_work_chat(self, project_id: int = 0) -> None:
         """기록은 남기고 빈 채팅을 연다. Ctrl+N/+ 는 항상 새 세션(force)."""
@@ -5678,6 +5801,11 @@ class MainWindow(QMainWindow):
 
     def _launch_chat_turn_bound(self, turn: UserTurn, model: str) -> None:
         self._live_activity.begin_turn(turn.text or "")
+        try:
+            self._compact_chat_context(model)
+        except Exception as exc:  # noqa: BLE001
+            self._live_activity.append_instant_line(f"컨텍스트 압축 실패: {str(exc)[:80]}")
+            # Provider budget gate still rejects any oversized request.
         messages = self._chat_messages_with_project_context()
 
         def _fail(message: str) -> None:
@@ -5735,6 +5863,7 @@ class MainWindow(QMainWindow):
                 return
             # Credentials live on shared_engine().source; session/workspace from turn freeze.
             _ctx = trusted_execution_context(self)
+            from iris.runtime.chat_context import context_settings
             worker = IrisAgentChatWorker(
                 target.model or model,
                 messages,
@@ -5743,6 +5872,8 @@ class MainWindow(QMainWindow):
                 execution_context=replace(_ctx, source="desktop", principal="iris.desktop"),
                 memory_db=self._db,
                 memory_query=turn.text,
+                reasoning_effort=self._reasoning_effort_for(model),
+                auto_compact=context_settings(self._db, int(turn.session_id or self._conversation_id))[0],
                 execution_history=self._execution_history,
                 parent=self,
             )
@@ -5776,6 +5907,11 @@ class MainWindow(QMainWindow):
             self._start_chat_worker(worker, turn.id)
             return
 
+        from iris.context_budget import input_budget
+
+        if estimate_messages_tokens(messages) > input_budget(self._context_limit_for(model)):
+            _fail("다음 요청이 로컬 모델 입력 예산을 초과합니다. 활성 문맥을 압축하거나 새 채팅을 시작해 주세요.")
+            return
         attempts = self._fallback_attempts(model, messages)
         if not attempts:
             _fail("모든 모델이 할당량 제한 대기 중입니다. 잠시 후 다시 시도해 주세요.")
@@ -5785,7 +5921,7 @@ class MainWindow(QMainWindow):
             self._settings.ollama_base_url,
             model,
             messages,
-            think=True,
+            think=self._reasoning_effort_for(model) or True,
             attempts=attempts,
             parent=self,
         )
@@ -5910,6 +6046,7 @@ class MainWindow(QMainWindow):
         if current_id:
             self._turn_worker_meta.pop(current_id, None)
             clear_turn_execution_context(self, current_id)
+        getattr(self, "_chat_handoffs", {}).pop(finish_cid, None)
         showing = self._showing_bound()
         # 인수인계문은 전환 직후 한 턴만 얹는다. 그 뒤로는 새 모델이 스스로 쌓은
         # 대화가 맥락이 되므로, 계속 붙여두면 토큰만 먹는다.
@@ -6707,6 +6844,9 @@ class MainWindow(QMainWindow):
         self._request_chat_title(self._slot_now().conversation_id)
         if shown:
             self._try_reveal_local_vibe_code(text)
+        model = self._chat.current_model()
+        getattr(self, "_context_layers_cache", {}).pop(model, None)
+        getattr(self, "_context_limit_cache", {}).pop(model, None)
         self._refresh_context_gauge()
         if self._use_hermes_backend() and not self._hermes_online:
             self._hermes_online = True
@@ -9420,25 +9560,27 @@ class MainWindow(QMainWindow):
         self._record_history("assistant", reply_ok)
         self._refresh_context_gauge()
 
-    def _chat_messages_with_project_context(self) -> list[dict[str, str]]:
+    def _chat_messages_with_project_context(self, *, context_conversation_id: int | None = None) -> list[dict[str, str]]:
         """Iris Agent/Ollama 요청용 — Iris SpeakTools 지침 + project_root.
 
         Iris Agent 경로는 HERMES_HOME/SOUL.md가 identity(slot #1)라 페르소나를
         여기 넣지 않는다(중복·토큰 낭비). Ollama 직행만 SOUL 원본을 주입한다.
         """
         from iris.runtime.attachment_context import inference_messages
-        from iris.storage.conversations import history_dicts
+        from iris.runtime.chat_context import active_messages
 
         slot = getattr(self, "_bound_slot", None)
         session = getattr(self, "_chat_session", None)
-        if (
+        if context_conversation_id is not None:
+            history = active_messages(self._db, context_conversation_id)
+        elif (
             slot is not None
             and session is not None
             and slot.conversation_id != session.conversation_id
         ):
-            history = history_dicts(self._db, slot.conversation_id)
+            history = active_messages(self._db, slot.conversation_id)
         else:
-            history = self._history
+            history = active_messages(self._db, session.conversation_id) if session is not None else self._history
         messages = inference_messages(history)
         try:
             root = self._current_project_root()
@@ -9574,10 +9716,22 @@ class MainWindow(QMainWindow):
                 "Use the named connected service's tool for MCP requests or discover it with tool_search. "
                 "Perform each requested step and report only the actual results of successful tool calls."
             )
+        elif self._use_hermes_backend():
+            # ponytail: Core supplies tool schemas; the full UI manual crowds out a 4K local chat.
+            bits[-1] = (
+                "Iris Light UI control: Reply normally to conversation. Use the listed Iris functions "
+                "for requested actions and wait for their results or approval. Never claim an action "
+                "succeeded without a successful tool result. Tool names use underscores, such as "
+                "workspace_open_email and project_run."
+            )
         from iris.browser.observation import browser_teaching_block, pack_browser_observation
         from iris.browser.session import get_browser_session
 
-        bits.append(browser_teaching_block())
+        if any(term in user_text for term in (
+            "browser", "web page", "website", "youtube", "http", "www.",
+            "브라우저", "웹페이지", "웹사이트", "유튜브", "사이트 열", "페이지 열",
+        )):
+            bits.append(browser_teaching_block())
         if root:
             bits.append(f"Project root: {root}")
             bits.append(
@@ -9588,9 +9742,12 @@ class MainWindow(QMainWindow):
         if screen:
             bits.append(screen)
         payload = [{"role": "system", "content": "\n".join(bits)}, *messages]
-        if self._pending_handoff:
+        handoff = self._pending_handoff
+        if slot is not None and session is not None and slot.conversation_id != session.conversation_id:
+            handoff = getattr(self, "_chat_handoffs", {}).get(slot.conversation_id, ("", None))[0]
+        if handoff:
             # 모델을 막 갈아탔고 원문이 새 컨텍스트에 안 들어간다 — 요약을 얹는다.
-            payload.insert(1, {"role": "system", "content": self._pending_handoff})
+            payload.insert(1, {"role": "system", "content": handoff})
         past = getattr(self, "_pending_past_chats", "")
         wiki_notes = getattr(self, "_pending_wiki_notes", "")
         code_notes = getattr(self, "_pending_code_notes", "")

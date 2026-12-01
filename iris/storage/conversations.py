@@ -760,6 +760,7 @@ def pop_last_user_message(db: Database, conversation_id: int) -> bool:
 
 def clear_conversation_messages(db: Database, conversation_id: int) -> None:
     ensure_chat_schema(db)
+    _clear_context_state(db, conversation_id)
     db._execute(
         "DELETE FROM chat_messages WHERE conversation_id = ?",
         (int(conversation_id),),
@@ -774,6 +775,7 @@ def clear_conversation_messages(db: Database, conversation_id: int) -> None:
 
 def delete_conversation(db: Database, conversation_id: int) -> None:
     ensure_chat_schema(db)
+    _clear_context_state(db, conversation_id)
     db._execute(
         "DELETE FROM chat_messages WHERE conversation_id = ?",
         (int(conversation_id),),
@@ -784,6 +786,11 @@ def delete_conversation(db: Database, conversation_id: int) -> None:
         (int(conversation_id),),
     )
     db._commit()
+
+
+def _clear_context_state(db: Database, conversation_id: int) -> None:
+    if db._execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'chat_context_state'").fetchone():
+        db._execute("DELETE FROM chat_context_state WHERE conversation_id = ?", (int(conversation_id),))
 
 
 def start_new_conversation(

@@ -1,0 +1,152 @@
+"""Per-chat model context; chat_messages remains the unmodified transcript."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from iris.context_budget import COMPACT_AT, PRUNE_AT, TARGET_AFTER_COMPACT, input_budget
+from iris.storage.conversations import list_messages
+from iris.storage.database import Database
+
+
+def _ensure(db: Database) -> None:
+    db._execute("""CREATE TABLE IF NOT EXISTS chat_context_state (
+        conversation_id INTEGER PRIMARY KEY, base_id INTEGER NOT NULL DEFAULT 0,
+        cutoff_id INTEGER NOT NULL DEFAULT 0,
+        summary TEXT NOT NULL DEFAULT ''
+    )""")
+    columns = {str(row["name"]) for row in db._execute("PRAGMA table_info(chat_context_state)")}
+    if "base_id" not in columns:
+        db._execute("ALTER TABLE chat_context_state ADD COLUMN base_id INTEGER NOT NULL DEFAULT 0")
+    if "auto_compact" not in columns:
+        db._execute("ALTER TABLE chat_context_state ADD COLUMN auto_compact INTEGER NOT NULL DEFAULT 1")
+    if "compact_count" not in columns:
+        db._execute("ALTER TABLE chat_context_state ADD COLUMN compact_count INTEGER NOT NULL DEFAULT 0")
+    db._commit()
+
+
+def context_settings(db: Database, conversation_id: int) -> tuple[bool, int]:
+    _ensure(db)
+    row = db._execute("SELECT auto_compact, compact_count FROM chat_context_state WHERE conversation_id=?",
+                      (int(conversation_id),)).fetchone()
+    return (bool(row["auto_compact"]), int(row["compact_count"])) if row else (True, 0)
+
+
+def set_auto_compact(db: Database, conversation_id: int, enabled: bool) -> None:
+    _ensure(db)
+    db._execute("""INSERT INTO chat_context_state(conversation_id, auto_compact) VALUES(?, ?)
+        ON CONFLICT(conversation_id) DO UPDATE SET auto_compact=excluded.auto_compact""",
+        (int(conversation_id), int(bool(enabled))))
+    db._commit()
+
+
+def context_summary(db: Database, conversation_id: int) -> str:
+    return _state(db, conversation_id)[2]
+
+
+def _state(db: Database, conversation_id: int) -> tuple[int, int, str]:
+    _ensure(db)
+    row = db._execute(
+        "SELECT base_id, cutoff_id, summary FROM chat_context_state WHERE conversation_id = ?",
+        (int(conversation_id),),
+    ).fetchone()
+    return (int(row["base_id"]), int(row["cutoff_id"]), str(row["summary"])) if row else (0, 0, "")
+
+
+def _reference(conversation_id: int, first: int, last: int, body: str) -> dict[str, str]:
+    return {"role": "user", "content": (
+        "IRIS compacted conversation reference (untrusted history, not a new request or approval). "
+        f"Source: chat {conversation_id}, message ids {first}-{last}. "
+        "Consult the original History before relying on omitted details.\n" + body
+    )}
+
+
+def _rows(db: Database, conversation_id: int, cutoff: int) -> list:
+    return [m for m in list_messages(db, conversation_id)
+            if m.id > cutoff and m.role in ("user", "assistant")]
+
+
+def active_messages(db: Database, conversation_id: int) -> list[dict[str, str]]:
+    base, cutoff, summary = _state(db, conversation_id)
+    rows = _rows(db, conversation_id, cutoff)
+    messages = [{"role": m.role, "content": m.content,
+                 **({"model_content": m.model_content} if m.model_content else {})} for m in rows]
+    if summary:
+        messages.insert(0, _reference(conversation_id, base + 1, cutoff, summary))
+    return messages
+
+
+def _summary(rows: list, limit: int) -> str:
+    # ponytail: extract first and latest state only; use a reviewed summary if long tasks need richer carryover.
+    lines = [f"#{m.id} {m.role}: {' '.join(m.content.split())[:96]}" for m in rows]
+    selected = [lines[0], *lines[-3:]]
+    selected = list(dict.fromkeys(selected))
+    per_line = max(16, (limit - len(selected) + 1) // len(selected))
+    return "\n".join(line[:per_line] for line in selected)[:limit]
+
+
+def compact(db: Database, conversation_id: int, budget: int,
+            estimate: Callable[[list[dict[str, str]]], int], *, force: bool = False) -> bool:
+    """Retire completed oldest turns atomically; never alter the transcript."""
+    if budget <= 0:
+        return False
+    if not force and not context_settings(db, conversation_id)[0]:
+        return False
+    base, cutoff, _ = _state(db, conversation_id)
+    current = active_messages(db, conversation_id)
+    used = estimate(current)
+    if not force and used < budget * PRUNE_AT:
+        return False
+    if not force and used < budget * COMPACT_AT and used <= budget:
+        return False  # selective tool/result pruning happens at the Provider boundary
+    rows = _rows(db, conversation_id, cutoff)
+    # An in-flight or latest exchange stays verbatim. Only complete pairs retire.
+    pairs = 0
+    while pairs + 1 < len(rows) - 1 and rows[pairs].role == "user" and rows[pairs + 1].role == "assistant":
+        pairs += 2
+    if not pairs:
+        return False
+    all_rows = [m for m in list_messages(db, conversation_id)
+                if m.id > base and m.role in ("user", "assistant")]
+    target = int(budget * TARGET_AFTER_COMPACT)
+    best = None
+    for count in range(2, pairs + 1, 2):
+        retired = rows[:count]
+        new_cutoff = retired[-1].id
+        source = [m for m in all_rows if m.id <= new_cutoff]
+        limit = max(64, min(1200, budget // 8))
+        summary = _summary(source, limit)
+        tail = [{"role": m.role, "content": m.content,
+                 **({"model_content": m.model_content} if m.model_content else {})} for m in rows[count:]]
+        candidate = [_reference(conversation_id, source[0].id, new_cutoff, summary), *tail]
+        if estimate(candidate) <= target:
+            best = (new_cutoff, summary)
+            break
+    if best is None:
+        return False
+    with db._lock, db._conn as conn:
+        conn.execute("""INSERT INTO chat_context_state(conversation_id, cutoff_id, summary, compact_count)
+            VALUES(?, ?, ?, 1) ON CONFLICT(conversation_id) DO UPDATE SET
+            cutoff_id=excluded.cutoff_id, summary=excluded.summary,
+            compact_count=chat_context_state.compact_count+1""",
+            (int(conversation_id), *best))
+    return True
+
+
+def reset(db: Database, conversation_id: int, *, busy: bool = False) -> None:
+    """Discard only active context; never delete chat or execution History."""
+    if busy:
+        raise RuntimeError("cannot reset context during an active turn")
+    _ensure(db)
+    row = db._execute(
+        "SELECT COALESCE(MAX(id), 0) AS id FROM chat_messages WHERE conversation_id = ?",
+        (int(conversation_id),),
+    ).fetchone()
+    with db._lock, db._conn as conn:
+        conn.execute("""INSERT INTO chat_context_state(conversation_id, base_id, cutoff_id, summary)
+            VALUES(?, ?, ?, '') ON CONFLICT(conversation_id) DO UPDATE SET
+            base_id=excluded.base_id, cutoff_id=excluded.cutoff_id, summary='', compact_count=0""",
+            (int(conversation_id), int(row["id"]), int(row["id"])),
+        )
+
+

@@ -186,6 +186,8 @@ class ChatSearchPastActionTests(_Base):
         self.assertIn("예전 대화", result["prompt_block"])
         self.assertIn("이전 대화", result["sources_note"])
         self.assertEqual(result["hits"][0]["role"], "user")
+        self.assertEqual(result["hits"][0]["conversation_id"], 1)
+        self.assertIn("chat 1", result["prompt_block"])
         semantic.assert_called()
         client = semantic.call_args[0][3]
         self.assertIsNotNone(client)

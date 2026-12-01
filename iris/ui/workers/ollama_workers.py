@@ -246,7 +246,7 @@ class OllamaChatWorker(QThread):
         model: str,
         messages: list[dict[str, str]],
         *,
-        think: bool = True,
+        think: bool | str = True,
         attempts: list[ChatAttempt] | None = None,
         parent=None,
     ) -> None:
@@ -289,7 +289,8 @@ class OllamaChatWorker(QThread):
             done_reason = ""
             try:
                 client = OllamaClient(self._base_url)
-                for ev in client.stream_chat(attempt.model, attempt.messages, think=self._think):
+                think = (self._think if attempt.model == self._model else "medium") if attempt.model.lower().startswith("gpt-oss:") else True
+                for ev in client.stream_chat(attempt.model, attempt.messages, think=think):
                     if self._cancel:
                         break
                     token_usage = ev.get("usage")

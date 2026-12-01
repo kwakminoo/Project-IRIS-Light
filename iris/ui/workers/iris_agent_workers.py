@@ -218,6 +218,8 @@ class IrisAgentChatWorker(QThread):
         execution_context: ExecutionContext | None = None,
         memory_db=None,
         memory_query: str = "",
+        reasoning_effort: str | None = None,
+        auto_compact: bool = True,
         execution_history=None,
         parent=None,
     ) -> None:
@@ -230,6 +232,8 @@ class IrisAgentChatWorker(QThread):
         self._execution_context = execution_context
         self._memory_db = memory_db
         self._memory_query = memory_query
+        self._reasoning_effort = reasoning_effort
+        self._auto_compact = auto_compact
         self._execution_history = execution_history
         self._speak_surface = current_speak_surface()
         self._cancel = False
@@ -378,6 +382,9 @@ class IrisAgentChatWorker(QThread):
                         session_id=self._session_id,
                         workspace_id=self._workspace_id,
                         execution_context=ctx,
+                        reasoning_effort=(self._reasoning_effort if target.model == self._model else "medium")
+                        if target.is_local_ollama and target.model.lower().startswith("gpt-oss:") else None,
+                        auto_compact=self._auto_compact,
                     )
                 except EngineError as exc:
                     last_error = exc.user_message or exc.detail

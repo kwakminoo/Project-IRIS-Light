@@ -174,6 +174,10 @@ class StatelessTurn:
     workspace_id: str = ""
     execution_context: ExecutionContext | None = None
     allowed_actions: frozenset[str] | None = None
+    reasoning_effort: str | None = None
+    benchmark: bool = False
+    benchmark_profile: dict | None = None
+    auto_compact: bool = True
 
 
 @dataclass(frozen=True)

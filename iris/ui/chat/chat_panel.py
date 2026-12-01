@@ -1141,10 +1141,11 @@ class _ChatInputBar(QWidget):
 
     def eventFilter(self, watched: object, event: QEvent) -> bool:  # noqa: N802
         # 게이지/셸 클릭도 모델 목록 열기 (콤보 텍스트 영역은 기본 showPopup)
-        if event.type() == QEvent.Type.MouseButtonPress and watched in (
+        if (event.type() == QEvent.Type.MouseButtonPress
+                and event.button() == Qt.MouseButton.LeftButton and watched in (
             self._model_shell,
             self.context_ring,
-        ):
+        )):
             if self.model_combo.view() is not None and self.model_combo.view().isVisible():
                 self.model_combo.hidePopup()
             else:
@@ -2421,13 +2422,15 @@ class ChatPanel(QWidget):
         self._input_area.input_bar.fit_model_picker()
 
     def set_context_usage(
-        self, used: int, limit: int, *, advertised: int | None = None,
+        self, used: int, limit: int, *, advertised: int | None = None, status: str = "",
+        details: str = "",
     ) -> None:
         """모델 선택 박스 안 원형 컨텍스트 게이지 갱신."""
         self._context_used = max(0, int(used))
         self._context_limit = max(1, int(limit))
         self._context_ring.set_usage(
-            self._context_used, self._context_limit, advertised=advertised,
+            self._context_used, self._context_limit, advertised=advertised, status=status,
+            details=details,
         )
 
     def _update_model_tooltip(self) -> None:

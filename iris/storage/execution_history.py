@@ -16,7 +16,9 @@ _PREF = "execution_history_v1"
 _SENSITIVE = re.compile(r"(?i)(password|passwd|secret|token|api[_-]?key|authorization|cookie|bearer|private[_-]?key)\s*[:= ]")
 _EMAIL = re.compile(r"\b[^\s@]+@[^\s@]+\.[^\s@]+\b")
 _ABS_PATH = re.compile(r"(?i)(?:[a-z]:\\|\\\\|/users/|/home/)")
-_WITHHELD_KEYS = {"content", "body", "command", "stdout", "stderr", "password", "secret", "api_key", "authorization", "cookie", "credentials", "env", "headers"}
+_WITHHELD_KEYS = {"content", "body", "command", "stdout", "stderr", "password", "secret", "api_key", "authorization", "cookie", "credentials", "env", "headers", "reasoning", "thinking"}
+_COUNT_METRICS = {"input_tokens", "generated_tokens", "reasoning_tokens", "max_generation_tokens"}
+_BOOL_METRICS = {"reasoning_tokens_separable", "token_limit_exceeded"}
 _TERMINAL = {"success", "failed", "cancelled", "interrupted"}
 
 
@@ -46,6 +48,10 @@ def save_execution_settings(db: Database, settings: ExecutionHistorySettings) ->
 
 def _safe(value: Any, key: str = "") -> Any:
     normalized_key = re.sub(r"[^a-z0-9]", "", key.casefold())
+    if key in _COUNT_METRICS:
+        return value if value is None or type(value) is int and value >= 0 else None
+    if key in _BOOL_METRICS:
+        return value if value is None or type(value) is bool else None
     if key.casefold() in _WITHHELD_KEYS or any(word in normalized_key for word in ("password", "passwd", "secret", "token", "credential", "apikey", "authorization", "cookie", "privatekey", "accesskey")):
         return "[withheld]"
     if normalized_key == "arguments" and isinstance(value, str):
@@ -92,11 +98,11 @@ class ExecutionHistory:
         return self.db._execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='execution_runs'").fetchone() is not None
 
     def start(self, execution_id: str, *, conversation_id: int, session_id: str, request: str, model: str, provider: str, source: str = "chat") -> bool:
-        if not load_execution_settings(self.db).enabled or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", execution_id or ""):
+        if (not load_execution_settings(self.db).enabled and source != "benchmark") or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", execution_id or ""):
             return False
         self._schema()
         now = datetime.now(timezone.utc).isoformat()
-        rel = f"history/executions/{now[:10]}/{execution_id}.md"
+        rel = "" if source == "benchmark" else f"history/executions/{now[:10]}/{execution_id}.md"
         cur = self.db._execute(
             "INSERT OR IGNORE INTO execution_runs(execution_id, conversation_id, session_id, model, provider, status, started_at, finished_at, wiki_rel, source) VALUES(?, ?, ?, ?, ?, 'running', ?, '', ?, ?)",
             (execution_id, int(conversation_id), str(session_id), str(model), str(provider), now, rel, str(source)[:24]),
@@ -109,10 +115,12 @@ class ExecutionHistory:
         return True
 
     def event(self, execution_id: str, kind: str, payload: dict[str, Any]) -> bool:
-        if not load_execution_settings(self.db).enabled or not self._exists():
+        if not self._exists():
             return False
-        row = self.db._execute("SELECT status FROM execution_runs WHERE execution_id=?", (execution_id,)).fetchone()
+        row = self.db._execute("SELECT status, source FROM execution_runs WHERE execution_id=?", (execution_id,)).fetchone()
         if row is None or row["status"] != "running":
+            return False
+        if row["source"] != "benchmark" and not load_execution_settings(self.db).enabled:
             return False
         safe = _safe(payload)
         self.db._execute(
@@ -152,7 +160,8 @@ class ExecutionHistory:
         row = self.db._execute("SELECT wiki_rel FROM execution_runs WHERE execution_id=?", (execution_id,)).fetchone()
         if row is None:
             return False
-        self.wiki.resolve_user_note(str(row["wiki_rel"])).unlink(missing_ok=True)
+        if row["wiki_rel"]:
+            self.wiki.resolve_user_note(str(row["wiki_rel"])).unlink(missing_ok=True)
         self.db._execute("DELETE FROM execution_events WHERE execution_id=?", (execution_id,))
         self.db._execute("DELETE FROM execution_runs WHERE execution_id=?", (execution_id,))
         self.db._commit()
@@ -183,6 +192,8 @@ class ExecutionHistory:
         row = self.db._execute("SELECT * FROM execution_runs WHERE execution_id=?", (execution_id,)).fetchone()
         if row is None:
             return
+        if row["source"] == "benchmark":
+            return  # ponytail: benchmark runs stay in SQLite; never expose answers to Wiki search.
         lines = [f"# Execution {execution_id}", "", f"- Status: {row['status']}", f"- Started: {row['started_at']}", f"- Model: {row['model']}", f"- Provider: {row['provider']}", f"- Source: {row['source']}", f"- Conversation: {row['conversation_id']}", "- Training eligible: false", ""]
         for event in self.events(execution_id):
             lines.extend((f"## {event['seq']} {event['type']}", "", f"`{event['created_at']}`", "", "```json", json.dumps(event["payload"], ensure_ascii=False, indent=2), "```", ""))

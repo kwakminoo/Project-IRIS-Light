@@ -292,10 +292,10 @@ def format_past_chats_for_prompt(chats: list, *, body_limit: int = 500) -> str:
     for chat in chats:
         turns = getattr(chat, "turns", ()) or (chat.entry,)
         if all(t.role not in ("user", "assistant") for t in turns):
-            lines.append(f"## {chat.entry.as_context_line()}")
+            lines.append(f"## {chat.entry.as_context_line()} (chat {chat.entry.conversation_id}, history {chat.entry.id})")
             lines.extend(["", _cut(chat.entry.body, body_limit), ""])
             continue
-        lines.append(f"## [{chat.entry.created_at}] 이전 대화")
+        lines.append(f"## [{chat.entry.created_at}] 이전 대화 (chat {chat.entry.conversation_id}, history {chat.entry.id})")
         for turn in turns:
             who = "사용자" if turn.role == "user" else "아이리스"
             lines.append(f"- {who}: {_cut(_clean_answer(turn.body), body_limit)}")

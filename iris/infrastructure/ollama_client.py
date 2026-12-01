@@ -33,6 +33,14 @@ class ContextWindowLayers:
     loaded_status: Literal["OBSERVED", "UNKNOWN"]
     budget_source: str
 
+    @property
+    def allocation_status(self) -> Literal["MATCH", "MISMATCH", "UNKNOWN", "UNREQUESTED"]:
+        if self.requested is None:
+            return "UNREQUESTED"
+        if self.effective_loaded is None:
+            return "UNKNOWN"
+        return "MATCH" if self.requested == self.effective_loaded else "MISMATCH"
+
 
 @dataclass(frozen=True)
 class OllamaModelInfo:
@@ -418,9 +426,12 @@ class OllamaClient:
         else:
             budget = _CONSERVATIVE_CONTEXT_BUDGET
             budget_source = "conservative_default"
+        loaded = self.loaded_context_length(model)
+        if loaded is not None:
+            budget = loaded
+            budget_source = "loaded"
         if advertised is not None:
             budget = min(budget, advertised)
-        loaded = self.loaded_context_length(model)
         return ContextWindowLayers(
             advertised=advertised,
             user_configured=user_configured,
@@ -611,7 +622,7 @@ class OllamaClient:
         model: str,
         messages: list[dict[str, str]],
         *,
-        think: bool = True,
+        think: bool | str = True,
     ) -> Iterator[dict[str, Any]]:
         """
         /api/chat NDJSON 스트림.

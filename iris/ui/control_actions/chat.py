@@ -325,6 +325,7 @@ def register_chat_actions(window: ChatHost, reg: ActionRegistry) -> None:
             hits.append(
                 {
                     "id": int(entry.id),
+                    "conversation_id": int(entry.conversation_id),
                     "day": day,
                     "role": entry.role,
                     "title": entry.title or "",

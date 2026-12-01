@@ -41,12 +41,30 @@ from iris.ui.chat import skill_mcp_dialogs
 
 
 @contextmanager
-def _scripted_provider(respond):
+def _scripted_provider(respond, *, ollama_model=False):
     requests: list[dict] = []
 
     class Provider(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:  # noqa: N802
+            if not ollama_model or self.path != "/api/ps":
+                self.send_error(404)
+                return
+            body = json.dumps({"models": [{"name": "gpt-oss:20b", "context_length": 8192}]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
         def do_POST(self) -> None:  # noqa: N802
             raw = self.rfile.read(int(self.headers["Content-Length"]))
+            if ollama_model and self.path == "/api/show":
+                body = json.dumps({"model_info": {"gptoss.context_length": 131072},
+                                   "capabilities": ["completion", "tools", "thinking"]}).encode()
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if self.path != "/v1/chat/completions":
                 self.send_error(404)
                 return
@@ -87,7 +105,7 @@ def _scripted_provider(respond):
             thread.join(timeout=5)
 
 
-@pytest.mark.parametrize("scenario", ("read", "fabricated", "invalid_arguments", "unauthorized", "recovery", "duplicate", "shell_approved", "shell_denied"))
+@pytest.mark.parametrize("scenario", ("read", "high", "low", "invalid_effort", "fabricated", "invalid_arguments", "unauthorized", "recovery", "duplicate", "shell_approved", "shell_denied"))
 def test_provider_boundary_native_read_has_real_host_evidence(tmp_path: Path, scenario: str) -> None:
     marker = "SCRIPTED_PROVIDER_FILE_9A4D"
     target = tmp_path / "fixture.txt"
@@ -110,8 +128,10 @@ def test_provider_boundary_native_read_has_real_host_evidence(tmp_path: Path, sc
                 })}
             tool_turn = (request_number == 1 and scenario != "fabricated") or (scenario == "recovery" and request_number == 2)
             tool_calls = [call, {**call, "index": 1}] if scenario == "duplicate" and request_number == 1 else [call]
-            return ({"role": "assistant", "content": None, "tool_calls": tool_calls}
-                    if tool_turn else {"role": "assistant", "content": marker})
+            return ({"role": "assistant", "content": None, "tool_calls": tool_calls,
+                     **({"reasoning_content": "private active reasoning"} if scenario == "high" else {})}
+                    if tool_turn else {"role": "assistant", "content": marker,
+                                       **({"reasoning_content": "private final reasoning"} if scenario == "high" else {})})
 
     python = checkout_python(iris_agent_repo_dir())
     assert python is not None, "Owned Agent Core interpreter required"
@@ -126,10 +146,14 @@ def test_provider_boundary_native_read_has_real_host_evidence(tmp_path: Path, sc
     process = ProcessRegistry(runs_root=tmp_path / "runs")
     bind_live_control_surface(SimpleNamespace(registry=registry, booting=False))
     try:
-        with _scripted_provider(respond) as (server, requests):
+        with _scripted_provider(respond, ollama_model=True) as (server, requests):
             home = tmp_path / "engine"
             home.mkdir()
-            (home / "config.yaml").write_text("agent:\n  tool_choice: auto\n", encoding="utf-8")
+            (home / "config.yaml").write_text(
+                "agent:\n  tool_choice: auto\n" + (f"  reasoning_effort: {scenario}\n" if scenario in {"high", "low"} else
+                                                    "  reasoning_effort: max\n" if scenario == "invalid_effort" else ""),
+                encoding="utf-8",
+            )
             engine = Engine(InternalSidecar(home=EngineHome(home)), staged_python=python)
             recorder = None
             if scenario == "read":
@@ -160,21 +184,44 @@ def test_provider_boundary_native_read_has_real_host_evidence(tmp_path: Path, sc
                                  if scenario.startswith("shell_") else nullcontext())
                 with runtime_patch:
                     events = list(engine.run_turn(turn))
+                    if scenario == "high":
+                        next_turn = StatelessTurn(
+                            ChatTranscript.parse([{"role": "user", "content": goal},
+                                                  {"role": "assistant", "content": marker},
+                                                  {"role": "user", "content": "Repeat the result."}]),
+                            turn.model, CancelToken(), allowed_actions=turn.allowed_actions,
+                            execution_context=turn.execution_context,
+                        )
+                        next_events = list(engine.run_turn(next_turn))
             finally:
                 engine.shutdown()
     finally:
         bind_live_control_surface(None)
 
-    if scenario in ("read", "recovery", "duplicate", "shell_approved"):
+    if scenario == "invalid_effort":
+        assert isinstance(events[-1], TurnFailed), events
+        assert "low, medium, or high" in events[-1].error.detail
+        assert not requests
+    elif scenario in ("read", "high", "low", "recovery", "duplicate", "shell_approved"):
         assert isinstance(events[-1], TurnFinished), events
         assert events[-1].text == marker
         if scenario == "read":
             assert recorder is not None
             assert [row["type"] for row in recorder.events("scripted-turn")].count("tool_call") == 1
             assert [row["type"] for row in recorder.events("scripted-turn")].count("tool_result") == 1
-        assert len(requests) == (3 if scenario == "recovery" else 2)
+        assert len(requests) == (3 if scenario in {"recovery", "high"} else 2)
         assert any(row.get("role") == "tool" and marker in str(row.get("content"))
-                   for row in requests[-1].get("messages", []))
+                   for row in requests[1 if scenario == "high" else -1].get("messages", []))
+        if scenario in {"high", "low"}:
+            assert requests[0].get("reasoning_effort") == scenario
+        if scenario == "read":
+            assert requests[0].get("reasoning_effort") == "medium"
+        if scenario == "high":
+            assert any(row.get("role") == "assistant" and row.get("reasoning_content")
+                       for row in requests[1]["messages"])
+            assert isinstance(next_events[-1], TurnFinished)
+            assert all("reasoning" not in row and "reasoning_content" not in row
+                       for row in requests[2]["messages"])
         if scenario == "shell_approved":
             assert invoked == ["shell.run"]
         else:

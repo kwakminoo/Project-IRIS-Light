@@ -450,6 +450,20 @@ def _local_ollama_probe(raw: dict):
     return (client, metadata) if metadata else None
 
 
+def _bounded_identity(text: str, window: int) -> str:
+    if window > 8192:
+        return text
+    limit = max(1200, window // 2)
+    if len(text) <= limit:
+        return text
+    # ponytail: keep the opening identity and final rules; a larger loaded window restores the full SOUL.md.
+    marker = f"\n[User identity shortened for the {window}-token window; full SOUL.md remains on disk.]\n"
+    head = (limit - len(marker)) * 2 // 3
+    logging.getLogger(__name__).warning("SOUL_TRUNCATED window=%d original_chars=%d kept_chars=%d",
+                                        window, len(text), limit)
+    return text[:head] + marker + text[-(limit - len(marker) - head):]
+
+
 def _install_iris_engine_tools(
     agent: object,
     *,
@@ -458,6 +472,7 @@ def _install_iris_engine_tools(
     ollama_probe=None,
 ) -> tuple[str, ...]:
     """Install the Iris snapshot and direct native dispatcher for one product agent."""
+    from iris.context_budget import generation_reserve
     from types import MappingProxyType
 
     from iris.infrastructure.speak_capability import (
@@ -514,10 +529,26 @@ def _install_iris_engine_tools(
             model_config = load_config_readonly().get("model")
             if isinstance(model_config, dict) and model_config.get("ollama_num_ctx") is not None:
                 requested = agent._ollama_num_ctx
+
         report = client.openai_context_budget(model, requested=requested, metadata=metadata)
+        if trusted.get("benchmark") and report is None:
+            raise RuntimeError("benchmark context allocation could not be verified")
         if report is not None:
             maximum, loaded, context_length, supports_tools = report
+            profile = trusted.get("benchmark_profile") if trusted.get("benchmark") else None
+            if trusted.get("benchmark"):
+                if (not isinstance(profile, dict) or profile.get("model") != model
+                        or profile.get("reasoning_effort") != "high"
+                        or loaded is None or loaded != profile.get("allocated_context")
+                        or context_length != loaded
+                        or type(profile.get("max_generation_tokens")) is not int
+                        or not 0 < profile["max_generation_tokens"] <= generation_reserve(context_length)
+                        or type(profile.get("max_model_calls")) is not int
+                        or profile["max_model_calls"] < 1):
+                    raise RuntimeError("benchmark allocated_context or model differs from frozen profile")
+                agent.compression_enabled = False
             agent._iris_ollama_client = client
+            agent._iris_requested_context = requested
             # ponytail: keep Ollama schemas compact until each route demonstrates its usable prompt window.
             tool_window = min(context_length, 8192)
             capabilities = metadata.get("capabilities")
@@ -525,7 +556,7 @@ def _install_iris_engine_tools(
             thinking = "thinking" in capabilities if isinstance(capabilities, list) else None
             if compressor is not None:
                 compressor.context_length = context_length
-            if context_length < 64_000 and getattr(agent, "compression_enabled", False):
+            if (context_length < 64_000 or trusted.get("auto_compact") is False) and getattr(agent, "compression_enabled", False):
                 # ponytail: Core's auxiliary compressor requires >=64K; Iris prunes local requests instead.
                 agent.compression_enabled = False
                 logging.getLogger(__name__).info(
@@ -535,7 +566,21 @@ def _install_iris_engine_tools(
             if hasattr(agent, "_ollama_num_ctx"):
                 # /v1 cannot set num_ctx per request; keep Core from implying it can.
                 agent._ollama_num_ctx = None
-                available_tokens = _instrument_ollama_context(agent, trusted, context_length, thinking)
+                effort = None
+                if model.lower().startswith("gpt-oss:"):
+                    from hermes_constants import resolve_reasoning_config
+                    from hermes_cli.config import load_config_readonly
+
+                    selected = resolve_reasoning_config(load_config_readonly(), model) or {}
+                    override = trusted.get("reasoning_effort")
+                    if override is not None and override not in {"low", "medium", "high"}:
+                        raise ValueError("GPT-OSS reasoning_effort must be low, medium, or high")
+                    if override is None and selected and (selected.get("enabled") is False
+                                                          or selected.get("effort") not in {"low", "medium", "high"}):
+                        raise ValueError("GPT-OSS reasoning_effort must be low, medium, or high")
+                    effort = override or selected.get("effort") or "medium"
+                available_tokens = _instrument_ollama_context(agent, trusted, context_length, thinking,
+                                                             effort, profile)
             if supports_tools is False:
                 agent.ephemeral_system_prompt = (getattr(agent, "ephemeral_system_prompt", "") or "") + (
                     "\nThis model cannot call tools. If the request needs a tool, explain that "
@@ -546,6 +591,7 @@ def _install_iris_engine_tools(
 
                 def build_compact_prompt(system_message=None):
                     identity, soul_loaded = _identity_parts(agent, context_length)
+                    identity = [_bounded_identity(part, context_length) for part in identity]
                     # ponytail: home chat uses explicit attachments; launcher cwd is not its project.
                     project = [] if surface == "home" else _context_files_part(agent, context_length, soul_loaded)
                     return "\n\n".join(part for part in (*identity, system_message, *project) if part)
@@ -553,7 +599,7 @@ def _install_iris_engine_tools(
                 # ponytail: small Ollama runners use the product tool guide and Core identity/project files.
                 agent._build_system_prompt = build_compact_prompt
             logging.getLogger(__name__).info(
-                "CONTEXT_BUDGET model=%s advertised=%s loaded_before_snapshot=%s requested=%s budget=%d "
+                "CONTEXT_BUDGET model=%s advertised=%s loaded_before_snapshot=%s configured_num_ctx=%s budget=%d "
                 "tools=%s vision=%s thinking=%s streaming=negotiated",
                 model, maximum, loaded, requested, context_length, supports_tools, vision, thinking,
             )
@@ -704,30 +750,48 @@ def _compact_consumed_attachment(messages: list[dict], estimate, budget: int) ->
     return messages
 
 
-class _IrisContextOverflow(Exception):
+class _IrisContextOverflow(RuntimeError):
     pass
 
 
-def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: bool | None) -> int:
-    from agent.model_metadata import MINIMUM_CONTEXT_LENGTH, estimate_messages_tokens_rough, estimate_request_tokens_rough
+def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: bool | None,
+                               reasoning_effort: str | None = None,
+                               benchmark_profile: dict | None = None) -> int:
+    from agent.model_metadata import estimate_messages_tokens_rough, estimate_request_tokens_rough
+    from iris.context_budget import PRUNE_AT, generation_reserve, input_budget, safety_margin
 
     logger = logging.getLogger(__name__)
-    reserve = min(8192, max(256, window // 4))
-    reasoning = reserve // 2 if thinking is not False else 0
+    reserve = generation_reserve(window)
+    margin = safety_margin(window)
     build = agent._build_api_kwargs
+    model_calls = 0
 
     def build_with_budget(*args, **kwargs):
+        nonlocal model_calls
         payload = build(*args, **kwargs)
+        if benchmark_profile is not None:
+            client = getattr(agent, "_iris_ollama_client", None)
+            allocated = client.loaded_context_length(raw.get("model")) if client is not None else None
+            if allocated != benchmark_profile.get("allocated_context"):
+                raise _IrisContextOverflow("benchmark allocated_context changed or could not be verified")
+            model_calls += 1
+            if model_calls > benchmark_profile.get("max_model_calls", 0):
+                raise _IrisContextOverflow("benchmark model call budget exceeded")
         messages = payload.get("messages") or []
         tools = payload.get("tools")
         schema_tokens = estimate_request_tokens_rough([], tools=tools)
-        request_budget = window - reserve - schema_tokens
+        request_budget = input_budget(window, schema_tokens)
         # Content-only compact (attachment / prior tool) keeps len; apply whenever
         # the list identity changes — `if removed` discarded GUI Mixed recovery.
         before = messages
-        compact = _prune_request_history(before, estimate_messages_tokens_rough, request_budget)
-        compact = _compact_prior_tool_results(compact, estimate_messages_tokens_rough, request_budget)
-        compact = _compact_consumed_attachment(compact, estimate_messages_tokens_rough, request_budget)
+        compact = before
+        if raw.get("auto_compact") is not False and benchmark_profile is None:
+            compact = _prune_request_history(before, estimate_messages_tokens_rough, request_budget)
+            selective_budget = (int(request_budget * PRUNE_AT)
+                                if estimate_messages_tokens_rough(compact) >= request_budget * PRUNE_AT
+                                else request_budget)
+            compact = _compact_prior_tool_results(compact, estimate_messages_tokens_rough, selective_budget)
+            compact = _compact_consumed_attachment(compact, estimate_messages_tokens_rough, selective_budget)
         removed = len(before) - len(compact)
         if compact is not before:
             payload["messages"] = messages = compact
@@ -750,8 +814,18 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         extra = dict(payload.get("extra_body") or {})
         options = dict(extra.get("options") or {})
         if payload.get("model") == raw.get("model"):
-            if window < MINIMUM_CONTEXT_LENGTH and estimates > window - min(reserve, 256):
+            if estimates > request_budget + schema_tokens:
                 raise _IrisContextOverflow("context window exceeded: estimated prompt and schemas exceed the budgeted Ollama window")
+            configured_limit = payload.get("max_tokens")
+            payload["max_tokens"] = min(configured_limit, reserve) if type(configured_limit) is int and configured_limit > 0 else reserve
+            if benchmark_profile is not None:
+                payload["max_tokens"] = benchmark_profile["max_generation_tokens"]
+                if benchmark_profile.get("temperature_supported"):
+                    payload["temperature"] = benchmark_profile["temperature"]
+                if benchmark_profile.get("seed_supported"):
+                    payload["seed"] = benchmark_profile["seed"]
+            if reasoning_effort in {"low", "medium", "high"}:
+                payload["reasoning_effort"] = reasoning_effort
             options.pop("num_ctx", None)
             if options:
                 extra["options"] = options
@@ -763,16 +837,17 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
                 payload.pop("extra_body", None)
         logger.info(
             "PROVIDER_REQUEST model=%s request_num_ctx=unsupported budget=%d provider_max_tokens=%s estimate=%d "
-            "estimates_by_source=%s estimated_schema_tokens=%d reserved_output=%d reserved_reasoning=%d "
-            "estimated_free=%d pruned_history=%d",
+            "estimates_by_source=%s estimated_schema_tokens=%d reserved_generation=%d safety_margin=%d "
+            "estimated_free=%d thinking_capable=%s pruned_history=%d",
             payload.get("model"), window, payload.get("max_tokens"), estimates, breakdown,
-            schema_tokens, reserve - reasoning, reasoning, window - estimates - reserve, removed,
+            schema_tokens, reserve, margin, window - estimates - reserve - margin,
+            thinking, removed,
         )
         return payload
 
     agent._build_api_kwargs = build_with_budget
     # The GUI system message is already in raw messages; reserve output once.
-    return window - reserve - estimate_messages_tokens_rough(raw.get("messages") or [])
+    return input_budget(window) - estimate_messages_tokens_rough(raw.get("messages") or [])
 
 
 _AGENT_CLS: type | None = None
@@ -1100,6 +1175,11 @@ def _poll_turn_ended_logs(
             return
 
 
+def _agent_context_flags(*, benchmark: bool, gateway: bool) -> dict[str, bool]:
+    return {"skip_memory": True, "skip_context_files": benchmark,
+            "load_soul_identity": not gateway and not benchmark}
+
+
 def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
     global _reasoning_streamed
     _reasoning_streamed = False
@@ -1112,6 +1192,9 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
         return
     except (URLError, TimeoutError, ConnectionError):
         _fail("model_connection", "Ollama model lookup could not connect")
+        return
+    if raw.get("ollama") is True and ollama_probe is None:
+        _fail("model_connection", "Ollama model metadata unavailable")
         return
     streamed_parts: list[str] = []
     returned = threading.Event()
@@ -1169,10 +1252,9 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
             interrupt(hard_cancel=True, tool_reason="tool_error_budget")
 
     wanted = {
-        "skip_memory": True,
+        **_agent_context_flags(benchmark=raw.get("benchmark") is True, gateway=_GATEWAY_WORKER),
         "skip_background_review": True,
         "session_db": None,
-        "load_soul_identity": not _GATEWAY_WORKER,
         "ephemeral_system_prompt": _TOOL_RESULT_POLICY,
         "stream_delta_callback": on_delta,
         "tool_progress_callback": _on_tool,
@@ -1180,6 +1262,8 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
         "reasoning_callback": _on_reasoning,
         "quiet_mode": True,
     }
+    if raw.get("benchmark") is True:
+        wanted["save_trajectories"] = False
     external = raw.get("mcp_bindings") or []
     if external:
         services = sorted({row["source_name"] for row in external})
@@ -1285,11 +1369,15 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
         if client is not None:
             usage = getattr(agent, "_last_turn_usage", None) or {}
             response_model = getattr(agent, "model", "")
+            allocated = client.loaded_context_length(response_model)
+            requested = getattr(agent, "_iris_requested_context", None)
+            status = ("UNKNOWN" if allocated is None else "UNREQUESTED" if requested is None
+                      else "MATCH" if allocated == requested else "MISMATCH")
             logging.getLogger(__name__).info(
-                "PROVIDER_RESPONSE model=%s status=%s prompt_tokens=%s completion_tokens=%s "
-                "loaded_after=%s streamed_chunks=%d",
+                "PROVIDER_RESPONSE model=%s status=%s last_response_prompt_tokens=%s last_response_completion_tokens=%s "
+                "allocated_context=%s allocation_status=%s streamed_chunks=%d",
                 response_model, fail[0] if fail else "ok", usage.get("prompt_tokens"),
-                usage.get("completion_tokens"), client.loaded_context_length(response_model), len(streamed_parts),
+                usage.get("completion_tokens"), allocated, status, len(streamed_parts),
             )
     if budget.reason:
         fail = ("tool_error_budget", budget.reason)

@@ -739,6 +739,17 @@ class Engine:
             fields["mcp_bindings"] = [row.model_projection() for row in mcp_bindings]
         if turn.allowed_actions is not None:
             fields["allowed_actions"] = sorted(turn.allowed_actions)
+        if turn.reasoning_effort is not None:
+            if turn.reasoning_effort not in {"low", "medium", "high"}:
+                raise ValueError("invalid reasoning effort")
+            fields["reasoning_effort"] = turn.reasoning_effort
+        fields["auto_compact"] = bool(turn.auto_compact) and not turn.benchmark
+        if turn.benchmark:
+            if (turn.allowed_actions != frozenset() or turn.execution_context is not None
+                    or not turn.benchmark_profile):
+                raise ValueError("benchmark turn must have no tools or user context")
+            fields["benchmark"] = True
+            fields["benchmark_profile"] = turn.benchmark_profile
         child.stdin.write(encode_host_command("turn", **fields))
         child.stdin.flush()
 

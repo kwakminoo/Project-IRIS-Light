@@ -180,7 +180,7 @@ class _OrbBootProxy(QObject):
 
     def arm(self) -> None:
         self.setReveal(0.0)
-        self.setGlitch(1.0)
+        self.setGlitch(0.0)
 
     def getReveal(self) -> float:  # noqa: N802
         return self._reveal
@@ -424,13 +424,7 @@ class StartupIntroAnimator(QObject):
         reveal.setStartValue(0.0)
         reveal.setEndValue(1.0)
         reveal.setEasingCurve(QEasingCurve.Type.OutCubic)
-        glitch = QPropertyAnimation(self._orb, b"glitch")
-        glitch.setDuration(1100)
-        glitch.setStartValue(1.0)
-        glitch.setEndValue(0.0)
-        glitch.setEasingCurve(QEasingCurve.Type.InOutQuad)
         phase2.addAnimation(reveal)
-        phase2.addAnimation(glitch)
         seq.addAnimation(phase2)
 
         # 3) 로그창·채팅창·입력창 위에서 페이드 인

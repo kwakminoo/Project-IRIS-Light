@@ -51,13 +51,13 @@ class TestWave17AdaptiveContext(unittest.TestCase):
             }),
         ):
             maximum, loaded, budget, tools = client.openai_context_budget("example")
-            self.assertEqual((maximum, loaded, budget, tools), (131072, 12288, 4096, True))
+            self.assertEqual((maximum, loaded, budget, tools), (131072, 12288, 12288, True))
             metadata["parameters"] = "temperature 0.5\nnum_ctx 8192"
-            self.assertEqual(client.openai_context_budget("example"), (131072, 12288, 8192, True))
+            self.assertEqual(client.openai_context_budget("example"), (131072, 12288, 12288, True))
             self.assertEqual(
-                client.openai_context_budget("example", requested=16384), (131072, 12288, 8192, True),
+                client.openai_context_budget("example", requested=16384), (131072, 12288, 12288, True),
             )
-            self.assertEqual(client.openai_context_budget("example", requested=200000)[2], 8192)
+            self.assertEqual(client.openai_context_budget("example", requested=200000)[2], 12288)
             metadata["capabilities"] = ["completion"]
             self.assertIs(client.openai_context_budget("example")[-1], False)
 
@@ -82,7 +82,30 @@ class TestWave17AdaptiveContext(unittest.TestCase):
             )
             payload = agent._build_api_kwargs()
         self.assertNotIn("options", payload.get("extra_body", {}))
-        self.assertEqual(available, 4096 - 1024 - 2)
+        self.assertEqual(available, 4096 - 1024 - 128 - 2)
+
+    def test_ollama_budget_reserves_output_and_rejects_oversize_prompt_at_any_window(self):
+        import sys
+        from types import ModuleType, SimpleNamespace
+
+        from iris.engine._sidecar_main import _IrisContextOverflow, _instrument_ollama_context
+
+        metadata = ModuleType("agent.model_metadata")
+        metadata.MINIMUM_CONTEXT_LENGTH = 64000
+        metadata.estimate_messages_tokens_rough = lambda rows: sum(len(row.get("content", "")) for row in rows)
+        metadata.estimate_request_tokens_rough = lambda rows, tools=None: metadata.estimate_messages_tokens_rough(rows) + 100 * len(tools or ())
+        messages = [{"role": "system", "content": "s" * 3000}, {"role": "user", "content": "u" * 5000}]
+        agent = SimpleNamespace(_build_api_kwargs=lambda: {
+            "model": "gpt-oss:20b", "messages": messages, "max_tokens": 9000,
+            "tools": [{"type": "function", "function": {"name": "read", "parameters": {}}}],
+        })
+        with patch.dict(sys.modules, {"agent": ModuleType("agent"), "agent.model_metadata": metadata}):
+            _instrument_ollama_context(agent, {"model": "gpt-oss:20b", "messages": []}, 8192, True)
+            with self.assertRaises(_IrisContextOverflow):
+                agent._build_api_kwargs()
+            messages[1] = {"role": "user", "content": "u" * 1000}
+            payload = agent._build_api_kwargs()
+        self.assertLessEqual(payload["max_tokens"], 8192 - 4100)
 
     def test_tool_schema_budget_respects_space_left_by_messages(self):
         tool = _schema("search_files", "Find a file")
@@ -305,6 +328,14 @@ class TestWave17AdaptiveContext(unittest.TestCase):
               patch.object(sidecar, "_fail") as fail):
             sidecar._run_agent_turn(None, [], "Test connection", {})
         fail.assert_called_once_with("model_connection", "Ollama model lookup could not connect")
+
+    def test_missing_ollama_metadata_is_reported_before_core_initialization(self):
+        from iris.engine import _sidecar_main as sidecar
+
+        with (patch.object(sidecar, "_local_ollama_probe", return_value=None),
+              patch.object(sidecar, "_fail") as fail):
+            sidecar._run_agent_turn(None, [], "Test connection", {"ollama": True})
+        fail.assert_called_once_with("model_connection", "Ollama model metadata unavailable")
 
     def test_model_without_tools_cannot_dispatch_native_bindings(self):
         import sys

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from html import escape
 from typing import Any
 
 from PyQt6.QtCore import QRectF, Qt
@@ -9,6 +10,7 @@ from PyQt6.QtGui import QColor, QPainter, QPen
 from PyQt6.QtWidgets import QSizePolicy, QWidget
 
 from iris.ui.shared.theme_tokens import TOKENS
+from iris.context_budget import input_budget
 
 _RING_PX = 18
 _RING_WIDTH = 2.2
@@ -44,6 +46,67 @@ def format_context_pair(used: int, limit: int) -> str:
     return f"{_n(used)} / {_n(limit)}"
 
 
+def context_segments(*, window: int, used: int, system: int | None,
+                     conversation: int | None, summary: int, reserve: int) -> list[tuple[str, int, str]]:
+    """Partition one context window into non-overlapping visible regions."""
+    remaining = max(1, int(window))
+    parts = []
+    for name, amount, color in (
+        ("시스템", system or 0, "#8B7CF6"),
+        ("대화", conversation or 0, "#36C9E7"),
+        ("압축 요약", summary, "#65D6A8"),
+        ("기타 입력", max(0, used - (system or 0) - (conversation or 0) - summary), "#E4A956"),
+        ("생성 예약", reserve, "#BD81E8"),
+    ):
+        size = min(remaining, max(0, int(amount)))
+        if size:
+            parts.append((name, size, color))
+            remaining -= size
+    if remaining:
+        parts.append(("여유", remaining, "#374450"))
+    return parts
+
+
+def context_tooltip(*, model: str, effort: str, used: int, window: int,
+                    advertised: int | None, requested: int | None, allocated: int | None,
+                    reserve: int, summary: int, memory: int | None,
+                    auto_compact: bool, compact_count: int,
+                    request_status: str = "확인 불가",
+                    system: int | None = None, protocol: int | None = None,
+                    conversation: int | None = None) -> str:
+    budget = input_budget(window)
+    value = lambda n: f"{n:,} 토큰 (추정)" if n is not None else "확인 불가"
+    confirmed = lambda n: f"{n:,} 토큰" if n is not None else "확인 불가"
+    segments = context_segments(window=window, used=used, system=system,
+                                conversation=conversation, summary=summary, reserve=reserve)
+    cells = "".join(
+        f'<td width="{max(1, round(amount / max(1, window) * 360))}" bgcolor="{color}">&nbsp;</td>'
+        for _, amount, color in segments
+    )
+    legend = " &nbsp; ".join(
+        f'<font color="{color}">■</font> {escape(name)} {amount:,}'
+        for name, amount, color in segments
+    )
+    lines = (
+        f"모델: {model or '선택 안 됨'} · 추론: {effort}",
+        f"전체 컨텍스트: {used / max(1, window):.0%} · {value(used)} / {window:,}",
+        f"입력 예산: {used / max(1, budget):.0%} · 추가 입력 가능(스키마 전 상한) {value(max(0, budget-used))}",
+        f"모델 최대 {confirmed(advertised)} · 요청 {confirmed(requested) if requested is not None else request_status}",
+        f"실제 할당 {confirmed(allocated)} · IRIS 유효 {window:,}"
+        + (" (추정/보수적)" if allocated is None else ""),
+        f"Core 실행 프로토콜 {value(protocol)} · 도구 스키마 확인 불가 · Memory/Wiki 검색 {value(memory)}",
+        f"자동 압축 {'켜짐' if auto_compact else '꺼짐'} · 이 세션 압축 {compact_count}회 · 우클릭: 문맥 설정",
+    )
+    return (
+        '<div style="color:#E8F0F5; background:#17222A; padding:8px;">'
+        '<b>컨텍스트 구성</b><br/>'
+        '<table width="360" cellspacing="0" cellpadding="0" border="0"><tr>'
+        + cells + '</tr></table>'
+        + '<div style="font-size:9pt;">' + legend + '</div><br/>'
+        + '<br/>'.join(escape(line) for line in lines) + '</div>'
+    )
+
+
 class ContextRingWidget(QWidget):
     """Cursor 스타일 원형 컨텍스트 게이지."""
 
@@ -56,7 +119,8 @@ class ContextRingWidget(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, False)
         self.setToolTip("Context 0%")
 
-    def set_usage(self, used: int, limit: int, *, advertised: int | None = None) -> None:
+    def set_usage(self, used: int, limit: int, *, advertised: int | None = None,
+                  status: str = "", details: str = "") -> None:
         lim = max(1, int(limit))
         u = max(0, int(used))
         self._ratio = max(0.0, min(1.0, u / lim))
@@ -64,7 +128,9 @@ class ContextRingWidget(QWidget):
         tip = f"Context {format_context_pair(u, lim)} ({pct:.0f}%)"
         if advertised is not None and int(advertised) != lim:
             tip += f"\nAdvertised {int(advertised):,}; usable {lim:,}"
-        self.setToolTip(tip)
+        if status:
+            tip += f"\n{status}"
+        self.setToolTip(details or tip)
         self.update()
 
     def paintEvent(self, _event) -> None:  # noqa: N802
