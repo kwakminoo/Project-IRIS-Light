@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from threading import Event
+from threading import Event, Thread
 
 from iris.runtime.delegate_session import DelegateBudget, DelegateSessionRegistry, ParentCtx
 from iris.system.control_surface import ActionRegistry
@@ -33,6 +33,43 @@ def test_spawn_starts_child_and_collects_host_result():
     )
     assert child.status == "done"
     assert registry.aggregate("parent-1")[0].result == "child observed marker"
+
+
+def test_registry_close_waits_for_completed_child_engine_cleanup():
+    from iris.engine.types import TurnFinished
+    from iris.infrastructure.iris_agent_client import IrisAgentInferenceTarget
+    from iris.runtime.delegate_host import ForkedEngineHandle
+
+    shutdown_entered = Event()
+    release_shutdown = Event()
+
+    class ChildEngine:
+        def run_turn(self, _turn):
+            yield TurnFinished("observed")
+
+        def shutdown(self):
+            shutdown_entered.set()
+            assert release_shutdown.wait(2), "test did not release shutdown"
+
+    handle = ForkedEngineHandle(
+        ChildEngine(), child_id="child-cleanup", task="Report observed", budget=_budget(),
+        parent_context=make_execution_context(session_id="parent-cleanup", conversation_id="parent-cleanup",
+                                              source="desktop", principal="iris.desktop"),
+        model=IrisAgentInferenceTarget(model="local-test", provider="custom"),
+    )
+    registry = DelegateSessionRegistry(engine_factory=lambda **_: handle)
+    registry.spawn(ParentCtx("parent-cleanup", frozenset()), "Report observed",
+                   grants=frozenset(), budget=_budget(), depth=0)
+    assert shutdown_entered.wait(1)
+    drained = Event()
+    closer = Thread(target=lambda: (registry.cancel_all(), drained.set()))
+    closer.start()
+    try:
+        assert not drained.wait(0.05), "close returned while completed Child engine still cleaned up"
+    finally:
+        release_shutdown.set()
+        closer.join(2)
+    assert drained.is_set()
 
 
 def test_model_cannot_finish_child_with_forged_result(monkeypatch):

@@ -189,11 +189,16 @@ class DelegateSessionRegistry:
     def cancel_all(self) -> None:
         with self._lock:
             live = [child.child_id for child in self._children.values() if child.status in _ACTIVE]
+            handles = list(self._handles.values())
         for child_id in live:
             try:
                 self.cancel(child_id)
             except Exception:
                 pass
+        for handle in handles:
+            wait = getattr(handle, "wait_for_cleanup", None)
+            if callable(wait):
+                wait()
 
     def drop_parent(self, parent_session_id: str) -> list[DelegateChild]:
         """Parent gone: cancel live children and stamp orphan_guard."""

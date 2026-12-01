@@ -129,6 +129,10 @@ def _explicit_completion_requirement(goal: str, surface: object | None) -> tuple
     if (re.match(r"(?i)^(?:ask|query|use)\b", text)
             and re.search(r"(?i)\bconnected\b.{0,100}\bservice\b", text)):
         return "mcp", "", bool(re.search(r"(?i)\bexact\b", text))
+    if (re.match(r"(?i)^read\b", text)
+            and re.search(r"(?i)\b(?:local_read_file|local\.read_file|Iris local file read)\b", text)
+            and (quoted := re.search(r'"([^"]+)"', text))):
+        return "local.read_file", quoted.group(1), bool(re.search(r"(?i)\bexact\s+content\b|원문\s*그대로", text))
     english_files = (re.match(r"(?i)^(?:find|search)\b", text)
                      and re.search(r"(?i)\b(?:file|folder|directory)\b", text)
                      and re.search(r"(?i)\b(?:read|open)\b", text))
@@ -170,6 +174,15 @@ def _missing_completion_evidence(requirement: tuple[str, str, bool] | None, evid
                 value = str(row.get("mcp_text") or "").strip()
                 return "" if not needs_stdout or (value and value in answer) else "mcp exact result"
         return "mcp result"
+    if action == "local.read_file":
+        reads = [row for row in evidence if row.get("action") == action and row.get("ok") is True
+                 and row.get("truncated") is not True
+                 and os.path.normcase(os.path.normpath(str(row.get("path") or "")))
+                 == os.path.normcase(os.path.normpath(expected))]
+        if not reads:
+            return "local.read_file"
+        content = str(reads[-1].get("content") or "").strip()
+        return "" if not needs_stdout or (content and content in answer) else "local.read_file exact content"
     if action == "shell.run":
         for row in evidence:
             if (row.get("action") == action and row.get("ok") is True
@@ -187,7 +200,9 @@ def _missing_completion_evidence(requirement: tuple[str, str, bool] | None, evid
             return "skill.view result"
         if needs_stdout:
             text = str(views[-1].get("skill_text") or "").strip()
-            return "" if text and text in answer else "skill.view exact result"
+            excerpt = answer.strip()
+            # ponytail: an exact source excerpt is grounded; task semantics remain a separate check.
+            return "" if text and (text in answer or (len(excerpt) >= 8 and excerpt in text)) else "skill.view exact result"
         return ""
     for index, search in enumerate(evidence):
         if search.get("action") != "local.search_files" or search.get("ok") is not True:

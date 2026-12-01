@@ -381,6 +381,33 @@ def test_close_still_shuts_down_engine_when_early_cleanup_raises(fault):
         app.processEvents()
 
 
+def test_close_defers_while_routine_worker_is_running():
+    from PyQt6.QtWidgets import QApplication, QMainWindow
+    from iris.ui.window.main_window import MainWindow
+    from iris.ui.workers.backend_call import BackendRoute
+    from iris.ui.workers.routine_run_worker import RoutineRunWorker
+
+    app = QApplication.instance() or QApplication([])
+    window = MainWindow.__new__(MainWindow)
+    QMainWindow.__init__(window)
+    release = Event()
+
+    class RunningRoutine(RoutineRunWorker):
+        def run(self):
+            release.wait(5)
+
+    worker = RunningRoutine(1, BackendRoute(backend="ollama", model="gpt-oss:20b"), parent=window)
+    worker.start()
+    try:
+        assert worker.isRunning()
+        assert worker in MainWindow._closing_workers(window)
+    finally:
+        release.set()
+        worker.wait(2000)
+        window.deleteLater()
+        app.processEvents()
+
+
 def test_routine_wake_registration_retries_after_a_failure():
     from iris.system.routine_wake import WakeStatus
     from iris.ui.window.main_window import MainWindow

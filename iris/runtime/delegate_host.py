@@ -40,6 +40,7 @@ class ForkedEngineHandle:
         self._stop = threading.Event()
         self._lock = threading.Lock()
         self._complete: Any = None
+        self._thread: threading.Thread | None = None
 
     def start(self, completed: Any) -> None:
         self._complete = completed
@@ -51,7 +52,8 @@ class ForkedEngineHandle:
             self._settle("failed", {"error": "trusted parent turn unavailable"})
             self.cancel()
             return
-        threading.Thread(target=self._run, daemon=True, name=f"iris-delegate-{self._child_id[:8]}").start()
+        self._thread = threading.Thread(target=self._run, daemon=True, name=f"iris-delegate-{self._child_id[:8]}")
+        self._thread.start()
 
     def _settle(self, status: str, result: Any) -> None:
         with self._lock:
@@ -156,6 +158,10 @@ class ForkedEngineHandle:
                 shutdown()
             except Exception:
                 pass
+
+    def wait_for_cleanup(self) -> None:
+        if self._thread is not None and self._thread is not threading.current_thread():
+            self._thread.join()
 
 
 def production_engine_factory(**kwargs: Any) -> ForkedEngineHandle:

@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QApplication
@@ -57,6 +57,33 @@ class PerRoutineModelTests(TestCase):
         route, note = route_for_routine(self.settings, self.db, r, "gemma4:free")
         self.assertEqual(route.model, "gemma4:free")
         self.assertEqual(note, "")
+
+    def test_gui_run_unpinned_routine_uses_visible_current_model(self) -> None:
+        from iris.ui.window.main_window import MainWindow
+
+        route = SimpleNamespace(backend="ollama")
+        window = SimpleNamespace(
+            _chat=SimpleNamespace(current_model=lambda: "gpt-oss:20b"),
+            _settings=SimpleNamespace(ollama_model="default"),
+            _summary_route_for=Mock(return_value=route),
+            _live_activity=SimpleNamespace(append_instant_line=Mock()),
+            _on_routine_finished=Mock(), _on_routine_failed=Mock(),
+            _routine_worker=None, _routine_in_flight=None,
+        )
+        due = SimpleNamespace(routine=SimpleNamespace(id=1, name="check", model=""), check=object())
+
+        class Worker:
+            def __init__(self, *_args, **_kwargs):
+                self.finished_ok = SimpleNamespace(connect=Mock())
+                self.failed = SimpleNamespace(connect=Mock())
+                self.note = SimpleNamespace(connect=Mock())
+
+            def start(self):
+                pass
+
+        with patch("iris.ui.window.main_window.RoutineRunWorker", Worker):
+            self.assertTrue(MainWindow._start_routine(window, due))
+        window._summary_route_for.assert_called_once_with("gpt-oss:20b")
 
     def test_pinned_routine_uses_its_own_model(self) -> None:
         r = create_routine(self.db, name="B", task="뭔가", model="qwen3:32b")

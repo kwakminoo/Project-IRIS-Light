@@ -121,11 +121,15 @@ def main() -> None:
     _setup_file_logging()
 
     try:
-        from iris.system.gui_singleton import acquire_gui_singleton
+        from iris.system.gui_singleton import acquire_gui_singleton, activate_existing_gui
 
         ok_single, single_msg = acquire_gui_singleton()
         _boot_trace(f"singleton ok={ok_single}")
         if not ok_single:
+            if activate_existing_gui():
+                _boot_trace("existing gui activated")
+                sys.exit(0)
+            single_msg += "\n기존 IRIS 창을 복원하지 못했습니다. 작업 관리자에서 실행 중인 IRIS를 확인하고, 저장되지 않은 작업을 확인한 뒤 기존 창에서 종료하거나 Windows를 다시 시작하세요."
             try:
                 import ctypes
 

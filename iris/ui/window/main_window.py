@@ -2609,7 +2609,8 @@ class MainWindow(QMainWindow):
 
         routine = due.routine
         # 루틴에 모델을 고정해 뒀으면 그걸 쓴다. 안 그러면 지금 선택된 모델.
-        wanted = (routine.model or "").strip() or self._settings.ollama_model
+        selected = (self._chat.current_model() or self._settings.ollama_model).strip()
+        wanted = (routine.model or "").strip() or selected
         route = self._summary_route_for(wanted)
         if route is None and routine.model:
             # 고정해 둔 모델이 사라졌다(설정에서 API 삭제 등) — 현재 모델로 물러선다.
@@ -2617,7 +2618,7 @@ class MainWindow(QMainWindow):
                 f"루틴 '{routine.name}' — 지정 모델 '{routine.model}' 을 쓸 수 없어 "
                 f"현재 모델로 실행합니다."
             )
-            route = self._summary_route_for(self._settings.ollama_model)
+            route = self._summary_route_for(selected)
         if route is None:
             self._live_activity.append_instant_line(
                 f"루틴 '{routine.name}' — 쓸 모델을 정하지 못해 건너뜁니다."
@@ -11744,7 +11745,7 @@ class MainWindow(QMainWindow):
         # Cancelled title workers can already be absent from the conversation map.
         return [
             child
-            for worker_type in (AttachmentWorker, ChatTitleWorker, WikiSessionWorker, PdfExportWorker)
+            for worker_type in (AttachmentWorker, ChatTitleWorker, WikiSessionWorker, PdfExportWorker, RoutineRunWorker)
             for child in self.findChildren(worker_type)
             if child.isRunning()
         ]
@@ -11921,6 +11922,9 @@ class MainWindow(QMainWindow):
             release_chat_transcript(self)
 
         def _phase_sidecar_workers() -> None:
+            from iris.runtime.delegate_host import shared_delegate_registry
+
+            shared_delegate_registry().cancel_all()
             if self._email_chat_worker is not None and self._email_chat_worker.isRunning():
                 self._email_chat_worker.request_cancel()
                 self._email_chat_worker.wait(1500)

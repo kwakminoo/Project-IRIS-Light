@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import sys
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,9 +56,30 @@ class RunAndWatchTests(unittest.TestCase):
         self.died.append(msg)
         raise SystemExit(1)
 
+    def _failed_app_root(self) -> Path:
+        root = self.tmp / "no-app"
+        package = root / "iris"
+        package.mkdir(parents=True)
+        (package / "__init__.py").write_text("", encoding="utf-8")
+        (package / "__main__.py").write_text(
+            "raise ModuleNotFoundError(\"No module named 'iris_fixture_missing'\")",
+            encoding="utf-8",
+        )
+        return root
+
+    def test_failure_fixture_shadows_editable_product(self) -> None:
+        root = self._failed_app_root()
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(ROOT)
+        proc = subprocess.run(
+            [sys.executable, "-c", "import iris; print(iris.__file__)"],
+            cwd=root, env=env, capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(Path(proc.stdout.strip()).resolve(), root / "iris" / "__init__.py")
+
     def test_silent_death_is_surfaced_with_reason(self) -> None:
-        empty = self.tmp / "no-app"
-        empty.mkdir()
+        empty = self._failed_app_root()
         with self.assertRaises(SystemExit):
             launcher._run_and_watch(Path(sys.executable), empty)
         self.assertTrue(self.died)

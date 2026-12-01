@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import atexit
 import hashlib
+import json
 import os
 from pathlib import Path
+from urllib.request import ProxyHandler, Request, build_opener
 
 _LOCK_FH = None
 _MUTEX_HANDLE = None
@@ -127,6 +129,61 @@ def acquire_gui_singleton(*, data_dir: Path | None = None) -> tuple[bool, str]:
     if os.name == "nt":
         return _acquire_windows(root)
     return _acquire_posix(root)
+
+
+def _visible_window_for_pid(pid: int) -> bool:
+    import ctypes
+
+    user32 = ctypes.windll.user32
+    callback_type = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+    user32.EnumWindows.argtypes = [callback_type, ctypes.c_void_p]
+    user32.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong)]
+    user32.IsWindowVisible.argtypes = [ctypes.c_void_p]
+    found = False
+
+    def visit(hwnd: int, _context: int) -> bool:
+        nonlocal found
+        owner = ctypes.c_ulong()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+        if owner.value == pid and user32.IsWindowVisible(hwnd):
+            found = True
+            return False
+        return True
+
+    user32.EnumWindows(callback_type(visit), None)
+    return found
+
+
+def activate_existing_gui(*, data_dir: Path | None = None) -> bool:
+    """Ask the authenticated local control surface to restore the owning window."""
+    root = data_dir or (Path.home() / ".iris-light")
+    try:
+        if (root / "control_host").read_text(encoding="utf-8").strip() != "127.0.0.1":
+            return False
+        port = int((root / "control_port").read_text(encoding="utf-8").strip())
+        if not 1 <= port <= 65535:
+            return False
+        token = (root / "control_token").read_text(encoding="utf-8").strip()
+        if not token:
+            return False
+        request = Request(
+            f"http://127.0.0.1:{port}/v1/invoke",
+            data=b'{"action":"window.show","args":{}}',
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            method="POST",
+        )
+        # ponytail: A duplicate launch only needs a bounded local restore, not the general 120s client retry.
+        with build_opener(ProxyHandler({})).open(request, timeout=3) as response:
+            body = json.load(response)
+        result = body.get("result") if isinstance(body, dict) else None
+        restored = bool(body.get("ok") and isinstance(result, dict)
+                        and result.get("visible") and not result.get("minimized"))
+        if restored and os.name == "nt":
+            pid = int((root / "iris_gui.lock").read_text(encoding="utf-8").strip())
+            return _visible_window_for_pid(pid)
+        return restored
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
 
 
 if __name__ == "__main__":

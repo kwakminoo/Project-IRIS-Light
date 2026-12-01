@@ -314,3 +314,14 @@ def test_explicit_skill_view_goal_requires_successful_host_evidence(tmp_path):
         tmp_path, goal, [("skill_view", {"name": "iris-check"})], handler, answer="READY-MARKER",
     )[0][-1]
     assert landed == TurnFinished("READY-MARKER")
+
+
+def test_skill_view_exact_answer_can_quote_result_from_longer_skill_text(tmp_path):
+    goal = "Use Iris skill_view to read iris-check. Report its exact validation result."
+    result = ok_result("skill.view", {"name": "iris-check", "resource": "SKILL.md",
+                                       "text": "# Iris check\nThe exact validation result is IRISSKILL42.\n"})
+    handler = Mock(return_value=result)
+
+    events, _ = _events(tmp_path, goal, [("skill_view", {"name": "iris-check"})],
+                        handler, answer="IRISSKILL42")
+    assert events[-1] == TurnFinished("IRISSKILL42")
