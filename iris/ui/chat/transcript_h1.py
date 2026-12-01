@@ -100,19 +100,6 @@ body {{
   color: {t.chat_body};
   background: transparent;
 }}
-body::before {{
-  content: "";
-  position: fixed;
-  z-index: 10;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 24px;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(to bottom, rgba(6, 10, 18, 0.92), rgba(6, 10, 18, 0));
-}}
-body.is-scrolled::before {{ opacity: 1; }}
 ::-webkit-scrollbar {{
   width: 8px;
   height: 8px;
@@ -266,7 +253,7 @@ body.is-scrolled::before {{ opacity: 1; }}
     return base + CODE_CARD_CSS + WRITING_CARD_CSS + APP_CARD_CSS + EXEC_CARD_CSS
 
 
-# Top fade + scroll notify (iris-scroll://y/max) when body scrolls.
+# Scroll notify (iris-scroll://y/max) when body scrolls.
 # Mute flag suppresses notify during set_scroll_y / scroll_to_bottom / DOM patch.
 _SCROLL_BRIDGE_JS = """
 (function() {
@@ -280,11 +267,7 @@ _SCROLL_BRIDGE_JS = """
   if (!b || b.__irisScrollBound) return;
   b.__irisScrollBound = true;
   var pending = null;
-  function syncFade() {
-    b.classList.toggle('is-scrolled', (b.scrollTop || 0) > 0);
-  }
   function notify() {
-    syncFade();
     if (b.__irisScrollMute) return;
     if (pending != null) return;
     pending = requestAnimationFrame(function() {
@@ -298,7 +281,6 @@ _SCROLL_BRIDGE_JS = """
     });
   }
   b.addEventListener('scroll', notify, { passive: true });
-  syncFade();
 })();
 """
 
@@ -477,7 +459,6 @@ class H1TranscriptHost(QWidget):
             "void b.offsetHeight;"
             "var max2=Math.max(0,(b.scrollHeight||0)-(b.clientHeight||0));"
             "b.scrollTop=follow?max2:Math.min(y,max2);"
-            "b.classList.toggle('is-scrolled',(b.scrollTop||0)>0);"
             "requestAnimationFrame(function(){b.__irisScrollMute=false;});"
             "return true;"
             "})()"
@@ -763,7 +744,6 @@ class H1TranscriptHost(QWidget):
             "var b=document.body;if(!b)return;"
             "b.__irisScrollMute=true;"
             f"b.scrollTop={v};"
-            "b.classList.toggle('is-scrolled',(b.scrollTop||0)>0);"
             "b.__irisScrollMute=false;"
             "})();"
         )
@@ -811,7 +791,6 @@ class H1TranscriptHost(QWidget):
             "b.__irisScrollMute=true;"
             "var max=Math.max(0,(b.scrollHeight||0)-(b.clientHeight||0));"
             "b.scrollTop=max;"
-            "b.classList.toggle('is-scrolled',(b.scrollTop||0)>0);"
             "b.__irisScrollMute=false;"
             "return Math.round(max);"
             "})();",
@@ -1194,7 +1173,6 @@ class H1TranscriptHost(QWidget):
             "void t.offsetHeight;"
             "var max2=Math.max(0,(b.scrollHeight||0)-(b.clientHeight||0));"
             "b.scrollTop=follow?max2:Math.min(y,max2);"
-            "b.classList.toggle('is-scrolled',(b.scrollTop||0)>0);"
             "requestAnimationFrame(function(){b.__irisScrollMute=false;});"
             "}"
             "return true;"

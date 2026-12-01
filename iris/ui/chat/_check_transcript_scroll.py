@@ -167,10 +167,10 @@ def _check_scroll_hold_follow(app: QApplication, panel: ChatPanel | None = None)
         if max_y > 40:
             break
     assert max_y > 40, f"content not tall enough to hold scroll: max_y={max_y}"
-    fade = "getComputedStyle(document.body, '::before').opacity"
-    assert host._run_js_sync(fade) == "1"
+    top_overlay = "getComputedStyle(document.body, '::before').content"
+    assert host._run_js_sync(top_overlay) == "none"
     host.set_scroll_y(0)
-    assert host._run_js_sync(fade) == "0"
+    assert host._run_js_sync(top_overlay) == "none"
 
     hold = max(0, max_y // 3)
     host.set_scroll_y(hold)

@@ -19,7 +19,6 @@ from PyQt6.QtGui import (
     QFont,
     QGuiApplication,
     QImage,
-    QLinearGradient,
     QKeyEvent,
     QMouseEvent,
     QPainter,
@@ -33,7 +32,6 @@ from PyQt6.QtWidgets import (
     QComboBox,
     QFileDialog,
     QFrame,
-    QGraphicsEffect,
     QHBoxLayout,
     QLabel,
     QPlainTextEdit,
@@ -644,30 +642,6 @@ class ChatComposerInput(QPlainTextEdit):
         super().dropEvent(event)
 
 
-class _ChatTopFade(QGraphicsEffect):
-    """Fade the actual viewport pixels, preserving the transparent background."""
-
-    def draw(self, painter: QPainter) -> None:
-        log = self.parent()
-        if log.verticalScrollBar().value() <= 0:
-            self.drawSource(painter)
-            return
-        pixmap, offset = self.sourcePixmap(Qt.CoordinateSystem.LogicalCoordinates)
-        if pixmap.isNull():
-            return
-        masked = pixmap.copy()
-        mask = QPainter(masked)
-        mask.setCompositionMode(QPainter.CompositionMode.CompositionMode_DestinationIn)
-        # A short transition, independent of line boundaries; no opaque overlay.
-        height = min(24, log.verticalScrollBar().value())
-        gradient = QLinearGradient(0, -offset.y(), 0, height - offset.y())
-        gradient.setColorAt(0, QColor(0, 0, 0, 0))
-        gradient.setColorAt(1, QColor(0, 0, 0, 255))
-        mask.fillRect(masked.rect(), gradient)
-        mask.end()
-        painter.drawPixmap(offset, masked)
-
-
 class ChatLogTextEdit(QTextEdit):
     speaker_clicked = pyqtSignal(str)
     update_action_clicked = pyqtSignal(str)  # apply | later
@@ -681,9 +655,6 @@ class ChatLogTextEdit(QTextEdit):
         self.setAcceptDrops(True)
         self.viewport().setAcceptDrops(True)
         self.viewport().installEventFilter(self)
-        self._top_fade = _ChatTopFade(self)
-        self.viewport().setGraphicsEffect(self._top_fade)
-        self.verticalScrollBar().valueChanged.connect(self._top_fade.update)
         self._tool_blocks: dict[str, ToolShellBlock] = {}
         self._error_details: dict[str, str] = {}
         attach_image_loader(self)
