@@ -1,0 +1,7 @@
+{"track": "C", "live": false, "before": true, "score": {"accuracy": 0}, "expected_score": 1, "error": null, "model_calls": 0, "submitted_calls": 0, "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6", "calls": []}
+{"track": "C", "live": false, "before": true, "score": {"accuracy": 0}, "expected_score": 0, "error": null, "model_calls": 0, "submitted_calls": 0, "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6", "calls": []}
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19\recovery-05\verify-submission-contract.py", line 66, in <module>
+    assert all(r['score'] == {'accuracy': r['expected_score']} and not r['error'] for r in results), results
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'track': 'C', 'live': False, 'before': True, 'score': {'accuracy': 0}, 'expected_score': 1, 'error': None, 'model_calls': 0, 'submitted_calls': 0, 'code_version': 'f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6', 'calls': []}, {'track': 'C', 'live': False, 'before': True, 'score': {'accuracy': 0}, 'expected_score': 0, 'error': None, 'model_calls': 0, 'submitted_calls': 0, 'code_version': 'f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6', 'calls': []}]

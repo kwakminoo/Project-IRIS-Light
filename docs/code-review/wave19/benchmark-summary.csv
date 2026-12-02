@@ -1,0 +1,9 @@
+﻿benchmark,track,attempted,scored,diagnostic_scored,unscored,infrastructure_failures,execution_limit_failures,failure_types,scores,instruction_count,instruction_strict_correct,instruction_loose_correct,mean_input_tokens,mean_generated_tokens,mean_elapsed_seconds,mean_model_calls,mean_tool_calls,mean_inference_seconds,mean_total_model_calls,mean_total_input_tokens,mean_total_generated_tokens,categories,planned,not_run,full_scoring_count,full_diagnostic_count,run_status
+ifeval,B,1,1,0,0,0,0,{},"{""prompt_strict"": 1.0, ""prompt_loose"": 1.0, ""instruction_strict"": 1.0, ""instruction_loose"": 1.0}",1,1,1,96.0,13976.0,94.14681720000226,1.0,0.0,92.12408199999481,1.0,96.0,13976.0,"{""change_case:capital_word_frequency"": {""attempted"": 1, ""scored"": 1, ""successes"": 1, ""non_scoring_diagnostic"": false}}",30,29,541,0,PARTIAL
+ifeval,C,1,1,0,0,0,0,{},"{""prompt_strict"": 1.0, ""prompt_loose"": 1.0, ""instruction_strict"": 1.0, ""instruction_loose"": 1.0}",1,1,1,487.0,4110.0,31.809887899988098,1.0,0.0,26.783907100005308,1.0,487.0,4110.0,"{""change_case:capital_word_frequency"": {""attempted"": 1, ""scored"": 1, ""successes"": 1, ""non_scoring_diagnostic"": false}}",30,29,541,0,PARTIAL
+bfcl,B,1,0,0,1,1,0,"{""PROVIDER"": 1}",{},,,,,,8.189927300001727,1.0,0.0,1.5469999999913853,1.0,,,"{""format_sensitivity"": {""attempted"": 1, ""scored"": 0, ""successes"": 0, ""non_scoring_diagnostic"": true}}",50,49,5106,5200,BLOCKED
+bfcl,C,0,0,0,0,,,{},{},,,,,,,,,,,,,{},50,50,5106,5200,NOT_RUN
+tau2,B,0,0,0,0,,,{},{},,,,,,,,,,,,,{},15,15,278,0,NOT_RUN
+tau2,C,0,0,0,0,,,{},{},,,,,,,,,,,,,{},15,15,278,0,NOT_RUN
+swebench,B,0,0,0,0,,,{},{},,,,,,,,,,,,,{},5,5,500,0,NOT_RUN
+swebench,C,0,0,0,0,,,{},{},,,,,,,,,,,,,{},5,5,500,0,NOT_RUN

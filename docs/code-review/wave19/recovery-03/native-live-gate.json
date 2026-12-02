@@ -1,0 +1,74 @@
+[
+  {
+    "track": "B",
+    "answer": "**Verification Receipt for Order IRIS-RECOVERY:**  \n`IRIS_NATIVE_03_OK`",
+    "events": [
+      {
+        "name": "lookup_order",
+        "args": {
+          "order_id": "IRIS-RECOVERY"
+        }
+      }
+    ],
+    "model_calls": 2,
+    "calls": [
+      {
+        "request_sha256": "9d56a038aaeb5e587ba9bcb821ea3f81970fb05443990f67173da87a68226f3b",
+        "input_tokens": 155,
+        "generated_tokens": 202,
+        "finish_reason": "tool_calls",
+        "elapsed_seconds": 1.5438498999997137,
+        "provider_error": null
+      },
+      {
+        "request_sha256": "bd3130fb1819737b3695c573d56fbfcd0ba2c7b454a34af97451fb2b59a725f8",
+        "input_tokens": 397,
+        "generated_tokens": 24,
+        "finish_reason": "stop",
+        "elapsed_seconds": 0.19256419999965146,
+        "provider_error": null
+      }
+    ],
+    "resources": {
+      "disk_free": 221649375232,
+      "ram_free": 21234311168,
+      "commit_free": 32098877440
+    }
+  },
+  {
+    "track": "C",
+    "answer": "verification receipt: IRIS_NATIVE_03_OK",
+    "events": [
+      {
+        "name": "lookup_order",
+        "args": {
+          "order_id": "IRIS-RECOVERY"
+        }
+      }
+    ],
+    "model_calls": 2,
+    "calls": [
+      {
+        "request_sha256": "3cc918562e30f78f9b67777aff38d7c036dd2d9738363ead0c1e1ea2eab1ace0",
+        "input_tokens": 579,
+        "generated_tokens": 91,
+        "finish_reason": "tool_calls",
+        "elapsed_seconds": 0.8074619000003622,
+        "provider_error": null
+      },
+      {
+        "request_sha256": "db7363b470dbe95908176440bdf13ab46869b4d3f30572a7a25402d5e2820ef5",
+        "input_tokens": 710,
+        "generated_tokens": 13,
+        "finish_reason": "stop",
+        "elapsed_seconds": 0.15367710000009538,
+        "provider_error": null
+      }
+    ],
+    "resources": {
+      "disk_free": 221648257024,
+      "ram_free": 21253451776,
+      "commit_free": 32102817792
+    }
+  }
+]

@@ -1,0 +1,106 @@
+--- before/iris/benchmark/native_driver.py
++++ after/iris/benchmark/native_driver.py
+@@ -3,47 +3,17 @@
+ import queue
+ import threading
+ import copy
+-
+-
+-def official_response(response, allowed=None):
+-    """Translate the IRIS discovery protocol without changing native execution."""
+-    response = copy.deepcopy(response)
+-    message = response["choices"][0]["message"]
+-    original = message.get("tool_calls") or []
+-    if not original:
+-        return response
+-    calls = []
+-    for call in original:
+-        function = call.get("function", {})
+-        if function.get("name") in {"tool_search", "tool_describe"}:
+-            continue
+-        if function.get("name") == "tool_call":
+-            try:
+-                entries = json.loads(function["arguments"])["calls"]
+-                for index, entry in enumerate(entries):
+-                    if allowed is not None and entry['name'] not in allowed:
+-                        continue
+-                    calls.append({"id": f'{call["id"]}_{index}', "type": "function",
+-                        "function": {"name": entry["name"], "arguments": json.dumps(entry["arguments"])}})
+-            except (KeyError, TypeError, ValueError):
+-                continue  # Native validation returns the malformed bridge call to the model.
+-        elif allowed is None or function.get('name') in allowed:
+-            calls.append(call)
+-    if not calls:
+-        return None
+-    message["tool_calls"] = calls
+-    return response
++import uuid
+ 
+ 
+ class NativeStepDriver:
+     def __init__(self, session, engine_python):
+         self.session, self.engine_python = session, engine_python
+         self.responses, self.replies = queue.Queue(), {}
+-        self.expected_calls = []
++        self.tool_response = None
+         self.final_response = None
+         self.thread = None
+         self.pending = 0
+-        self.last_response = None
+ 
+     def next(self, messages, tools):
+         if self.pending and messages[-1].get('role') == 'user':
+@@ -76,29 +46,32 @@
+                 raise ValueError("new native turn must end with the current user's message")
+             self.session.task.update(prompt=messages[-1]["content"], history=messages[:-1], tools=tools)
+             self.final_response = None
++            self.tool_response = None
+             def publish(response):
+-                response = official_response(response, {t['function']['name'] for t in tools})
+-                if response is None:
+-                    return
+                 calls = response['choices'][0]['message'].get('tool_calls') or []
+                 if calls:
+-                    self.expected_calls = copy.deepcopy(calls)
+-                    self.replies = {c['id']: queue.Queue() for c in calls}
+-                    self.responses.put(response)
++                    self.tool_response = copy.deepcopy(response)
+                 else:
+                     self.final_response = response
+             self.session.on_response = publish
+ 
+             def tool_result(name, args):
+-                call = next((c for c in self.expected_calls if c['function']['name'] == name
+-                             and json.loads(c['function']['arguments']) == args), None)
+-                if call is None:
+-                    raise RuntimeError('native adapter could not match the official tool call')
+-                self.expected_calls.remove(call)
+-                replies = self.replies[call['id']]
++                if name not in {t['function']['name'] for t in tools} or not isinstance(args, dict):
++                    return {'ok': False, 'error': 'tool error: invalid native task grant or arguments'}
++                if self.tool_response is None:
++                    raise RuntimeError('native adapter received a tool event without a model response')
++                call_id = 'native_' + uuid.uuid4().hex
++                response = copy.deepcopy(self.tool_response)
++                response['choices'][0]['message']['tool_calls'] = [{'id': call_id, 'type': 'function',
++                    'function': {'name': name, 'arguments': json.dumps(args)}}]
++                replies = self.replies[call_id] = queue.Queue()
++                # Publish only actual native dispatch; rejected envelopes stay inside the IRIS loop.
++                self.responses.put(response)
+                 while not self.session.cancelled:
+                     try:
+-                        return replies.get(timeout=min(.2, self.session.budget.remaining_seconds()))
++                        value = replies.get(timeout=min(.2, self.session.budget.remaining_seconds()))
++                        self.replies.pop(call_id, None)
++                        return value
+                     except queue.Empty:
+                         continue
+                 raise RuntimeError("benchmark session closed")
+@@ -120,7 +93,6 @@
+         if isinstance(response, BaseException):
+             raise response
+         self.pending = len(response["choices"][0]["message"].get("tool_calls") or [])
+-        self.last_response = response
+         return response
+ 
+     def close(self):

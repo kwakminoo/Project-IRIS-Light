@@ -1,0 +1,20 @@
+Verified 182 immutable prior records; 18 unfinished pairs.
+{"benchmark": "bfcl", "track": "C", "task_id": "simple_java_74", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "simple_java_74", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "simple_javascript_1", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "simple_javascript_1", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "simple_python_338", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "simple_python_338", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "web_search_base_7", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "web_search_base_7", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "web_search_no_snippet_48", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "web_search_no_snippet_48", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "format_sensitivity_1643:ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:parallel_multiple_43", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "format_sensitivity_1643:ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:parallel_multiple_43", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "irrelevance_59", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "irrelevance_59", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_irrelevance_7-0-7", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_irrelevance_7-0-7", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_multiple_410-140-6", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_multiple_410-140-6", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+All 18 continuation records are durable.

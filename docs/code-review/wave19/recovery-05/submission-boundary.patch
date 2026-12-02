@@ -1,0 +1,98 @@
+--- initial04/iris/benchmark/native_driver.py
++++ initial05/iris/benchmark/native_driver.py
+@@ -14,8 +14,9 @@
+         self.final_response = None
+         self.thread = None
+         self.pending = 0
++        self.submitted_calls = []
+ 
+-    def next(self, messages, tools):
++    def next(self, messages, tools, *, capture_only=False):
+         if self.pending and messages[-1].get('role') == 'user':
+             self.close()
+             self.session.cancelled = False
+@@ -47,6 +48,18 @@
+             self.session.task.update(prompt=messages[-1]["content"], history=messages[:-1], tools=tools)
+             self.final_response = None
+             self.tool_response = None
++            self.submitted_calls = []
++            submission_sent = False
++            def finish_submission():
++                nonlocal submission_sent
++                if self.submitted_calls and not submission_sent:
++                    response = copy.deepcopy(self.tool_response)
++                    response['choices'][0]['message']['tool_calls'] = self.submitted_calls[:]
++                    self.responses.put(response)
++                    submission_sent = True
++                    self.session.cancelled = True
++            # AST evaluation submits a batch; receipts never reach another model request.
++            self.session.on_request = finish_submission if capture_only else None
+             def publish(response):
+                 calls = response['choices'][0]['message'].get('tool_calls') or []
+                 if calls:
+@@ -64,6 +77,12 @@
+                 response = copy.deepcopy(self.tool_response)
+                 response['choices'][0]['message']['tool_calls'] = [{'id': call_id, 'type': 'function',
+                     'function': {'name': name, 'arguments': json.dumps(args)}}]
++                if capture_only:
++                    self.session.budget.before_tool()
++                    call = response['choices'][0]['message']['tool_calls'][0]
++                    self.submitted_calls.append(call)
++                    self.session.internal_tool_calls.append({**call, 'outcome': 'submission_only'})
++                    return {'execution': 'not_performed'}
+                 replies = self.replies[call_id] = queue.Queue()
+                 # Publish only actual native dispatch; rejected envelopes stay inside the IRIS loop.
+                 self.responses.put(response)
+@@ -79,6 +98,9 @@
+             def execute():
+                 try:
+                     result = self.session.iris(self.engine_python, tool_result)
++                    if capture_only and self.submitted_calls:
++                        finish_submission()
++                        return
+                     if self.final_response is None:
+                         raise RuntimeError('native adapter ended without a final model response')
+                     response = copy.deepcopy(self.final_response)
+@@ -101,3 +123,4 @@
+             self.thread.join(timeout=15)
+             if self.thread.is_alive():
+                 raise TimeoutError("IRIS task worker failed to close")
++        self.session.on_request = None
+--- initial04/iris/benchmark/providers.py
++++ initial05/iris/benchmark/providers.py
+@@ -101,6 +101,7 @@
+         self.cancelled = False
+         self.external_tools = False
+         self.on_response = None
++        self.on_request = None
+         self.native_active = False
+         self.internal_tool_calls = []
+ 
+@@ -118,6 +119,8 @@
+ 
+     def complete(self, messages, tools):
+         with self.lock:
++            if self.on_request is not None:
++                self.on_request()
+             if self.cancelled:
+                 raise RuntimeError("benchmark session closed")
+             self.verify()
+--- initial04/iris/benchmark/bfcl_adapter.py
++++ initial05/iris/benchmark/bfcl_adapter.py
+@@ -68,7 +68,7 @@
+             messages = [m.model_dump(exclude_none=True) if hasattr(m, "model_dump") else m for m in kwargs["messages"]]
+             tools = kwargs.get("tools", [])
+             response = (session.complete(messages, tools) if request["track"] == "B"
+-                        else driver.next(messages, tools))
++                        else driver.next(messages, tools, capture_only=fc and not category.startswith(('memory', 'multi_turn'))))
+             return ChatCompletion(**response), time.monotonic() - started
+ 
+     handler = Handler("gpt-oss:20b", 1.0, model_name, fc)
+@@ -125,5 +125,6 @@
+     finally:
+         driver.close()
+         base_handler.execute_multi_turn_func_call = original
+-    result.update(calls=session.calls, tools=session.tool_calls, internal_tool_calls=session.internal_tool_calls)
++    result.update(calls=session.calls, tools=session.tool_calls, internal_tool_calls=session.internal_tool_calls,
++                  submitted_call_count=len(driver.submitted_calls))
+     return result

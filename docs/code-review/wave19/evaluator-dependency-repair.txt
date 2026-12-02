@@ -1,0 +1,61 @@
+Using Python 3.12.10 environment at: .tmp\iris-benchmark\venv
+Resolved 209 packages in 1.76s
+   Building bfcl-eval @ file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/bfcl/berkeley-function-call-leaderboard
+   Building swebench @ file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/swebench-verified
+   Building tau2 @ file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/tau2-original
+Downloading fonttools (2.8MiB)
+Downloading plotly (9.3MiB)
+Downloading virtualenv (5.7MiB)
+Downloading matplotlib (8.9MiB)
+Downloading ruff (9.9MiB)
+ Downloaded virtualenv
+ Downloaded ruff
+ Downloaded fonttools
+ Downloaded matplotlib
+ Downloaded plotly
+      Built swebench @ file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/swebench-verified
+      Built tau2 @ file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/tau2-original
+      Built bfcl-eval @ file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/bfcl/berkeley-function-call-leaderboard
+Prepared 31 packages in 3.41s
+Uninstalled 9 packages in 163ms
+Installed 34 packages in 705ms
+ + appdirs==1.4.4
+ + backoff==2.2.1
+ ~ bfcl-eval==0.0.0.dev0 (from file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/bfcl/berkeley-function-call-leaderboard)
+ + contourpy==1.3.3
+ + cycler==0.12.1
+ - datasets==5.2.0
+ + datasets==3.6.0
+ - dill==0.4.1
+ + dill==0.3.8
+ - filelock==4.3.2
+ + filelock==3.20.0
+ + fonttools==4.69.1
+ + fs==2.4.16
+ - fsspec==2026.9.0
+ + fsspec==2025.3.0
+ + googleapis-common-protos==1.76.0
+ + kiwisolver==1.5.1
+ + langfuse==5.2.0
+ + matplotlib==3.11.2
+ - multiprocess==0.70.19
+ + multiprocess==0.70.16
+ + opentelemetry-exporter-http-transport==0.66b3
+ + opentelemetry-exporter-otlp-common==0.66b3
+ + opentelemetry-exporter-otlp-proto-common==1.45.3
+ + opentelemetry-exporter-otlp-proto-http==1.45.3
+ + opentelemetry-proto==1.45.3
+ + opentelemetry-sdk==1.45.3
+ + opentelemetry-semantic-conventions==0.66b3
+ + plotly==7.2.0
+ + pydantic-argparse==0.10.0
+ + pyparsing==3.3.3
+ + redis==8.2.0
+ + ruff==0.17.6
+ + seaborn==0.13.2
+ ~ swebench==4.1.0 (from file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/swebench-verified)
+ ~ tau2==0.2.1.dev0 (from file:///C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/iris-benchmark/sources/tau2-original)
+ - virtualenv==21.15.14
+ + virtualenv==20.35.4
+ + watchdog==7.1.1
+ + wrapt==2.5.2

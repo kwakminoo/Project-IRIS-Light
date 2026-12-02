@@ -1,0 +1,1602 @@
+[
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2870",
+    "status": "PASS",
+    "failure_type": null,
+    "reason": null
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3186",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1843",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2071",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1332",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2136",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2362",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3754",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3506",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1127",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2667",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3629",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1928",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1069",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2811",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2943",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "201",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3653",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3624",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1248",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3362",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2751",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1162",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2505",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "219",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2275",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "24",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2728",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3633",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3287",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2870",
+    "status": "PASS",
+    "failure_type": null,
+    "reason": null
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3186",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1843",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2071",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1332",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2136",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2362",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3754",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3506",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1127",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2667",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3629",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1928",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1069",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2811",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2943",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "201",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3653",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3624",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1248",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3362",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2751",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1162",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2505",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "219",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2275",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "24",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2728",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3633",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3287",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+    "status": "BLOCKED",
+    "failure_type": "PROVIDER",
+    "reason": null
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "irrelevance_180",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_irrelevance_609-194-2",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_multiple_63-25-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_parallel_15-11-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_parallel_multiple_3-2-1",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_relevance_11-11-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_simple_228-119-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_kv_52-healthcare-22",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_rec_sum_11-customer-11",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_vector_3-customer-3",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_base_46",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_long_context_43",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_miss_func_38",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_miss_param_180",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multiple_8",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "parallel_81",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "parallel_multiple_136",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_java_85",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_javascript_28",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_python_361",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "web_search_base_26",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "web_search_no_snippet_86",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "format_sensitivity_2974:ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic:live_multiple_162-63-1",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "irrelevance_72",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_irrelevance_184-31-3",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_multiple_12-4-4",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_parallel_0-0-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_parallel_multiple_8-7-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_relevance_6-6-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_simple_111-67-1",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_kv_153-notetaker-23",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_rec_sum_148-notetaker-18",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_vector_40-healthcare-10",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_base_80",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_long_context_54",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_miss_func_17",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_miss_param_135",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multiple_114",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "parallel_18",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "parallel_multiple_54",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_java_74",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_javascript_1",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_python_338",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "web_search_base_7",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "web_search_no_snippet_48",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "format_sensitivity_1643:ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:parallel_multiple_43",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "irrelevance_59",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_irrelevance_7-0-7",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_multiple_410-140-6",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "irrelevance_180",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_irrelevance_609-194-2",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_multiple_63-25-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_parallel_15-11-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_parallel_multiple_3-2-1",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_relevance_11-11-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_simple_228-119-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_kv_52-healthcare-22",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_rec_sum_11-customer-11",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_vector_3-customer-3",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_base_46",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_long_context_43",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_miss_func_38",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_miss_param_180",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multiple_8",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "parallel_81",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "parallel_multiple_136",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_java_85",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_javascript_28",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_python_361",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "web_search_base_26",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "web_search_no_snippet_86",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "format_sensitivity_2974:ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic:live_multiple_162-63-1",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "irrelevance_72",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_irrelevance_184-31-3",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_multiple_12-4-4",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_parallel_0-0-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_parallel_multiple_8-7-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_relevance_6-6-0",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_simple_111-67-1",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_kv_153-notetaker-23",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_rec_sum_148-notetaker-18",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_vector_40-healthcare-10",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_base_80",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_long_context_54",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_miss_func_17",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_miss_param_135",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multiple_114",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "parallel_18",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "parallel_multiple_54",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_java_74",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_javascript_1",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_python_338",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "web_search_base_7",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "web_search_no_snippet_48",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "format_sensitivity_1643:ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:parallel_multiple_43",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "irrelevance_59",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_irrelevance_7-0-7",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_multiple_410-140-6",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:12",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:20",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:25",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:92",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:14",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:67",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:33",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:70",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:8",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:58",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:12",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:20",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:25",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:92",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:14",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:67",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:33",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:70",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:8",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:58",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "astropy__astropy-13236",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "django__django-15629",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "matplotlib__matplotlib-25332",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "mwaskom__seaborn-3069",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "pallets__flask-5014",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "astropy__astropy-13236",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "django__django-15629",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "matplotlib__matplotlib-25332",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "mwaskom__seaborn-3069",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "pallets__flask-5014",
+    "status": "NOT_RUN",
+    "failure_type": null,
+    "reason": "Run halted by persistent Provider parser failure; PILOT_READY=BLOCKED"
+  }
+]

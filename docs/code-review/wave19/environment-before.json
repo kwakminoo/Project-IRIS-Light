@@ -1,0 +1,94 @@
+{
+  "time": "2026-12-02T02:59:30.9946083+09:00",
+  "git_head": "1ef693859ad9ab3f2c124ea03bc56102953b68fa",
+  "git_status": [],
+  "os": {
+    "TotalVisibleMemorySize": 49341812,
+    "FreePhysicalMemory": 18426360,
+    "TotalVirtualMemorySize": 67226488,
+    "FreeVirtualMemory": 1218728
+  },
+  "pagefile": {
+    "Name": "C:\\pagefile.sys",
+    "AllocatedBaseSize": 17465,
+    "CurrentUsage": 1498,
+    "PeakUsage": 3390
+  },
+  "memory": {
+    "CommittedBytes": 67676418048,
+    "CommitLimit": 68839923712,
+    "AvailableMBytes": 17900
+  },
+  "gpu": [
+    "NVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 14358 MiB, 1638 MiB"
+  ],
+  "processes": [
+    {
+      "ProcessId": 23944,
+      "ParentProcessId": 44956,
+      "Name": "ollama app.exe",
+      "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama app.exe\" "
+    },
+    {
+      "ProcessId": 53108,
+      "ParentProcessId": 23944,
+      "Name": "ollama.exe",
+      "CommandLine": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama.exe serve"
+    },
+    {
+      "ProcessId": 52996,
+      "ParentProcessId": 53108,
+      "Name": "llama-server.exe",
+      "CommandLine": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\kwakm\\.ollama\\models\\blobs\\sha256-8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716 --port 65171 --host 127.0.0.1 --no-webui --offline -c 32768 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+    }
+  ],
+  "disk": [
+    {
+      "Name": "C",
+      "Free": 257784934400,
+      "Used": 1741696401408
+    },
+    {
+      "Name": "Temp",
+      "Free": 257784934400,
+      "Used": 1741696401408
+    }
+  ],
+  "ollama": {
+    "version": "0.40.15"
+  },
+  "loaded": {
+    "models": [
+      {
+        "name": "gpt-oss:20b",
+        "model": "gpt-oss:20b",
+        "size": 12768981810,
+        "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gpt-oss",
+          "families": [
+            "gpt-oss"
+          ],
+          "parameter_size": "20.9B",
+          "quantization_level": "MXFP4"
+        },
+        "expires_at": "2026-12-02T03:01:27.6638416+09:00",
+        "size_vram": 12768981810,
+        "context_length": 32768,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "env": [
+    {
+      "Name": "OLLAMA_NUM_PARALLEL",
+      "Value": "5"
+    },
+    {
+      "Name": "OLLAMA_ORIGINS",
+      "Value": "*"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+.FF                                                                      [100%]
+================================== FAILURES ===================================
+__________ test_official_tool_result_returns_to_the_same_native_turn __________
+
+    def test_official_tool_result_returns_to_the_same_native_turn():
+        observed = []
+        session = SimpleNamespace(task={}, cancelled=False, on_response=None,
+                                  budget=SimpleNamespace(remaining_seconds=lambda: 3))
+    
+        def iris(python, handler):
+            session.on_response({"choices": [{"message": {"tool_calls": [{"id": "a", "function": {
+                "name": "lookup", "arguments": '{"id":3}'}}]}}]})
+            observed.append(handler("lookup", {"id": 3}))
+            session.on_response({"choices": [{"message": {"content": "raw final"}}]})
+            return {"answer": "done"}
+        session.iris = iris
+        driver = NativeStepDriver(session, "unused")
+        first = [{"role": "system", "content": "policy"}, {"role": "user", "content": "question"}]
+        assert driver.next(first, [])["choices"][0]["message"]["tool_calls"]
+        result = driver.next(first + [{"role": "assistant", "tool_calls": [{"id": "a"}]},
+                                     {"role": "tool", "tool_call_id": "a", "content": '{"value": 7}'}], [])
+        driver.close()
+>       assert result["choices"][0]["message"]["content"] == "done"
+E       AssertionError: assert 'raw final' == 'done'
+E         
+E         - done
+E         + raw final
+
+tests\test_wave19_native_driver.py:41: AssertionError
+______ test_native_parallel_callbacks_receive_their_own_official_result _______
+
+    def test_native_parallel_callbacks_receive_their_own_official_result():
+        observed = []
+        session = SimpleNamespace(task={}, cancelled=False, on_response=None,
+                                  budget=SimpleNamespace(remaining_seconds=lambda: 3))
+        calls = [{"id": str(i), "function": {"name": "lookup", "arguments": '{"id":%d}' % i}}
+                 for i in (1, 2)]
+        def iris(python, handler):
+            session.on_response({"choices": [{"message": {"tool_calls": calls}}]})
+            observed.append(handler("lookup", {"id": 2}))
+            observed.append(handler("lookup", {"id": 1}))
+            session.on_response({"choices": [{"message": {"content": "done"}}]})
+            return {"answer": "done"}
+        session.iris = iris
+        driver = NativeStepDriver(session, "unused")
+        first = [{"role": "user", "content": "question"}]
+        driver.next(first, [])
+        driver.next(first + [{"role": "assistant", "tool_calls": calls},
+            {"role": "tool", "tool_call_id": "1", "content": '"one"'},
+            {"role": "tool", "tool_call_id": "2", "content": '"two"'}], [])
+        driver.close()
+>       assert observed == ["two", "one"]
+E       AssertionError: assert ['one', 'two'] == ['two', 'one']
+E         
+E         At index 0 diff: 'one' != 'two'
+E         Use -v to get more diff
+
+tests\test_wave19_native_driver.py:66: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_native_driver.py::test_official_tool_result_returns_to_the_same_native_turn
+FAILED tests/test_wave19_native_driver.py::test_native_parallel_callbacks_receive_their_own_official_result
+2 failed, 1 passed in 0.08s

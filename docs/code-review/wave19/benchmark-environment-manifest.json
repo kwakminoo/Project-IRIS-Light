@@ -1,0 +1,110 @@
+{
+  "captured_at": "2026-12-02T04:21:44.6532922+09:00",
+  "git_head": "1ef693859ad9ab3f2c124ea03bc56102953b68fa",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 14769 MiB, 1227 MiB, 66",
+  "memory": {
+    "CommittedBytes": 75847700480,
+    "CommitLimit": 77709668352,
+    "AvailableMBytes": 9993
+  },
+  "pagefile": {
+    "Name": "C:\\pagefile.sys",
+    "AllocatedBaseSize": 25924,
+    "CurrentUsage": 1475,
+    "PeakUsage": 3390
+  },
+  "disk_free": 239820369920,
+  "docker": {
+    "ServerVersion": "29.8.0",
+    "OSType": "linux",
+    "OperatingSystem": "Docker Desktop",
+    "MemTotal": 24698347520,
+    "NCPU": 16,
+    "Containers": 6,
+    "Images": 6
+  },
+  "original_server": {
+    "models": []
+  },
+  "pilot_server": {
+    "models": [
+      {
+        "name": "gpt-oss:20b",
+        "model": "gpt-oss:20b",
+        "size": 12768981810,
+        "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gpt-oss",
+          "families": [
+            "gpt-oss"
+          ],
+          "parameter_size": "20.9B",
+          "quantization_level": "MXFP4"
+        },
+        "expires_at": "2026-12-02T04:51:33.6227202+09:00",
+        "size_vram": 12768981810,
+        "context_length": 32768,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "provider_version": {
+    "version": "0.40.15"
+  },
+  "source_revisions": {
+    "ifeval": {
+      "repository": "https://github.com/google-research/google-research",
+      "revision": "64170b92c64837f51cec8bae8ac48bf6da8e6b54"
+    },
+    "bfcl": {
+      "repository": "https://github.com/ShishirPatil/gorilla",
+      "revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+    },
+    "tau2": {
+      "repository": "https://github.com/sierra-research/tau2-bench",
+      "revision": "f8de30c298689cbe0117d76a378e7315a17e5bd8",
+      "release": "v0.2.0",
+      "package_version": "0.2.1.dev0",
+      "task_set": "airline50+retail114+telecom114 (official default)",
+      "latest_investigated_revision": "4f1d4e1b18d8eb3a66bb02ec5e6a465319300549"
+    },
+    "swebench": {
+      "repository": "https://github.com/SWE-bench/SWE-bench",
+      "revision": "726c5461e2ef52d83cf1ea2107870a8bb3328d57",
+      "latest_investigated_revision": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+      "version": "4.1.0"
+    }
+  },
+  "data_manifest": {
+    "swebench_dataset": {
+      "repository": "princeton-nlp/SWE-bench_Verified",
+      "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a"
+    },
+    "files": {
+      "bfcl.json": {
+        "sha256": "3463fbb8ecab1740758b05f0499e89e24c87de9d358aa028bbc4514c2aa3809c",
+        "count": 10306
+      },
+      "ifeval.json": {
+        "sha256": "2d96ea22639cf403dfe8121d4453e043d2bc019ef3d27192633c11d1ee14ffde",
+        "count": 541
+      },
+      "swebench.json": {
+        "sha256": "1b24022f86a0ce74453bbce17b3ffc94356a47e35ef43bf80e1100c4e31d03ec",
+        "count": 500
+      },
+      "tau2.json": {
+        "sha256": "b8f4a0df3f978106cc79ab0fde87e897f19176307ff0e24fdc20d8a18c632280",
+        "count": 278
+      }
+    }
+  },
+  "inference_parallelism": 1,
+  "private_reasoning_saved": false,
+  "cloud_fallback": false,
+  "operation_window_start": "2026-12-02T02:58:00+09:00",
+  "operation_deadline": "2026-12-02T09:58:00+09:00",
+  "initial_run_budget_seconds": 18000
+}

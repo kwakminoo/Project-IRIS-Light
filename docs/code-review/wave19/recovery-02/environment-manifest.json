@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-12-02T09:19:42.102972+09:00",
+  "resources": {
+    "disk_free": 234961444864,
+    "ram_free": 25325703168,
+    "commit_free": 39833288704
+  },
+  "ollama": {
+    "version": "0.40.15-iris-parser1"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "gpt-oss:20b",
+        "model": "gpt-oss:20b",
+        "size": 12768981810,
+        "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gpt-oss",
+          "families": [
+            "gpt-oss"
+          ],
+          "parameter_size": "20.9B",
+          "quantization_level": "MXFP4"
+        },
+        "expires_at": "2026-12-02T09:49:07.8743708+09:00",
+        "size_vram": 12768981810,
+        "context_length": 32768,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "native_payloads": {
+    "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe": "4ca54dab7b50c93d6844513a8e7c4d5df7ae277f02b4a97d08e59f09754101f1",
+    "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\ggml-base.dll": "5711ccc197d7e88d6e846cbb9cbede2cb3b058a3f9a34cf6fbd6b369a3171257",
+    "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13\\ggml-cuda.dll": "6d166ef20c898178546a941ba8ccd3190bc86c664d43860c7567cd14b0925b6b"
+  },
+  "provider_binary_sha256": "5fb90c866378d3e6e22cfb75ed342be06142161356224335c10b7d5568a79987",
+  "deadline_kst": "2026-12-02T15:58:00+09:00",
+  "memory_change": "User set pagefile initial32768MB max49152MB and restarted Windows",
+  "runtime_patch_scope": "Server-side Harmony parse fallback only; native inference payload and model weights reused."
+}

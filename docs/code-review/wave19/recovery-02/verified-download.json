@@ -1,0 +1,9 @@
+{
+  "filename": "go1.27.4.windows-amd64.zip",
+  "os": "windows",
+  "arch": "amd64",
+  "version": "go1.27.4",
+  "sha256": "178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e",
+  "size": 79077744,
+  "kind": "archive"
+}

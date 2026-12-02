@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "elapsed_seconds": 112.58053649999783,
+  "response": {
+    "id": "chatcmpl-762",
+    "object": "chat.completion",
+    "created": 1796148374,
+    "model": "gpt-oss:20b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": ""
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5481,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 16384,
+      "total_tokens": 21865
+    }
+  },
+  "expected": 28092,
+  "input_sha256": "c0a01104647eec708592abf1bc741fa1f3bcbb5888253925ee1142829f813d95",
+  "input_chars": 14352
+}

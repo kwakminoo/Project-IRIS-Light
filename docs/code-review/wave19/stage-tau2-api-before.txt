@@ -1,0 +1,4 @@
+2026-12-02 03:47:16.588 +09:00 | INFO     | tau2.utils.utils:<module>:27 - Using data directory from source: C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\.tmp\iris-benchmark\sources\tau2-original\data
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ImportError: cannot import name 'TextRunConfig' from 'tau2.data_model.simulation' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\.tmp\iris-benchmark\sources\tau2-original\src\tau2\data_model\simulation.py). Did you mean: 'RunConfig'?

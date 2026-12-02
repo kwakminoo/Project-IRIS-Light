@@ -1,0 +1,76 @@
+{
+  "as_of_kst": "2026-12-02T12:49:14.546039+09:00",
+  "new_records": 18,
+  "new_expected": 18,
+  "old_records_unchanged": 182,
+  "not_run": 0,
+  "coverage_records": 200,
+  "pooled_scores_across_profiles": false,
+  "formal_ready": false,
+  "failure_types": {
+    "MODEL": 6,
+    "ENVIRONMENT": 4
+  },
+  "statuses": {
+    "FAIL": 6,
+    "PASS": 8,
+    "BLOCKED": 4
+  },
+  "context_stages": {},
+  "paired": {
+    "ifeval": {
+      "scored_pairs": 0,
+      "task_ids": [],
+      "metrics": {}
+    },
+    "bfcl": {
+      "scored_pairs": 6,
+      "task_ids": [
+        "simple_java_74",
+        "simple_javascript_1",
+        "simple_python_338",
+        "irrelevance_59",
+        "live_irrelevance_7-0-7",
+        "live_multiple_410-140-6"
+      ],
+      "metrics": {
+        "accuracy": {
+          "n": 6,
+          "B": 0.6666666666666666,
+          "C": 0.5,
+          "C_minus_B": -0.16666666666666663
+        }
+      }
+    },
+    "tau2": {
+      "scored_pairs": 0,
+      "task_ids": [],
+      "metrics": {}
+    },
+    "swebench": {
+      "scored_pairs": 0,
+      "task_ids": [],
+      "metrics": {}
+    }
+  },
+  "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6",
+  "raw_run": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\runs\\wave19-initial-05",
+  "raw_results_sha256": "3a4513f989f667e75f3b10c3d0181b78b317a2475d6bd5e0ce7e19c1a7cbce5f",
+  "tool_repetition_observations": [
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "external_tool_records": 0,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "external_tool_records": 0,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    }
+  ],
+  "minimum_commit_free_gib": 15.525321960449219
+}

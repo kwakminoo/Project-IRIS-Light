@@ -1,0 +1,13 @@
+..F                                                                      [100%]
+================================== FAILURES ===================================
+____________ test_official_worker_cannot_contact_external_services ____________
+
+    def test_official_worker_cannot_contact_external_services():
+        import socket
+>       from iris.benchmark.providers import local_network_only
+E       ImportError: cannot import name 'local_network_only' from 'iris.benchmark.providers' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\benchmark\providers.py)
+
+tests\test_wave19_benchmark_provider.py:35: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_benchmark_provider.py::test_official_worker_cannot_contact_external_services
+1 failed, 2 passed in 0.08s

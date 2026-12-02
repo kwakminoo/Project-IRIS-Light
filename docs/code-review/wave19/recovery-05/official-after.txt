@@ -1,0 +1,2 @@
+{"track": "C", "live": false, "before": false, "score": {"accuracy": 1}, "expected_score": 1, "error": null, "model_calls": 0, "submitted_calls": 2, "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6", "calls": []}
+{"track": "C", "live": false, "before": false, "score": {"accuracy": 0}, "expected_score": 0, "error": null, "model_calls": 0, "submitted_calls": 2, "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6", "calls": []}

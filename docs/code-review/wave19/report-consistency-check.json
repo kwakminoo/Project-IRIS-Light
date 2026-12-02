@@ -1,0 +1,26 @@
+{
+  "initial_records": 3,
+  "initial_unattempted": 197,
+  "smoke_diagnostic_records": 43,
+  "all_initial_retried_false": true,
+  "smoke_excluded": true,
+  "summary_groups": 8,
+  "source_snapshot_exists": true,
+  "files": {
+    "benchmark-analysis.md": "fb988823816287ba25a7c929bb61368e279997279e83b9277f27833b0b5348e0",
+    "benchmark-coverage.json": "f338b4436ac3a6fdb4b2b2e8ef42a85f4e307d764c74984892233ba3d64c7b62",
+    "benchmark-environment-manifest.json": "b0acd41d0ab9ac9c1a9889c3eff8c32776648f246ecb1811f1fac56148706401",
+    "benchmark-results.json": "c92c0dd440226fcbad72812f183ffbeba0e4a2ba61da355b22b73c5e190d6740",
+    "benchmark-results.jsonl": "1485196713538d491045a5b5a6c441d0050d9b5623913bd9569366ea35ccb52b",
+    "benchmark-run-manifest.json": "5c6cc5e58388113f4998bb81256c242f82023aa34cd8d3a03bb648903a53a06c",
+    "benchmark-summary.csv": "490de2df38b880351ea93cf10e8744ff6fe6d52b0957aa0139b4fa9ebfb09a84",
+    "benchmark-summary.json": "ece8d65ff36e18b1c181330341dee9d66f0516dc1b3b1a27e6d043ffbf24ffff"
+  },
+  "final_checked_at": "2026-12-02T04:37:10.322369+09:00",
+  "runtime_code_matches_initial_manifest": true,
+  "raw_initial_records_unchanged": true,
+  "local_report_links_valid": true,
+  "all_report_json_parsed": true,
+  "full_benchmark_not_run": true,
+  "benchmark_python_workers_running": 0
+}

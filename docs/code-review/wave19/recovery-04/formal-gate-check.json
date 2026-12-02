@@ -1,0 +1,21 @@
+{
+  "returncode": 1,
+  "expected_block": true,
+  "no_run_created": true,
+  "inference_started": false,
+  "command": [
+    "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.venv\\Scripts\\python.exe",
+    "-m",
+    "iris.benchmark.runner",
+    "--run-id",
+    "wave19-full-gate-check-04",
+    "--stage",
+    "full",
+    "--profile",
+    "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\docs\\code-review\\wave19\\recovery-04\\initial-profile.json",
+    "--benchmarks",
+    "ifeval",
+    "--tracks",
+    "B"
+  ]
+}

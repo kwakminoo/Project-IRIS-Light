@@ -1,0 +1,22 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_swe_grader_runs_offline_with_only_its_workspace_and_owned_cleanup ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000016C91948050>
+tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-614/test_swe_grader_runs_offline_w0')
+
+    def test_swe_grader_runs_offline_with_only_its_workspace_and_owned_cleanup(monkeypatch, tmp_path):
+        import json
+        import subprocess
+        from iris.benchmark import swe_adapter
+        calls = []
+        def execute(command, **kwargs):
+            calls.append((command, kwargs))
+            return subprocess.CompletedProcess(command, 0, json.dumps({'completed': True, 'resolved': False}), '')
+>       monkeypatch.setattr(swe_adapter, 'bounded_process', execute)
+E       AttributeError: <module 'iris.benchmark.swe_adapter' from 'C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\iris\\benchmark\\swe_adapter.py'> has no attribute 'bounded_process'
+
+tests\test_wave19_benchmark_adapters.py:23: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_benchmark_adapters.py::test_swe_grader_runs_offline_with_only_its_workspace_and_owned_cleanup
+1 failed, 7 deselected in 0.15s

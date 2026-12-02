@@ -1,0 +1,4 @@
+reload/tool round trip PASS 0
+reload/tool round trip PASS 1
+native file/command verification PASS B
+native file/command verification PASS C

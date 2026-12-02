@@ -1,0 +1,21 @@
+go: downloading github.com/google/uuid v1.6.0
+go: downloading golang.org/x/crypto v0.58.0
+go: downloading github.com/wk8/go-ordered-map/v2 v2.1.8
+go: downloading github.com/bahlo/generic-list-go v0.2.0
+go: downloading github.com/buger/jsonparser v1.1.2
+go: downloading github.com/mailru/easyjson v0.7.7
+go: downloading gopkg.in/yaml.v3 v3.0.1
+2026/12/02 09:04:33 WARN harmony parser: no reverse mapping found for function name harmonyFunctionName=echo
+2026/12/02 09:04:33 WARN harmony parser: no reverse mapping found for function name harmonyFunctionName=echo
+--- FAIL: TestIrisPreserveUnparseableOutput (0.01s)
+    --- FAIL: TestIrisPreserveUnparseableOutput/no_schema_array (0.01s)
+        iris_recovery_test.go:22: content="" thinking="" calls=[] err=error parsing tool call: raw='[{"function":"example","parameters":{"n":4}}]', err=Value looks like object, but can't find closing '}' symbol
+    --- FAIL: TestIrisPreserveUnparseableOutput/no_schema_text (0.00s)
+        iris_recovery_test.go:22: content="" thinking="" calls=[] err=error parsing tool call: raw='###TRANSFER###', err=invalid character '#' looking for beginning of value
+    --- FAIL: TestIrisPreserveUnparseableOutput/invalid_escape (0.00s)
+        iris_recovery_test.go:22: content="" thinking="" calls=[] err=error parsing tool call: raw='{"text":"cost \$5"}', err=invalid escape sequence `\$` in string
+    --- FAIL: TestIrisPreserveUnparseableOutput/incomplete_json (0.00s)
+        iris_recovery_test.go:22: content="" thinking="" calls=[] err=error parsing tool call: raw='{"text":"unfinished"', err=unexpected end of JSON input
+FAIL
+FAIL	github.com/ollama/ollama/harmony	0.412s
+FAIL

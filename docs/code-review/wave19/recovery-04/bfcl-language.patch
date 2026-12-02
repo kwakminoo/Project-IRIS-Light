@@ -1,0 +1,18 @@
+--- initial03/iris/benchmark/bfcl_adapter.py
++++ initial04/iris/benchmark/bfcl_adapter.py
+@@ -111,11 +111,13 @@
+                 value = _evaluate_single_multi_turn_entry(handler, row["id"], model_result, answer, entry, model_name, category)
+             else:
+                 language = Language.JAVA if category == "simple_java" else Language.JAVASCRIPT if category == "simple_javascript" else Language.PYTHON
+-                return_format, tag = ReturnFormat.PYTHON, False
++                return_format, tag = ReturnFormat(language.value), False
++                grading_entry = next(e for e in load_dataset_entry(category, include_prereq=False,
++                    include_language_specific_hint=False) if e['id'] == row['id'])
+                 if category == "format_sensitivity":
+                     config = parse_prompt_variation_params(row["id"].split(":")[1])
+                     return_format, tag = ReturnFormat(config[0]), config[1]
+-                value = _evaluate_single_ast_entry(handler, row["id"], model_result, answer, entry, model_name,
++                value = _evaluate_single_ast_entry(handler, row["id"], model_result, answer, grading_entry, model_name,
+                                                    category, language, return_format, tag)
+         result.update(score={"accuracy": int(value["valid"])}, success=value["valid"], official=value)
+     except Exception as exc:

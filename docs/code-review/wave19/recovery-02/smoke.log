@@ -1,0 +1,16 @@
+{"benchmark": "ifeval", "track": "B", "task_id": "1040", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 3}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "1040", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 3}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "simple_python_121", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "simple_python_121", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "tau2", "track": "B", "task_id": "airline:11", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "airline:11", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "swebench", "track": "B", "task_id": "astropy__astropy-13033", "status": "BLOCKED", "score": null, "failure_type": "EVALUATOR"}
+{"benchmark": "swebench", "track": "C", "task_id": "astropy__astropy-13033", "status": "BLOCKED", "score": null, "failure_type": "EVALUATOR"}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_base_11", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_base_11", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "retail:2", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "retail:2", "status": "PASS", "score": {"reward": 1.0}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "memory_kv_11-customer-11", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "memory_kv_11-customer-11", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "telecom:[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]", "status": "FAIL", "score": null, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "telecom:[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}

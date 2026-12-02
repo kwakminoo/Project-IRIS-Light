@@ -1,0 +1,36 @@
+{
+  "retrieved_date": "2026-12-02",
+  "direct_execution": false,
+  "ifeval": {
+    "value_percent": 69.5,
+    "reported_uncertainty": "+/- 1.9",
+    "metric": "strict prompt accuracy",
+    "model": "openai/gpt-oss-20b",
+    "publisher": "Hugging Face reproduction, not an OpenAI official IFEval score",
+    "url": "https://huggingface.co/blog/welcome-openai-gpt-oss",
+    "conditions": "lighteval/Transformers, reasoning removed, temp=1, top_p=1, top_k=40, min_p=0, max_new_tokens=16384; source command does not pin High or exact evaluator revision",
+    "directly_comparable": false
+  },
+  "bfcl": {
+    "value_percent": null,
+    "reason": "No verified matching GPT-OSS 20B High reference row retrieved",
+    "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+    "leaderboard_revision": "f7cf735 / bfcl-eval==2025.12.17",
+    "leaderboard_updated": "2026-04-12",
+    "directly_comparable": false
+  },
+  "tau2": {
+    "value_percent": null,
+    "reason": "OpenAI model card publishes Tau-Bench, not this Tau2 revision. Retail54.8/Airline38.0 are not Tau2 references.",
+    "url": "https://deploymentsafety.openai.com/gpt-oss",
+    "directly_comparable": false
+  },
+  "swebench": {
+    "value_percent": 60.7,
+    "metric": "SWE-Bench Verified pass@1",
+    "model": "gpt-oss-20b High",
+    "url": "https://deploymentsafety.openai.com/gpt-oss",
+    "conditions": "OpenAI internal scaffold/infrastructure; model card describes fixed477 subset rather than all500. Different scaffold and execution budgets.",
+    "directly_comparable": false
+  }
+}

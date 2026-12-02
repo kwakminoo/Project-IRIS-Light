@@ -1,0 +1,27 @@
+Frozen code/profile and 3 immutable prior records verified; 197 new pairs.
+{"benchmark": "bfcl", "track": "C", "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "3186", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "3186", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "irrelevance_180", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "irrelevance_180", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "B", "task_id": "airline:12", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "airline:12", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "swebench", "track": "B", "task_id": "astropy__astropy-13236", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "swebench", "track": "C", "task_id": "astropy__astropy-13236", "status": "FAIL", "score": {"resolved": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "1843", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "1843", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 2}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_irrelevance_609-194-2", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_irrelevance_609-194-2", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "tau2", "track": "C", "task_id": "retail:20", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "retail:20", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "swebench", "track": "C", "task_id": "django__django-15629", "status": "FAIL", "score": {"resolved": 0}, "failure_type": "MODEL"}
+{"benchmark": "swebench", "track": "B", "task_id": "django__django-15629", "status": "FAIL", "score": {"resolved": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "2071", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "2071", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_multiple_63-25-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_multiple_63-25-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "B", "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]", "status": "PASS", "score": {"reward": 1.0}, "failure_type": null}
+{"benchmark": "tau2", "track": "C", "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]", "status": "BLOCKED", "score": null, "failure_type": "SYSTEM"}
+{"benchmark": "swebench", "track": "B", "task_id": "matplotlib__matplotlib-25332", "status": "FAIL", "score": {"resolved": 0}, "failure_type": "MODEL"}
+{"benchmark": "swebench", "track": "C", "task_id": "matplotlib__matplotlib-25332", "status": "FAIL", "score": {"resolved": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "1332", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}

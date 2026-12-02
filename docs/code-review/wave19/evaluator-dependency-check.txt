@@ -1,0 +1,14 @@
+Using Python 3.12.10 environment at: .tmp\iris-benchmark\venv
+Checked 191 packages in 8ms
+Found 11 incompatibilities
+The package `datasets` requires `pyarrow>=24.0.0`, but `20.0.0` is installed
+The package `bfcl-eval` requires `filelock==3.20.0`, but `4.3.2` is installed
+The package `tau2` requires `fs`, but it's not installed
+The package `tau2` requires `ruff>=0.9.1`, but it's not installed
+The package `tau2` requires `watchdog>=6.0.0`, but it's not installed
+The package `tau2` requires `plotly>=6.0.0`, but it's not installed
+The package `tau2` requires `pydantic-argparse>=0.10.0`, but it's not installed
+The package `tau2` requires `matplotlib>=3.10.1`, but it's not installed
+The package `tau2` requires `seaborn>=0.13.2`, but it's not installed
+The package `tau2` requires `redis>=5.2.1`, but it's not installed
+The package `tau2` requires `langfuse>=2.60.7`, but it's not installed

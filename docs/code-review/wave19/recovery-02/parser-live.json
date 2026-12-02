@@ -1,0 +1,66 @@
+[
+  {
+    "kind": "freeform_python",
+    "calls": [
+      {
+        "call_index": 1,
+        "max_tokens": 16384,
+        "request_sha256": "75e0503f8e20c07583f1cd7e18977137012cfe0f92c5a340cb822d84c6cf1b6d",
+        "input_tokens": 238,
+        "generated_tokens": 1489,
+        "finish_reason": "stop",
+        "provider_error": null,
+        "response_id": "chatcmpl-334",
+        "elapsed_seconds": 9.597409200000016
+      }
+    ],
+    "observed": {
+      "http_status": 200,
+      "tool_calls": 0,
+      "content_chars": 867,
+      "content_sha256": "1b5fbff2dbf966c54044fa703eee32fa82cb123074d30c9840e7ebff13da1e58",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 238,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 1489,
+        "total_tokens": 1727
+      },
+      "synthetic_content_omitted": true
+    }
+  },
+  {
+    "kind": "no_tool_array",
+    "calls": [
+      {
+        "call_index": 1,
+        "max_tokens": 16384,
+        "request_sha256": "b9fe7aa858138044990d97e68a67c1b392804e70cff0e80078be8cf72fbd0d3c",
+        "input_tokens": 93,
+        "generated_tokens": 119,
+        "finish_reason": "stop",
+        "provider_error": null,
+        "response_id": "chatcmpl-615",
+        "elapsed_seconds": 0.786048199999982
+      }
+    ],
+    "observed": {
+      "http_status": 200,
+      "tool_calls": 0,
+      "content_chars": 53,
+      "content_sha256": "36e3967b2b83d6922cd52446c799e5df496c2fafc81cef45407461cf4039c2cb",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 119,
+        "total_tokens": 212
+      },
+      "synthetic_content_omitted": true
+    }
+  }
+]

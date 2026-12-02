@@ -1,0 +1,4 @@
+{"benchmark": "ifeval", "track": "B", "task_id": "2870", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "2870", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71", "status": "BLOCKED", "score": null, "failure_type": "PROVIDER"}
+Provider circuit breaker stopped inference; repair before starting a new run.

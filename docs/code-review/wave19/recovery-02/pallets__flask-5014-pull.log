@@ -1,0 +1,17 @@
+latest: Pulling from swebench/sweb.eval.x86_64.pallets_1776_flask-5014
+4f4fb700ef54: Pulling fs layer
+360f7d768fa7: Pulling fs layer
+a8bb24be4796: Pulling fs layer
+40a6daff0f1b: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+a8bb24be4796: Download complete
+40a6daff0f1b: Download complete
+010c40bf091b: Download complete
+360f7d768fa7: Download complete
+a8bb24be4796: Pull complete
+360f7d768fa7: Pull complete
+40a6daff0f1b: Pull complete
+Digest: sha256:bde4fbdafa36141d4396944da88ec37aabdef612ed36920090675bccd0ca5d72
+Status: Downloaded newer image for swebench/sweb.eval.x86_64.pallets_1776_flask-5014:latest
+docker.io/swebench/sweb.eval.x86_64.pallets_1776_flask-5014:latest

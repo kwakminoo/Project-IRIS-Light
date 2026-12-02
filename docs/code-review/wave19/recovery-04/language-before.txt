@@ -1,0 +1,7 @@
+{"category": "simple_java", "track": "B", "live": false, "score": null, "error": "'string'", "model_calls": 0, "calls": []}
+{"category": "simple_javascript", "track": "B", "live": false, "score": null, "error": "'string'", "model_calls": 0, "calls": []}
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19\recovery-04\verify-language-contract.py", line 45, in <module>
+    assert all(r['score'] == {'accuracy': 1} and not r['error'] for r in results), results
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'category': 'simple_java', 'track': 'B', 'live': False, 'score': None, 'error': "'string'", 'model_calls': 0, 'calls': []}, {'category': 'simple_javascript', 'track': 'B', 'live': False, 'score': None, 'error': "'string'", 'model_calls': 0, 'calls': []}]

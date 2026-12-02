@@ -1,0 +1,649 @@
+[
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "attempted": 15,
+    "scored": 9,
+    "diagnostic_scored": 0,
+    "unscored": 6,
+    "infrastructure_failures": 2,
+    "execution_limit_failures": 4,
+    "failure_types": {
+      "MODEL": 7,
+      "SYSTEM": 1,
+      "CONTEXT": 4,
+      "ENVIRONMENT": 1
+    },
+    "scores": {
+      "accuracy": 0.2222222222222222
+    },
+    "mean_input_tokens": 18405.571428571428,
+    "mean_generated_tokens": 3923.6428571428573,
+    "mean_elapsed_seconds": 30.693733646666868,
+    "mean_model_calls": 4.8,
+    "mean_tool_calls": 3.0,
+    "mean_inference_seconds": 24.829333333333548,
+    "mean_total_model_calls": 4.8,
+    "mean_total_input_tokens": 18405.571428571428,
+    "mean_total_generated_tokens": 3923.6428571428573,
+    "categories": {
+      "live_parallel": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_parallel_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_relevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "live_simple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_kv": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_rec_sum": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_vector": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_base": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_long_context": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_miss_func": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_miss_param": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "parallel": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "parallel_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "simple_java": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "attempted": 15,
+    "scored": 8,
+    "diagnostic_scored": 0,
+    "unscored": 7,
+    "infrastructure_failures": 1,
+    "execution_limit_failures": 6,
+    "failure_types": {
+      "ENVIRONMENT": 1,
+      "MODEL": 4,
+      "CONTEXT": 6
+    },
+    "scores": {
+      "accuracy": 0.5
+    },
+    "mean_input_tokens": 17459.0,
+    "mean_generated_tokens": 3027.1428571428573,
+    "mean_elapsed_seconds": 31.810915946666743,
+    "mean_model_calls": 6.0,
+    "mean_tool_calls": 4.2,
+    "mean_inference_seconds": 19.314133333333363,
+    "mean_total_model_calls": 6.0,
+    "mean_total_input_tokens": 17459.0,
+    "mean_total_generated_tokens": 3027.1428571428573,
+    "categories": {
+      "live_parallel": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_parallel_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_relevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "live_simple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "memory_kv": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_rec_sum": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_vector": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_base": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_long_context": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_miss_func": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_miss_param": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "parallel": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "parallel_multiple": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "simple_java": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "attempted": 15,
+    "scored": 15,
+    "diagnostic_scored": 0,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {
+      "MODEL": 1
+    },
+    "scores": {
+      "prompt_strict": 0.9333333333333333,
+      "prompt_loose": 0.9333333333333333,
+      "instruction_strict": 0.9565217391304348,
+      "instruction_loose": 0.9565217391304348
+    },
+    "instruction_count": 23,
+    "instruction_strict_correct": 22,
+    "instruction_loose_correct": 22,
+    "mean_input_tokens": 113.53333333333333,
+    "mean_generated_tokens": 6414.0,
+    "mean_elapsed_seconds": 44.11324415999982,
+    "mean_model_calls": 1.0,
+    "mean_tool_calls": 0.0,
+    "mean_inference_seconds": 42.15816898666653,
+    "mean_total_model_calls": 1.0,
+    "mean_total_input_tokens": 113.53333333333333,
+    "mean_total_generated_tokens": 6414.0,
+    "categories": {
+      "combination:two_responses": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_content:number_placeholders": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_content:postscript": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:constrained_response": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:json_format": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:multiple_sections": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:number_bullet_lists": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:number_highlighted_sections": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:title": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "keywords:existence": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "keywords:forbidden_words": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "keywords:frequency": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "keywords:letter_frequency": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "language:response_language": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "length_constraints:nth_paragraph_first_word": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "attempted": 14,
+    "scored": 14,
+    "diagnostic_scored": 0,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {
+      "MODEL": 1
+    },
+    "scores": {
+      "prompt_strict": 0.9285714285714286,
+      "prompt_loose": 0.9285714285714286,
+      "instruction_strict": 0.9545454545454546,
+      "instruction_loose": 0.9545454545454546
+    },
+    "instruction_count": 22,
+    "instruction_strict_correct": 21,
+    "instruction_loose_correct": 21,
+    "mean_input_tokens": 505.2142857142857,
+    "mean_generated_tokens": 3382.0,
+    "mean_elapsed_seconds": 27.378530692857307,
+    "mean_model_calls": 1.0,
+    "mean_tool_calls": 0.0,
+    "mean_inference_seconds": 22.452579178571145,
+    "mean_total_model_calls": 1.0,
+    "mean_total_input_tokens": 505.2142857142857,
+    "mean_total_generated_tokens": 3382.0,
+    "categories": {
+      "detectable_content:number_placeholders": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_content:postscript": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:constrained_response": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:json_format": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:multiple_sections": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:number_bullet_lists": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:number_highlighted_sections": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "detectable_format:title": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "keywords:existence": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "keywords:forbidden_words": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "keywords:frequency": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "keywords:letter_frequency": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "language:response_language": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "length_constraints:nth_paragraph_first_word": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "attempted": 2,
+    "scored": 2,
+    "diagnostic_scored": 0,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {
+      "MODEL": 2
+    },
+    "scores": {
+      "resolved": 0.0
+    },
+    "mean_input_tokens": 27741.5,
+    "mean_generated_tokens": 5580.5,
+    "mean_elapsed_seconds": 65.65517380000028,
+    "mean_model_calls": 5.0,
+    "mean_tool_calls": 4.0,
+    "mean_inference_seconds": 37.10150000000067,
+    "mean_total_model_calls": 5.0,
+    "mean_total_input_tokens": 27741.5,
+    "mean_total_generated_tokens": 5580.5,
+    "categories": {
+      "mwaskom/seaborn": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "pallets/flask": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "attempted": 2,
+    "scored": 0,
+    "diagnostic_scored": 0,
+    "unscored": 2,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 2,
+    "failure_types": {
+      "CONTEXT": 2
+    },
+    "scores": {},
+    "mean_input_tokens": 50276.0,
+    "mean_generated_tokens": 1038.0,
+    "mean_elapsed_seconds": 59.30204284999991,
+    "mean_model_calls": 10.5,
+    "mean_tool_calls": 10.5,
+    "mean_inference_seconds": 8.593500000000859,
+    "mean_total_model_calls": 10.5,
+    "mean_total_input_tokens": 50276.0,
+    "mean_total_generated_tokens": 1038.0,
+    "categories": {
+      "mwaskom/seaborn": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "pallets/flask": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "attempted": 12,
+    "scored": 9,
+    "diagnostic_scored": 0,
+    "unscored": 3,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 2,
+    "failure_types": {
+      "MODEL": 7,
+      "CONTEXT": 2
+    },
+    "scores": {
+      "reward": 0.3333333333333333
+    },
+    "mean_input_tokens": 78978.58333333333,
+    "mean_generated_tokens": 12085.083333333334,
+    "mean_elapsed_seconds": 144.6255013000003,
+    "mean_model_calls": 13.0,
+    "mean_tool_calls": 6.5,
+    "mean_inference_seconds": 81.5654166666668,
+    "mean_total_model_calls": 21.666666666666668,
+    "mean_total_input_tokens": 98393.5,
+    "mean_total_generated_tokens": 20923.083333333332,
+    "categories": {
+      "airline": {
+        "attempted": 4,
+        "scored": 4,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "retail": {
+        "attempted": 4,
+        "scored": 4,
+        "successes": 3,
+        "non_scoring_diagnostic": false
+      },
+      "telecom": {
+        "attempted": 4,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "attempted": 12,
+    "scored": 3,
+    "diagnostic_scored": 0,
+    "unscored": 9,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 9,
+    "failure_types": {
+      "CONTEXT": 9,
+      "MODEL": 2
+    },
+    "scores": {
+      "reward": 0.3333333333333333
+    },
+    "mean_input_tokens": 46912.27272727273,
+    "mean_generated_tokens": 6688.181818181818,
+    "mean_elapsed_seconds": 93.52969594166666,
+    "mean_model_calls": 7.0,
+    "mean_tool_calls": 4.583333333333333,
+    "mean_inference_seconds": 41.86550000000019,
+    "mean_total_model_calls": 12.083333333333334,
+    "mean_total_input_tokens": 55825.416666666664,
+    "mean_total_generated_tokens": 11694.0,
+    "categories": {
+      "airline": {
+        "attempted": 4,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "retail": {
+        "attempted": 4,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "telecom": {
+        "attempted": 4,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      }
+    }
+  }
+]

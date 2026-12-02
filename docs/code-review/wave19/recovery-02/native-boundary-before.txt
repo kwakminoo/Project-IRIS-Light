@@ -1,0 +1,26 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__ test_native_validation_rejects_malformed_bridge_before_official_dispatch ___
+
+    def test_native_validation_rejects_malformed_bridge_before_official_dispatch():
+        session = SimpleNamespace(task={}, cancelled=False, on_response=None,
+                                  budget=SimpleNamespace(remaining_seconds=lambda: 3))
+        def iris(python, handler):
+            session.on_response({'choices': [{'message': {'tool_calls': [{'id': 'bad', 'function': {
+                'name': 'tool_call', 'arguments': '{"calls":[{"name":"lookup","arguments":"555-123-2002"}]}'}}]}}]})
+            # Native validation rejected this envelope; no business-tool callback occurs.
+            session.on_response({'choices': [{'message': {'content': 'validation failed'}}]})
+            return {'answer': 'validation failed'}
+        session.iris = iris
+        driver = NativeStepDriver(session, 'unused')
+        try:
+            response = driver.next([{'role': 'user', 'content': 'question'}], TOOLS)
+>           assert not response['choices'][0]['message'].get('tool_calls')
+E           assert not [{'function': {'arguments': '"555-123-2002"', 'name': 'lookup'}, 'id': 'bad_0', 'type': 'function'}]
+E            +  where [{'function': {'arguments': '"555-123-2002"', 'name': 'lookup'}, 'id': 'bad_0', 'type': 'function'}] = <built-in method get of dict object at 0x000001B2A0F3FDC0>('tool_calls')
+E            +    where <built-in method get of dict object at 0x000001B2A0F3FDC0> = {'tool_calls': [{'function': {'arguments': '"555-123-2002"', 'name': 'lookup'}, 'id': 'bad_0', 'type': 'function'}]}.get
+
+tests\test_wave19_native_driver.py:109: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_native_driver.py::test_native_validation_rejects_malformed_bridge_before_official_dispatch
+1 failed, 5 deselected in 0.09s

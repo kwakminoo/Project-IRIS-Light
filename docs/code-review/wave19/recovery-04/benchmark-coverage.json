@@ -1,0 +1,1402 @@
+[
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+    "run_id": "wave19-initial-01",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "format_sensitivity_1643:ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:parallel_multiple_43",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "format_sensitivity_2974:ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic:live_multiple_162-63-1",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "irrelevance_180",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "irrelevance_59",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "irrelevance_72",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_irrelevance_184-31-3",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_irrelevance_609-194-2",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_irrelevance_7-0-7",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_multiple_12-4-4",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_multiple_410-140-6",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_multiple_63-25-0",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_parallel_0-0-0",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_parallel_15-11-0",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_parallel_multiple_3-2-1",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_parallel_multiple_8-7-0",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_relevance_11-11-0",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_relevance_6-6-0",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_simple_111-67-1",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "live_simple_228-119-0",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_kv_153-notetaker-23",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_kv_52-healthcare-22",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_rec_sum_11-customer-11",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_rec_sum_148-notetaker-18",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_vector_3-customer-3",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "memory_vector_40-healthcare-10",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_base_46",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_base_80",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_long_context_43",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_long_context_54",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_miss_func_17",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_miss_func_38",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_miss_param_135",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multi_turn_miss_param_180",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multiple_114",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "multiple_8",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "parallel_18",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "parallel_81",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "parallel_multiple_136",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "parallel_multiple_54",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_java_74",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_java_85",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_javascript_1",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_javascript_28",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_python_338",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "simple_python_361",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "web_search_base_26",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "web_search_base_7",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "web_search_no_snippet_48",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "web_search_no_snippet_86",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "format_sensitivity_1643:ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:parallel_multiple_43",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "format_sensitivity_2974:ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic:live_multiple_162-63-1",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "irrelevance_180",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "irrelevance_59",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "irrelevance_72",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_irrelevance_184-31-3",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_irrelevance_609-194-2",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_irrelevance_7-0-7",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_multiple_12-4-4",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_multiple_410-140-6",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_multiple_63-25-0",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_parallel_0-0-0",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_parallel_15-11-0",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_parallel_multiple_3-2-1",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_parallel_multiple_8-7-0",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_relevance_11-11-0",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_relevance_6-6-0",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_simple_111-67-1",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "live_simple_228-119-0",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_kv_153-notetaker-23",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_kv_52-healthcare-22",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_rec_sum_11-customer-11",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_rec_sum_148-notetaker-18",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_vector_3-customer-3",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "memory_vector_40-healthcare-10",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_base_46",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_base_80",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_long_context_43",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_long_context_54",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_miss_func_17",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_miss_func_38",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_miss_param_135",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multi_turn_miss_param_180",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multiple_114",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "multiple_8",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "parallel_18",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "parallel_81",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "parallel_multiple_136",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "parallel_multiple_54",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_java_74",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_java_85",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_javascript_1",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_javascript_28",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_python_338",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "simple_python_361",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "web_search_base_26",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "web_search_base_7",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "web_search_no_snippet_48",
+    "run_id": null,
+    "status": "NOT_RUN"
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "task_id": "web_search_no_snippet_86",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1069",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1127",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1162",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1248",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1332",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1843",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1928",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "201",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2071",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2136",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "219",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2275",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2362",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "24",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2505",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2667",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2728",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2751",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2811",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2870",
+    "run_id": "wave19-initial-01",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2943",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3186",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3287",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3362",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3506",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3624",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3629",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3633",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3653",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "3754",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1069",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1127",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1162",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1248",
+    "run_id": "wave19-initial-04",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1332",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1843",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "1928",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "201",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2071",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2136",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "219",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2275",
+    "run_id": "wave19-initial-04",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2362",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "24",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2505",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2667",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2728",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2751",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2811",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2870",
+    "run_id": "wave19-initial-01",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2943",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3186",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3287",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3362",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3506",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3624",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3629",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3633",
+    "run_id": "wave19-initial-04",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3653",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "3754",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "astropy__astropy-13236",
+    "run_id": "wave19-initial-02",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "django__django-15629",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "matplotlib__matplotlib-25332",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "mwaskom__seaborn-3069",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "task_id": "pallets__flask-5014",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "astropy__astropy-13236",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "django__django-15629",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "matplotlib__matplotlib-25332",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "mwaskom__seaborn-3069",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "task_id": "pallets__flask-5014",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:12",
+    "run_id": "wave19-initial-02",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:14",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:25",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:33",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "airline:8",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:20",
+    "run_id": "wave19-initial-02",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:58",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:67",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:70",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "retail:92",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+    "run_id": "wave19-initial-02",
+    "status": "PASS"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "task_id": "telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:12",
+    "run_id": "wave19-initial-02",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:14",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:25",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:33",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "airline:8",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:20",
+    "run_id": "wave19-initial-02",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:58",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:67",
+    "run_id": "wave19-initial-03",
+    "status": "FAIL"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:70",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "retail:92",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+    "run_id": "wave19-initial-03",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+    "run_id": "wave19-initial-02",
+    "status": "BLOCKED"
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "task_id": "telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+    "run_id": "wave19-initial-03",
+    "status": "PASS"
+  }
+]

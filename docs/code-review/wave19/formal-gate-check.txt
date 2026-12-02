@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\benchmark\runner.py", line 264, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\benchmark\runner.py", line 177, in main
+    assert_sampling_ready(profile)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\runtime\benchmark_profile.py", line 187, in assert_sampling_ready
+    raise RuntimeError("sampling and seed backend application are unverified")
+RuntimeError: sampling and seed backend application are unverified

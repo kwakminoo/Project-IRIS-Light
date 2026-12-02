@@ -1,0 +1,32 @@
+latest: Pulling from swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25332
+a4d326e88417: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+fd7a87c0b95b: Pulling fs layer
+d07e7f5cb3eb: Pulling fs layer
+3d473160e8e5: Pulling fs layer
+6a99d82d9a89: Pulling fs layer
+890ce8fd3582: Pulling fs layer
+fabf4b712c0e: Pulling fs layer
+b494dd719533: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+3d473160e8e5: Download complete
+d07e7f5cb3eb: Download complete
+a4d326e88417: Download complete
+6a99d82d9a89: Download complete
+fabf4b712c0e: Download complete
+fd7a87c0b95b: Download complete
+561b479a7318: Download complete
+a4d326e88417: Pull complete
+fd7a87c0b95b: Pull complete
+3d473160e8e5: Pull complete
+d07e7f5cb3eb: Pull complete
+6a99d82d9a89: Pull complete
+b494dd719533: Download complete
+890ce8fd3582: Download complete
+890ce8fd3582: Pull complete
+fabf4b712c0e: Pull complete
+b494dd719533: Pull complete
+Digest: sha256:e730789910800c84441072e81399d623440a0b03838867d203e54a5f65058cb3
+Status: Downloaded newer image for swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25332:latest
+docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25332:latest

@@ -1,0 +1,84 @@
+{
+  "as_of_kst": "2026-12-02T10:17:07.159552+09:00",
+  "new_records": 26,
+  "new_expected": 197,
+  "old_records_unchanged": 3,
+  "not_run": 171,
+  "coverage_records": 200,
+  "pooled_scores_across_profiles": false,
+  "formal_ready": false,
+  "failure_types": {
+    "MODEL": 12,
+    "CONTEXT": 4,
+    "SYSTEM": 1
+  },
+  "statuses": {
+    "FAIL": 12,
+    "PASS": 9,
+    "BLOCKED": 5
+  },
+  "paired": {
+    "ifeval": {
+      "scored_pairs": 3,
+      "task_ids": [
+        "3186",
+        "1843",
+        "2071"
+      ],
+      "metrics": {
+        "prompt_strict": {
+          "n": 3,
+          "B": 0.6666666666666666,
+          "C": 1.0,
+          "C_minus_B": 0.33333333333333337
+        },
+        "prompt_loose": {
+          "n": 3,
+          "B": 0.6666666666666666,
+          "C": 1.0,
+          "C_minus_B": 0.33333333333333337
+        }
+      }
+    },
+    "bfcl": {
+      "scored_pairs": 3,
+      "task_ids": [
+        "irrelevance_180",
+        "live_irrelevance_609-194-2",
+        "live_multiple_63-25-0"
+      ],
+      "metrics": {
+        "accuracy": {
+          "n": 3,
+          "B": 0.3333333333333333,
+          "C": 0.3333333333333333,
+          "C_minus_B": 0.0
+        }
+      }
+    },
+    "tau2": {
+      "scored_pairs": 0,
+      "task_ids": [],
+      "metrics": {}
+    },
+    "swebench": {
+      "scored_pairs": 2,
+      "task_ids": [
+        "django__django-15629",
+        "matplotlib__matplotlib-25332"
+      ],
+      "metrics": {
+        "resolved": {
+          "n": 2,
+          "B": 0.0,
+          "C": 0.0,
+          "C_minus_B": 0.0
+        }
+      }
+    }
+  },
+  "code_version": "e1676653479bc3095c9d56826748f89a60c36a433c99aa885072679d42973dd6",
+  "raw_run": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\runs\\wave19-initial-02",
+  "raw_results_sha256": "463a0b33c444093c84a4b6f5933111e86de28e1a9b6074f9ef31da76a5bd4dfe",
+  "minimum_commit_free_gib": 29.473949432373047
+}

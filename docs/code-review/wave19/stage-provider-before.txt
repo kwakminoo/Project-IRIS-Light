@@ -1,0 +1,16 @@
+
+=================================== ERRORS ====================================
+__________ ERROR collecting tests/test_wave19_benchmark_provider.py ___________
+ImportError while importing test module 'C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\tests\test_wave19_benchmark_provider.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wave19_benchmark_provider.py:3: in <module>
+    from iris.benchmark.providers import validate_task, request_payload, clean_response
+E   ModuleNotFoundError: No module named 'iris.benchmark.providers'
+=========================== short test summary info ===========================
+ERROR tests/test_wave19_benchmark_provider.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.12s

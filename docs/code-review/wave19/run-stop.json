@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-02T04:30:12.803289+09:00",
+  "run_id": "wave19-initial-01",
+  "implementation_ready": "PASS",
+  "pilot_ready": "BLOCKED",
+  "formal_ready": "BLOCKED",
+  "reason": "Repeated Ollama HTTP 500 tool-call parsing errors across smoke and initial. A plain READY response is not proof of repair. No further inference until repaired.",
+  "completed_records": 3,
+  "official_scored_records": 2,
+  "not_run_records": 197,
+  "time_limit_reached": false,
+  "run_elapsed_seconds": 134.20919279998634,
+  "full_evaluation": "NOT_RUN",
+  "initial_manifest_sha256": "f7059c3e4dc8d2f0b0b2f62c262d8eb3b60dd73e6d59c1aa69aa04d5c29b9937",
+  "model_failure_retries": 0,
+  "handoff_completed_at": "2026-12-02T04:37:10.322369+09:00",
+  "unresolved_metric_limit": "Semantic JSON tool errors are not fully counted; official reward is separate."
+}

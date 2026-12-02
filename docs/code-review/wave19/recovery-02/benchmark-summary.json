@@ -1,0 +1,385 @@
+[
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "attempted": 3,
+    "scored": 3,
+    "diagnostic_scored": 0,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {
+      "MODEL": 2
+    },
+    "scores": {
+      "accuracy": 0.3333333333333333
+    },
+    "mean_input_tokens": 639.3333333333334,
+    "mean_generated_tokens": 428.6666666666667,
+    "mean_elapsed_seconds": 8.84654246666681,
+    "mean_model_calls": 1.0,
+    "mean_tool_calls": 0.0,
+    "mean_inference_seconds": 2.9583333333333335,
+    "mean_total_model_calls": 1.0,
+    "mean_total_input_tokens": 639.3333333333334,
+    "mean_total_generated_tokens": 428.6666666666667,
+    "categories": {
+      "irrelevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_irrelevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "live_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "attempted": 4,
+    "scored": 3,
+    "diagnostic_scored": 1,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {
+      "MODEL": 3
+    },
+    "scores": {
+      "accuracy": 0.3333333333333333
+    },
+    "mean_input_tokens": 2909.75,
+    "mean_generated_tokens": 921.75,
+    "mean_elapsed_seconds": 16.0360147749999,
+    "mean_model_calls": 2.0,
+    "mean_tool_calls": 1.0,
+    "mean_inference_seconds": 6.190999999999917,
+    "mean_total_model_calls": 2.0,
+    "mean_total_input_tokens": 2909.75,
+    "mean_total_generated_tokens": 921.75,
+    "categories": {
+      "format_sensitivity": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": true
+      },
+      "irrelevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_irrelevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "live_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "attempted": 3,
+    "scored": 3,
+    "diagnostic_scored": 0,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {
+      "MODEL": 1
+    },
+    "scores": {
+      "prompt_strict": 0.6666666666666666,
+      "prompt_loose": 0.6666666666666666,
+      "instruction_strict": 0.75,
+      "instruction_loose": 0.75
+    },
+    "instruction_count": 4,
+    "instruction_strict_correct": 3,
+    "instruction_loose_correct": 3,
+    "mean_input_tokens": 116.66666666666667,
+    "mean_generated_tokens": 4102.333333333333,
+    "mean_elapsed_seconds": 29.742103300000053,
+    "mean_model_calls": 1.0,
+    "mean_tool_calls": 0.0,
+    "mean_inference_seconds": 26.66252000000016,
+    "mean_total_model_calls": 1.0,
+    "mean_total_input_tokens": 116.66666666666667,
+    "mean_total_generated_tokens": 4102.333333333333,
+    "categories": {
+      "change_case:english_capital": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "change_case:english_lowercase": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "combination:repeat_prompt": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "attempted": 4,
+    "scored": 4,
+    "diagnostic_scored": 0,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {},
+    "scores": {
+      "prompt_strict": 1.0,
+      "prompt_loose": 1.0,
+      "instruction_strict": 1.0,
+      "instruction_loose": 1.0
+    },
+    "instruction_count": 5,
+    "instruction_strict_correct": 5,
+    "instruction_loose_correct": 5,
+    "mean_input_tokens": 504.5,
+    "mean_generated_tokens": 2413.5,
+    "mean_elapsed_seconds": 20.713223449999987,
+    "mean_model_calls": 1.0,
+    "mean_tool_calls": 0.0,
+    "mean_inference_seconds": 15.719029025000054,
+    "mean_total_model_calls": 1.0,
+    "mean_total_input_tokens": 504.5,
+    "mean_total_generated_tokens": 2413.5,
+    "categories": {
+      "change_case:english_capital": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "change_case:english_lowercase": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "combination:repeat_prompt": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "combination:two_responses": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "swebench",
+    "track": "B",
+    "attempted": 3,
+    "scored": 2,
+    "diagnostic_scored": 0,
+    "unscored": 1,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 1,
+    "failure_types": {
+      "MODEL": 2,
+      "CONTEXT": 1
+    },
+    "scores": {
+      "resolved": 0.0
+    },
+    "mean_input_tokens": 40527.333333333336,
+    "mean_generated_tokens": 7115.0,
+    "mean_elapsed_seconds": 75.9449020666666,
+    "mean_model_calls": 7.666666666666667,
+    "mean_tool_calls": 7.0,
+    "mean_inference_seconds": 47.32199999999981,
+    "mean_total_model_calls": 7.666666666666667,
+    "mean_total_input_tokens": 40527.333333333336,
+    "mean_total_generated_tokens": 7115.0,
+    "categories": {
+      "astropy/astropy": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "django/django": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "matplotlib/matplotlib": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "swebench",
+    "track": "C",
+    "attempted": 3,
+    "scored": 3,
+    "diagnostic_scored": 0,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {
+      "MODEL": 3
+    },
+    "scores": {
+      "resolved": 0.0
+    },
+    "mean_input_tokens": 1152.3333333333333,
+    "mean_generated_tokens": 1115.3333333333333,
+    "mean_elapsed_seconds": 56.13565103333349,
+    "mean_model_calls": 1.0,
+    "mean_tool_calls": 0.0,
+    "mean_inference_seconds": 7.333333333333333,
+    "mean_total_model_calls": 1.0,
+    "mean_total_input_tokens": 1152.3333333333333,
+    "mean_total_generated_tokens": 1115.3333333333333,
+    "categories": {
+      "astropy/astropy": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "django/django": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "matplotlib/matplotlib": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "tau2",
+    "track": "B",
+    "attempted": 3,
+    "scored": 2,
+    "diagnostic_scored": 0,
+    "unscored": 1,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 1,
+    "failure_types": {
+      "MODEL": 1,
+      "CONTEXT": 1
+    },
+    "scores": {
+      "reward": 0.5
+    },
+    "mean_input_tokens": 73864.0,
+    "mean_generated_tokens": 9803.333333333334,
+    "mean_elapsed_seconds": 113.18046119999993,
+    "mean_model_calls": 12.333333333333334,
+    "mean_tool_calls": 8.0,
+    "mean_inference_seconds": 66.0013333333336,
+    "mean_total_model_calls": 17.666666666666668,
+    "mean_total_input_tokens": 81855.0,
+    "mean_total_generated_tokens": 16328.0,
+    "categories": {
+      "airline": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "retail": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "telecom": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "tau2",
+    "track": "C",
+    "attempted": 3,
+    "scored": 0,
+    "diagnostic_scored": 0,
+    "unscored": 3,
+    "infrastructure_failures": 1,
+    "execution_limit_failures": 2,
+    "failure_types": {
+      "CONTEXT": 2,
+      "SYSTEM": 1
+    },
+    "scores": {},
+    "mean_input_tokens": 54235.0,
+    "mean_generated_tokens": 5419.333333333333,
+    "mean_elapsed_seconds": 64.28872256666682,
+    "mean_model_calls": 10.0,
+    "mean_tool_calls": 8.0,
+    "mean_inference_seconds": 36.6866666666665,
+    "mean_total_model_calls": 12.666666666666666,
+    "mean_total_input_tokens": 56875.333333333336,
+    "mean_total_generated_tokens": 7799.666666666667,
+    "categories": {
+      "airline": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "retail": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "telecom": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  }
+]

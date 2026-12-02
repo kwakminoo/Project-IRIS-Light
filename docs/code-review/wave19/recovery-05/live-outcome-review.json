@@ -1,0 +1,55 @@
+{
+  "model_results": [
+    {
+      "track": "B",
+      "live": true,
+      "before": false,
+      "score": {
+        "accuracy": 0
+      },
+      "expected_score": 1,
+      "error": null,
+      "model_calls": 1,
+      "submitted_calls": 0,
+      "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6",
+      "calls": [
+        {
+          "request_sha256": "c8c6656cbe8d1438960a5ac8df099124a7af618752357f865a981adbacc5bbc5",
+          "input_tokens": 184,
+          "generated_tokens": 339,
+          "finish_reason": "tool_calls",
+          "elapsed_seconds": 2.3439999999991414,
+          "provider_error": null
+        }
+      ]
+    },
+    {
+      "track": "C",
+      "live": true,
+      "before": false,
+      "score": {
+        "accuracy": 0
+      },
+      "expected_score": 1,
+      "error": null,
+      "model_calls": 1,
+      "submitted_calls": 1,
+      "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6",
+      "calls": [
+        {
+          "request_sha256": "9188452721d5657721d90992389a847f5994c71151432fd95bc7b1563eb649fe",
+          "input_tokens": 608,
+          "generated_tokens": 815,
+          "finish_reason": "tool_calls",
+          "elapsed_seconds": 5.32799999999952,
+          "provider_error": null
+        }
+      ]
+    }
+  ],
+  "model_accuracy_gate_not_met": true,
+  "runtime_boundary_verified": true,
+  "reason": "The live model submitted an incomplete batch on both tracks; keep accuracy0, do not retry. The original diagnostic assertion conflated model correctness with adapter transport. Deterministic official checking and the real native worker replay verify complete two-call capture; live C confirms stopping before an additional model request.",
+  "replayed_calls": 2,
+  "replayed_provider_responses": 1
+}

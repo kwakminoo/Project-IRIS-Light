@@ -1,0 +1,65 @@
+{
+  "policy": "Preserve original item records. Smoke cases are excluded from the initial sample. Adapter repairs are not score tuning; no successful initial case is retried for a better score.",
+  "excluded_from_performance_comparison": [
+    {
+      "run_id": "wave19-smoke-01",
+      "benchmark": "bfcl",
+      "reason": "Preparation used a non-expanded format sensitivity entry; adapter/setup error. No valid model score."
+    },
+    {
+      "run_id": "wave19-smoke-01",
+      "benchmark": "tau2",
+      "reason": "Official semantic judge attempted an unconfigured OpenAI path and failed without an API key. No successful paid call, no valid reward. External socket deny and explicit local model roles were added."
+    },
+    {
+      "run_id": "wave19-smoke-02",
+      "benchmark": "tau2",
+      "reason": "Explicit boundary blocked the unconfigured communicate_info_eval judge role. No valid reward."
+    },
+    {
+      "run_id": "wave19-smoke-02",
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "simple_python_121",
+      "recorded_failure_type": "MODEL",
+      "audited_failure_type": "SYSTEM",
+      "reason": "IRIS internal tool_search was incorrectly forwarded to the official checker as an answer. The recorded zero is invalid; exclude it. The raw record remains unchanged."
+    },
+    {
+      "run_ids": [
+        "wave19-smoke-01",
+        "wave19-smoke-02",
+        "wave19-smoke-03",
+        "wave19-smoke-04"
+      ],
+      "benchmark": "tau2",
+      "reason": "These diagnostics used newer tau-bench 2.0 HEAD 4f1d4e1b18d8eb3a66bb02ec5e6a465319300549, not requested tau2-bench v0.2.0 f8de30c298689cbe0117d76a378e7315a17e5bd8. Never pool their rewards with tau2 results."
+    },
+    {
+      "run_id": "wave19-smoke-06",
+      "benchmark": "tau2",
+      "track": "B",
+      "recorded_failure_type": "SYSTEM",
+      "audited_failure_type": "MODEL",
+      "audited_status": "FAIL",
+      "score": null,
+      "reason": "Agent returned empty final content and no tools with finish_reason stop (20 generated tokens on that call). Official AssistantMessage rejected it. It was not a length-limit response; no official reward can be invented."
+    },
+    {
+      "run_id": "wave19-smoke-06",
+      "benchmark": "tau2",
+      "track": "C",
+      "recorded_failure_type": "SYSTEM",
+      "audited_failure_type": "SYSTEM",
+      "reason": "User-side tool names outside the agent grant were forwarded before native grant rejection, creating unmatched official tool replies. Regression check and grant filtering fixed the adapter. Smoke07 observed official reward1; it remains smoke, not an initial performance result."
+    }
+  ],
+  "other_limitations": [
+    "Smoke01-03 did not include IRIS discovery calls in tool count; model call counts remain usable.",
+    "Tau2 airline smoke may terminate before any agent call because the local user simulator prematurely emits STOP. The official reward is real, but it does not measure agent ability on that item.",
+    "Long-probe.json status PASS refers to Provider transport only. Empty final output with finish_reason length is a failed task.",
+    "Smoke05 evaluator dependencies were inconsistent; repaired to the pinned compatible216-package environment before Smoke06/07 and initial. No official scorer exception was replaced with a score.",
+    "The initial plan excluded all smoke cases. All43 smoke observations are diagnostic and must not be pooled across revisions.",
+    "Repeated Provider parser500 occurred twice in Smoke05 and once in initial. Final PILOT_READY is BLOCKED; successful READY controls were insufficient to prove recovery."
+  ]
+}

@@ -1,0 +1,8 @@
+{"benchmark": "ifeval", "track": "B", "task_id": "1040", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 3}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "1040", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "format_sensitivity:live_multiple_217-93-0", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "format_sensitivity:live_multiple_217-93-0", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "tau2", "track": "B", "task_id": "airline:11", "status": "BLOCKED", "score": null, "failure_type": "SYSTEM"}
+{"benchmark": "tau2", "track": "C", "task_id": "airline:11", "status": "BLOCKED", "score": null, "failure_type": "SYSTEM"}
+{"benchmark": "swebench", "track": "B", "task_id": "astropy__astropy-13033", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "swebench", "track": "C", "task_id": "astropy__astropy-13033", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}

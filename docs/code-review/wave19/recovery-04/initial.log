@@ -1,0 +1,68 @@
+Verified 116 immutable prior records; 84 unfinished pairs.
+{"benchmark": "ifeval", "track": "C", "task_id": "1248", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 0, "instruction_loose_correct": 0, "instruction_count": 1}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "1248", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "simple_javascript_28", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "simple_javascript_28", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "3362", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "3362", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "simple_python_361", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "simple_python_361", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "2751", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "2751", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "web_search_base_26", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "web_search_base_26", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "ifeval", "track": "B", "task_id": "1162", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "1162", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "web_search_no_snippet_86", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "web_search_no_snippet_86", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "ifeval", "track": "C", "task_id": "2505", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "2505", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "format_sensitivity_2974:ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic:live_multiple_162-63-1", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "format_sensitivity_2974:ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic:live_multiple_162-63-1", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "219", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "219", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "irrelevance_72", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "irrelevance_72", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "2275", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "ifeval", "track": "B", "task_id": "2275", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 0, "instruction_loose_correct": 0, "instruction_count": 3}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_irrelevance_184-31-3", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_irrelevance_184-31-3", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "24", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "24", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_multiple_12-4-4", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_multiple_12-4-4", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "2728", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "2728", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_parallel_0-0-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_parallel_0-0-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "3633", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 2}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "3633", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_parallel_multiple_8-7-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_parallel_multiple_8-7-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "3287", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "3287", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_relevance_6-6-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_relevance_6-6-0", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_simple_111-67-1", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_simple_111-67-1", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "memory_kv_153-notetaker-23", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "memory_kv_153-notetaker-23", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "memory_rec_sum_148-notetaker-18", "status": "BLOCKED", "score": null, "failure_type": "BUDGET_EXCEEDED"}
+{"benchmark": "bfcl", "track": "C", "task_id": "memory_rec_sum_148-notetaker-18", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "memory_vector_40-healthcare-10", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "memory_vector_40-healthcare-10", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_base_80", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_base_80", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_long_context_54", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_long_context_54", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_miss_func_17", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_miss_func_17", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_miss_param_135", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_miss_param_135", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "multiple_114", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "multiple_114", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "parallel_18", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "parallel_18", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "parallel_multiple_54", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "parallel_multiple_54", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+Stopped at a durable checkpoint: operator request or wall-clock reserve.

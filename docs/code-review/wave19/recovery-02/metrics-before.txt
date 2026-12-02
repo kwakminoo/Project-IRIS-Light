@@ -1,0 +1,12 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_tool_metrics_detect_structured_domain_errors_without_changing_results __
+
+    def test_tool_metrics_detect_structured_domain_errors_without_changing_results():
+>       from iris.benchmark.core import tool_result_ok
+E       ImportError: cannot import name 'tool_result_ok' from 'iris.benchmark.core' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\benchmark\core.py)
+
+tests\test_wave19_benchmark_adapters.py:7: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_benchmark_adapters.py::test_tool_metrics_detect_structured_domain_errors_without_changing_results
+1 failed, 6 deselected in 0.11s

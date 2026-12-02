@@ -1,0 +1,126 @@
+{
+  "as_of_kst": "2026-12-02T12:49:14.416865+09:00",
+  "new_records": 66,
+  "new_expected": 84,
+  "old_records_unchanged": 116,
+  "not_run": 18,
+  "coverage_records": 200,
+  "pooled_scores_across_profiles": false,
+  "formal_ready": false,
+  "failure_types": {
+    "MODEL": 23,
+    "ENVIRONMENT": 6,
+    "CONTEXT": 9,
+    "BUDGET_EXCEEDED": 1
+  },
+  "statuses": {
+    "PASS": 27,
+    "FAIL": 23,
+    "BLOCKED": 16
+  },
+  "context_stages": {
+    "preflight_input_reservation": 8,
+    "other_context_limit": 1
+  },
+  "paired": {
+    "ifeval": {
+      "scored_pairs": 10,
+      "task_ids": [
+        "1248",
+        "3362",
+        "2751",
+        "1162",
+        "2505",
+        "219",
+        "24",
+        "2728",
+        "3633",
+        "3287"
+      ],
+      "metrics": {
+        "prompt_strict": {
+          "n": 10,
+          "B": 0.9,
+          "C": 0.9,
+          "C_minus_B": 0.0
+        },
+        "prompt_loose": {
+          "n": 10,
+          "B": 0.9,
+          "C": 0.9,
+          "C_minus_B": 0.0
+        }
+      }
+    },
+    "bfcl": {
+      "scored_pairs": 13,
+      "task_ids": [
+        "simple_javascript_28",
+        "simple_python_361",
+        "irrelevance_72",
+        "live_irrelevance_184-31-3",
+        "live_multiple_12-4-4",
+        "live_parallel_0-0-0",
+        "live_parallel_multiple_8-7-0",
+        "live_relevance_6-6-0",
+        "live_simple_111-67-1",
+        "multi_turn_base_80",
+        "multi_turn_miss_param_135",
+        "multiple_114",
+        "parallel_18"
+      ],
+      "metrics": {
+        "accuracy": {
+          "n": 13,
+          "B": 0.46153846153846156,
+          "C": 0.15384615384615385,
+          "C_minus_B": -0.3076923076923077
+        }
+      }
+    },
+    "tau2": {
+      "scored_pairs": 0,
+      "task_ids": [],
+      "metrics": {}
+    },
+    "swebench": {
+      "scored_pairs": 0,
+      "task_ids": [],
+      "metrics": {}
+    }
+  },
+  "code_version": "943ad2f8915b885ae56a9d792ae706de2f76d441d8ff2b9f92df0b5ad014ee34",
+  "raw_run": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\runs\\wave19-initial-04",
+  "raw_results_sha256": "67c4e015714240830295f594b66e34989896a529f69cec6e3440c27d90efca8c",
+  "tool_repetition_observations": [
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "external_tool_records": 70,
+      "duplicate_external_calls": 5,
+      "identical_tool_observation_repeats": 2
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "external_tool_records": 57,
+      "duplicate_external_calls": 5,
+      "identical_tool_observation_repeats": 1
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "external_tool_records": 0,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "external_tool_records": 0,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    }
+  ],
+  "minimum_commit_free_gib": 12.743095397949219
+}

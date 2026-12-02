@@ -1,0 +1,9 @@
+{"benchmark": "swebench", "track": "B", "task_id": "astropy__astropy-13033", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "swebench", "track": "C", "task_id": "astropy__astropy-13033", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_base_11", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_base_11", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "tau2", "track": "C", "task_id": "retail:2", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "retail:2", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "memory_kv_11-customer-11", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "memory_kv_11-customer-11", "status": "BLOCKED", "score": null, "failure_type": "PROVIDER"}
+Provider circuit breaker stopped inference; repair before starting a new run.

@@ -1,0 +1,524 @@
+[
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "attempted": 22,
+    "scored": 14,
+    "diagnostic_scored": 1,
+    "unscored": 7,
+    "infrastructure_failures": 3,
+    "execution_limit_failures": 4,
+    "failure_types": {
+      "MODEL": 9,
+      "CONTEXT": 3,
+      "BUDGET_EXCEEDED": 1,
+      "ENVIRONMENT": 3
+    },
+    "scores": {
+      "accuracy": 0.42857142857142855
+    },
+    "mean_input_tokens": 18145.473684210527,
+    "mean_generated_tokens": 3191.3684210526317,
+    "mean_elapsed_seconds": 23.769933690908974,
+    "mean_model_calls": 5.409090909090909,
+    "mean_tool_calls": 3.1818181818181817,
+    "mean_inference_seconds": 18.252545454545064,
+    "mean_total_model_calls": 5.409090909090909,
+    "mean_total_input_tokens": 18145.473684210527,
+    "mean_total_generated_tokens": 3191.3684210526317,
+    "categories": {
+      "format_sensitivity": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": true
+      },
+      "irrelevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_irrelevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "live_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_parallel": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_parallel_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_relevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "live_simple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "memory_kv": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_rec_sum": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_vector": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_base": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_long_context": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_miss_func": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_miss_param": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "parallel": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "parallel_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "simple_javascript": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "simple_python": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "web_search_base": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "web_search_no_snippet": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "bfcl",
+    "track": "C",
+    "attempted": 22,
+    "scored": 13,
+    "diagnostic_scored": 1,
+    "unscored": 8,
+    "infrastructure_failures": 3,
+    "execution_limit_failures": 5,
+    "failure_types": {
+      "MODEL": 11,
+      "ENVIRONMENT": 3,
+      "CONTEXT": 5
+    },
+    "scores": {
+      "accuracy": 0.15384615384615385
+    },
+    "mean_input_tokens": 15545.526315789473,
+    "mean_generated_tokens": 3331.6315789473683,
+    "mean_elapsed_seconds": 30.972578868181618,
+    "mean_model_calls": 5.7272727272727275,
+    "mean_tool_calls": 4.545454545454546,
+    "mean_inference_seconds": 19.393772727272996,
+    "mean_total_model_calls": 5.7272727272727275,
+    "mean_total_input_tokens": 15545.526315789473,
+    "mean_total_generated_tokens": 3331.6315789473683,
+    "categories": {
+      "format_sensitivity": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": true
+      },
+      "irrelevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_irrelevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "live_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_parallel": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_parallel_multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_relevance": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "live_simple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_kv": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_rec_sum": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "memory_vector": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_base": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_long_context": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_miss_func": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multi_turn_miss_param": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "multiple": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "parallel": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "parallel_multiple": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "simple_javascript": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "simple_python": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "web_search_base": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "web_search_no_snippet": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "attempted": 11,
+    "scored": 11,
+    "diagnostic_scored": 0,
+    "unscored": 0,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 0,
+    "failure_types": {
+      "MODEL": 2
+    },
+    "scores": {
+      "prompt_strict": 0.8181818181818182,
+      "prompt_loose": 0.8181818181818182,
+      "instruction_strict": 0.7647058823529411,
+      "instruction_loose": 0.7647058823529411
+    },
+    "instruction_count": 17,
+    "instruction_strict_correct": 13,
+    "instruction_loose_correct": 13,
+    "mean_input_tokens": 113.18181818181819,
+    "mean_generated_tokens": 6381.454545454545,
+    "mean_elapsed_seconds": 45.085886136363776,
+    "mean_model_calls": 1.0,
+    "mean_tool_calls": 0.0,
+    "mean_inference_seconds": 42.98101578181823,
+    "mean_total_model_calls": 1.0,
+    "mean_total_input_tokens": 113.18181818181819,
+    "mean_total_generated_tokens": 6381.454545454545,
+    "categories": {
+      "change_case:capital_word_frequency": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "change_case:english_capital": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "change_case:english_lowercase": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "combination:repeat_prompt": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "combination:two_responses": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "length_constraints:number_paragraphs": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "length_constraints:number_sentences": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "length_constraints:number_words": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "punctuation:no_comma": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "startend:end_checker": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "startend:quotation": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      }
+    }
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "attempted": 11,
+    "scored": 10,
+    "diagnostic_scored": 0,
+    "unscored": 1,
+    "infrastructure_failures": 0,
+    "execution_limit_failures": 1,
+    "failure_types": {
+      "CONTEXT": 1,
+      "MODEL": 1
+    },
+    "scores": {
+      "prompt_strict": 0.9,
+      "prompt_loose": 0.9,
+      "instruction_strict": 0.9285714285714286,
+      "instruction_loose": 0.9285714285714286
+    },
+    "instruction_count": 14,
+    "instruction_strict_correct": 13,
+    "instruction_loose_correct": 13,
+    "mean_input_tokens": 504.1818181818182,
+    "mean_generated_tokens": 2859.181818181818,
+    "mean_elapsed_seconds": 25.018842954545438,
+    "mean_model_calls": 1.0,
+    "mean_tool_calls": 0.0,
+    "mean_inference_seconds": 19.240508272727144,
+    "mean_total_model_calls": 1.0,
+    "mean_total_input_tokens": 504.1818181818182,
+    "mean_total_generated_tokens": 2859.181818181818,
+    "categories": {
+      "change_case:capital_word_frequency": {
+        "attempted": 1,
+        "scored": 0,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "change_case:english_capital": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "change_case:english_lowercase": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "combination:repeat_prompt": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "combination:two_responses": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "length_constraints:number_paragraphs": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 0,
+        "non_scoring_diagnostic": false
+      },
+      "length_constraints:number_sentences": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "length_constraints:number_words": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "punctuation:no_comma": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "startend:end_checker": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      },
+      "startend:quotation": {
+        "attempted": 1,
+        "scored": 1,
+        "successes": 1,
+        "non_scoring_diagnostic": false
+      }
+    }
+  }
+]

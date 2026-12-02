@@ -1,0 +1,1479 @@
+{
+  "previous_runs": [
+    "wave19-initial-01",
+    "wave19-initial-02",
+    "wave19-initial-03",
+    "wave19-initial-04"
+  ],
+  "new_run": "wave19-initial-05",
+  "same_score_population": false,
+  "reason": "Capture the complete native submission batch for BFCL single-turn AST evaluation. Preserve all prior results and flag initial03/04 single-turn C interpretation limits. Resume only unexecuted pairs.",
+  "skip_completed": [
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-01"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2870",
+      "status": "PASS",
+      "run_id": "wave19-initial-01"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2870",
+      "status": "PASS",
+      "run_id": "wave19-initial-01"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_multiple_63-25-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3186",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "airline:12",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "task_id": "matplotlib__matplotlib-25332",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "task_id": "astropy__astropy-13236",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_multiple_63-25-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "retail:20",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3186",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "task_id": "django__django-15629",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1843",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "airline:12",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "retail:20",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "task_id": "astropy__astropy-13236",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "irrelevance_180",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_irrelevance_609-194-2",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2071",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "irrelevance_180",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_irrelevance_609-194-2",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2071",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "1843",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "task_id": "django__django-15629",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "task_id": "matplotlib__matplotlib-25332",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1332",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "201",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2943",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "201",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "airline:33",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "1069",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_simple_228-119-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "task_id": "pallets__flask-5014",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "airline:25",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_relevance_11-11-0",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "airline:33",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2362",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multi_turn_miss_func_38",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_simple_228-119-0",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2943",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "memory_vector_3-customer-3",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3506",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "parallel_81",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "airline:14",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "1127",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "memory_kv_52-healthcare-22",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "task_id": "mwaskom__seaborn-3069",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_parallel_multiple_3-2-1",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_relevance_11-11-0",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "task_id": "pallets__flask-5014",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3629",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3754",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multiple_8",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "retail:92",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_parallel_15-11-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2667",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2667",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multi_turn_miss_param_180",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "simple_java_85",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multi_turn_miss_param_180",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "airline:8",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "memory_kv_52-healthcare-22",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multi_turn_long_context_43",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "airline:8",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2811",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "retail:58",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "retail:92",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "parallel_81",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3653",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "memory_rec_sum_11-customer-11",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "simple_java_85",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multi_turn_base_46",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "airline:25",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multiple_8",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2362",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2811",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_parallel_multiple_3-2-1",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_parallel_15-11-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3506",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1127",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1069",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3629",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multi_turn_long_context_43",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "retail:70",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3624",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "retail:67",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "airline:14",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2136",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2136",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "parallel_multiple_136",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multi_turn_base_46",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "memory_vector_3-customer-3",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3653",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "retail:70",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "retail:58",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "task_id": "mwaskom__seaborn-3069",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "parallel_multiple_136",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "1928",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "retail:67",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3754",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "1332",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1928",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3624",
+      "status": "PASS",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multi_turn_miss_func_38",
+      "status": "FAIL",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "memory_rec_sum_11-customer-11",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-03"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2728",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "parallel_18",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_parallel_multiple_8-7-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multi_turn_miss_param_135",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "24",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_simple_111-67-1",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3287",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_parallel_0-0-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "format_sensitivity_2974:ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic:live_multiple_162-63-1",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "irrelevance_72",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2728",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "simple_python_361",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "parallel_multiple_54",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "web_search_no_snippet_86",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2275",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "parallel_multiple_54",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "219",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2275",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "24",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_relevance_6-6-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_parallel_0-0-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_parallel_multiple_8-7-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "memory_vector_40-healthcare-10",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "simple_python_361",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3633",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_simple_111-67-1",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "memory_rec_sum_148-notetaker-18",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "1248",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2505",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multiple_114",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "format_sensitivity_2974:ret_fmt=json&tool_call_tag=False&func_doc_fmt=xml&prompt_fmt=plaintext&style=classic:live_multiple_162-63-1",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multi_turn_miss_func_17",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2505",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3362",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "web_search_base_26",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1162",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multi_turn_miss_func_17",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multi_turn_base_80",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_irrelevance_184-31-3",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3287",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "memory_kv_153-notetaker-23",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_multiple_12-4-4",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "memory_rec_sum_148-notetaker-18",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "irrelevance_72",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3362",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3633",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "memory_kv_153-notetaker-23",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multi_turn_base_80",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multi_turn_long_context_54",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_irrelevance_184-31-3",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "219",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2751",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_multiple_12-4-4",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "memory_vector_40-healthcare-10",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1248",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multi_turn_long_context_54",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "1162",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "simple_javascript_28",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "web_search_no_snippet_86",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "web_search_base_26",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "simple_javascript_28",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2751",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "parallel_18",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_relevance_6-6-0",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "multiple_114",
+      "status": "FAIL",
+      "run_id": "wave19-initial-04"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "multi_turn_miss_param_135",
+      "status": "PASS",
+      "run_id": "wave19-initial-04"
+    }
+  ],
+  "expected_new_attempts": 18,
+  "old_files": {
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\243b601ac6dcdd5d67da60c2bc30b283caa10f222ff17202780e8d40af94132c.json": "c58ab492c9a7bb149d3ae476ff5a21eb2a2699e2d1955785bdf366a780a9e10e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\94788cdfa350cc3ed353e2da14d6aeb43a9ab632c76d3311eeba8ed173455a00.json": "85df757d3ec95920c4593090cf8576be6b017d65e7b9285f1c2579a5547c21e9",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\dadcc8f73e975bca1cce3b2dae1a28feb1fd3decb3081b2f6b214ed985e62431.json": "70d30af8d342667627afd2a929b4a1f76c90ecc2678d5f5aa20fbad13bd73c9a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\manifest.json": "f7059c3e4dc8d2f0b0b2f62c262d8eb3b60dd73e6d59c1aa69aa04d5c29b9937",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\259e7426b578c606982a8dc8fde0d37437c9beea9af3ca6732859ebd2589ad20.json": "15b9a6d81fce56660ef841e94adbf061e07a227ed18fc3594e14350e7b864c08",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\2aa5818e199e0a015ccbaa33e91291d3f6c04fb0c4f6a20709e360678b3cb965.json": "f8f56c16a088ab0c0363e7991dd6f748ffb674dbeb3a0d950c54d422bda6fcb6",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\3d8a4deaf68ce101b0cbaff0a044af3e1e4ac3fb62ce1ce0351937bc3fa1999a.json": "3954a34d1e086c68628c2659912b6cce7dcb64e9aa91500cee4f0724a2410ea2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\4813d91df193378f5c78eb576eff68db7ab7edee36449b3ae4c27fb27546ae92.json": "0118384e5f68d8957935ea6bdbe20e0e1bc3694387b0f621994588bddf5c5c53",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\5a133c5eac2d6512aef7d47589d690e991b9c91b60977f62e33d851816d26868.json": "bf94fe202eeaafaee5fdd4d2f78164b73b52451e997217a230a50ed600b4dfbf",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\5ec61dbb341a586fb14d0c6abaeb440a7dfb88f255cc827d25ee75e00638037d.json": "055bb2c1c30d94373b10a12f531fa97c5624cf3462082410b705a34fab3fd382",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\66ad9bc8601dedc88939835874014229f8cd0c71c25276778ab2d0661d4e964b.json": "3e52bc50508babf30b66a1b2baf2b1e0e8c0989531d9e4f6fdae8564936f3af7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\67404a83b37c279679d829d2b4c340ada3c1754cb3c948e4548cdf65e8aee892.json": "3c1ab7a658d88a37c4b4ba21919785b1696fafc0d5f1ab5e757854e554cd4ad2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\76e8675cfb4fc8d7ddf5e07c4d874a734c9d601c3df7b3161302a481dfdebe77.json": "2c0af4c31bfa64b3ace2b75beaa670ba2b11cf5e6705ad294c64b4ef2891c15e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\84b1fa77aa21d8dfbe3fd73201640cb1371b8a282b131a8d8473a3584c70e32e.json": "ae8264b8a29aa6f66c9c2685a7c9b2d58291047b1b6dc95450bb44a17cef5d12",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\850d0278e5439a6371efe56cc05dbac0aefc8fed438d68cfdfb7747b729faeec.json": "4301c9c0e3a6121aed0f8d0991d7dd763440dc6dbb562b46e719d92d30baa8c7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\8fb0ca2f56070833ff8165dd28b8c1d8dd02ba50f795affa93e60e478c57c45e.json": "c3d9f77319d9b3b4e8a92dfe733f47fa6fd5230f30e5a39219cbd0f76d7d7e25",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\a42f46063c25514773ac5314fe76f3041f7f724912e445ba0ed710f904b39d4c.json": "868e8ee022d4d63be78add1ad76cb6d96a673bd356b070df597f1bb5bcb6784a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\a60fe27b54d85cc1158058dd6fd05c4738a76ba841c547df7f89a165b2e3f759.json": "6bf917aa29b2dd0ede87f1d4077a858cf7d2fc0a1811c24097bd5d4f3e0c5ae0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\bdb6396bd5aa13e981a5b8fffbd628e7230d27b3bdb818100a66cc875ca43791.json": "c0f5fd789beeb549657a8add9cef6d46ae9290d5a4ccfcde7f029043e34e9bec",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\bf2e9caa2f0d53ce6f1570e3caeebf64c79de8bd3f63ceb40c5d366d65a18e2e.json": "5c0f7b9a8b5e8a3381f14ed4a7ec921155cfef7eeae2f412ff0f0a694cccf560",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\bf7c790c39608a8f0875d292d5fe670f3b6e461008fdcb7d1ac5ba7ec34af448.json": "077e27cec4ed3947a53fc4ddaef6044016166077eb48b627a900e3e0041a5127",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\c63a556b604b66370a65c3172a5ce1a2d67542cce2f48b3e8e0954783c2598b5.json": "9000d4fcb8431a44694c87c1c573cd812dce244ca0269b65e36b211d7e8c3b6c",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\d08952f08d5176bf699782c55cdbe270658e2c6ee9bd89e9a956044b79ebaee4.json": "c0ec0b8bff41b01f22ea40777b387e5a3637ae6ce33aa74cc835f4430bd0d61e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\d46458212dc8bc561c48ed2f7479c9c6cb2ce9de64061805f029293bd18b7bd8.json": "bb767480f6018ce23b31f06d1111190dc2e44fddef1a9be8bb4a7a311dcad60d",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\db17179d4a0066dc86d4f380f37000746a1417e3d061273d2248a47afc2f5ffc.json": "632b4f323f43d83fe717a4e4dd2c00a730588f9d0d770d015a8057a8f7e3d635",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\dd542a94aa440b923947bfb96c4a794a97678ae60725c920c7a7fc8d5a8b4b85.json": "a5721f000e64de40c7d4c648fdf14c6cc63603eaade54d8e2b6da70aabc228e3",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\e8d1f9c1ec3aeba5db7660c7580fa78eea1e971eaa20229e1a0ae5874adfd15d.json": "2bcfbc54e4fcbfd9c5bee561b4c234e4059f3fd08ebabfebf71ba487d5912dc0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\ef4e8dbdcc9e00eda9dee785123ff642b4c56dce4498a227268a6812ab8da016.json": "5040cec3f7e079b849ac339a1aa62988e31386614a6c2c9a7547d71b90653211",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\f0e9a93cee62af892a812d2f494fa8e74d1aa21b3abc196f38c0bfa47f01dd6f.json": "60e0c79b458fc2ad27f1ef8de8c31e7172996d5f6842fa2fbc98a6217b5253b2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\f134ed796f30cfa23610849262c47bf172353d3acb9db2d5d4f3428e9801baad.json": "6c3f37c9454f34a847bada9eb774e0f69e2b6aed1a0d11cc1901e4654442529a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\manifest.json": "2a9b91456f7b976f57f14d7d528a7ba1b8e41cff97815f4942d58f1df59a1e46",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\source-snapshot.zip": "776257998f6c469a637eaffa9c62f9256e88299c3fb03bd09a8852cfc52e5d25",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\050f0608dd5167f9e75c2ec9753d85e6b782c4744717b82dd33ee7cb389c48d6.json": "3c3872a64fa382522ec62a3b4f1038d734b8b2f272384d53c811d93f642364ec",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\09a2fbd6760882071a986d5e60bb8bcb8f15d37831df7ab8b58fe3072b1adc90.json": "3c5cd736d0de3135d936dc4688b64feb110d0a9844a8ab86c1876fc07bfcc928",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\0b60899ce171e1e6f3bd0213c116d9e71cb2a4e443db8e09f558c52b530cd86b.json": "341370734fcf60000e3c3c438f5dba374db6e64d51fcd0789f1fb120ca4c9678",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\0f7dd3da0025779098bb0cbce45d6bca08d277e70dc29590b5618861d2fbdc7f.json": "cdfbb31d78fd200ab80147294a6061e3aa4134721cb65bc97172a63d85f22c74",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\0f8377896338fe9eddc4dd33517d66547fa2b7607966d1fa05054b25e3d1ff9f.json": "76c62cba2b6b6c61df8b4415de5f0fb69a11a3d314d2eec9901a1d9a2714e03f",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\0fd57401ade02183ad0dd4a3711d600732198be28208bf0fa108e84a421efd67.json": "6d7d6b4c884d4bbd1f4469f4b9ba559a5a46acd5fff3db56e2786adc7a7a174b",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\1248906188bbb6b6d82a82d41b4c1b524e2a0f3bf4ec175680c0480734271b96.json": "d11a5b34bd2ead31c10df59e22088aa1132f59626daba5ef764a5cf12e9ce144",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\146b5fbdd2850521369c03a447b3686f9e03842c224dc5e9139bdd555b029a20.json": "941cb9d5d5765dc5c7e372fa0f047d5c323bfa7d753216ed98ed70d5b6ef38e9",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\1674c1b2236d50cb6e8f25cbe84d38cf6b5883a1a62c9620f0433c0a35143491.json": "5daa432b44159c78ac4d2c9e00a78404eb8434686d52bbef92afa225521fb85e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\17abda75578457e60267cae248e39b55fac28992cd9d0c7ba548e82d6826e767.json": "5001c6031ab9385a633f3c35e59bc339317870a13e4323140a2b9eccd1284b58",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\1a8956017f7b2195aad88f2d18fc66d5aa988625bbb2c38e99b4e2ab75bb4edb.json": "66bc7414f5b9e0df61893867ff3f719d7e296f5e77d935827febfcccb145a2de",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\1b867199ddc9154d68fc754026844ce6571f0317c827069114a43a4c6f6f5160.json": "b0a645975612bf34de37d9f9b91bdebadaa35e7715b0a46fad2b8dd92fe1d841",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\2e86f02dae0f716da62423bd05f4de40f4738f9daad8f033adc42dd9842befc5.json": "ccbd0f0c8574e859974dcf9c4f621591ef13a7d7b72ff56da01561adc7e07665",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\2ecc4bb81e4491613d958d3d428d3f303f9e0c9766696a90bb2f8bdbba913dac.json": "1ac2261ad65b65eedf78e8309d84061cea755ddeefb79670da88e8a818409d71",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\326f69804da2084e251d8e68e1a5db30dd7ac2ef8ae6be05baf594f96f97e292.json": "778e54f264d72816b573f34ce3b647483f43dc8cdc1da3f5c2fd786db8ad6eaa",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\36cf4c1ae107eea1429b38214f39fb5f6ef957575f6a2a84b3769c169768ccc6.json": "a7b477d75409d933b251ac08af14bbd217a1025402fc757627ae8df8369afd41",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\39c12bd5d6d5c7d3586343ae583ad4f5219b478434a8d7a9bc804661c0f35165.json": "3814e4778bb5a61e36eb105657c20a9719f613ddaec802417a82208504e7c390",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\3b9352e1a1c20081aff9ec51c0614c586e8d0157303a58a88938d6ac904c88fe.json": "816e08b3298b5d273105e604fdaa90fbbb25c48cd240e845c817f28e8b0e8811",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\402b672ca77dc115fd385de3f752322f36f836250794cdfbc721fb7e10a16659.json": "3d1146414d518dd7feab53b4bab84f4c942b13e83ddbcf1db2bb8e4742dff3d7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\42b017b9f468d406b098f6ef1cd6bf9f138cdb5d7b7a0acd2030aabe32df5c60.json": "81edc6f8a25d25c8cdfd4237da55ebf503d89e7103be34f9946d06a99d452b88",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\42fc7b97696b54abd3cbb44343fa2eabd37eff3bf21cd6caa67a3ee86caed5e6.json": "007c5caa8218feeb332f55dffbc5b6784d3c53985e41e2eb7e55f77518bc61e9",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\46b8688b6bc1ca8f0781dfb8c70545fefe8db16f980bfdf5fb8a659149cbb257.json": "d3b578c8e3466efbbfef346e2a0bf0f0e5ebc002949c80480b2ce692aae07b98",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\4b584cb7479be56beb14a7a30868a425d51122bda6f44dc70a26de18fe181c66.json": "b14203bb3a792c95c1def998d5219a0023180b314c1d674ea71d34fb0fd5df3e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\503db7103a5edae7c235d4d891e17bedab1f2d48e978d67aa7f771716cc1af5a.json": "a85b032c5e62b99532f7399ca71c8ca157b8b800051fd94c5e5265cbbdd27e31",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\50b299cd012be0c59e9680c150720ebb9931f6bf81a865610a847129a6f26064.json": "668f7765be1aba48dcd8a316bea1d0b4afb1cb697d85a38fc1d2999c75acaed4",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\54b070c567944891fce9690339ebd7c7cd2c4e0aee34973d7546bbc1c06e0e22.json": "f1e667beeaaaacf483b0bf4cfa7e1a355996da957a61d076ee10390cbedd8763",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\55da23d260f5183346b5e1c6e3bffe23a49dcc0071765c696d15bb0cdfcab4c3.json": "8fe5060100a13912a35605c1b06dac77edad5179084daff5797cb232b0a4b0c4",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\591f2e6e7a5fdc4fd3881dafd6e38cd3a8e3311754658631dd520436cfbd6e4a.json": "65fa142748ac7461e2f5885addbcff942a58c8fae8b411986562aa74edf3bee6",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\5be15d836ba9b2a5c9e3d40d597c8e67b6fcdb17d98a33be07b754dcbbcfcd50.json": "c32b812bc2792eeab3c507f69ea35ae1450a3e179ffab6254f85c68ce6a7ab12",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\5e333e3e8ca1c2eb255a9cfa825a026c5914a97ba72d73ebf2f73713f61c8e46.json": "46cbbd253d0ff22a2bbc881c4687c009f4b73b8018de242aa1f5907b0cf598d2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\60bee3ac955c7837eef802b6c40b292db9ff40d795b3ecdc3e58c84a5b101f2d.json": "3e1c69ab9c0fb8508e163749dfcc7cc81b3903e884fd62ccb37f0a0b18a978ae",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\6300a61ba315e9be7170a15797f07568858721122c432b4bafb41b01be86095b.json": "b355f3f7ff7a47f4e87cc76c484e9586a2538c0446836826e1d0213dbe100e4d",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\656193c367eb64bef371adc648d7272128d47dd70b3e7666e6a7763147234f77.json": "9d622a15f48c5f84d68da055261240f5a445ab66cce00f1d0c3f73c6d01552b2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\68ca815f9c623de39d3323ae4d92e7f6d62277b4c8a08ade2722548ea9879ec0.json": "1f0dc2cde407745cad4df37f3b27dfa44415af5b89efd961f5d02a554b38e64d",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\69c8efd8f15c13fc8796bd5ce53778aab05e5dd461ccae05d1b8b7c695f4a7b8.json": "918c932452cc43f81bb8bd63c47b507748f8d8f62212a173ac26c3dcb9899094",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\6bbe26042ec35fea6f776b7140315d0bf406df573367e7e2ea962ba3c680831d.json": "a2a218a19c340b0b41a5fc96d4fb13ae35b0c33f3414f6845b3097b5af0f4a7a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\6ca067c948d0bb1b0b7542283b270c6513f34efa64f5e220f073e42bc67f335c.json": "00bda159ffc09556d18a81a452beec369ab71085dc1ef254ed68d55437da2c2a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\6ccb7ffec2074064902e1d5795091d2bcb46d8c26ffd39993bfc25c80331eb81.json": "6f4dcf7f4406cc466c88e1733d0578da47db6b3d8dfd41b6aac620d39476084a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\6d7c5e0956819e1a6ce7d90fb3ceda8c5c0779ab2a28f68cdcff80564490c417.json": "da1dbc15114773889d583f78dcf80d9ea61e265ff41d704246fadb02427771f7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\6fe58d04632e965cec8189c73479e8cdf9935e9bb5293cf8fae478398b6e279e.json": "6183ddb0d6250458fae7dc1ef7d3e12e5c291f763c88366e0949953f04260151",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\7601bca04cabf9a36fa3640189ce22d5d0c04f0b14a9187e097fa382358f31a6.json": "fa1a96a1f13719325674e30653d977d5f26d20b3ac3052f66e197f1e20073e6c",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\79639dc86c278a71967318ee0af624c5ae2d3df84bc9ca52208ec47dcd34a523.json": "577c780b78533786b8296dc6b5e0d099c453ba0e23c8b104adc0e44dfca50d61",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\7a3d0798998074fb54425a94f4019bf6645d476c20b2847a9c16b6b97ffe1fe6.json": "58352ffabf033278e150941ea4244c6da8e9d30444d85fe993ee30e57c95894d",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\7a88ff1f72bd963f2269bede138a260432b4e4c1a460f933ddf62ce604332ede.json": "5059e3353bdd8e34562fbc6ff06798badbba27c8e456f932ce0d3bc43cbe75fe",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\83e686cdbc3b0eeb05dd5dbdfbf8415b51d350c3247ea2d9f4c05b83a7de5053.json": "7ff6cf810683932aab72f820b78458a412dd79ac733f6b4f4542def0d2694bf5",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\8ddadb6390466c11cdeb896debe803db9338b0fda4d9bd2f1e9af8b833249c8d.json": "5a1e24d8e180b62adeb4f02191dfff38da1dbf4153ef43f7f58693368aa9bcc7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\8f26e1c2aacad4ad914234409b20c8b1d93fa7572488e4357b0ed5028a39d355.json": "b9da6195f916c4956f8caa3d6ddf41c251a097e8756a575bf8cf2e7d4119c362",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\904e1f185556a5be5b1ddcb45cf5020e619c74f5059a2ee95fbff035fc77976e.json": "01510f3b6db988d361ef3e6502d732587c40dc0928c5290b4104242c10b3dba5",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\93a8c61487723193241dd1e7c696951cbd4e7bedd8860fd9fb1df6ee06de85f8.json": "335308ab2f178f014705bcbebdf16493d02929ff70078a0156272f1283cbece7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\9ccd6e90acf27b93e2d3d5eaefe3ee5d80a41a6a6ca082ed62b461f0f51381c4.json": "e3c3aa9140d1bee1e71344f7123f46158f589fc47e26890a4f983c7cc93ea306",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\9e9d2829baa0af47b1ffb33367df3a2ab400eb28e9526e5f1fcfa6d0833ad729.json": "cf03e6ae6d9ea6e6e1f02c0ac6da11815baefd4c875b0e99556f5a6ebc355c9a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\a034074a07f064f3142f5845c3d3776b30c363864d7121162874a67b990c38c1.json": "b09626b307d5882ea75036ea5fac40ab90db3c2ebddb32ff63d4649fcbc3f5b5",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\a0e6cb8d2941d886ab84423f8c4b034af12fdb65418aaa352d869e97518215a7.json": "1ec3cf6df7911377733fbcb9af0dc87af0b744cffe678d5ff8637f277dfe96fb",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\a22091aff0ebdf97d024c8b3ca6ea0716c86840abcde17c54d884672ee7195bc.json": "4ee4bf8f7f830bcb4d080590c956ee116e8557bf181ab88b6ad0f1ffb8908c56",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\a4fce9ab4629b8ee4d78eed618a2bcd17bfcd532c95bdcbe19457eb59b99ed70.json": "f900cee5fe860cc0e90fb1d285812eae12be79727d7d723cde1f47f14d134a87",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\a5ba0049f23f708514edc04235a4a1b44c68f5e08c1cc7c783a9020c664ec886.json": "bb3a0a5274eb3514b13aa1dc2949331c830c5866d122d14af876e57557ffc970",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\ab14fa9ee4ecbcd15f40288f00f58d61572236dbd17e89eeb600aaed26cd05d3.json": "8949f1e4a2346d7cc3b00456d5c6e0ac82a2088ca67e14f18be65b3e592bc88b",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\acb03030bd8ab4a5f308a051f0c83eb16bbe39ed2efb66240be970acfa117455.json": "fd770053ba30284b2a635520d593e3e212fceb6af4671f65cf868b2d6f003f11",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\ae85633c1080c294df0d292d808bde8db83ebdfbfea74772efb5062e98ee2762.json": "4ecf039244fbd57f996eddc9d453821e564de44f6c7c993123e3a7bf556f609c",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\b8b41f819fbb7373d19172fea11d50a7580693850b19d431bd98d9a6adef4924.json": "98c24fae5d09c3ba231abd5573fada6bf4f04b24724c8aa3d2f364b8efe4e605",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\b90ec6ed9708e590f017bd9c2ae9cacaca952ac1db638a4f57fcffd6e0c7e93d.json": "63534d3e50b2f765f7d1e5aa1c07442f75dc46f05a271d78593c7c592c0f402b",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\bd3afbdecdf067e6b8d4d28b5fa69052662f46ab858394e3932b7342dacd1403.json": "f13be5dc4b009377647cb95a0f32c8556b961931b7144609d03d01f7e95c7d4c",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\bd6ba10c54cb6537aa5103f965322f93b1c564ca0047a0fc7b637ed999cbde81.json": "737751a3202ee313f140dc20e7b91c00b9ec79c80b2df301fddc6305e4b1a6f1",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\c650e2890d82a731b042f14a2a149be6b0c25dcee5c79c62cdf62d8cf4badb20.json": "6079c3737370693da3611215e2124b16d0c4dc2349616e271c43ae79c9b3c55a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\c8b4a40ace844b5d3c935c5f3c560548139912961b7788c1d5c5f9818fa4eb4c.json": "3a31ac77efcd42e38eb86bfdcbbd808e8ab970636f3996489cb673110ffa90d3",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\c990995fab6de5e87f56ca5c495968b2bff8daf8a068bf31f99ad16082358bbf.json": "6cef2cf975ca2762b684c76692df9d69672d64aa7d7e32d33a9a617adf35a219",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\ca291fabee0759c2e079ea8a39961ceef3ecfeb0f3356b066df0a635af5c4d18.json": "3218e6efb61c8fc8c6e985d116e88895526512d355d503302560653520dfee17",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\ca49baccb674a9f96fa5664fc9ecdeeb5485ab295872e485780d8ac176d252cd.json": "5992718f45abc874058dff415094a293803c402f7dc8f3b25d5730b210f6566e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\d1d50a8fb448bde3e8595ddf3500405c09b0d19e73e0cf4cc045d4295197121f.json": "0706c6c29abf52896c414e8cd0ae4ef21062b4430ebd03e937706ee2cc149bb9",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\d231cb37ab375ac29466208d88fbb0df8402096d93adc16155378312c7f8df23.json": "caa8af00efb7db6af9ed69f722f7a17641eab1b72a313bf8a13cd3e32d22da42",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\d3b497020a756b7843c53b4819aa9a2944298856b4284a97587c965752f7bc6b.json": "dfae09fefcdb58e56e32262c06e4befc47f6313bcb395156d94ad1e3cfcac198",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\d5e63da48aff63c1cad443b1225566dffacd88ace52997e23c4002ce1592b93a.json": "c39b562f21cc347fd22621045afcff34ac71e501ea29937240d322a9e143cc27",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\d8ebf879686010dcacd8d826d6018d91eb48c667bc1f0b73590f276ee1004de3.json": "1995192df61c02b47cf8b338dfbac1ab0b8cca12d1e92dd897a60acac36750d0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\da78562ed189d1f9bf0f9e6f6fc15f92c247e8501c0d91f628e91e6ec9a4bfae.json": "54d41c59b416f875933873ad887deb2f8ac0f34f6e2bca9af56182966feede86",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\daeb43f73a3fb6b7d74f2ec6bcd6b426273813339a0d0be23c147eb478b7a7fb.json": "24cabdb18ee795cf769a4af0d3397c23841d5d9ae9663388ca3ae6480baa0caa",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\dc8ef5d5b9b70a3d12ed685ca6e7c34b39a24b8e1d50bfe88d868893415a7c43.json": "b7dc10136e9533a838b029c56a3a2240d58be137bf8c461540aa11350a129a36",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\e3b8af4d1e5f51fda70eaa6769884232207c67821e44de25835fbbc9da76a55a.json": "9ff2739b1a2cfd7d3889291d23f5af5afb3185888259341b7dfffcc221855d56",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\e5b5e90e85b435d35dc1ff33b2c196f6409e6c5acc9672330b9c87b61604adcb.json": "b8e1619f3f4a94a3ed75268fc68d1b417ce707037acee414408febaec37ff672",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\e9b4fc2c449157274fc1daf145289afcb04f39296746a8d728a992dca1d1c555.json": "90992cb32f15373686b272f0035797b3747de92f1a4200e23d8a2ba96389fba5",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\ece466239a25c691c6aa16b3beab74eb4c80e41477b12626b182a89c4e3f9bbc.json": "e189e740fbae73c71b67df54d8e7a7c9f9adb2e87af9a3e76f69e35f8a731e0d",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\edb656c470ef0d251ed5bdafb2a63182bd0dfa069ce3ca700eae4ef1cea93c7d.json": "7347183fa92dac526a9490e314d69ae4c533144a8df4253516e78949ab3ac385",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\eff30176fb7bfcc634da784bdbdb81dcf15e1b8022d8f903dd7ee351c880634b.json": "d6709f65c481955d77123d948422b92ec9986002de7f380cfcc94d4113854968",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\f406c81c38cedec189062129ed32dc924097fe7d9a5454853f0de4f71687614c.json": "55278d35721e4735897a23dc2e40af62436611dbf2c39cf2b76acb2f653403e5",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\f515d2c2ad0c407aeba52dff72f1877d4d3619278e287adf87853dfa4699db99.json": "0b2a602cd984ebcc82a277d71d846dffef978649036e967e7ee37dc861a58772",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\f52398f0424d446f172db386f1dc033122a62815304e9c65c2989ef9d557b154.json": "99fe09e8ab7463720922d6b91ebb087e58f780d511e9224d21362353a604c116",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\fd8a6950c14c96d39fb5a57a41bde8a1ef334b74b890f0934111667e62c2eef5.json": "5a6ea2e1d5062ca049d44dc1b290dd175f72482b151aa960bc5baa56c6e71aa3",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\items\\fe113717042915d294bd4cb4a13c8d3fc9ea0d20880ecbdf3c351455c1f39b21.json": "16bec465bebd59db34c415202dc45671777ce60f22bcfc63dded8d4f519510fe",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\manifest.json": "f21929d705c943456efbe55702f2735c616be2b8c0e2a5bd9145096c8cc0f737",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-03\\source-snapshot.zip": "2d33a912086241421f9058c25fc7b362d7b134802a98db024a8e9afa8d0503b7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\018c3b091b8f8d04ee21c544e7708328ddcf1295fa7c058f9fe143ffeed29b3a.json": "f8f84e73cf9ecb1b4998811d652062bf34fa17a8c4bc25bb4fef667e27cebef8",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\020235e9509c2876acfab68c39f60d01dfa36455aadf4e26ff5d4307cf4a2b6a.json": "03476db6a4f50fd0d169dd72b583a846ef8dd2474e12354bfd19ba70a4ecdcc2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\043404c4657ef50024941409eab6db6b35eac8877300b1c651c34565e4c13807.json": "1c1a1d2ff8b1672163b96fc0e53f4abceea597951cc0393d64b1eeaf334dbe42",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\04edc140d17c8a6aebc21ebd5c2b5380d15b8f0954251bb43240e6253b5903ad.json": "bce565f527261e25ea3ec86ef4c74c292b068471539430d6fff2c63a48ab6e19",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\06a5bb27c0089ab49df18b76f351e081dc8070ce1f0066ff140eb747f10b4abb.json": "bd0991101e495df754f03ab561822ffe279c086444d8efe59cb5ffb97dca4998",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\0703cbe2f5cf5da851a6e78c6219c8216e7c52da229d668cea8249a2a538228c.json": "1991a69584b3f1f21e3c07425991baaad284f31bf17cbddadcbd0fa6bc9171f4",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\08438a6ae1abfc8e1e55124fdfb4218a8be0428bc781ba7d44c197a30f4a9b66.json": "5fece2c2e2e0e5c9daddba4e6a030fc40aae39662d3fb340c4697b8a1e283bb9",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\08dd5762d3fba7673b719b0ae73a4114d6ed9db4aef40489fe25cb43731bd2ad.json": "5895ebe64c033151eb81c4d9675f08678988a14f0e6c55452a795a0380114888",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\0cd2592293abebcc974e2410ca3c7e83fd901daafe7840ce6304dc6bf49a52c4.json": "a9f75c0b66f20b1c6b46638383a959cadc87e13c34308c3c72a1a9c4f6add7a0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\11bba662e872a578a13efb22304e668f475fe8693aaee35ca79a5ec53c7b2660.json": "b1386d44613e2ded0a2ef2b3becef33c5c1e6b7e519097ac99c030cec99422b7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\1795f34d72fa712c5e804bfeaf680aa0fa3ab4aad53250526667897e88b989c6.json": "945425bb237a4bdf6c4189ab249e613da1da07d68c83aff194bbec43385a4964",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\191819ec6291190a0ce1dbc3f148baeae635a9832bca6cb59531e28c6de7039f.json": "45931f68c2ad864e50e965c508a738fac32110141db1619a77aa598015408712",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\1b6bbab46c19f347cd2aef134a47244c06afaf63303f45d25d3a5b1d84cde3f3.json": "87d9ce08969edba8eb455e1c06d61a0f09cfc36f16901663edcc2ab8048ae9b0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\1d992a2bcfaecddb3d04a642d0b6da8cda2f6e3e5ae1af4ddb5d14177373ddc5.json": "b21e0562f7b9f14262acce9f74b3019db7e53c8c4e46e8e61c64c8d337040103",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\1f5e2eb14e86f87e0e4083f8da671409d283e4e651c795295ce7d175c981d978.json": "5e62a108608aeeb19e57e7e04e95179e72c3c49dbf56f43fb69f2de3a3882f9c",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\27ac120664c597df0e7227d2c0f20ba5add578bf0b3357bba3ca83fdf04c09cc.json": "11ee0086f774a93afb1efb83b7ae6757441ce1f7c98ebaacc87744bf7e8a3e0c",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\2d6b206055f26e25d0e1e695e4074bce5eeb1b59a9337448d76278be2a8dba67.json": "3d46488c012908a963689ae468ea4d827028cd7890b5d8b71e7eb632946e3089",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\2f08dddbaee23b76496041566e1ab50cd01d2908ee872e34016dc1d62ca4e865.json": "097e5e900674f6aea33ec99eff744118d604f2ba5c5af8f45e1ae659fdab6a96",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\32b5d3e5e1bbd11f2a4cf96c2f3f1f7991140bfc0d6d4e479115a825714e221d.json": "39ca8a233d452f71e1aa6fd6eb67d30622d21f4467848bbc7f6a114edbae2b08",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\3632323ef38b05bf622b99d5354b46a200bd25666e35e38fe5a05f939ff32a91.json": "7727660b75ab4385dc0a9ea8b5cfca766be8bda1e0d29c087f8d1bc0b395d34a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\37a8722b9c374393f2406d5980eb6516fd785ca2577c65b31629f33de06e7da4.json": "f7d3d51427c811e931dcafc700f5b2b5ff22a896f766e30ed071b35ba9895ba0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\3b79f348b962a633f0d19d3045e2b00e7fa0c3846ed5dc26e6e8a1c2f031626d.json": "033fee3b63ef19f98417fceaf0d4fdd49b358905356cd2d27b9c1bdec798175a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\3b8529ec13789ccce8650b8c9b6494b666939b9b83a27c578124917f9ef61a30.json": "8da7ff5d4c82e513ecb7f8014cc2ee66d657315d2b48559eccf3aeafdaa68f6e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\3e0f15fb58ae14b268d53c7757110ce495e55b2c93c175e7ed3a108d3f08b44d.json": "e3794424424a2ef374fa8815a399a4c1f7cda36f231591bee42dfc734ae5a6b3",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\3f6275c8f13f7199d47ad344212bae4404abd2a313b38a90c2a902a82adf2756.json": "4990ce2eecc9a4c46d19f7a6434bb47ced7dbb719c29939a7a0016af8f3c56a6",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\44f78002accf286adda5c89b0955542af8d2b7004a6402816ab867c602fc7b91.json": "796fe8e7a98e2a77d7a1d949149f362673ae0c6d3b89eb2f6e0e85c6f4c21fac",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\473c67aed18de311d651b8691399a36a00e8320b6fed6ae0ea89b42741d77bac.json": "2d7479522c220b27b440bb88416513ba1fdf2dc3006f0730c6211cd774cdbbcc",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\50670d30162d332f599a098ce9006ef7b31f9635656cf952734ebb38923b2cb6.json": "bf520795e2ade3dbeeb904b38bdbe22148381d5a23b25e63bcce77e95f48cd6e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\55868e09c67f0be4c3f6b3c912649ce911c37974b492146e5973a3f8fcbc80ab.json": "2fa500e4c477567caf8975202e41693a7281ae284e2aea80357b6d04e7d056f1",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\59ca0810c5cb19e4131baeed88d0a216358e96ea9bef801841907acd9cd07216.json": "3de6c1313a12f786b528203ea348fbe7815f7997f298f44674be1927a990f0cf",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\61571f449202aa293359dabf1d546317a942c3bafa038c1896dd6a292cc58e28.json": "8df0e8b72ff95293e4af9794eeedad60a61c424e5955b85975f606ad886a040e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\6393a2705cc600c20ade647ec0dc23b466278c51609cb460e9c212f3ef773ccb.json": "d09b64875003190bc649b71945e4b6b0d45ffb9efa3d7643c02d1c0841a3fce1",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\64fa0484e24843cbb97efe0ecdbbe24cc5a4be39837d3285d8a3a2ad348da47e.json": "266eb69ff7e44c1f72512fd78a71f29791eff87c7e9bc55d1ec18672a9ef8fe2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\687960a344a499f68353c8111111f62013aaf3ce1fc4ba397287175b4d34f1ba.json": "832f4c48f8caa736952b58da014a58a265f34984986c8f1968d2dd7850cdae72",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\6dbcac4eccf94403124deb962469cf438b067d79d72f5d420d83209c08f76c9a.json": "7c8b3d8f2e5ce008b7313dca158d86e8d526a786a136f523207c9ab750db06c7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\6e4bdb1847d235d139bf5cb43dfaeba9453d1a56495971045ce0e53418353beb.json": "1eb2f8f01b8f1f203d00c7cb57149104dcda9483e09cf9086fd49cba42cc08c1",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\6eb68a42ba9a5d54531020eb26d1deff79c221f035fb5647d622900c48edca0b.json": "e0474f54f632b08c639d6f950accf348994ad7be5a1b6d33d6cb20f2520a363b",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\85debc69861bf0c05d5947587fc9e9bc11e9f83ab7939b0a738783f7583f42ac.json": "5f6671793aff54d94a119fb4ee013d85090da3e52af97808ce73254a1a9ddf12",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\8b1b58b5141700de70c09b3bcf20ad9b426ae96159a14bf4b917664decd1b272.json": "5d4752be46368bd235abb25e99cb9a92129cba7c958705b2fa35f909c5176b6c",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\8b300ce194fcb1078188bbffcc4d60961bc3ec5c5f75ff9bfc90a7e1cbaa5b39.json": "fc04849b1148eea301857df58ca1c26a34d9a0dc69666dd4c2b0b321ff723a07",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\8db463f32cf4cc7d8d81b62a9125afd7b4c6b4ada71c141e9510603b734ca48a.json": "9374b3eb160ab83d04abc642517626e15927176379c2ec1543db365beca424b8",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\90e79d8b6bfb50259a36778065af4f1529289075d588692eb9f5ae505f997f84.json": "4195020fe9da1e56b5a1dd445baed36b0598ecbc6b6138cddc3ba2fa9f0b4fef",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\92665d7a1d04d77183ef8ac99a02168802c5e07ab5874f9976f006998a0c255f.json": "cd74a9914b19e3a3352871392cc0ee44e0ca77561bbcbfa0a65d27f180d93eb3",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\9368745016026385b4cb0bd90c4fb6d9622e9c25023e451f01e032ffc5e1bc37.json": "af93e407f877e8c7b1221464ca3f473a15587f08bab113350e04d356b10e26f0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\93b1c17029ce360af4ba0fcf499c75dd559b25763bffa81741ef84677aceed95.json": "df4d5a93ea840f1ea1a47197a2e899097172c3167d03ca8d550e4ea99e34d9e1",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\95200e718102d2a649fc299c74d817811b1c973e66c80ec527efe795a9231c4c.json": "44a743075f94bcd284ac974d6f8ce7c971fe274103ab0a42d678fed20a941f25",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\9b4c88952aa68676ef47158b5692a1f3f8e18347077f41faee2ffa58fb4db3ae.json": "8103f92e6eb6ea64a1b63b8f46c197e8658b5c99c6d8d6b2c713b27ed1e51d14",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\9b73e45d76361378073dc7d381a30bdfaac166df432c568524e6d6b6528a89a4.json": "23ed4cd79b10e48912abd06fb660f671fb81c9abe7be03a06c7961993bf42675",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\a2dd8955ae015171ec56279d4a1d7c6d8807113ed6eba9d4ae1f2066a3e60f06.json": "6961f21b78a155103903b7668e57985a63908d2525e110922e503340e64860b6",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\b3fa1e884bc75e7a58a165c8ae4639abc5fa01a67f21e5609a9030ccaeedacf1.json": "7b0e44dcb9008efed0aeb618dff36c6cd43b15855cf01ae6a88f63527b700c1e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\b6c3fb94322fae61d21bb75b765bc82e0e0bcb3a48caf558ffb69536d5886790.json": "34bc66c38e8e782052b2024ab8a564cbaee9a3c2b37ddae943cc6d89a6a92aa5",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\bb2b26e6afa19b8551e4106b85b3a48c6bbade902336b506ea4ad6f309f8f156.json": "cc61060f01bd59c3b6fdd35d13c750d5729c3af1bf3d5570d0139cbd04bda664",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\bc3d7eb297e5da4495e68e13d499f90e65bf465d17c16ad681402bdbec28656f.json": "240ec02780206ed7f522de83ea8b526df0ddf0336cd168b64bb33d4d785d1576",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\c683ed97e6d5ef6b2901fe7fe57c8c58114da65e8aa5a05cb4f16bc78080fa91.json": "3c2545c90486ba7308e9a30a1d027d8a2150037c30c5c02d37b2e2274ad3df14",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\cae4cad2d6f3121651e919ceb3dc72620f16742826140df927657bdc29ad707b.json": "04f35cbe284e84f8a5c5d89be57cfa64ea9603a691593a4003359ea9f5016dd7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\cba4421527d8d9390b58030f0f28a6a4d3ff22bb168f7361393c04b258149de0.json": "3659448cc321e4609cc21e7313583266ea627002eace122ba548c7e160f94495",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\cef53c2412e605844021cd41dd2a9694f7efd109bc0faf93b332df5015afdf24.json": "05516dfbf5cb869a214404e393800ec12f416adeb535666de62923047d48fd50",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\da353209a432811c643ba6075795d8587367d7906b604375c1c3ce2e087207f2.json": "f2d1c493a1289c5240ed3ab0757bdb781067ae6368ea9846602c4da10fbbfcc4",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\db0f3b5892444153644bde766ac25b87e084c04d39fde41432e3cea9febb0fd8.json": "2238523fc435423346f41aabb82db6530628b6337092c5f38445ffc1d3464e21",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\db9f61eda7609b051bed7d03621999ea21093b8035f874779cc4124da69a60bd.json": "7e50b8fe9c8babcf0febf160e3b0b8bc942469ef835d62f1d428a090a63917f8",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\e42e306f525a6c38cea54912725fe66722f6ddfe1f053962c850596959496895.json": "1e0c6c44f16122ceb9e721afd5241c8de1df81e722efa6902e51f01443dbb916",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\e816296d7eb5926c1de88fb25c3d7591189be1bdb8be00d5e0ee5a951a322aff.json": "5c51ee73759b53f5319b61cbf2db5d3c1d307802db17bc83ce18659afc7052c4",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\f4ff0c53ce9147926bf0ac9f4f00e8a7ea49360e87f9e393362e27102712eca2.json": "49a906374685eafbcc9a85ad3f389886acfb9594b61f1a99eb10fcd7ea934eb6",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\f5794a717f8bb25619334b66e35a47fa0de21d692bb745eee8899a9b5172cfb0.json": "451b6e11d4b5a8bc62f67a8670676ae06fa1fceffa71f68932819ea0c1e19ba8",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\fe5bd95427f70cebb1a57db6fa54dea35ca8c55da6c8af71f9f8371635cfd9aa.json": "56e9ef87e9cc0c71a7e2f8e9fcc418ff424857c5d76b3aa976c2bde2853e178d",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\items\\ff5bbd0db795c6d02aafd84cb0355dffe6a2566d0e009ff6792a435ad2e13a79.json": "e1d3f02544985e74710fba966c32bbc3a3c7f2c70fe67244929395bd639146c8",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\manifest.json": "e84b99a8d4f4c95e8261a67ad00f7e0e40d8d5d31be3e7c6217a6ada169432a8",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-04\\source-snapshot.zip": "e357e5dad6d13f52d8fc06ee776fe620fbd51d33a0515d57c765c7bc9d5c52b5"
+  }
+}

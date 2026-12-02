@@ -1,0 +1,20 @@
+{
+  "ifeval": {
+    "repository": "https://github.com/google-research/google-research",
+    "revision": "64170b92c64837f51cec8bae8ac48bf6da8e6b54"
+  },
+  "bfcl": {
+    "repository": "https://github.com/ShishirPatil/gorilla",
+    "revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+  },
+  "tau2": {
+    "repository": "https://github.com/sierra-research/tau2-bench",
+    "revision": "4f1d4e1b18d8eb3a66bb02ec5e6a465319300549"
+  },
+  "swebench": {
+    "repository": "https://github.com/SWE-bench/SWE-bench",
+    "revision": "726c5461e2ef52d83cf1ea2107870a8bb3328d57",
+    "latest_investigated_revision": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+    "version": "4.1.0"
+  }
+}

@@ -1,0 +1,27 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_single_turn_capture_keeps_every_native_submission_without_another_model_call _
+
+    def test_single_turn_capture_keeps_every_native_submission_without_another_model_call():
+        session = SimpleNamespace(task={}, cancelled=False, on_response=None, on_request=None,
+                                  internal_tool_calls=[], budget=SimpleNamespace(
+                                      remaining_seconds=lambda: 3, before_tool=lambda: None))
+        def iris(python, handler):
+            session.on_response({'choices': [{'message': {'tool_calls': [{'id': 'batch', 'function': {
+                'name': 'tool_call', 'arguments': 'native batch envelope'}}]}}]})
+            for value in (2, 1):
+                assert handler('lookup', {'id': value})['execution'] == 'not_performed'
+            session.on_request()
+            assert session.cancelled
+            raise RuntimeError('benchmark session closed')
+        session.iris = iris
+        driver = NativeStepDriver(session, 'unused')
+        try:
+>           response = driver.next([{'role': 'user', 'content': 'question'}], TOOLS, capture_only=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: NativeStepDriver.next() got an unexpected keyword argument 'capture_only'
+
+tests\test_wave19_native_driver.py:23: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_native_driver.py::test_single_turn_capture_keeps_every_native_submission_without_another_model_call
+1 failed, 6 deselected in 0.09s

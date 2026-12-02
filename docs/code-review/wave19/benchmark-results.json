@@ -1,0 +1,423 @@
+[
+  {
+    "benchmark": "bfcl",
+    "track": "B",
+    "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+    "category": "format_sensitivity",
+    "run_id": "wave19-initial-01",
+    "stage": "initial",
+    "score": null,
+    "success": false,
+    "failure_type": "PROVIDER",
+    "status": "BLOCKED",
+    "retried": false,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "profile": {
+      "advertised_context": 131072,
+      "allocated_context": 32768,
+      "base_url": "http://127.0.0.1:11435",
+      "compression_policy": "off",
+      "concurrency": 1,
+      "concurrency_source": "operator_verified",
+      "formal_ready": false,
+      "frequency_penalty": null,
+      "iris_code_version": "1ef693859ad9ab3f2c124ea03bc56102953b68fa+diff:b1e88cdc420121a1ef3a0f64425c344de05846e9aae7b9aa4522209f2fc562ae",
+      "keep_alive_default": "5m",
+      "kv_cache": "f16",
+      "kv_cache_source": "operator_verified",
+      "max_generation_tokens": 16384,
+      "max_loaded_models": 0,
+      "max_model_calls": 40,
+      "max_seconds": 600,
+      "max_tool_calls": 64,
+      "max_total_generation_tokens": 131072,
+      "min_p": null,
+      "model": "gpt-oss:20b",
+      "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "model_tag": "20b",
+      "ollama_version": "0.40.15",
+      "other_sampling_status": "unverified",
+      "presence_penalty": null,
+      "profile_version": 2,
+      "quantization": "MXFP4",
+      "reasoning_effort": "high",
+      "requested_context": null,
+      "requested_context_status": "Ollama /v1 has no per-request num_ctx",
+      "run_budget_source": "pilot_runner",
+      "sampling_evidence": "runtime-log-sampling.txt; backend seed verification pending",
+      "seed": 123,
+      "seed_backend_verified": false,
+      "seed_supported": true,
+      "temperature": 1.0,
+      "temperature_supported": true,
+      "top_k": null,
+      "top_k_status": "unsupported_v1",
+      "top_p": 1.0,
+      "top_p_status": "verified"
+    },
+    "source_revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+    "code_version": "d0ee9201f71fa3dfda1901df175dc705814bb2c9177ca186ab126ab9db7e68bc",
+    "resources": {
+      "disk_free": 239827251200,
+      "ram_free": 10317938688,
+      "commit_free": 1687851008
+    },
+    "gpu_observation": "54, 14742, 16303, 3",
+    "prerequisites": [],
+    "error": "HTTP 500: {\"error\":{\"message\":\"error parsing tool call: raw='[{\\\"function\\\":\\\"get_population\\\",\\\"parameters\\\":{\\\"year\\\":1954,\\\"category\\\":\\\"veterans\\\"}}]', err=Value looks like object, but can't find closing '}' symbol\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n",
+    "internal_tool_calls": [],
+    "calls": [
+      {
+        "call_index": 1,
+        "max_tokens": 16384,
+        "request_sha256": "ff477464f3c1f9c7db0eb77613aa78d21e5f47366f2439e544d649d9a4a147dc",
+        "input_tokens": null,
+        "generated_tokens": null,
+        "finish_reason": "unknown",
+        "provider_error": "HTTP 500: {\"error\":{\"message\":\"error parsing tool call: raw='[{\\\"function\\\":\\\"get_population\\\",\\\"parameters\\\":{\\\"year\\\":1954,\\\"category\\\":\\\"veterans\\\"}}]', err=Value looks like object, but can't find closing '}' symbol\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n",
+        "elapsed_seconds": 1.5469999999913853
+      }
+    ],
+    "tools": [],
+    "model_calls": 1,
+    "tool_calls": 0,
+    "tool_success": 0,
+    "tool_failure": 0,
+    "tool_result_unverified": 0,
+    "inference_seconds": 1.5469999999913853,
+    "generation_tokens_per_request_second": 0.0,
+    "total_model_calls": 1,
+    "total_input_tokens": null,
+    "total_generated_tokens": null,
+    "elapsed_seconds": 8.189927300001727,
+    "input_tokens": null,
+    "generated_tokens": null,
+    "finish_reasons": [
+      "unknown"
+    ],
+    "provider_errors": [
+      "HTTP 500: {\"error\":{\"message\":\"error parsing tool call: raw='[{\\\"function\\\":\\\"get_population\\\",\\\"parameters\\\":{\\\"year\\\":1954,\\\"category\\\":\\\"veterans\\\"}}]', err=Value looks like object, but can't find closing '}' symbol\",\"type\":\"api_error\",\"param\":null,\"code\":null}}\n"
+    ],
+    "context_overflow": false,
+    "attempt": 1
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "C",
+    "task_id": "2870",
+    "category": "change_case:capital_word_frequency",
+    "run_id": "wave19-initial-01",
+    "stage": "initial",
+    "score": {
+      "prompt_strict": 1,
+      "prompt_loose": 1,
+      "instruction_strict_correct": 1,
+      "instruction_loose_correct": 1,
+      "instruction_count": 1
+    },
+    "success": true,
+    "failure_type": null,
+    "status": "PASS",
+    "retried": false,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "profile": {
+      "advertised_context": 131072,
+      "allocated_context": 32768,
+      "base_url": "http://127.0.0.1:11435",
+      "compression_policy": "off",
+      "concurrency": 1,
+      "concurrency_source": "operator_verified",
+      "formal_ready": false,
+      "frequency_penalty": null,
+      "iris_code_version": "1ef693859ad9ab3f2c124ea03bc56102953b68fa+diff:b1e88cdc420121a1ef3a0f64425c344de05846e9aae7b9aa4522209f2fc562ae",
+      "keep_alive_default": "5m",
+      "kv_cache": "f16",
+      "kv_cache_source": "operator_verified",
+      "max_generation_tokens": 16384,
+      "max_loaded_models": 0,
+      "max_model_calls": 8,
+      "max_seconds": 300,
+      "max_tool_calls": 0,
+      "max_total_generation_tokens": 131072,
+      "min_p": null,
+      "model": "gpt-oss:20b",
+      "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "model_tag": "20b",
+      "ollama_version": "0.40.15",
+      "other_sampling_status": "unverified",
+      "presence_penalty": null,
+      "profile_version": 2,
+      "quantization": "MXFP4",
+      "reasoning_effort": "high",
+      "requested_context": null,
+      "requested_context_status": "Ollama /v1 has no per-request num_ctx",
+      "run_budget_source": "pilot_runner",
+      "sampling_evidence": "runtime-log-sampling.txt; backend seed verification pending",
+      "seed": 123,
+      "seed_backend_verified": false,
+      "seed_supported": true,
+      "temperature": 1.0,
+      "temperature_supported": true,
+      "top_k": null,
+      "top_k_status": "unsupported_v1",
+      "top_p": 1.0,
+      "top_p_status": "verified"
+    },
+    "source_revision": "64170b92c64837f51cec8bae8ac48bf6da8e6b54",
+    "code_version": "d0ee9201f71fa3dfda1901df175dc705814bb2c9177ca186ab126ab9db7e68bc",
+    "resources": {
+      "disk_free": 239820877824,
+      "ram_free": 10959433728,
+      "commit_free": 2339196928
+    },
+    "gpu_observation": "56, 14770, 16303, 1",
+    "response": {
+      "answer": "##### Teen Book Review Rubric\n\n| Criteria | 4 – Excellent | 3 – Good | 2 – Needs Improvement | 1 – Poor |\n|----------|----------------|----------|------------------------|----------|\n| **REVIEW Purpose** | The REVIEW clearly explains why the book matters, linking its themes to the reviewer’s perspective. | The REVIEW mentions the book’s purpose but could deepen insight. | The REVIEW is vague, missing key connections between the book and its message. | The REVIEW fails to state a clear purpose. |\n| **PLOT Clarity** | The PLOT is described with detail, showing main events and their logical flow. | The PLOT is outlined but lacks some events or context. | The PLOT is confusing, with missing or disjointed events. | The PLOT is missing entirely. |\n| **CHARACTERS Insight** | CHARACTERS are analyzed for depth, growth, and relevance to the story. | CHARACTERS are mentioned, but analysis is shallow. | CHARACTERS are noted, but no analysis of their impact. | CHARACTERS are not identified or discussed. |\n| **STYLE Evaluation** | STYLE is explored, noting tone, diction, and narrative voice. | STYLE is observed but not deeply examined. | STYLE is mentioned but lacks specific examples. | STYLE is not addressed. |\n| **Use of Language** | Language is precise, varied, and supports the analysis. | Language is mostly clear with minor errors. | Language is repetitive or contains errors that hinder understanding. | Language is inadequate and confusing. |\n| **Persuasive Argument** | Argument is compelling, with evidence and logical reasoning. | Argument is clear but could be stronger. | Argument is weak, lacking evidence or logic. | Argument is missing or not persuasive. |\n| **Formatting & Mechanics** | All formatting rules are followed; no errors. | Minor formatting errors; no major mistakes. | Formatting is inconsistent; some errors present. | Formatting is disorganized; many errors. |\n| **Citations & Context** | Sources are correctly cited, adding credibility. | Citations are present but sometimes missing details. | Citations are incomplete or incorrectly formatted. | No citations or context provided. |",
+      "tool_calls": []
+    },
+    "official": {
+      "strict": {
+        "instruction_id_list": [
+          "change_case:capital_word_frequency"
+        ],
+        "prompt": "Write a rubric for teenagers on how to review a book. In your response, words with all capital letters should appear at least 3 times.",
+        "response": "##### Teen Book Review Rubric\n\n| Criteria | 4 – Excellent | 3 – Good | 2 – Needs Improvement | 1 – Poor |\n|----------|----------------|----------|------------------------|----------|\n| **REVIEW Purpose** | The REVIEW clearly explains why the book matters, linking its themes to the reviewer’s perspective. | The REVIEW mentions the book’s purpose but could deepen insight. | The REVIEW is vague, missing key connections between the book and its message. | The REVIEW fails to state a clear purpose. |\n| **PLOT Clarity** | The PLOT is described with detail, showing main events and their logical flow. | The PLOT is outlined but lacks some events or context. | The PLOT is confusing, with missing or disjointed events. | The PLOT is missing entirely. |\n| **CHARACTERS Insight** | CHARACTERS are analyzed for depth, growth, and relevance to the story. | CHARACTERS are mentioned, but analysis is shallow. | CHARACTERS are noted, but no analysis of their impact. | CHARACTERS are not identified or discussed. |\n| **STYLE Evaluation** | STYLE is explored, noting tone, diction, and narrative voice. | STYLE is observed but not deeply examined. | STYLE is mentioned but lacks specific examples. | STYLE is not addressed. |\n| **Use of Language** | Language is precise, varied, and supports the analysis. | Language is mostly clear with minor errors. | Language is repetitive or contains errors that hinder understanding. | Language is inadequate and confusing. |\n| **Persuasive Argument** | Argument is compelling, with evidence and logical reasoning. | Argument is clear but could be stronger. | Argument is weak, lacking evidence or logic. | Argument is missing or not persuasive. |\n| **Formatting & Mechanics** | All formatting rules are followed; no errors. | Minor formatting errors; no major mistakes. | Formatting is inconsistent; some errors present. | Formatting is disorganized; many errors. |\n| **Citations & Context** | Sources are correctly cited, adding credibility. | Citations are present but sometimes missing details. | Citations are incomplete or incorrectly formatted. | No citations or context provided. |",
+        "follow_all_instructions": true,
+        "follow_instruction_list": [
+          true
+        ]
+      },
+      "loose": {
+        "instruction_id_list": [
+          "change_case:capital_word_frequency"
+        ],
+        "prompt": "Write a rubric for teenagers on how to review a book. In your response, words with all capital letters should appear at least 3 times.",
+        "response": "##### Teen Book Review Rubric\n\n| Criteria | 4 – Excellent | 3 – Good | 2 – Needs Improvement | 1 – Poor |\n|----------|----------------|----------|------------------------|----------|\n| **REVIEW Purpose** | The REVIEW clearly explains why the book matters, linking its themes to the reviewer’s perspective. | The REVIEW mentions the book’s purpose but could deepen insight. | The REVIEW is vague, missing key connections between the book and its message. | The REVIEW fails to state a clear purpose. |\n| **PLOT Clarity** | The PLOT is described with detail, showing main events and their logical flow. | The PLOT is outlined but lacks some events or context. | The PLOT is confusing, with missing or disjointed events. | The PLOT is missing entirely. |\n| **CHARACTERS Insight** | CHARACTERS are analyzed for depth, growth, and relevance to the story. | CHARACTERS are mentioned, but analysis is shallow. | CHARACTERS are noted, but no analysis of their impact. | CHARACTERS are not identified or discussed. |\n| **STYLE Evaluation** | STYLE is explored, noting tone, diction, and narrative voice. | STYLE is observed but not deeply examined. | STYLE is mentioned but lacks specific examples. | STYLE is not addressed. |\n| **Use of Language** | Language is precise, varied, and supports the analysis. | Language is mostly clear with minor errors. | Language is repetitive or contains errors that hinder understanding. | Language is inadequate and confusing. |\n| **Persuasive Argument** | Argument is compelling, with evidence and logical reasoning. | Argument is clear but could be stronger. | Argument is weak, lacking evidence or logic. | Argument is missing or not persuasive. |\n| **Formatting & Mechanics** | All formatting rules are followed; no errors. | Minor formatting errors; no major mistakes. | Formatting is inconsistent; some errors present. | Formatting is disorganized; many errors. |\n| **Citations & Context** | Sources are correctly cited, adding credibility. | Citations are present but sometimes missing details. | Citations are incomplete or incorrectly formatted. | No citations or context provided. |",
+        "follow_all_instructions": true,
+        "follow_instruction_list": [
+          true
+        ]
+      }
+    },
+    "internal_tool_calls": [],
+    "calls": [
+      {
+        "call_index": 1,
+        "max_tokens": 16384,
+        "request_sha256": "892871435692f5a4702b6776fa6de487408845e972b30e587232d6bf70a7f62e",
+        "input_tokens": 487,
+        "generated_tokens": 4110,
+        "finish_reason": "stop",
+        "provider_error": null,
+        "response_id": "chatcmpl-525",
+        "response": {
+          "id": "chatcmpl-525",
+          "object": "chat.completion",
+          "created": 1796152924,
+          "model": "gpt-oss:20b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "##### Teen Book Review Rubric\n\n| Criteria | 4 – Excellent | 3 – Good | 2 – Needs Improvement | 1 – Poor |\n|----------|----------------|----------|------------------------|----------|\n| **REVIEW Purpose** | The REVIEW clearly explains why the book matters, linking its themes to the reviewer’s perspective. | The REVIEW mentions the book’s purpose but could deepen insight. | The REVIEW is vague, missing key connections between the book and its message. | The REVIEW fails to state a clear purpose. |\n| **PLOT Clarity** | The PLOT is described with detail, showing main events and their logical flow. | The PLOT is outlined but lacks some events or context. | The PLOT is confusing, with missing or disjointed events. | The PLOT is missing entirely. |\n| **CHARACTERS Insight** | CHARACTERS are analyzed for depth, growth, and relevance to the story. | CHARACTERS are mentioned, but analysis is shallow. | CHARACTERS are noted, but no analysis of their impact. | CHARACTERS are not identified or discussed. |\n| **STYLE Evaluation** | STYLE is explored, noting tone, diction, and narrative voice. | STYLE is observed but not deeply examined. | STYLE is mentioned but lacks specific examples. | STYLE is not addressed. |\n| **Use of Language** | Language is precise, varied, and supports the analysis. | Language is mostly clear with minor errors. | Language is repetitive or contains errors that hinder understanding. | Language is inadequate and confusing. |\n| **Persuasive Argument** | Argument is compelling, with evidence and logical reasoning. | Argument is clear but could be stronger. | Argument is weak, lacking evidence or logic. | Argument is missing or not persuasive. |\n| **Formatting & Mechanics** | All formatting rules are followed; no errors. | Minor formatting errors; no major mistakes. | Formatting is inconsistent; some errors present. | Formatting is disorganized; many errors. |\n| **Citations & Context** | Sources are correctly cited, adding credibility. | Citations are present but sometimes missing details. | Citations are incomplete or incorrectly formatted. | No citations or context provided. |"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 487,
+            "prompt_tokens_details": {
+              "cached_tokens": 17
+            },
+            "completion_tokens": 4110,
+            "total_tokens": 4597
+          }
+        },
+        "elapsed_seconds": 26.783907100005308
+      }
+    ],
+    "tools": [],
+    "model_calls": 1,
+    "tool_calls": 0,
+    "tool_success": 0,
+    "tool_failure": 0,
+    "tool_result_unverified": 0,
+    "inference_seconds": 26.783907100005308,
+    "generation_tokens_per_request_second": 153.45035302930788,
+    "total_model_calls": 1,
+    "total_input_tokens": 487,
+    "total_generated_tokens": 4110,
+    "elapsed_seconds": 31.809887899988098,
+    "input_tokens": 487,
+    "generated_tokens": 4110,
+    "finish_reasons": [
+      "stop"
+    ],
+    "provider_errors": [],
+    "context_overflow": false,
+    "attempt": 1
+  },
+  {
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "2870",
+    "category": "change_case:capital_word_frequency",
+    "run_id": "wave19-initial-01",
+    "stage": "initial",
+    "score": {
+      "prompt_strict": 1,
+      "prompt_loose": 1,
+      "instruction_strict_correct": 1,
+      "instruction_loose_correct": 1,
+      "instruction_count": 1
+    },
+    "success": true,
+    "failure_type": null,
+    "status": "PASS",
+    "retried": false,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "profile": {
+      "advertised_context": 131072,
+      "allocated_context": 32768,
+      "base_url": "http://127.0.0.1:11435",
+      "compression_policy": "off",
+      "concurrency": 1,
+      "concurrency_source": "operator_verified",
+      "formal_ready": false,
+      "frequency_penalty": null,
+      "iris_code_version": "1ef693859ad9ab3f2c124ea03bc56102953b68fa+diff:b1e88cdc420121a1ef3a0f64425c344de05846e9aae7b9aa4522209f2fc562ae",
+      "keep_alive_default": "5m",
+      "kv_cache": "f16",
+      "kv_cache_source": "operator_verified",
+      "max_generation_tokens": 16384,
+      "max_loaded_models": 0,
+      "max_model_calls": 8,
+      "max_seconds": 300,
+      "max_tool_calls": 0,
+      "max_total_generation_tokens": 131072,
+      "min_p": null,
+      "model": "gpt-oss:20b",
+      "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "model_tag": "20b",
+      "ollama_version": "0.40.15",
+      "other_sampling_status": "unverified",
+      "presence_penalty": null,
+      "profile_version": 2,
+      "quantization": "MXFP4",
+      "reasoning_effort": "high",
+      "requested_context": null,
+      "requested_context_status": "Ollama /v1 has no per-request num_ctx",
+      "run_budget_source": "pilot_runner",
+      "sampling_evidence": "runtime-log-sampling.txt; backend seed verification pending",
+      "seed": 123,
+      "seed_backend_verified": false,
+      "seed_supported": true,
+      "temperature": 1.0,
+      "temperature_supported": true,
+      "top_k": null,
+      "top_k_status": "unsupported_v1",
+      "top_p": 1.0,
+      "top_p_status": "verified"
+    },
+    "source_revision": "64170b92c64837f51cec8bae8ac48bf6da8e6b54",
+    "code_version": "d0ee9201f71fa3dfda1901df175dc705814bb2c9177ca186ab126ab9db7e68bc",
+    "resources": {
+      "disk_free": 239821426688,
+      "ram_free": 11223224320,
+      "commit_free": 2533916672
+    },
+    "gpu_observation": "43, 14740, 16303, 5",
+    "response": {
+      "answer": "**Teenager’s Book Review Rubric**\n\nUse this structure for each **REVIEW** you write. Remember that an **ENGAGING** narrative, a **CRITICAL** analysis, and an overall **IMPORTANT** insight set a strong foundation.\n\n---\n\n### 1. Content Summary & Relevance (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | A clear, concise summary that captures the core plot and main characters. This is an **IMPORTANT** element because it shows you can distill key details quickly. |\n| **3** | Good summary with a few minor details missing. The **REVIEW** still conveys the main story. |\n| **2** | Basic summary but lacks depth. You need a more **CRITICAL** examination of themes. |\n| **1** | Very weak or confusing summary. An **ENGAGING** review must establish context early. |\n\n---\n\n### 2. Literary Analysis (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Insightful analysis of themes, symbols, and character development. You make **CRITICAL** connections that deepen understanding. Your **REVIEW** reflects a thought‑provoking perspective. |\n| **3** | You discuss at least one theme and some characters. The analysis shows a **REVIEW** that is more than surface level but could use deeper insight. |\n| **2** | There is some mention of themes or symbols, but the discussion is brief and somewhat **IMPORTANT** but lacking depth. The **REVIEW** needs more context. |\n| **1** | Minimal analysis. The **REVIEW** fails to examine themes or characters beyond their names. |\n\n---\n\n### 3. Structure & Organization (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Clear introduction, body paragraphs that flow logically, and a strong conclusion. The **ENGAGING** structure guides the reader smoothly. |\n| **3** | Good organization, but transitions could be smoother. Your **REVIEW** maintains coherence. |\n| **2** | Some sections are disjointed. The organization detracts from the **REVIEW**. |\n| **1** | The **REVIEW** lacks clear structure; paragraphs are jumbled. |\n\n---\n\n### 4. Language & Style (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | The language is vivid, varied, and appropriate. Your **REVIEW** engages the reader and makes the text come alive. The word choice demonstrates a **CRITICAL** eye. |\n| **3** | Good language but occasional wordiness. The **REVIEW** is mostly clear, though it could be more vivid. |\n| **2** | Language is sometimes awkward or unclear. The **REVIEW** struggles to convey meaning. |\n| **1** | The language is confusing or overcomplicated. The **REVIEW** does not communicate well. |\n\n---\n\n### 5. Personal Voice & Insight (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Your **REVIEW** reflects a unique perspective and your voice is **ENGAGING** and thoughtful, encouraging reader engagement. |\n| **3** | Personal voice is present but could be stronger. Some insight is offered, but it remains somewhat generic. |\n| **2** | Personal insight is limited. You mostly repeat textbook summaries. Your **REVIEW** lacks a distinct voice. |\n| **1** | No personal voice; the **REVIEW** reads like a dry summary. |\n\n---\n\n### 6. Use of Evidence (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | You cite specific examples from the book, including page numbers when practical. These details enrich the **REVIEW** and show clear research. |\n| **3** | You provide a few direct quotes or clear references, but they are sparse. The **REVIEW** would benefit from added evidence. |\n| **2** | Minimal evidence. The **REVIEW** relies on general statements without supporting detail. |\n| **1** | Your **REVIEW** lacks evidence. It's purely summarizing without references. |\n\n---\n\n### 7. Overall Impact & Completeness (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | The **REVIEW** is coherent, thorough, and leaves a strong impression. It is **ENGAGING** and offers a balanced view, providing both praise and constructive **CRITICAL** insight. |\n| **3** | The **REVIEW** covers major points but could benefit from sharper focus and deeper analysis. It remains solid but missing a compelling finish. |\n| **2** | The **REVIEW** is somewhat uneven. It could use better synthesis of ideas. |\n| **1** | The **REVIEW** is incomplete or poorly constructed. It fails to provide meaningful insight or structure. |\n\n---\n\n**How to Use This Rubric:**  \n- Assign a point value (1–4) for each criterion based on how well your review meets the descriptors.  \n- Add up the points for a total score (maximum 28).  \n- Review your notes to see where you performed best and where improvements are needed.  \n\nGood luck, and remember that a strong **REVIEW** is one that blends clear understanding, **CRITICAL** insight, and an **ENGAGING** voice!",
+      "tool_calls": []
+    },
+    "official": {
+      "strict": {
+        "instruction_id_list": [
+          "change_case:capital_word_frequency"
+        ],
+        "prompt": "Write a rubric for teenagers on how to review a book. In your response, words with all capital letters should appear at least 3 times.",
+        "response": "**Teenager’s Book Review Rubric**\n\nUse this structure for each **REVIEW** you write. Remember that an **ENGAGING** narrative, a **CRITICAL** analysis, and an overall **IMPORTANT** insight set a strong foundation.\n\n---\n\n### 1. Content Summary & Relevance (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | A clear, concise summary that captures the core plot and main characters. This is an **IMPORTANT** element because it shows you can distill key details quickly. |\n| **3** | Good summary with a few minor details missing. The **REVIEW** still conveys the main story. |\n| **2** | Basic summary but lacks depth. You need a more **CRITICAL** examination of themes. |\n| **1** | Very weak or confusing summary. An **ENGAGING** review must establish context early. |\n\n---\n\n### 2. Literary Analysis (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Insightful analysis of themes, symbols, and character development. You make **CRITICAL** connections that deepen understanding. Your **REVIEW** reflects a thought‑provoking perspective. |\n| **3** | You discuss at least one theme and some characters. The analysis shows a **REVIEW** that is more than surface level but could use deeper insight. |\n| **2** | There is some mention of themes or symbols, but the discussion is brief and somewhat **IMPORTANT** but lacking depth. The **REVIEW** needs more context. |\n| **1** | Minimal analysis. The **REVIEW** fails to examine themes or characters beyond their names. |\n\n---\n\n### 3. Structure & Organization (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Clear introduction, body paragraphs that flow logically, and a strong conclusion. The **ENGAGING** structure guides the reader smoothly. |\n| **3** | Good organization, but transitions could be smoother. Your **REVIEW** maintains coherence. |\n| **2** | Some sections are disjointed. The organization detracts from the **REVIEW**. |\n| **1** | The **REVIEW** lacks clear structure; paragraphs are jumbled. |\n\n---\n\n### 4. Language & Style (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | The language is vivid, varied, and appropriate. Your **REVIEW** engages the reader and makes the text come alive. The word choice demonstrates a **CRITICAL** eye. |\n| **3** | Good language but occasional wordiness. The **REVIEW** is mostly clear, though it could be more vivid. |\n| **2** | Language is sometimes awkward or unclear. The **REVIEW** struggles to convey meaning. |\n| **1** | The language is confusing or overcomplicated. The **REVIEW** does not communicate well. |\n\n---\n\n### 5. Personal Voice & Insight (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Your **REVIEW** reflects a unique perspective and your voice is **ENGAGING** and thoughtful, encouraging reader engagement. |\n| **3** | Personal voice is present but could be stronger. Some insight is offered, but it remains somewhat generic. |\n| **2** | Personal insight is limited. You mostly repeat textbook summaries. Your **REVIEW** lacks a distinct voice. |\n| **1** | No personal voice; the **REVIEW** reads like a dry summary. |\n\n---\n\n### 6. Use of Evidence (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | You cite specific examples from the book, including page numbers when practical. These details enrich the **REVIEW** and show clear research. |\n| **3** | You provide a few direct quotes or clear references, but they are sparse. The **REVIEW** would benefit from added evidence. |\n| **2** | Minimal evidence. The **REVIEW** relies on general statements without supporting detail. |\n| **1** | Your **REVIEW** lacks evidence. It's purely summarizing without references. |\n\n---\n\n### 7. Overall Impact & Completeness (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | The **REVIEW** is coherent, thorough, and leaves a strong impression. It is **ENGAGING** and offers a balanced view, providing both praise and constructive **CRITICAL** insight. |\n| **3** | The **REVIEW** covers major points but could benefit from sharper focus and deeper analysis. It remains solid but missing a compelling finish. |\n| **2** | The **REVIEW** is somewhat uneven. It could use better synthesis of ideas. |\n| **1** | The **REVIEW** is incomplete or poorly constructed. It fails to provide meaningful insight or structure. |\n\n---\n\n**How to Use This Rubric:**  \n- Assign a point value (1–4) for each criterion based on how well your review meets the descriptors.  \n- Add up the points for a total score (maximum 28).  \n- Review your notes to see where you performed best and where improvements are needed.  \n\nGood luck, and remember that a strong **REVIEW** is one that blends clear understanding, **CRITICAL** insight, and an **ENGAGING** voice!",
+        "follow_all_instructions": true,
+        "follow_instruction_list": [
+          true
+        ]
+      },
+      "loose": {
+        "instruction_id_list": [
+          "change_case:capital_word_frequency"
+        ],
+        "prompt": "Write a rubric for teenagers on how to review a book. In your response, words with all capital letters should appear at least 3 times.",
+        "response": "**Teenager’s Book Review Rubric**\n\nUse this structure for each **REVIEW** you write. Remember that an **ENGAGING** narrative, a **CRITICAL** analysis, and an overall **IMPORTANT** insight set a strong foundation.\n\n---\n\n### 1. Content Summary & Relevance (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | A clear, concise summary that captures the core plot and main characters. This is an **IMPORTANT** element because it shows you can distill key details quickly. |\n| **3** | Good summary with a few minor details missing. The **REVIEW** still conveys the main story. |\n| **2** | Basic summary but lacks depth. You need a more **CRITICAL** examination of themes. |\n| **1** | Very weak or confusing summary. An **ENGAGING** review must establish context early. |\n\n---\n\n### 2. Literary Analysis (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Insightful analysis of themes, symbols, and character development. You make **CRITICAL** connections that deepen understanding. Your **REVIEW** reflects a thought‑provoking perspective. |\n| **3** | You discuss at least one theme and some characters. The analysis shows a **REVIEW** that is more than surface level but could use deeper insight. |\n| **2** | There is some mention of themes or symbols, but the discussion is brief and somewhat **IMPORTANT** but lacking depth. The **REVIEW** needs more context. |\n| **1** | Minimal analysis. The **REVIEW** fails to examine themes or characters beyond their names. |\n\n---\n\n### 3. Structure & Organization (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Clear introduction, body paragraphs that flow logically, and a strong conclusion. The **ENGAGING** structure guides the reader smoothly. |\n| **3** | Good organization, but transitions could be smoother. Your **REVIEW** maintains coherence. |\n| **2** | Some sections are disjointed. The organization detracts from the **REVIEW**. |\n| **1** | The **REVIEW** lacks clear structure; paragraphs are jumbled. |\n\n---\n\n### 4. Language & Style (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | The language is vivid, varied, and appropriate. Your **REVIEW** engages the reader and makes the text come alive. The word choice demonstrates a **CRITICAL** eye. |\n| **3** | Good language but occasional wordiness. The **REVIEW** is mostly clear, though it could be more vivid. |\n| **2** | Language is sometimes awkward or unclear. The **REVIEW** struggles to convey meaning. |\n| **1** | The language is confusing or overcomplicated. The **REVIEW** does not communicate well. |\n\n---\n\n### 5. Personal Voice & Insight (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Your **REVIEW** reflects a unique perspective and your voice is **ENGAGING** and thoughtful, encouraging reader engagement. |\n| **3** | Personal voice is present but could be stronger. Some insight is offered, but it remains somewhat generic. |\n| **2** | Personal insight is limited. You mostly repeat textbook summaries. Your **REVIEW** lacks a distinct voice. |\n| **1** | No personal voice; the **REVIEW** reads like a dry summary. |\n\n---\n\n### 6. Use of Evidence (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | You cite specific examples from the book, including page numbers when practical. These details enrich the **REVIEW** and show clear research. |\n| **3** | You provide a few direct quotes or clear references, but they are sparse. The **REVIEW** would benefit from added evidence. |\n| **2** | Minimal evidence. The **REVIEW** relies on general statements without supporting detail. |\n| **1** | Your **REVIEW** lacks evidence. It's purely summarizing without references. |\n\n---\n\n### 7. Overall Impact & Completeness (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | The **REVIEW** is coherent, thorough, and leaves a strong impression. It is **ENGAGING** and offers a balanced view, providing both praise and constructive **CRITICAL** insight. |\n| **3** | The **REVIEW** covers major points but could benefit from sharper focus and deeper analysis. It remains solid but missing a compelling finish. |\n| **2** | The **REVIEW** is somewhat uneven. It could use better synthesis of ideas. |\n| **1** | The **REVIEW** is incomplete or poorly constructed. It fails to provide meaningful insight or structure. |\n\n---\n\n**How to Use This Rubric:**  \n- Assign a point value (1–4) for each criterion based on how well your review meets the descriptors.  \n- Add up the points for a total score (maximum 28).  \n- Review your notes to see where you performed best and where improvements are needed.  \n\nGood luck, and remember that a strong **REVIEW** is one that blends clear understanding, **CRITICAL** insight, and an **ENGAGING** voice!",
+        "follow_all_instructions": true,
+        "follow_instruction_list": [
+          true
+        ]
+      }
+    },
+    "internal_tool_calls": [],
+    "calls": [
+      {
+        "call_index": 1,
+        "max_tokens": 16384,
+        "request_sha256": "44ab0dea6566ca96d52d76e5dda24926239b7ae86b090695c61d2a433bc23a85",
+        "input_tokens": 96,
+        "generated_tokens": 13976,
+        "finish_reason": "stop",
+        "provider_error": null,
+        "response_id": "chatcmpl-26",
+        "response": {
+          "id": "chatcmpl-26",
+          "object": "chat.completion",
+          "created": 1796152893,
+          "model": "gpt-oss:20b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**Teenager’s Book Review Rubric**\n\nUse this structure for each **REVIEW** you write. Remember that an **ENGAGING** narrative, a **CRITICAL** analysis, and an overall **IMPORTANT** insight set a strong foundation.\n\n---\n\n### 1. Content Summary & Relevance (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | A clear, concise summary that captures the core plot and main characters. This is an **IMPORTANT** element because it shows you can distill key details quickly. |\n| **3** | Good summary with a few minor details missing. The **REVIEW** still conveys the main story. |\n| **2** | Basic summary but lacks depth. You need a more **CRITICAL** examination of themes. |\n| **1** | Very weak or confusing summary. An **ENGAGING** review must establish context early. |\n\n---\n\n### 2. Literary Analysis (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Insightful analysis of themes, symbols, and character development. You make **CRITICAL** connections that deepen understanding. Your **REVIEW** reflects a thought‑provoking perspective. |\n| **3** | You discuss at least one theme and some characters. The analysis shows a **REVIEW** that is more than surface level but could use deeper insight. |\n| **2** | There is some mention of themes or symbols, but the discussion is brief and somewhat **IMPORTANT** but lacking depth. The **REVIEW** needs more context. |\n| **1** | Minimal analysis. The **REVIEW** fails to examine themes or characters beyond their names. |\n\n---\n\n### 3. Structure & Organization (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Clear introduction, body paragraphs that flow logically, and a strong conclusion. The **ENGAGING** structure guides the reader smoothly. |\n| **3** | Good organization, but transitions could be smoother. Your **REVIEW** maintains coherence. |\n| **2** | Some sections are disjointed. The organization detracts from the **REVIEW**. |\n| **1** | The **REVIEW** lacks clear structure; paragraphs are jumbled. |\n\n---\n\n### 4. Language & Style (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | The language is vivid, varied, and appropriate. Your **REVIEW** engages the reader and makes the text come alive. The word choice demonstrates a **CRITICAL** eye. |\n| **3** | Good language but occasional wordiness. The **REVIEW** is mostly clear, though it could be more vivid. |\n| **2** | Language is sometimes awkward or unclear. The **REVIEW** struggles to convey meaning. |\n| **1** | The language is confusing or overcomplicated. The **REVIEW** does not communicate well. |\n\n---\n\n### 5. Personal Voice & Insight (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | Your **REVIEW** reflects a unique perspective and your voice is **ENGAGING** and thoughtful, encouraging reader engagement. |\n| **3** | Personal voice is present but could be stronger. Some insight is offered, but it remains somewhat generic. |\n| **2** | Personal insight is limited. You mostly repeat textbook summaries. Your **REVIEW** lacks a distinct voice. |\n| **1** | No personal voice; the **REVIEW** reads like a dry summary. |\n\n---\n\n### 6. Use of Evidence (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | You cite specific examples from the book, including page numbers when practical. These details enrich the **REVIEW** and show clear research. |\n| **3** | You provide a few direct quotes or clear references, but they are sparse. The **REVIEW** would benefit from added evidence. |\n| **2** | Minimal evidence. The **REVIEW** relies on general statements without supporting detail. |\n| **1** | Your **REVIEW** lacks evidence. It's purely summarizing without references. |\n\n---\n\n### 7. Overall Impact & Completeness (4‑point scale)\n\n| Score | Description |\n|-------|-------------|\n| **4** | The **REVIEW** is coherent, thorough, and leaves a strong impression. It is **ENGAGING** and offers a balanced view, providing both praise and constructive **CRITICAL** insight. |\n| **3** | The **REVIEW** covers major points but could benefit from sharper focus and deeper analysis. It remains solid but missing a compelling finish. |\n| **2** | The **REVIEW** is somewhat uneven. It could use better synthesis of ideas. |\n| **1** | The **REVIEW** is incomplete or poorly constructed. It fails to provide meaningful insight or structure. |\n\n---\n\n**How to Use This Rubric:**  \n- Assign a point value (1–4) for each criterion based on how well your review meets the descriptors.  \n- Add up the points for a total score (maximum 28).  \n- Review your notes to see where you performed best and where improvements are needed.  \n\nGood luck, and remember that a strong **REVIEW** is one that blends clear understanding, **CRITICAL** insight, and an **ENGAGING** voice!"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 96,
+            "prompt_tokens_details": {
+              "cached_tokens": 18
+            },
+            "completion_tokens": 13976,
+            "total_tokens": 14072
+          }
+        },
+        "elapsed_seconds": 92.12408199999481
+      }
+    ],
+    "tools": [],
+    "model_calls": 1,
+    "tool_calls": 0,
+    "tool_success": 0,
+    "tool_failure": 0,
+    "tool_result_unverified": 0,
+    "inference_seconds": 92.12408199999481,
+    "generation_tokens_per_request_second": 151.7084316780577,
+    "total_model_calls": 1,
+    "total_input_tokens": 96,
+    "total_generated_tokens": 13976,
+    "elapsed_seconds": 94.14681720000226,
+    "input_tokens": 96,
+    "generated_tokens": 13976,
+    "finish_reasons": [
+      "stop"
+    ],
+    "provider_errors": [],
+    "context_overflow": false,
+    "attempt": 1
+  }
+]

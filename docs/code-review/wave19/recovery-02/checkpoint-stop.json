@@ -1,0 +1,16 @@
+{
+  "stopped_at": "2026-12-02T10:04:54.702186",
+  "reason": "Native bridge malformed argument boundary bug; pause after durable current item",
+  "checkpoint": [
+    "swebench",
+    "C",
+    "matplotlib__matplotlib-25332"
+  ],
+  "processes": [
+    4348,
+    37224,
+    20292,
+    15368
+  ],
+  "record_count": 26
+}

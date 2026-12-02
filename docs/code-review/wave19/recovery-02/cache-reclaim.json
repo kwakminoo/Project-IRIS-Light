@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-02T09:40:09.657287+09:00",
+  "before": {
+    "disk_free": 210996334592,
+    "ram_free": 2164502528,
+    "commit_free": 13573099520
+  },
+  "reason": "One-time reclaim of clean WSL page cache after official image prefetch; no process/container restart.",
+  "guest_before": "MemTotal:       24119488 kB\nMemFree:          631812 kB\nMemAvailable:   22749012 kB\nBuffers:          329092 kB\nCached:         20905060 kB\nSwapCached:            0 kB\nActive:           965172 kB\nInactive:       20859076 kB\nActive(anon):       6512 kB\nInactive(anon):   623972 kB\nActive(file):     958660 kB\nInactive(file): 20235104 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:       6291456 kB\nSwapFree:        6291456 kB\nDirty:                 0 kB\nWriteback:            28 kB\nAnonPages:        589980 kB\nMapped:           378424 kB\nShmem:             40388 kB\nKReclaimable:    1233860 kB\nSlab:            1375540 kB\nSReclaimable:    1233860 kB\nSUnreclaim:       141680 kB\nKernelStack:        8024 kB\nPageTables:         7364 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    18351200 kB\nCommitted_AS:    4233716 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       36436 kB\nVmallocChunk:          0 kB\nPercpu:             8576 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      109568 kB\nDirectMap2M:     8830976 kB\nDirectMap1G:    24117248 kB\n",
+  "operation": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "<3>WSL (18361 - Relay) ERROR: CreateProcessCommon:800: execvpe(sysctl) failed: No such file or directory\n"
+  },
+  "after": {
+    "disk_free": 211003981824,
+    "ram_free": 4083273728,
+    "commit_free": 13563359232
+  },
+  "guest_after": "MemTotal:       24119488 kB\nMemFree:        22692828 kB\nMemAvailable:   22862492 kB\nBuffers:            2636 kB\nCached:           432048 kB\nSwapCached:            0 kB\nActive:           248288 kB\nInactive:         777276 kB\nActive(anon):       6400 kB\nInactive(anon):   624924 kB\nActive(file):     241888 kB\nInactive(file):   152352 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:       6291456 kB\nSwapFree:        6291456 kB\nDirty:                24 kB\nWriteback:             0 kB\nAnonPages:        590996 kB\nMapped:           378340 kB\nShmem:             40392 kB\nKReclaimable:      33116 kB\nSlab:             126704 kB\nSReclaimable:      33116 kB\nSUnreclaim:        93588 kB\nKernelStack:        7776 kB\nPageTables:         7236 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    18351200 kB\nCommitted_AS:    4233716 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       36436 kB\nVmallocChunk:          0 kB\nPercpu:             8576 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      109568 kB\nDirectMap2M:     8830976 kB\nDirectMap1G:    24117248 kB\n",
+  "fallback_started_at": "2026-12-02T09:40:24.718616+09:00",
+  "fallback_operation": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

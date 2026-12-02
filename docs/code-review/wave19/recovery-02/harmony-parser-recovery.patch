@@ -1,0 +1,23 @@
+diff --git a/harmony/harmonyparser.go b/harmony/harmonyparser.go
+index de56580..24f2750 100644
+--- a/harmony/harmonyparser.go
++++ b/harmony/harmonyparser.go
+@@ -440,11 +440,17 @@ func (h *HarmonyMessageHandler) Add(s string, done bool) (content string, thinki
+ 	if done {
+ 		toolName, raw := h.toolAccumulator.Drain()
+ 		if toolName != nil {
++			// No tool schema means this is model output, not an executable call.
++			if len(h.convertedTools) == 0 {
++				return content + raw, thinking, nil, nil
++			}
+ 			name := strings.TrimPrefix(*toolName, "functions.")
+ 			name = h.FunctionNameMap.OriginalFromConverted(name)
+ 			var args api.ToolCallFunctionArguments
+ 			if err := json.Unmarshal([]byte(raw), &args); err != nil {
+-				return "", "", nil, fmt.Errorf("error parsing tool call: raw='%s', err=%w", raw, err)
++				// Preserve the failed model output without repairing or executing it.
++				slog.Warn("harmony parser: malformed tool arguments preserved as content", "function", name, "error", err)
++				return content + raw, thinking, nil, nil
+ 			}
+ 			calls = append(calls, api.ToolCall{Function: api.ToolCallFunction{Name: name, Arguments: args}})
+ 		}

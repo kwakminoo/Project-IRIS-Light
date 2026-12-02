@@ -1,0 +1,18 @@
+3.12.10-slim-bookworm: Pulling from library/python
+be1274d3cce0: Pulling fs layer
+61320b01ae5e: Pulling fs layer
+7a1cb8b88221: Pulling fs layer
+8991c9200d62: Pulling fs layer
+be1274d3cce0: Download complete
+7a1cb8b88221: Download complete
+dd7bcf489f65: Download complete
+8991c9200d62: Download complete
+61320b01ae5e: Download complete
+f0d7729722a7: Download complete
+61320b01ae5e: Pull complete
+be1274d3cce0: Pull complete
+8991c9200d62: Pull complete
+7a1cb8b88221: Pull complete
+Digest: sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+Status: Downloaded newer image for python:3.12.10-slim-bookworm
+docker.io/library/python:3.12.10-slim-bookworm

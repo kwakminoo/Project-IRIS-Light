@@ -1,0 +1,4 @@
+{"category": "simple_java", "track": "B", "live": false, "score": {"accuracy": 1}, "expected_score": 1, "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6", "error": null, "model_calls": 0, "calls": []}
+{"category": "simple_java", "track": "B", "live": false, "score": {"accuracy": 0}, "expected_score": 0, "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6", "error": null, "model_calls": 0, "calls": []}
+{"category": "simple_javascript", "track": "B", "live": false, "score": {"accuracy": 1}, "expected_score": 1, "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6", "error": null, "model_calls": 0, "calls": []}
+{"category": "simple_javascript", "track": "B", "live": false, "score": {"accuracy": 0}, "expected_score": 0, "code_version": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6", "error": null, "model_calls": 0, "calls": []}

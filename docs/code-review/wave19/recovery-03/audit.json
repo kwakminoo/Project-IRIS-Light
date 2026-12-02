@@ -1,0 +1,163 @@
+{
+  "as_of_kst": "2026-12-02T12:49:14.274249+09:00",
+  "new_records": 87,
+  "new_expected": 171,
+  "old_records_unchanged": 29,
+  "not_run": 84,
+  "coverage_records": 200,
+  "pooled_scores_across_profiles": false,
+  "formal_ready": false,
+  "failure_types": {
+    "MODEL": 24,
+    "CONTEXT": 23,
+    "ENVIRONMENT": 2,
+    "SYSTEM": 1
+  },
+  "statuses": {
+    "FAIL": 24,
+    "PASS": 37,
+    "BLOCKED": 26
+  },
+  "context_stages": {
+    "preflight_input_reservation": 22,
+    "other_context_limit": 1
+  },
+  "paired": {
+    "ifeval": {
+      "scored_pairs": 14,
+      "task_ids": [
+        "2136",
+        "2362",
+        "3754",
+        "3506",
+        "1127",
+        "2667",
+        "3629",
+        "1928",
+        "1069",
+        "2811",
+        "2943",
+        "201",
+        "3653",
+        "3624"
+      ],
+      "metrics": {
+        "prompt_strict": {
+          "n": 14,
+          "B": 0.9285714285714286,
+          "C": 0.9285714285714286,
+          "C_minus_B": 0.0
+        },
+        "prompt_loose": {
+          "n": 14,
+          "B": 0.9285714285714286,
+          "C": 0.9285714285714286,
+          "C_minus_B": 0.0
+        }
+      }
+    },
+    "bfcl": {
+      "scored_pairs": 8,
+      "task_ids": [
+        "live_parallel_15-11-0",
+        "live_parallel_multiple_3-2-1",
+        "live_relevance_11-11-0",
+        "live_simple_228-119-0",
+        "multi_turn_base_46",
+        "multi_turn_miss_func_38",
+        "multiple_8",
+        "parallel_81"
+      ],
+      "metrics": {
+        "accuracy": {
+          "n": 8,
+          "B": 0.25,
+          "C": 0.5,
+          "C_minus_B": 0.25
+        }
+      }
+    },
+    "tau2": {
+      "scored_pairs": 2,
+      "task_ids": [
+        "airline:25",
+        "retail:67"
+      ],
+      "metrics": {
+        "reward": {
+          "n": 2,
+          "B": 0.0,
+          "C": 0.0,
+          "C_minus_B": 0.0
+        }
+      }
+    },
+    "swebench": {
+      "scored_pairs": 0,
+      "task_ids": [],
+      "metrics": {}
+    }
+  },
+  "code_version": "0eab64346d1ed23afdfcbe9d46bbc1a0080c2ba35c6d03f894bec140e0a406f5",
+  "raw_run": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\runs\\wave19-initial-03",
+  "raw_results_sha256": "46eddf2c3e364ae4962cb9511c365c0000f91244284a56518883e582d93ff973",
+  "tool_repetition_observations": [
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "external_tool_records": 45,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "external_tool_records": 40,
+      "duplicate_external_calls": 5,
+      "identical_tool_observation_repeats": 2
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "external_tool_records": 0,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "external_tool_records": 0,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "external_tool_records": 8,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "external_tool_records": 16,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "external_tool_records": 78,
+      "duplicate_external_calls": 3,
+      "identical_tool_observation_repeats": 2
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "external_tool_records": 42,
+      "duplicate_external_calls": 0,
+      "identical_tool_observation_repeats": 0
+    }
+  ],
+  "minimum_commit_free_gib": 25.421749114990234
+}

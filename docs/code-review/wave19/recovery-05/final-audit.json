@@ -1,0 +1,18 @@
+{
+  "initial_plan_records": 200,
+  "not_run": 0,
+  "formal_ready": false,
+  "metadata_links_checked": 115,
+  "broken_links": [],
+  "runtime_binary_sha256": "5fb90c866378d3e6e22cfb75ed342be06142161356224335c10b7d5568a79987",
+  "current_code_sha256": "f99df514ef5d9ad24b4340b0bfb21cbef1d6519e528eb1f816e2ff2dee3910d6",
+  "model_identity_matches": true,
+  "prior_records_hashes_verified": 182,
+  "original_status_counts": {
+    "BLOCKED": 52,
+    "PASS": 83,
+    "FAIL": 65
+  },
+  "checker_scores_with_adapter_caveat": 17,
+  "git_diff_check": "PASS"
+}

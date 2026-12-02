@@ -1,0 +1,294 @@
+{
+  "error": "Expecting value: line 1 column 1 (char 0)",
+  "status": "FAIL",
+  "calls": [
+    {
+      "call_index": 1,
+      "max_tokens": 16384,
+      "request_sha256": "c26818dd42726cc6c12f132ab4339a90c26b66eb91aceefea5ab018d3ef80a1a",
+      "input_tokens": 462,
+      "generated_tokens": 96,
+      "finish_reason": "stop",
+      "provider_error": null,
+      "response_id": "chatcmpl-611",
+      "response": {
+        "id": "chatcmpl-611",
+        "object": "chat.completion",
+        "created": 1796148530,
+        "model": "gpt-oss:20b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "READY"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 462,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 96,
+          "total_tokens": 558
+        }
+      },
+      "elapsed_seconds": 0.8379104000050575
+    },
+    {
+      "call_index": 2,
+      "max_tokens": 16384,
+      "request_sha256": "c26818dd42726cc6c12f132ab4339a90c26b66eb91aceefea5ab018d3ef80a1a",
+      "input_tokens": 462,
+      "generated_tokens": 62,
+      "finish_reason": "stop",
+      "provider_error": null,
+      "response_id": "chatcmpl-644",
+      "response": {
+        "id": "chatcmpl-644",
+        "object": "chat.completion",
+        "created": 1796148531,
+        "model": "gpt-oss:20b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "READY"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 462,
+          "prompt_tokens_details": {
+            "cached_tokens": 461
+          },
+          "completion_tokens": 62,
+          "total_tokens": 524
+        }
+      },
+      "elapsed_seconds": 0.42216020001797006
+    },
+    {
+      "call_index": 3,
+      "max_tokens": 16384,
+      "request_sha256": "c26818dd42726cc6c12f132ab4339a90c26b66eb91aceefea5ab018d3ef80a1a",
+      "input_tokens": 462,
+      "generated_tokens": 62,
+      "finish_reason": "stop",
+      "provider_error": null,
+      "response_id": "chatcmpl-34",
+      "response": {
+        "id": "chatcmpl-34",
+        "object": "chat.completion",
+        "created": 1796148534,
+        "model": "gpt-oss:20b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "READY"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 462,
+          "prompt_tokens_details": {
+            "cached_tokens": 461
+          },
+          "completion_tokens": 62,
+          "total_tokens": 524
+        }
+      },
+      "elapsed_seconds": 0.5102404999779537
+    },
+    {
+      "call_index": 4,
+      "max_tokens": 16384,
+      "request_sha256": "c26818dd42726cc6c12f132ab4339a90c26b66eb91aceefea5ab018d3ef80a1a",
+      "input_tokens": 462,
+      "generated_tokens": 62,
+      "finish_reason": "stop",
+      "provider_error": null,
+      "response_id": "chatcmpl-532",
+      "response": {
+        "id": "chatcmpl-532",
+        "object": "chat.completion",
+        "created": 1796148537,
+        "model": "gpt-oss:20b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "READY"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 462,
+          "prompt_tokens_details": {
+            "cached_tokens": 461
+          },
+          "completion_tokens": 62,
+          "total_tokens": 524
+        }
+      },
+      "elapsed_seconds": 0.4989328999945428
+    },
+    {
+      "call_index": 5,
+      "max_tokens": 16384,
+      "request_sha256": "c26818dd42726cc6c12f132ab4339a90c26b66eb91aceefea5ab018d3ef80a1a",
+      "input_tokens": 462,
+      "generated_tokens": 62,
+      "finish_reason": "stop",
+      "provider_error": null,
+      "response_id": "chatcmpl-691",
+      "response": {
+        "id": "chatcmpl-691",
+        "object": "chat.completion",
+        "created": 1796148538,
+        "model": "gpt-oss:20b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "READY"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 462,
+          "prompt_tokens_details": {
+            "cached_tokens": 461
+          },
+          "completion_tokens": 62,
+          "total_tokens": 524
+        }
+      },
+      "elapsed_seconds": 0.45446150001953356
+    },
+    {
+      "call_index": 6,
+      "max_tokens": 16384,
+      "request_sha256": "c26818dd42726cc6c12f132ab4339a90c26b66eb91aceefea5ab018d3ef80a1a",
+      "input_tokens": 462,
+      "generated_tokens": 62,
+      "finish_reason": "stop",
+      "provider_error": null,
+      "response_id": "chatcmpl-96",
+      "response": {
+        "id": "chatcmpl-96",
+        "object": "chat.completion",
+        "created": 1796148541,
+        "model": "gpt-oss:20b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "READY"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 462,
+          "prompt_tokens_details": {
+            "cached_tokens": 461
+          },
+          "completion_tokens": 62,
+          "total_tokens": 524
+        }
+      },
+      "elapsed_seconds": 0.5429684999980964
+    },
+    {
+      "call_index": 7,
+      "max_tokens": 16384,
+      "request_sha256": "c26818dd42726cc6c12f132ab4339a90c26b66eb91aceefea5ab018d3ef80a1a",
+      "input_tokens": 462,
+      "generated_tokens": 62,
+      "finish_reason": "stop",
+      "provider_error": null,
+      "response_id": "chatcmpl-145",
+      "response": {
+        "id": "chatcmpl-145",
+        "object": "chat.completion",
+        "created": 1796148546,
+        "model": "gpt-oss:20b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "READY"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 462,
+          "prompt_tokens_details": {
+            "cached_tokens": 461
+          },
+          "completion_tokens": 62,
+          "total_tokens": 524
+        }
+      },
+      "elapsed_seconds": 0.6113307000196073
+    },
+    {
+      "call_index": 8,
+      "max_tokens": 16384,
+      "request_sha256": "c26818dd42726cc6c12f132ab4339a90c26b66eb91aceefea5ab018d3ef80a1a",
+      "input_tokens": 462,
+      "generated_tokens": 62,
+      "finish_reason": "stop",
+      "provider_error": null,
+      "response_id": "chatcmpl-447",
+      "response": {
+        "id": "chatcmpl-447",
+        "object": "chat.completion",
+        "created": 1796148548,
+        "model": "gpt-oss:20b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "READY"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 462,
+          "prompt_tokens_details": {
+            "cached_tokens": 461
+          },
+          "completion_tokens": 62,
+          "total_tokens": 524
+        }
+      },
+      "elapsed_seconds": 0.4311765000165906
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "previous_runs": [
+    "wave19-initial-01",
+    "wave19-initial-02"
+  ],
+  "new_run": "wave19-initial-03",
+  "same_score_population": false,
+  "reason": "Native dispatch boundary fixed; only unfinished track-task pairs continue under a new code identity. Scores are not pooled across runs.",
+  "skip_completed": [
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-01"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2870",
+      "status": "PASS",
+      "run_id": "wave19-initial-01"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2870",
+      "status": "PASS",
+      "run_id": "wave19-initial-01"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_multiple_63-25-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "3186",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "airline:12",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "task_id": "matplotlib__matplotlib-25332",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "task_id": "astropy__astropy-13236",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_multiple_63-25-0",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "retail:20",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "3186",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "task_id": "django__django-15629",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1843",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "airline:12",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "retail:20",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "task_id": "astropy__astropy-13236",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "task_id": "telecom:[service_issue]airplane_mode_on|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "status": "BLOCKED",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "irrelevance_180",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "live_irrelevance_609-194-2",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2071",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "irrelevance_180",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "task_id": "live_irrelevance_609-194-2",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2071",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "1843",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "task_id": "django__django-15629",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "task_id": "matplotlib__matplotlib-25332",
+      "status": "FAIL",
+      "run_id": "wave19-initial-02"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "1332",
+      "status": "PASS",
+      "run_id": "wave19-initial-02"
+    }
+  ],
+  "expected_new_attempts": 171,
+  "old_files": {
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\243b601ac6dcdd5d67da60c2bc30b283caa10f222ff17202780e8d40af94132c.json": "c58ab492c9a7bb149d3ae476ff5a21eb2a2699e2d1955785bdf366a780a9e10e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\94788cdfa350cc3ed353e2da14d6aeb43a9ab632c76d3311eeba8ed173455a00.json": "85df757d3ec95920c4593090cf8576be6b017d65e7b9285f1c2579a5547c21e9",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\dadcc8f73e975bca1cce3b2dae1a28feb1fd3decb3081b2f6b214ed985e62431.json": "70d30af8d342667627afd2a929b4a1f76c90ecc2678d5f5aa20fbad13bd73c9a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\259e7426b578c606982a8dc8fde0d37437c9beea9af3ca6732859ebd2589ad20.json": "15b9a6d81fce56660ef841e94adbf061e07a227ed18fc3594e14350e7b864c08",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\2aa5818e199e0a015ccbaa33e91291d3f6c04fb0c4f6a20709e360678b3cb965.json": "f8f56c16a088ab0c0363e7991dd6f748ffb674dbeb3a0d950c54d422bda6fcb6",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\3d8a4deaf68ce101b0cbaff0a044af3e1e4ac3fb62ce1ce0351937bc3fa1999a.json": "3954a34d1e086c68628c2659912b6cce7dcb64e9aa91500cee4f0724a2410ea2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\4813d91df193378f5c78eb576eff68db7ab7edee36449b3ae4c27fb27546ae92.json": "0118384e5f68d8957935ea6bdbe20e0e1bc3694387b0f621994588bddf5c5c53",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\5a133c5eac2d6512aef7d47589d690e991b9c91b60977f62e33d851816d26868.json": "bf94fe202eeaafaee5fdd4d2f78164b73b52451e997217a230a50ed600b4dfbf",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\5ec61dbb341a586fb14d0c6abaeb440a7dfb88f255cc827d25ee75e00638037d.json": "055bb2c1c30d94373b10a12f531fa97c5624cf3462082410b705a34fab3fd382",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\66ad9bc8601dedc88939835874014229f8cd0c71c25276778ab2d0661d4e964b.json": "3e52bc50508babf30b66a1b2baf2b1e0e8c0989531d9e4f6fdae8564936f3af7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\67404a83b37c279679d829d2b4c340ada3c1754cb3c948e4548cdf65e8aee892.json": "3c1ab7a658d88a37c4b4ba21919785b1696fafc0d5f1ab5e757854e554cd4ad2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\76e8675cfb4fc8d7ddf5e07c4d874a734c9d601c3df7b3161302a481dfdebe77.json": "2c0af4c31bfa64b3ace2b75beaa670ba2b11cf5e6705ad294c64b4ef2891c15e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\84b1fa77aa21d8dfbe3fd73201640cb1371b8a282b131a8d8473a3584c70e32e.json": "ae8264b8a29aa6f66c9c2685a7c9b2d58291047b1b6dc95450bb44a17cef5d12",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\850d0278e5439a6371efe56cc05dbac0aefc8fed438d68cfdfb7747b729faeec.json": "4301c9c0e3a6121aed0f8d0991d7dd763440dc6dbb562b46e719d92d30baa8c7",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\8fb0ca2f56070833ff8165dd28b8c1d8dd02ba50f795affa93e60e478c57c45e.json": "c3d9f77319d9b3b4e8a92dfe733f47fa6fd5230f30e5a39219cbd0f76d7d7e25",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\a42f46063c25514773ac5314fe76f3041f7f724912e445ba0ed710f904b39d4c.json": "868e8ee022d4d63be78add1ad76cb6d96a673bd356b070df597f1bb5bcb6784a",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\a60fe27b54d85cc1158058dd6fd05c4738a76ba841c547df7f89a165b2e3f759.json": "6bf917aa29b2dd0ede87f1d4077a858cf7d2fc0a1811c24097bd5d4f3e0c5ae0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\bdb6396bd5aa13e981a5b8fffbd628e7230d27b3bdb818100a66cc875ca43791.json": "c0f5fd789beeb549657a8add9cef6d46ae9290d5a4ccfcde7f029043e34e9bec",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\bf2e9caa2f0d53ce6f1570e3caeebf64c79de8bd3f63ceb40c5d366d65a18e2e.json": "5c0f7b9a8b5e8a3381f14ed4a7ec921155cfef7eeae2f412ff0f0a694cccf560",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\bf7c790c39608a8f0875d292d5fe670f3b6e461008fdcb7d1ac5ba7ec34af448.json": "077e27cec4ed3947a53fc4ddaef6044016166077eb48b627a900e3e0041a5127",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\c63a556b604b66370a65c3172a5ce1a2d67542cce2f48b3e8e0954783c2598b5.json": "9000d4fcb8431a44694c87c1c573cd812dce244ca0269b65e36b211d7e8c3b6c",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\d08952f08d5176bf699782c55cdbe270658e2c6ee9bd89e9a956044b79ebaee4.json": "c0ec0b8bff41b01f22ea40777b387e5a3637ae6ce33aa74cc835f4430bd0d61e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\d46458212dc8bc561c48ed2f7479c9c6cb2ce9de64061805f029293bd18b7bd8.json": "bb767480f6018ce23b31f06d1111190dc2e44fddef1a9be8bb4a7a311dcad60d",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\db17179d4a0066dc86d4f380f37000746a1417e3d061273d2248a47afc2f5ffc.json": "632b4f323f43d83fe717a4e4dd2c00a730588f9d0d770d015a8057a8f7e3d635",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\dd542a94aa440b923947bfb96c4a794a97678ae60725c920c7a7fc8d5a8b4b85.json": "a5721f000e64de40c7d4c648fdf14c6cc63603eaade54d8e2b6da70aabc228e3",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\e8d1f9c1ec3aeba5db7660c7580fa78eea1e971eaa20229e1a0ae5874adfd15d.json": "2bcfbc54e4fcbfd9c5bee561b4c234e4059f3fd08ebabfebf71ba487d5912dc0",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\ef4e8dbdcc9e00eda9dee785123ff642b4c56dce4498a227268a6812ab8da016.json": "5040cec3f7e079b849ac339a1aa62988e31386614a6c2c9a7547d71b90653211",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\f0e9a93cee62af892a812d2f494fa8e74d1aa21b3abc196f38c0bfa47f01dd6f.json": "60e0c79b458fc2ad27f1ef8de8c31e7172996d5f6842fa2fbc98a6217b5253b2",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-02\\items\\f134ed796f30cfa23610849262c47bf172353d3acb9db2d5d4f3428e9801baad.json": "6c3f37c9454f34a847bada9eb774e0f69e2b6aed1a0d11cc1901e4654442529a"
+  },
+  "interrupted_attempt": {
+    "run_id": "wave19-initial-02",
+    "benchmark": "ifeval",
+    "track": "B",
+    "task_id": "1332",
+    "reason": "Operator stopped the owned runner to fix the native dispatch bug; request canceled at 10:04:54 before a response/checkpoint. One unfinished attempt resumes in the new run; no completed or low-scoring result is rerun.",
+    "usage": "unknown",
+    "server_http_status": 500,
+    "server_status_cause": "client cancellation; server all slots idle afterwards"
+  }
+}

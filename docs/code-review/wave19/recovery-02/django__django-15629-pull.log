@@ -1,0 +1,17 @@
+latest: Pulling from swebench/sweb.eval.x86_64.django_1776_django-15629
+4f4fb700ef54: Pulling fs layer
+7e15a8d91bcb: Pulling fs layer
+03e68cf4f3a6: Pulling fs layer
+21a080cb8978: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+7e15a8d91bcb: Download complete
+e5c7cfda65a8: Download complete
+03e68cf4f3a6: Download complete
+21a080cb8978: Download complete
+7e15a8d91bcb: Pull complete
+21a080cb8978: Pull complete
+03e68cf4f3a6: Pull complete
+Digest: sha256:59f1f89efe666569df30dd7dee656f4a4368cec715857e7e845010ed5dc29ed7
+Status: Downloaded newer image for swebench/sweb.eval.x86_64.django_1776_django-15629:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-15629:latest

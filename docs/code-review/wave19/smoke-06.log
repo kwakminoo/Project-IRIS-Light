@@ -1,0 +1,4 @@
+{"benchmark": "ifeval", "track": "B", "task_id": "1040", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 3, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "1040", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 3, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": null}
+{"benchmark": "tau2", "track": "B", "task_id": "telecom:[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]", "status": "BLOCKED", "score": null, "failure_type": "SYSTEM"}
+{"benchmark": "tau2", "track": "C", "task_id": "telecom:[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]", "status": "BLOCKED", "score": null, "failure_type": "SYSTEM"}

@@ -1,0 +1,17 @@
+latest: Pulling from swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3069
+4f4fb700ef54: Pulling fs layer
+e89a71548288: Pulling fs layer
+e90d16c8f778: Pulling fs layer
+62c9caf0fba8: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+e90d16c8f778: Download complete
+97596356e6c2: Download complete
+62c9caf0fba8: Download complete
+e89a71548288: Download complete
+e89a71548288: Pull complete
+e90d16c8f778: Pull complete
+62c9caf0fba8: Pull complete
+Digest: sha256:10f78850ebb5de5a4bdb70099159131fa819601dc885955d7be6f1009b23b4ea
+Status: Downloaded newer image for swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3069:latest
+docker.io/swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3069:latest

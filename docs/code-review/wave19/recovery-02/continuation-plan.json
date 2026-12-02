@@ -1,0 +1,32 @@
+{
+  "previous_run": "wave19-initial-01",
+  "new_run": "wave19-initial-02",
+  "same_score_population": false,
+  "reason": "Patched Ollama build, daemon settings, and metric accounting changed. Old scores are not pooled. Only previously unattempted track-task pairs will execute.",
+  "skip_completed": [
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "task_id": "format_sensitivity_1386:ret_fmt=json&tool_call_tag=True&func_doc_fmt=json&prompt_fmt=plaintext&style=classic:multiple_71",
+      "status": "BLOCKED"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "task_id": "2870",
+      "status": "PASS"
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "task_id": "2870",
+      "status": "PASS"
+    }
+  ],
+  "expected_new_attempts": 197,
+  "old_files": {
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\243b601ac6dcdd5d67da60c2bc30b283caa10f222ff17202780e8d40af94132c.json": "c58ab492c9a7bb149d3ae476ff5a21eb2a2699e2d1955785bdf366a780a9e10e",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\94788cdfa350cc3ed353e2da14d6aeb43a9ab632c76d3311eeba8ed173455a00.json": "85df757d3ec95920c4593090cf8576be6b017d65e7b9285f1c2579a5547c21e9",
+    ".tmp\\iris-benchmark\\runs\\wave19-initial-01\\items\\dadcc8f73e975bca1cce3b2dae1a28feb1fd3decb3081b2f6b214ed985e62431.json": "70d30af8d342667627afd2a929b4a1f76c90ecc2678d5f5aa20fbad13bd73c9a"
+  }
+}

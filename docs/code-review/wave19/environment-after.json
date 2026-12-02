@@ -1,0 +1,49 @@
+{
+  "observed_at": "2026-12-02T04:29:15.625602+09:00",
+  "resources": {
+    "disk_free": 239829975040,
+    "ram_free": 10649993216,
+    "commit_free": 2001833984
+  },
+  "11434": {
+    "models": []
+  },
+  "11435": {
+    "models": [
+      {
+        "name": "gpt-oss:20b",
+        "model": "gpt-oss:20b",
+        "size": 12768981810,
+        "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gpt-oss",
+          "families": [
+            "gpt-oss"
+          ],
+          "parameter_size": "20.9B",
+          "quantization_level": "MXFP4"
+        },
+        "expires_at": "2026-12-02T04:52:14.8919844+09:00",
+        "size_vram": 12768981810,
+        "context_length": 32768,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "gpu": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 5070 Ti, 610.88, 47, 14770 MiB, 16303 MiB, 8 %\n",
+    "stderr": ""
+  },
+  "docker": {
+    "ServerVersion": "29.8.0",
+    "OSType": "linux",
+    "MemTotal": 24698347520,
+    "NCPU": 16,
+    "Containers": 6,
+    "ContainersRunning": 4,
+    "Images": 6
+  }
+}

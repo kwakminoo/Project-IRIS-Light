@@ -1,0 +1,7 @@
+{
+  "records": 66,
+  "clean_checkpoint": true,
+  "inflight_cancelled": false,
+  "elapsed_seconds": 1977.017273000005,
+  "reason": "BFCL single-turn native batch capture audit; remaining18 continue in initial05."
+}

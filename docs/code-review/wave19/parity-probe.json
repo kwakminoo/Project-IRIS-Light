@@ -1,0 +1,52 @@
+{
+  "B": {
+    "result": {
+      "answer": "READY",
+      "tool_calls": []
+    },
+    "calls": [
+      {
+        "call_index": 1,
+        "max_tokens": 16384,
+        "request_sha256": "c5c1967c3f2617e1e0e931063aa3fd91476915754384c0c51b54c2432f8a1a75",
+        "input_tokens": 71,
+        "generated_tokens": 46,
+        "finish_reason": "stop",
+        "provider_error": null,
+        "response_id": "chatcmpl-306",
+        "response": {
+          "id": "chatcmpl-306",
+          "object": "chat.completion",
+          "created": 1796148480,
+          "model": "gpt-oss:20b",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "READY"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 71,
+            "prompt_tokens_details": {
+              "cached_tokens": 66
+            },
+            "completion_tokens": 46,
+            "total_tokens": 117
+          }
+        },
+        "elapsed_seconds": 0.6491033000056632
+      }
+    ],
+    "status": "PASS"
+  },
+  "C": {
+    "error": "IRIS worker exited without final result; inspect agent.stderr.log",
+    "calls": [],
+    "status": "FAIL"
+  }
+}

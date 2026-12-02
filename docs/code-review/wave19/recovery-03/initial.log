@@ -1,0 +1,89 @@
+Verified 29 immutable prior records; 171 unfinished pairs, one previously canceled request.
+{"benchmark": "tau2", "track": "C", "task_id": "airline:25", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "B", "task_id": "airline:25", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "swebench", "track": "C", "task_id": "mwaskom__seaborn-3069", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "swebench", "track": "B", "task_id": "mwaskom__seaborn-3069", "status": "FAIL", "score": {"resolved": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "1332", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_parallel_15-11-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_parallel_15-11-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "B", "task_id": "retail:92", "status": "PASS", "score": {"reward": 1.0}, "failure_type": null}
+{"benchmark": "tau2", "track": "C", "task_id": "retail:92", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "swebench", "track": "B", "task_id": "pallets__flask-5014", "status": "FAIL", "score": {"resolved": 0}, "failure_type": "MODEL"}
+{"benchmark": "swebench", "track": "C", "task_id": "pallets__flask-5014", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "ifeval", "track": "C", "task_id": "2136", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "2136", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_parallel_multiple_3-2-1", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_parallel_multiple_3-2-1", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]", "status": "FAIL", "score": null, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "2362", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "2362", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_relevance_11-11-0", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_relevance_11-11-0", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "tau2", "track": "B", "task_id": "airline:14", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "airline:14", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "ifeval", "track": "C", "task_id": "3754", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "3754", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "live_simple_228-119-0", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "live_simple_228-119-0", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "retail:67", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "B", "task_id": "retail:67", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "3506", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "3506", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "memory_kv_52-healthcare-22", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "memory_kv_52-healthcare-22", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "C", "task_id": "telecom:[service_issue]break_apn_settings|lock_sim_card_pin[PERSONA:None]", "status": "PASS", "score": {"reward": 1.0}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "1127", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "1127", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 2, "instruction_loose_correct": 2, "instruction_count": 2}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "memory_rec_sum_11-customer-11", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "memory_rec_sum_11-customer-11", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "C", "task_id": "airline:33", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "airline:33", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "2667", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "2667", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "memory_vector_3-customer-3", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "memory_vector_3-customer-3", "status": "BLOCKED", "score": null, "failure_type": "ENVIRONMENT"}
+{"benchmark": "tau2", "track": "B", "task_id": "retail:70", "status": "PASS", "score": {"reward": 1.0}, "failure_type": null}
+{"benchmark": "tau2", "track": "C", "task_id": "retail:70", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "ifeval", "track": "C", "task_id": "3629", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "3629", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_base_46", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_base_46", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded[PERSONA:None]", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "ifeval", "track": "B", "task_id": "1928", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 3, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "1928", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 3, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_long_context_43", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_long_context_43", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "airline:8", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "airline:8", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "ifeval", "track": "C", "task_id": "1069", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 3, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "1069", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 3, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_miss_func_38", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_miss_func_38", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "retail:58", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "retail:58", "status": "PASS", "score": {"reward": 1.0}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "2811", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "2811", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "multi_turn_miss_param_180", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "C", "task_id": "multi_turn_miss_param_180", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "tau2", "track": "B", "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]", "status": "FAIL", "score": {"reward": 0.0}, "failure_type": "MODEL"}
+{"benchmark": "tau2", "track": "C", "task_id": "telecom:[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "ifeval", "track": "C", "task_id": "2943", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 3, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "2943", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 3, "instruction_loose_correct": 3, "instruction_count": 3}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "multiple_8", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "multiple_8", "status": "PASS", "score": {"accuracy": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "201", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 0, "instruction_loose_correct": 0, "instruction_count": 1}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "201", "status": "FAIL", "score": {"prompt_strict": 0, "prompt_loose": 0, "instruction_strict_correct": 0, "instruction_loose_correct": 0, "instruction_count": 1}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "B", "task_id": "parallel_81", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "bfcl", "track": "C", "task_id": "parallel_81", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "C", "task_id": "3653", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "B", "task_id": "3653", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "C", "task_id": "parallel_multiple_136", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+{"benchmark": "bfcl", "track": "B", "task_id": "parallel_multiple_136", "status": "FAIL", "score": {"accuracy": 0}, "failure_type": "MODEL"}
+{"benchmark": "ifeval", "track": "B", "task_id": "3624", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "ifeval", "track": "C", "task_id": "3624", "status": "PASS", "score": {"prompt_strict": 1, "prompt_loose": 1, "instruction_strict_correct": 1, "instruction_loose_correct": 1, "instruction_count": 1}, "failure_type": null}
+{"benchmark": "bfcl", "track": "B", "task_id": "simple_java_85", "status": "BLOCKED", "score": null, "failure_type": "SYSTEM"}
+{"benchmark": "bfcl", "track": "C", "task_id": "simple_java_85", "status": "BLOCKED", "score": null, "failure_type": "CONTEXT"}
+Stopped at checkpoint for diagnosis: ('bfcl', 'B', 'simple_java_85', 'SYSTEM')

@@ -130,8 +130,8 @@ def verify_profile(client: Any, profile: dict[str, Any], *, kv_cache: str | None
         raise RuntimeError("benchmark profile mismatch: " + ", ".join(changed))
 
 
-def assert_profile_observable(profile: dict[str, Any]) -> None:
-    """Permit isolated synthetic observations with verified runtime bounds."""
+def assert_profile_runtime(profile: dict[str, Any]) -> None:
+    """Shared runtime bounds; each entry point separately controls its tool grants."""
     if profile.get("profile_version") != 2 or any(
             not profile.get(key) for key in ("model_digest", "ollama_version", "quantization", "iris_code_version")):
         raise RuntimeError("benchmark model or code identity is incomplete")
@@ -141,8 +141,10 @@ def assert_profile_observable(profile: dict[str, Any]) -> None:
         raise RuntimeError("concurrent inference setting has no verified Ollama-daemon evidence")
     if profile.get("concurrency") != 1:
         raise RuntimeError("benchmark Parallel must be 1")
-    if profile.get("compression_policy") != "off" or profile.get("max_tool_calls") != 0:
-        raise RuntimeError("synthetic observation requires isolated, tool-free turns")
+    if profile.get("compression_policy") != "off":
+        raise RuntimeError("benchmark compression must be off")
+    if type(profile.get("max_tool_calls")) is not int or profile["max_tool_calls"] < 0:
+        raise RuntimeError("benchmark tool limit is incomplete")
     if profile.get("reasoning_effort") != "high" or not profile.get("allocated_context"):
         raise RuntimeError("benchmark context or reasoning effort is not fixed")
     if (type(profile.get("max_model_calls")) is not int or profile["max_model_calls"] < 1
@@ -157,9 +159,15 @@ def assert_profile_observable(profile: dict[str, Any]) -> None:
         raise RuntimeError("total generation budget is missing")
 
 
-def assert_profile_ready(profile: dict[str, Any]) -> None:
-    """Block formal use while sampling or adapter evidence is unknown."""
-    assert_profile_observable(profile)
+def assert_profile_observable(profile: dict[str, Any]) -> None:
+    """Permit isolated synthetic observations with verified runtime bounds."""
+    assert_profile_runtime(profile)
+    if profile.get("max_tool_calls") != 0:
+        raise RuntimeError("synthetic observation requires isolated, tool-free turns")
+
+
+def assert_sampling_ready(profile: dict[str, Any]) -> None:
+    """Block formal use while sampling evidence is unknown."""
     if profile.get("temperature_supported") is None or profile.get("seed_supported") is None:
         raise RuntimeError("temperature/seed support is unverified")
     if profile.get("temperature_supported") and profile.get("temperature") is None:
@@ -179,6 +187,11 @@ def assert_profile_ready(profile: dict[str, Any]) -> None:
         raise RuntimeError("sampling and seed backend application are unverified")
     if profile.get("run_budget_source") != "enforced_adapter":
         raise RuntimeError("formal benchmark adapter does not enforce task limits")
+
+
+def assert_profile_ready(profile: dict[str, Any]) -> None:
+    assert_profile_observable(profile)
+    assert_sampling_ready(profile)
 
 
 def assert_profile_for_turn(profile: dict[str, Any]) -> None:

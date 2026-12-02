@@ -1,0 +1,41 @@
+{
+  "observations": [
+    {
+      "run_id": "wave19-smoke-01",
+      "request_sha256": "d6f552fa83f80af6a4531a764df7f4db667b79ce214f06f3e0e8cd68a1bc959c",
+      "answer_sha256": "4ed6bd32147ead9a40d884b6fd8fcc3ea11bac8640c86ecdb1966654e8f00e9d",
+      "score": {
+        "prompt_strict": 0,
+        "prompt_loose": 0,
+        "instruction_strict_correct": 2,
+        "instruction_loose_correct": 2,
+        "instruction_count": 3
+      }
+    },
+    {
+      "run_id": "wave19-smoke-05",
+      "request_sha256": "d6f552fa83f80af6a4531a764df7f4db667b79ce214f06f3e0e8cd68a1bc959c",
+      "answer_sha256": "4ed6bd32147ead9a40d884b6fd8fcc3ea11bac8640c86ecdb1966654e8f00e9d",
+      "score": {
+        "prompt_strict": 0,
+        "prompt_loose": 0,
+        "instruction_strict_correct": 2,
+        "instruction_loose_correct": 2,
+        "instruction_count": 3
+      }
+    },
+    {
+      "run_id": "wave19-smoke-06",
+      "request_sha256": "d6f552fa83f80af6a4531a764df7f4db667b79ce214f06f3e0e8cd68a1bc959c",
+      "answer_sha256": "05faf9b93cc519c284d323c40a05a8fe37d4f0a9a473afc1de4cea6b472cb12b",
+      "score": {
+        "prompt_strict": 1,
+        "prompt_loose": 1,
+        "instruction_strict_correct": 3,
+        "instruction_loose_correct": 3,
+        "instruction_count": 3
+      }
+    }
+  ],
+  "conclusion": "Identical request hashes do not guarantee identical final output here; seed backend determinism remains unverified. Smoke outputs are excluded from initial evaluation."
+}
