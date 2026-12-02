@@ -29,7 +29,7 @@ def check_product_no_gateway_spawn_module() -> None:
     # existing contract module
     import iris.system._check_product_no_gateway_spawn as m
 
-    assert hasattr(m, "__file__")
+    m.main()
 
 
 def check_apply_env_to_hermes_script_retired() -> None:

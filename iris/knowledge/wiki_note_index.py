@@ -107,10 +107,10 @@ def iter_knowledge_files(wiki: IrisWiki) -> list:
         if not folder.is_dir():
             continue
         for path in sorted(folder.rglob("*.md")):
-            if not path.name.startswith("."):
+            if not path.name.startswith(".") and not wiki._is_execution_path(path.resolve()):
                 found.append(path)
     traits = root / TRAITS_REL
-    if traits.is_file():
+    if traits.is_file() and not wiki._is_execution_path(traits.resolve()):
         found.append(traits)
     return found
 
@@ -178,7 +178,7 @@ def index_rel(
 ) -> int:
     rel = (rel or "").replace("\\", "/").lstrip("/")
     path = wiki.user_root / rel
-    if not path.is_file():
+    if not path.is_file() or wiki._is_execution_path(path.resolve()):
         return 0
     has_fts = ensure_note_schema(db)
     text = _read_note_file(path)

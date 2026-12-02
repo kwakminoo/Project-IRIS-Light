@@ -1,0 +1,6 @@
+{
+  "timestamp": 1796199952.4458132,
+  "cpu_percent": 72.2,
+  "ram_used_bytes": 30704279552,
+  "scope": "single machine-wide sample during final GPU attempt, not peak"
+}

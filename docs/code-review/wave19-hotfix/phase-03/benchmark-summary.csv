@@ -1,0 +1,9 @@
+﻿benchmark,track,planned,attempted,valid_scored,verified_success,failed,blocked,not_run,scoring_completion_rate,verified_success_per_plan,official_scores
+ifeval,B,10,0,0,0,0,0,10,0.0,0.0,null
+ifeval,C,10,0,0,0,0,0,10,0.0,0.0,null
+bfcl,B,30,0,0,0,0,0,30,0.0,0.0,null
+bfcl,C,30,0,0,0,0,0,30,0.0,0.0,null
+tau2,B,15,0,0,0,0,0,15,0.0,0.0,null
+tau2,C,15,0,0,0,0,0,15,0.0,0.0,null
+swebench,B,5,0,0,0,0,0,5,0.0,0.0,null
+swebench,C,5,0,0,0,0,0,5,0.0,0.0,null

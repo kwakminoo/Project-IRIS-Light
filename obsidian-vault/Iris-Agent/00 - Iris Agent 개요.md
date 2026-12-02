@@ -56,3 +56,7 @@ Iris 기동·Setup Protocol이 핀된 런타임을 제품 홈에 맞춘다.
 - [[05 - API와 Iris Light 연동]]
 - [[06 - 이메일과 생산성 스킬]]
 - [[07 - Skills 카탈로그 요약]]
+
+## Wave 1.9 Hotfix Phase 02 (2026-12-02)
+
+[[Wave 1.9 Hotfix Phase 02 Context Engineering]] — 요청별 도구 선택, 권한 범위 내 저장 결과 검색·부분 조회(`artifact_read`), 원본 대화 제약/Todo 증거 보존을 구현했다. 전용 GPT-OSS 20B 131,072/Q8에서 일반 대화와 Artifact 조회는 실제 성공했다. 종합 다단계 GPU 작업은 생성 한도와 Commit 보호 중단으로 미완료여서 **CONDITIONAL_READY**로 인계한다. 기존 기본 서버/모델과 IRIS-Model 데이터는 변경하지 않았다.

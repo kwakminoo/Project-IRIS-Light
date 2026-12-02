@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.224" timestamp="2026-12-02T18:04:37.741582+09:00" hostname="PC1"><testcase classname="tests.test_document_contracts" name="test_code_import_request_does_not_trigger_attachment_wiki_save" time="0.079"><failure message="AssertionError: assert WikiSaveRequest(source='C:\\Users\\kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_...kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_does_0\\code.pdf',), followup=False) is None&#10; +  where WikiSaveRequest(source='C:\\Users\\kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_...kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_does_0\\code.pdf',), followup=False) = &lt;function parse_wiki_save_request at 0x0000016C4FB767A0&gt;('실습 코드를 구현하고 필요한 import 확인도 해줘.', ['C:\\Users\\kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_does_0\\code.pdf'])">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-720/test_code_import_request_does_0')
+
+    @pytest.mark.fast
+    def test_code_import_request_does_not_trigger_attachment_wiki_save(tmp_path):
+        from iris.knowledge.wiki_save_intent import parse_wiki_save_request
+    
+        path = _pdf_with_image(tmp_path / "code.pdf", text_layer="import numpy as np")
+        attached = [str(path)]
+        for request in ("실습 코드를 구현하고 필요한 import 확인도 해줘.",
+                        "Explain the import statements in this PDF."):
+&gt;           assert parse_wiki_save_request(request, attached) is None
+E           AssertionError: assert WikiSaveRequest(source='C:\\Users\\kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_...kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_does_0\\code.pdf',), followup=False) is None
+E            +  where WikiSaveRequest(source='C:\\Users\\kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_...kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_does_0\\code.pdf',), followup=False) = &lt;function parse_wiki_save_request at 0x0000016C4FB767A0&gt;('실습 코드를 구현하고 필요한 import 확인도 해줘.', ['C:\\Users\\kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-720\\test_code_import_request_does_0\\code.pdf'])
+
+tests\test_document_contracts.py:155: AssertionError</failure></testcase></testsuite></testsuites>

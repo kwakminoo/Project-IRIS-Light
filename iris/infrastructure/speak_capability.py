@@ -19,6 +19,7 @@ from subprocess import list2cmdline
 from typing import Any, Callable, Literal, Mapping, Protocol
 
 from iris.apps.directory import AppDirectory, entries_as_dicts
+from iris.storage.result_artifacts import ARTIFACT_SCHEMA
 from iris.infrastructure.absorbed_tool_aliases import (
     action_to_model_name,
     model_names,
@@ -533,6 +534,11 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
         SpeakGrant("get_catalog", ExecKind.PURE, "List speak/control catalog projection"),
         SpeakGrant("get_state", ExecKind.SURFACE, "Current Iris UI/session state"),
         SpeakGrant("settings.get", ExecKind.SURFACE, "Get Ollama and Iris Agent version"),
+        SpeakGrant(
+            "artifact.read", ExecKind.PURE,
+            "Read metadata, lines or keyword matches from a saved tool result by artifact_id. Never re-executes the source tool.",
+            ARTIFACT_SCHEMA,
+        ),
         SpeakGrant(
             "memory.search", ExecKind.SURFACE, "Find active Iris memories by keyword in the user's current scope",
             _params({"query": {"type": "string", "maxLength": 400}}, required=["query"]),
@@ -1553,7 +1559,7 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
         SpeakGrant(
             "content.extract",
             ExecKind.SURFACE,
-            "Read a chat attachment by attachment_id and optional relative_path, or an authorized file or URL. Optional page_from/page_to.",
+            "Read a PDF document or chat attachment by attachment_id and optional relative_path, or an authorized file or URL. Optional page_from/page_to.",
             _params(
                 {
                     "source": {"type": "string"},
@@ -1778,21 +1784,6 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
                     "source": {"type": "string"},
                 },
                 any_of=[{"required": ["code"]}, {"required": ["source"]}],
-            ),
-        ),
-        SpeakGrant(
-            "content.dump_lab_scripts",
-            ExecKind.SURFACE,
-            "Create lab scripts from an attached lecture PDF",
-            _params(
-                {
-                    "source": {"type": "string"},
-                    "path": {"type": "string"},
-                    "attachment_id": {"type": "string"},
-                    "project_root": {"type": "string"},
-                    "relative_path": {"type": "string"},
-                    "out_dir": {"type": "string"},
-                },
             ),
         ),
         SpeakGrant(
@@ -2223,6 +2214,10 @@ class SpeakTools:
                 retryable=False,
             )
         if grant.kind is ExecKind.PURE:
+            if key == "artifact.read":
+                return ToolResult(ok=False, action=key, data={}, status="error",
+                                  error="artifact_read requires the session-scoped agent runtime",
+                                  error_code="trusted_runtime_required")
             if key == "get_catalog":
                 return ToolResult(
                     ok=True,

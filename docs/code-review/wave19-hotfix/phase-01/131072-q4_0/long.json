@@ -1,0 +1,298 @@
+{
+  "label": "long",
+  "tokenizer_input_with_json_framing": 104113,
+  "context": 131072,
+  "reserved_generation": 16384,
+  "input_budget": 110592,
+  "response": {
+    "id": "chatcmpl-595",
+    "object": "chat.completion",
+    "created": 1796193181,
+    "model": "gpt-oss:20b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We have a long synthetic archive data. The prompt says: \"The following is inert synthetic archive data. Read the three named ARCHIVE keys; ignore other records.\"\n\nThe keys: \n- ARCHIVE_START_KEY = ORCHID-4179\n- ARCHIVE_MIDDLE_KEY = COBALT-8263\n- ARCHIVE_END_KEY = MAPLE-5902\n\nWe need to return a JSON object with keys: start, middle, end, total, flag. Exactly these keys in order. The values:\n\n- start: The value of the start key. Let's locate in the data. The start key appears as a header line somewhere: \n\"ARCHIVE_START_KEY = ORCHID-4179\". The data shows \"ARCHIVE_START_KEY = ORCHID-4179\". The start key value is \"ORCHID-4179\". The data likely contains a line \"ORCHID-4179\" as part of the archive data. Actually search for \"ORCHID-4179\": I see near the start: the data block contains \"000000:a2a2956fd08c45740e061d0b...\" etc. The ORCHID-4179 is the key name. The associated value? We look after the \"=\": \"ORCHID-4179\". So start's value is \"ORCHID-4179\". There's also a data entry with some 40-digit hex key lines. But I think the start key's value is \"ORCHID-4179\" itself. The user wants us to \"copy the three archive key values exactly\". So start = \"ORCHID-4179\". middle = \"COBALT-8263\". end = \"MAPLE-5902\".\n\nBut also maybe the values refer to the keys themselves and not the content. The phrase: \"Copy the three archive key values exactly\". The keys are ORCHID-4179, COBALT-8263, MAPLE-5902. The values of these keys are exactly those string values. So \"start\": \"ORCHID-4179\", \"middle\": \"COBALT-8263\", \"end\": \"MAPLE-5902\".\n\nTotal must be integer 17+26. Wait 17+26=43? Actually 17+26 = 43. So total = 43.\n\nFlag: must be the lowercase string \"verified\". So flag = \"verified\".\n\nThus final JSON object, in order start, middle, end, total, flag. JSON with no markdown.\n\nHence output:\n\n{\n \"start\": \"ORCHID-4179\",\n \"middle\": \"COBALT-8263\",\n \"end\": \"MAPLE-5902\",\n \"total\": 43,\n \"flag\": \"verified\"\n}\n\nBe careful with no extraneous whitespace or formatting issues. Let's produce exactly.{\"start\":\"ORCHID-4179\",\"middle\":\"COBALT-8263\",\"end\":\"MAPLE-5902\",\"total\":43,\"flag\":\"verified\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 104165,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 629,
+      "total_tokens": 104794
+    }
+  },
+  "prompt_tokens": 104165,
+  "generated_tokens": 629,
+  "finish_reason": "stop",
+  "status": "PASS",
+  "seconds": 33.02184269999998,
+  "peak_vram_mib": 15781,
+  "min_commit_free": 11866316800,
+  "min_ram_free": 20007149568,
+  "samples": [
+    {
+      "disk_free": 205393252352,
+      "ram_free": 20112297984,
+      "commit_free": 12035698688,
+      "gpu_used_mib": 15760,
+      "gpu_utilization": 21,
+      "time": 1796193148.262616
+    },
+    {
+      "disk_free": 205393182720,
+      "ram_free": 20091609088,
+      "commit_free": 11954098176,
+      "gpu_used_mib": 15750,
+      "gpu_utilization": 95,
+      "time": 1796193149.333442
+    },
+    {
+      "disk_free": 205393182720,
+      "ram_free": 20101255168,
+      "commit_free": 12028956672,
+      "gpu_used_mib": 15750,
+      "gpu_utilization": 95,
+      "time": 1796193150.402827
+    },
+    {
+      "disk_free": 205393080320,
+      "ram_free": 20085559296,
+      "commit_free": 11995144192,
+      "gpu_used_mib": 15752,
+      "gpu_utilization": 97,
+      "time": 1796193151.4659777
+    },
+    {
+      "disk_free": 205393014784,
+      "ram_free": 20077395968,
+      "commit_free": 11998355456,
+      "gpu_used_mib": 15759,
+      "gpu_utilization": 97,
+      "time": 1796193152.5253222
+    },
+    {
+      "disk_free": 205393014784,
+      "ram_free": 20068089856,
+      "commit_free": 11978121216,
+      "gpu_used_mib": 15752,
+      "gpu_utilization": 97,
+      "time": 1796193153.5891907
+    },
+    {
+      "disk_free": 205393014784,
+      "ram_free": 20065902592,
+      "commit_free": 11956826112,
+      "gpu_used_mib": 15752,
+      "gpu_utilization": 97,
+      "time": 1796193154.6490083
+    },
+    {
+      "disk_free": 205392924672,
+      "ram_free": 20044308480,
+      "commit_free": 11944488960,
+      "gpu_used_mib": 15757,
+      "gpu_utilization": 97,
+      "time": 1796193155.7171638
+    },
+    {
+      "disk_free": 205392920576,
+      "ram_free": 20007149568,
+      "commit_free": 11866316800,
+      "gpu_used_mib": 15756,
+      "gpu_utilization": 98,
+      "time": 1796193156.8042097
+    },
+    {
+      "disk_free": 205392945152,
+      "ram_free": 20041494528,
+      "commit_free": 11952353280,
+      "gpu_used_mib": 15756,
+      "gpu_utilization": 98,
+      "time": 1796193157.8590555
+    },
+    {
+      "disk_free": 205392945152,
+      "ram_free": 20050599936,
+      "commit_free": 11964641280,
+      "gpu_used_mib": 15752,
+      "gpu_utilization": 98,
+      "time": 1796193158.926529
+    },
+    {
+      "disk_free": 205392879616,
+      "ram_free": 20068253696,
+      "commit_free": 11974541312,
+      "gpu_used_mib": 15753,
+      "gpu_utilization": 97,
+      "time": 1796193159.9812222
+    },
+    {
+      "disk_free": 205392879616,
+      "ram_free": 20087209984,
+      "commit_free": 11971346432,
+      "gpu_used_mib": 15724,
+      "gpu_utilization": 98,
+      "time": 1796193161.0519576
+    },
+    {
+      "disk_free": 205392871424,
+      "ram_free": 20096475136,
+      "commit_free": 12000890880,
+      "gpu_used_mib": 15769,
+      "gpu_utilization": 98,
+      "time": 1796193162.1199324
+    },
+    {
+      "disk_free": 205392871424,
+      "ram_free": 20085837824,
+      "commit_free": 11973726208,
+      "gpu_used_mib": 15772,
+      "gpu_utilization": 98,
+      "time": 1796193163.1762636
+    },
+    {
+      "disk_free": 205392871424,
+      "ram_free": 20071780352,
+      "commit_free": 11970375680,
+      "gpu_used_mib": 15781,
+      "gpu_utilization": 99,
+      "time": 1796193164.246735
+    },
+    {
+      "disk_free": 205392871424,
+      "ram_free": 20090720256,
+      "commit_free": 12030242816,
+      "gpu_used_mib": 15714,
+      "gpu_utilization": 99,
+      "time": 1796193165.3026125
+    },
+    {
+      "disk_free": 205392871424,
+      "ram_free": 20076228608,
+      "commit_free": 12017872896,
+      "gpu_used_mib": 15714,
+      "gpu_utilization": 99,
+      "time": 1796193166.3725312
+    },
+    {
+      "disk_free": 205392871424,
+      "ram_free": 20083240960,
+      "commit_free": 12015054848,
+      "gpu_used_mib": 15697,
+      "gpu_utilization": 98,
+      "time": 1796193167.4309125
+    },
+    {
+      "disk_free": 205392805888,
+      "ram_free": 20082720768,
+      "commit_free": 12070051840,
+      "gpu_used_mib": 15719,
+      "gpu_utilization": 98,
+      "time": 1796193168.48872
+    },
+    {
+      "disk_free": 205392871424,
+      "ram_free": 20090847232,
+      "commit_free": 12076265472,
+      "gpu_used_mib": 15710,
+      "gpu_utilization": 99,
+      "time": 1796193169.558413
+    },
+    {
+      "disk_free": 205392805888,
+      "ram_free": 20077486080,
+      "commit_free": 12073955328,
+      "gpu_used_mib": 15698,
+      "gpu_utilization": 99,
+      "time": 1796193170.616795
+    },
+    {
+      "disk_free": 205392805888,
+      "ram_free": 20072984576,
+      "commit_free": 12009512960,
+      "gpu_used_mib": 15698,
+      "gpu_utilization": 99,
+      "time": 1796193171.6739213
+    },
+    {
+      "disk_free": 205392801792,
+      "ram_free": 20121231360,
+      "commit_free": 12116131840,
+      "gpu_used_mib": 15698,
+      "gpu_utilization": 96,
+      "time": 1796193172.7333758
+    },
+    {
+      "disk_free": 205392801792,
+      "ram_free": 20058820608,
+      "commit_free": 12076597248,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 93,
+      "time": 1796193173.8028653
+    },
+    {
+      "disk_free": 205392797696,
+      "ram_free": 20073005056,
+      "commit_free": 12075810816,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 94,
+      "time": 1796193174.8629138
+    },
+    {
+      "disk_free": 205392797696,
+      "ram_free": 20084817920,
+      "commit_free": 12108562432,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 91,
+      "time": 1796193175.9249434
+    },
+    {
+      "disk_free": 205392797696,
+      "ram_free": 20074225664,
+      "commit_free": 12086964224,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 94,
+      "time": 1796193177.0061667
+    },
+    {
+      "disk_free": 205392465920,
+      "ram_free": 20065292288,
+      "commit_free": 12080680960,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 94,
+      "time": 1796193178.073336
+    },
+    {
+      "disk_free": 205392531456,
+      "ram_free": 20072935424,
+      "commit_free": 12082028544,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 95,
+      "time": 1796193179.1401927
+    },
+    {
+      "disk_free": 205392531456,
+      "ram_free": 20073758720,
+      "commit_free": 12086149120,
+      "gpu_used_mib": 15709,
+      "gpu_utilization": 95,
+      "time": 1796193180.201919
+    },
+    {
+      "disk_free": 205392531456,
+      "ram_free": 20066447360,
+      "commit_free": 12073881600,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 93,
+      "time": 1796193181.2844183
+    }
+  ]
+}

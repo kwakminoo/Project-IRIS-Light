@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-12-02T17:42:17.395629+09:00",
+  "overall": "CONDITIONAL_READY",
+  "gpu_validation_pending": true,
+  "pending_scope": "combined source/archive/document/edit/test workflow and long-run constraints; focused query already passed",
+  "implementation_state": "IMPLEMENTATION_READY",
+  "cpu_state": "CPU_VALIDATION_READY",
+  "phase03_state": "CONDITIONAL_READY",
+  "blocked": false,
+  "real_model_checks": {
+    "ordinary_before": {
+      "status": "PASS",
+      "evidence": "live-simple-before.json"
+    },
+    "ordinary_final": {
+      "status": "PASS",
+      "evidence": "live-simple-final.json"
+    },
+    "focused_saved_result_search_range": {
+      "status": "PASS",
+      "evidence": "live-artifact-read.json",
+      "model_calls": 3,
+      "artifact_calls": 2,
+      "source_calls": 0
+    },
+    "initial_combined": {
+      "status": "FAIL",
+      "evidence": "live-artifacts-after.json",
+      "reason": "fixture rel_path mismatch and model invalid optional query bounds"
+    },
+    "corrected_combined": {
+      "status": "FAIL_RESOURCE_GUARD",
+      "evidence": "live-artifacts-verified.json",
+      "reason": "first response length stop at 8192; next call cancelled at Commit free <8 GiB",
+      "completed_model_calls": 1,
+      "source_calls": 0
+    },
+    "full_long_document_edit_test": {
+      "status": "NOT_COMPLETED"
+    },
+    "long_stress": {
+      "status": "NOT_RUN"
+    },
+    "f16_full_comparison": {
+      "status": "NOT_RUN"
+    },
+    "official_full_benchmark": {
+      "status": "NOT_RUN"
+    }
+  },
+  "preserved": [
+    "user processes",
+    "IRIS-Model files and training data",
+    "model digest",
+    "Phase 01 recovery parser/binary",
+    "historical benchmark result files"
+  ],
+  "resource_conflict_handling": "Deferred while another server model was loaded; resumed after natural expiry. No other user process terminated.",
+  "retry_policy": "bounded sequential runs, live Commit cancellation, no repeated OOM retry",
+  "training_eligible": false
+}

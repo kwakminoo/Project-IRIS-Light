@@ -59,7 +59,8 @@ def _norm(text: str) -> str:
 def is_wiki_save_intent(text: str, attachments: list[str] | tuple[str, ...] = ()) -> bool:
     t = _norm(text)
     has_wiki = any(w in t for w in _WIKI_WORDS)
-    has_save = any(w in t for w in _SAVE_WORDS)
+    # Code imports are not document-save commands without a wiki destination.
+    has_save = any(w in t for w in _SAVE_WORDS if w != "import" or has_wiki)
     if has_wiki and has_save:
         return True
     if attachments and (has_save or has_wiki):

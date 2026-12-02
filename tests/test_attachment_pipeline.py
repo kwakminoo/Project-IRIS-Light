@@ -287,13 +287,10 @@ class AttachmentTests(FixtureCase):
         self.assertIn("PDF-5678", extracted["result"]["text"])
         self.assertNotIn(str(self.root), str(extracted))
 
-        missing = FileNotFoundError(f"PDF not found: {self.files['pdf']}")
-        with bind_host_tool_call_meta(execution_context=ExecutionContext(conversation_id="17", principal="iris.control")), patch(
-            "iris.knowledge.lab_script_dump.extract_pdf_page_texts", side_effect=missing,
-        ):
-            dumped = registry.invoke("content.dump_lab_scripts", {"attachment_id": attachment_id, "project_root": str(self.root)})
-        self.assertTrue(dumped["result"]["errors"])
-        self.assertNotIn(str(self.root), " ".join(dumped["result"]["errors"]))
+        dumped = registry.invoke("content.dump_lab_scripts", {"attachment_id": attachment_id, "project_root": str(self.root)})
+        self.assertFalse(dumped["ok"])
+        self.assertEqual(dumped["result"]["error_code"], "TOOL_RETIRED")
+        self.assertNotIn(str(self.root), str(dumped))
 
 
 class QtAttachmentTests(FixtureCase):

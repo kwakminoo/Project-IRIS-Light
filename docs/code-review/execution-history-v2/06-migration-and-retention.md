@@ -1,0 +1,9 @@
+# Migration and retention
+
+V2 writes only to its dedicated index and artifacts. The application preference key remains compatible with V1 settings. There is no automatic conversion, deletion or rewrite of legacy records. V1 events are sanitized during application reads and reported as `legacy_unknown`; lost V1 tails cannot be reconstructed. Legacy Wiki titles are not read as trusted labels, and the application projects sanitized DB content instead of opening the raw legacy Markdown body.
+
+Original V1 files can still contain old secrets when opened outside IRIS. This change does not claim to clean those files. Explicit user deletion removes the legacy event rows, run row and corresponding Wiki file after validating the path. Automatic age/count/capacity retention only selects completed V2 records, oldest first. Active runs and V1 are protected. Benchmark records use a separate namespace and are excluded from the ordinary list and user deletion-all operation.
+
+V2 deletion commits `deleting` first. File or Wiki deletion failures keep that visible state for retry on startup. Successful deletion clears events and sensitive run metadata and keeps a minimal tombstone to reject delayed events/reuse. SQLite incremental vacuum reclaims available pages; a filesystem-level forensic erasure guarantee is not provided. Storage fullness is based on physical size, including temporary files and Wiki previews; legacy storage is not silently counted as reclaimable V2 capacity.
+
+Recovery checks recorded PID plus process creation time, not PID alone. Runs whose owner is confirmed dead become `interrupted` and `incomplete`. Missing, corrupt, oversized or invalid artifact references are surfaced as unavailable without falling back to raw data. Deleting an active record disables its recorder without cancelling the agent execution.

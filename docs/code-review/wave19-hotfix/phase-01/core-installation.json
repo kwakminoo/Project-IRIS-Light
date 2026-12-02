@@ -1,0 +1,30 @@
+{
+  "home": "C:\\Users\\kwakm\\.iris-light\\agent",
+  "installed_core": "C:\\Users\\kwakm\\.iris-light\\agent\\iris-agent.slot-fe0b0ccff366459b",
+  "model_config": {
+    "provider": "custom",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "default": "gemma4:e2b",
+    "model": "gemma4:e2b",
+    "ollama_num_ctx": 64000,
+    "context_length": null
+  },
+  "files": {
+    "agent/agent_init_ollama.py": {
+      "installed": "519c863c800f5b997aa8f187b914b18c2ffe523193a44cdda9394af455b48f2f",
+      "vendor": "519c863c800f5b997aa8f187b914b18c2ffe523193a44cdda9394af455b48f2f"
+    },
+    "agent/model_metadata.py": {
+      "installed": "c9a14fb2f33fb29d93ce488785eef1e37b802df8c045fff675f36046b124be48",
+      "vendor": "c9a14fb2f33fb29d93ce488785eef1e37b802df8c045fff675f36046b124be48"
+    },
+    "agent/context_compressor.py": {
+      "installed": "7be1bb3f0323adb92690a6d465fcfca4fdb3fe8e823339cc51fedd44fa7a74c0",
+      "vendor": "7be1bb3f0323adb92690a6d465fcfca4fdb3fe8e823339cc51fedd44fa7a74c0"
+    },
+    "plugins/model-providers/custom/__init__.py": {
+      "installed": "9532ab3d720600b728fe45993782435c33165165e838810fff0c04ba8a958a11",
+      "vendor": "9532ab3d720600b728fe45993782435c33165165e838810fff0c04ba8a958a11"
+    }
+  }
+}

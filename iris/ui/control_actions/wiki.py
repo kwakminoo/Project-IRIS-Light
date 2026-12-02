@@ -444,7 +444,8 @@ def register_wiki_actions(window: WikiHost, reg: ActionRegistry) -> None:
             return err_result("content.extract", str(exc), {
                 "error_code": exc.code, "recoverable": exc.recoverable, "stage": exc.stage,
                 "total_pages": exc.total_pages, "page_status": _compact_page_status(exc.page_status),
-            })
+                "extraction_status": "cancelled" if exc.code == "EXTRACTION_CANCELLED" else "failed",
+            }, status="cancelled" if exc.code == "EXTRACTION_CANCELLED" else "failed")
         except (ValueError, OSError, RuntimeError) as exc:
             message = "첨부에서 내용을 읽지 못했습니다." if attachment_id else str(exc)
             return err_result("content.extract", message)
@@ -469,6 +470,10 @@ def register_wiki_actions(window: WikiHost, reg: ActionRegistry) -> None:
             else:
                 payload["attachment_id"] = attachment_id
         if data.get("kind") == "pdf" or data.get("total_pages") is not None:
+            payload["structure"] = list(data.get("structure") or [])
+            payload["structure_unavailable"] = bool(data.get("structure_unavailable"))
+            payload["source_available"] = bool(data.get("source_available"))
+            payload["extraction_status"] = data.get("extraction_status", "unverified")
             payload["total_pages"] = int(data.get("total_pages") or 0)
             if attachment_id:
                 from iris.runtime.attachment_context import _compact_page_status
@@ -479,51 +484,13 @@ def register_wiki_actions(window: WikiHost, reg: ActionRegistry) -> None:
         return ok_result("content.extract", payload)
 
     def content_dump_lab_scripts(args: dict[str, Any]) -> dict[str, Any]:
-        from iris.knowledge.lab_script_dump import dump_lab_scripts, to_hermes_summary
-
-        by_attachment = bool(str(args.get("attachment_id") or "").strip())
-        try:
-            source = _checked_content_source(args)
-        except (ValueError, OSError):
-            return err_result("content.dump_lab_scripts", "첨부 원본 또는 읽기 범위의 PDF가 필요합니다.")
-        root = str(args.get("project_root") or args.get("root") or "").strip()
-        if not root:
-            getter = getattr(window, "_current_project_root", None)
-            if callable(getter):
-                try:
-                    root = str(getter() or "")
-                except Exception:
-                    root = ""
-        if not root:
-            return err_result(
-                "content.dump_lab_scripts",
-                "project_root required (or open a project in Iris)",
-            )
-        out_dir = str(args.get("out_dir") or args.get("out_subdir") or "labs").strip() or "labs"
-        _sum, vision = _summary_and_vision(args, local_document=by_attachment)
-        _ = _sum
-        vision_bytes = None
-        if vision is not None:
-
-            def _bytes_reader(png: bytes, _v=vision) -> str:
-                return str(_v([png]) or "").strip()
-
-            vision_bytes = _bytes_reader
-        try:
-            result = dump_lab_scripts(
-                source,
-                root,
-                out_subdir=out_dir,
-                vision_reader=vision_bytes,
-            )
-        except (ValueError, OSError, RuntimeError) as exc:
-            message = "첨부 PDF의 실습 스크립트를 내보내지 못했습니다." if by_attachment else str(exc)
-            return err_result("content.dump_lab_scripts", message)
-        _log(window, "content.dump_lab_scripts", True)
-        summary = to_hermes_summary(result).to_dict()
-        if by_attachment and summary["errors"]:
-            summary["errors"] = ["첨부 PDF를 읽는 중 또는 프로젝트에 저장하는 중 일부 작업이 실패했습니다."]
-        return ok_result("content.dump_lab_scripts", summary)
+        # ponytail: keep old Control callers readable without reviving the parser.
+        return err_result(
+            "content.dump_lab_scripts",
+            "Retired. Use content.extract with attachment_id and page_from/page_to, "
+            "then the existing project tools in the user's requested folder.",
+            {"error_code": "TOOL_RETIRED", "replacement": "content.extract", "recoverable": False},
+        )
 
     def vision_analyze_attachment(args: dict[str, Any]) -> dict[str, Any]:
         from iris.knowledge.content_extract import _page_png, _png_bytes
@@ -905,8 +872,8 @@ def register_wiki_actions(window: WikiHost, reg: ActionRegistry) -> None:
     reg.register(
         "content.dump_lab_scripts",
         content_dump_lab_scripts,
-        summary="Extract lab programs from a lecture PDF attachment and write the scripts under the project. Use attachment_id and, for a folder attachment, relative_path.",
-        risk="medium",
+        summary="Retired compatibility action; returns TOOL_RETIRED. Use content.extract and project tools.",
+        risk="low",
     )
 
     reg.register(

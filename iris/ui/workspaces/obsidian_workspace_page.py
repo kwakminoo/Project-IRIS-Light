@@ -16,6 +16,8 @@ from PyQt6.QtCore import QEvent, QPoint, Qt, QTimer, QUrl, pyqtSignal
 from PyQt6.QtGui import QColor, QImage, QPainter, QPixmap, QWheelEvent
 from PyQt6.QtWidgets import (
     QApplication,
+    QDialog,
+    QPlainTextEdit,
     QFrame,
     QGraphicsOpacityEffect,
     QHBoxLayout,
@@ -71,6 +73,60 @@ _ORIGINAL_PREVIEW_MIN = 280
 _PDF_VIEW_MIN = 420
 _SPLIT_PATH = Path.home() / ".iris-light" / "wiki-split.json"
 _RESULT_LIMIT = 8
+
+
+class ExecutionDetailDialog(QDialog):
+    """Read only, bounded plaintext chunks; execution content never becomes HTML."""
+
+    def __init__(self, store, execution_id, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("실행 기록 상세 · 정제된 저장 내용")
+        self.resize(850, 650)
+        self.store, self.execution_id = store, execution_id
+        self.index, self.offset = 0, 0
+        self.count = store.detail_count(execution_id)
+        self.text = ""
+        layout = QVBoxLayout(self)
+        self.status = QLabel()
+        self.body = QPlainTextEdit()
+        self.body.setReadOnly(True)
+        self.body.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+        layout.addWidget(self.status)
+        layout.addWidget(self.body)
+        controls = QHBoxLayout()
+        self.previous_button = QPushButton("이전 구간")
+        self.next_button = QPushButton("다음 구간")
+        controls.addWidget(self.previous_button)
+        controls.addWidget(self.next_button)
+        layout.addLayout(controls)
+        self.previous_button.clicked.connect(lambda: self._step(-1))
+        self.next_button.clicked.connect(lambda: self._step(1))
+        self._load()
+
+    def _load(self):
+        try:
+            self.text = json.dumps(self.store.detail_event(self.execution_id, self.index), ensure_ascii=False, indent=2)
+        except Exception:
+            self.text = "[저장된 이벤트를 읽을 수 없습니다. 저장소 상태를 확인해 주세요.]"
+        self._show()
+
+    def _show(self):
+        self.body.setPlainText(self.text[self.offset:self.offset + 8192])
+        self.status.setText(f"이벤트 {self.index + 1}/{self.count} · 구간 {self.offset // 8192 + 1} · 학습 대상 아님")
+        self.previous_button.setEnabled(self.index > 0 or self.offset > 0)
+        self.next_button.setEnabled(self.offset + 8192 < len(self.text) or self.index + 1 < self.count)
+
+    def _step(self, direction):
+        candidate = self.offset + direction * 8192
+        if 0 <= candidate < len(self.text):
+            self.offset = candidate
+        else:
+            self.index += direction
+            self.offset = 0
+            self._load()
+            if direction < 0:
+                self.offset = max(0, (len(self.text) - 1) // 8192 * 8192)
+        self._show()
 
 
 class _WikiPdfEngine:
@@ -337,6 +393,14 @@ class ObsidianWorkspacePage(QWidget):
         note_lay.setContentsMargins(0, 0, 0, 0)
         note_lay.setSpacing(12)
         note_lay.addWidget(self._body, 0)
+        self._execution_detail_btn = QPushButton("안전한 상세 기록 열기")
+        self._execution_detail_btn.hide()
+        self._execution_detail_btn.clicked.connect(self._show_execution_detail)
+        note_lay.addWidget(self._execution_detail_btn)
+        self._execution_status = QLabel()
+        self._execution_status.setWordWrap(True)
+        self._execution_status.hide()
+        note_lay.addWidget(self._execution_status)
         self._delete_execution_btn = QPushButton("이 실행 기록 삭제")
         self._delete_execution_btn.hide()
         self._delete_execution_btn.clicked.connect(self._delete_execution)
@@ -423,35 +487,69 @@ class ObsidianWorkspacePage(QWidget):
     def set_execution_history(self, store) -> None:
         self._execution_history = store
 
+    def _show_storage_status(self):
+        if self._execution_history is None:
+            return
+        try:
+            usage = self._execution_history.usage()
+            status = "일부 기록 저장에 실패했습니다" if usage.get("error") else "정상"
+            self._execution_status.setText(f"V2 저장 용량 {usage.get('bytes', 0) / 1_000_000:.2f} MB / {usage.get('limit_bytes', 0) / 1_000_000:.0f} MB · {status}")
+        except Exception:
+            self._execution_status.setText("실행 기록 저장소를 읽을 수 없습니다. 파일 접근 권한과 저장 공간을 확인해 주세요.")
+        self._execution_status.show()
+
+    def _show_execution_detail(self):
+        if self._execution_history is not None:
+            try:
+                ExecutionDetailDialog(self._execution_history, Path(self._current_rel).stem, self).exec()
+            except Exception:
+                QMessageBox.warning(self, "실행 기록 읽기 실패", "저장소를 읽을 수 없습니다. 파일 접근 권한과 저장 공간을 확인해 주세요.")
+
     def _delete_execution(self) -> None:
         rel = self._current_rel.replace("\\", "/")
         if self._execution_history is None or not rel.startswith("user/history/executions/"):
             return
         if QMessageBox.question(self, "실행 기록 삭제", "이 실행 기록과 관련 이벤트를 삭제할까요?") != QMessageBox.StandardButton.Yes:
             return
-        if self._execution_history.delete(Path(rel).stem):
+        try:
+            deleted = self._execution_history.delete(Path(rel).stem)
+        except Exception:
+            deleted = False
+        if deleted:
             self._current_rel = ""
             self._title.setText("")
             self._body.setHtml("")
             self.reload_graph()
             self._delete_execution_btn.hide()
             self._delete_all_executions_btn.hide()
+            self._execution_detail_btn.hide()
+        else:
+            QMessageBox.warning(self, "실행 기록 삭제 실패", "일부 파일을 삭제하지 못했습니다. 파일 잠금과 접근 권한을 확인한 뒤 다시 시도해 주세요.")
 
     def _delete_all_executions(self) -> None:
         if self._execution_history is None:
             return
         if QMessageBox.question(self, "전체 실행 기록 삭제", "모든 상세 실행 기록을 삭제할까요?") != QMessageBox.StandardButton.Yes:
             return
-        self._execution_history.delete_all()
+        try:
+            self._execution_history.delete_all()
+            if self._execution_history.list_runs():
+                raise OSError("records remain")
+        except Exception:
+            QMessageBox.warning(self, "실행 기록 삭제 실패", "일부 기록이 남아 있습니다. 파일 잠금과 접근 권한을 확인한 뒤 다시 시도해 주세요.")
+            self.reload_graph()
+            return
         self._current_rel = ""
         self._title.setText("")
         self._body.setHtml("")
         self.reload_graph()
         self._delete_execution_btn.hide()
         self._delete_all_executions_btn.hide()
+        self._execution_detail_btn.hide()
 
     def reload_graph(self) -> None:
         self._graph.build(self._wiki)
+        self._show_storage_status()
 
     def show_note(self, rel_path: str) -> None:
         if not self._wiki:
@@ -461,11 +559,14 @@ class ObsidianWorkspacePage(QWidget):
             return
         try:
             text = self._wiki.read_note(rel_path, allow_executions=True)
-        except OSError:
-            self._body.setHtml("<p>노트를 읽을 수 없습니다.</p>")
+        except Exception:
+            self._body.setPlainText("노트를 읽을 수 없습니다. 저장소 상태를 확인해 주세요.")
+            self._show_storage_status()
             return
         self._current_rel = rel_path
-        execution_note = rel_path.replace("\\", "/").startswith("user/history/executions/")
+        execution_note = not rel_path.startswith("docs/") and self._wiki._is_execution_path(self._wiki.resolve_user_note(rel_path))
+        self._execution_detail_btn.setVisible(execution_note and self._execution_history is not None)
+        self._execution_status.setVisible(execution_note)
         self._delete_execution_btn.setVisible(execution_note and self._execution_history is not None)
         self._delete_all_executions_btn.setVisible(execution_note and self._execution_history is not None)
         title = markdown_heading(text) or rel_path.rsplit("/", 1)[-1].removesuffix(".md")
@@ -476,6 +577,14 @@ class ObsidianWorkspacePage(QWidget):
         self._memo_panel.set_note(rel_path)
         self._memo_panel.hide()
         self._memo_btn.set_count(self._memo_store.count(rel_path))
+        if execution_note:
+            self._body.setPlainText(text)
+            self._show_storage_status()
+            self._pending_original = ""
+            self._hide_original_pane()
+            self._fit_body_height()
+            self._graph.select(rel_path)
+            return
         top, asset = split_note_view(text)
         html = render_wiki_document(top or text)
         if not html:

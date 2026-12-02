@@ -1,0 +1,14 @@
+{
+  "total_files": 235,
+  "unchanged_files": 234,
+  "live_server_log_append": [
+    {
+      "path": "docs\\code-review\\wave19\\recovery-02\\server.stdout.log",
+      "original_content_is_unchanged_prefix": true,
+      "baseline_size": 470993,
+      "current_size": 471329,
+      "appended_bytes": 336
+    }
+  ],
+  "benchmark_results_changed": false
+}

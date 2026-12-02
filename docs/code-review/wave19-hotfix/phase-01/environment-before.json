@@ -1,0 +1,222 @@
+{
+  "memory": {
+    "CommittedBytes": 53460148224,
+    "CommitLimit": 84885753856,
+    "AvailableMBytes": 22059
+  },
+  "processes": [
+    {
+      "ProcessId": 7048,
+      "Name": "wslservice.exe",
+      "ExecutablePath": null,
+      "CommandLine": null
+    },
+    {
+      "ProcessId": 21472,
+      "Name": "ollama app.exe",
+      "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama app.exe",
+      "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama app.exe\" "
+    },
+    {
+      "ProcessId": 6916,
+      "Name": "ollama.exe",
+      "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama.exe",
+      "CommandLine": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama.exe serve"
+    },
+    {
+      "ProcessId": 22388,
+      "Name": "Docker Desktop.exe",
+      "ExecutablePath": "C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe",
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe\" "
+    },
+    {
+      "ProcessId": 22612,
+      "Name": "com.docker.backend.exe",
+      "ExecutablePath": "C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe",
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe\""
+    },
+    {
+      "ProcessId": 23144,
+      "Name": "com.docker.backend.exe",
+      "ExecutablePath": "C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe",
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe\" services"
+    },
+    {
+      "ProcessId": 22880,
+      "Name": "com.docker.build.exe",
+      "ExecutablePath": "C:\\Program Files\\Docker\\Docker\\resources\\com.docker.build.exe",
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\resources\\com.docker.build.exe\" --log-no-timestamp"
+    },
+    {
+      "ProcessId": 11036,
+      "Name": "Docker Desktop.exe",
+      "ExecutablePath": "C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe",
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --analytics-enabled=true --disable-hardware-acceleration=false --crash-reporting-sampling-pct=0 --name=tray"
+    },
+    {
+      "ProcessId": 22772,
+      "Name": "wsl.exe",
+      "ExecutablePath": "C:\\WINDOWS\\System32\\wsl.exe",
+      "CommandLine": "C:\\WINDOWS\\System32\\wsl.exe -d docker-desktop -u root -e wsl-bootstrap run --base-image \"/c/Program Files/Docker/Docker/resources/docker-desktop.iso\" --cli-iso \"/c/Program Files/Docker/Docker/resources/wsl/docker-wsl-cli.iso\" --data-disk 574809b5-643f-2846-9df2-7a485c89b0a6"
+    },
+    {
+      "ProcessId": 22704,
+      "Name": "wsl.exe",
+      "ExecutablePath": "C:\\WINDOWS\\System32\\wsl.exe",
+      "CommandLine": "C:\\WINDOWS\\System32\\wsl.exe -d docker-desktop -e /usr/bin/vpnkit-bridge --pid-file=/run/vpnkit-bridge.pid guest"
+    },
+    {
+      "ProcessId": 6520,
+      "Name": "wsl.exe",
+      "ExecutablePath": "C:\\Program Files\\WSL\\wsl.exe",
+      "CommandLine": "C:\\WINDOWS\\System32\\wsl.exe -d docker-desktop -u root -e wsl-bootstrap run --base-image \"/c/Program Files/Docker/Docker/resources/docker-desktop.iso\" --cli-iso \"/c/Program Files/Docker/Docker/resources/wsl/docker-wsl-cli.iso\" --data-disk 574809b5-643f-2846-9df2-7a485c89b0a6"
+    },
+    {
+      "ProcessId": 22720,
+      "Name": "wsl.exe",
+      "ExecutablePath": "C:\\Program Files\\WSL\\wsl.exe",
+      "CommandLine": "C:\\WINDOWS\\System32\\wsl.exe -d docker-desktop -e /usr/bin/vpnkit-bridge --pid-file=/run/vpnkit-bridge.pid guest"
+    },
+    {
+      "ProcessId": 23424,
+      "Name": "vmmemWSL",
+      "ExecutablePath": null,
+      "CommandLine": null
+    },
+    {
+      "ProcessId": 23848,
+      "Name": "Docker Desktop.exe",
+      "ExecutablePath": "C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe",
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\kwakm\\AppData\\Roaming\\Docker Desktop\" --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAOAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAABgAAAAAAAAAGAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1772,i,3828579648595967248,6734467713125008357,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1808,i,8566212700554385312,9836779269427125742,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1768 /prefetch:2"
+    },
+    {
+      "ProcessId": 23864,
+      "Name": "Docker Desktop.exe",
+      "ExecutablePath": "C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe",
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\kwakm\\AppData\\Roaming\\Docker Desktop\" --standard-schemes=app --enable-sandbox --secure-schemes=app --cors-schemes=dd --fetch-schemes=dd --code-cache-schemes=app --field-trial-handle=1772,i,3828579648595967248,6734467713125008357,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1808,i,8566212700554385312,9836779269427125742,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2040 /prefetch:11"
+    },
+    {
+      "ProcessId": 24296,
+      "Name": "wslrelay.exe",
+      "ExecutablePath": "C:\\Program Files\\WSL\\wslrelay.exe",
+      "CommandLine": " --mode 2 --vm-id {2c18f81b-8aec-48d5-986e-e62552986c5f} --handle 1640"
+    },
+    {
+      "ProcessId": 23664,
+      "Name": "wslhost.exe",
+      "ExecutablePath": "C:\\Program Files\\WSL\\wslhost.exe",
+      "CommandLine": " --vm-id {2c18f81b-8aec-48d5-986e-e62552986c5f} --handle 1820"
+    },
+    {
+      "ProcessId": 23680,
+      "Name": "wslhost.exe",
+      "ExecutablePath": "C:\\Program Files\\WSL\\wslhost.exe",
+      "CommandLine": " --vm-id {2c18f81b-8aec-48d5-986e-e62552986c5f} --handle 1848"
+    },
+    {
+      "ProcessId": 24252,
+      "Name": "wslhost.exe",
+      "ExecutablePath": "C:\\Program Files\\WSL\\wslhost.exe",
+      "CommandLine": " --distro-id {7606e923-30f3-489c-8dbc-cc84a166ae91} --vm-id {2c18f81b-8aec-48d5-986e-e62552986c5f} --handle 784 --event 808 --parent 812"
+    },
+    {
+      "ProcessId": 24240,
+      "Name": "wslhost.exe",
+      "ExecutablePath": "C:\\Program Files\\WSL\\wslhost.exe",
+      "CommandLine": " --distro-id {7606e923-30f3-489c-8dbc-cc84a166ae91} --vm-id {2c18f81b-8aec-48d5-986e-e62552986c5f} --handle 800 --event 824 --parent 828"
+    },
+    {
+      "ProcessId": 24864,
+      "Name": "docker-agent.exe",
+      "ExecutablePath": "C:\\Program Files\\Docker\\cli-plugins\\docker-agent.exe",
+      "CommandLine": "\"C:\\Program Files\\Docker\\cli-plugins\\docker-agent.exe\" serve api --listen npipe://\\\\.\\pipe\\dockerAgent --data-dir C:\\Users\\kwakm\\AppData\\Roaming\\Docker\\cagent --models-gateway https://ai-backend-service.docker.com/proxy/gordon-light?origin=desktop&desktopVersion=4.91.0&gordonTag=v11-light --mcp-oauth-redirect-uri https://ai-backend-service.docker.com/gordon/mcp-oauth/callback https://ai-backend-service.docker.com/proxy/gordon-agent?gordonTag=v11-light&desktopVersion=4.91.0&origin=desktop --pull-interval 60"
+    },
+    {
+      "ProcessId": 25208,
+      "Name": "ollama.exe",
+      "ExecutablePath": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe",
+      "CommandLine": "\"C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe\" serve"
+    },
+    {
+      "ProcessId": 52220,
+      "Name": "pwsh.exe",
+      "ExecutablePath": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\" -Command \"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\n$mem = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory; $os = Get-CimInstance Win32_OperatingSystem; $p = Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'ollama|vmmem|docker|wsl' -or $_.CommandLine -match 'IRIS-Model|train.py|torchrun|accelerate launch' }; $snapshot = @{time=(Get-Date -Format o);memory=($mem | Select-Object CommittedBytes,CommitLimit,AvailableMBytes);ram=($os | Select-Object TotalVisibleMemorySize,FreePhysicalMemory);pagefile=@(Get-CimInstance Win32_PageFileUsage | Select-Object Name,AllocatedBaseSize,CurrentUsage,PeakUsage);disks=@(Get-PSDrive -PSProvider FileSystem | Select-Object Name,Used,Free);processes=@($p | Select-Object ProcessId,Name,ExecutablePath,CommandLine);gpu=(& nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version --format=csv);compute=(& nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv)}; $snapshot | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 docs/code-review/wave19-hotfix/phase-01/environment-before.json; $snapshot.memory; $snapshot.ram; $snapshot.pagefile; $snapshot.disks; $p | Where-Object {$_.Name -match 'ollama|vmmem' -or $_.CommandLine -match 'IRIS-Model|torchrun'} | Select-Object ProcessId,Name,CommandLine | Format-List; docker ps --format '{{.Names}} {{.Status}}'; wsl --list --running --quiet\""
+    }
+  ],
+  "ram": {
+    "TotalVisibleMemorySize": 49341812,
+    "FreePhysicalMemory": 22578172
+  },
+  "time": "2026-12-02T15:29:06.2871075+09:00",
+  "compute": [
+    "pid, process_name, used_gpu_memory [MiB]",
+    "1664, [Insufficient Permissions], [N/A]",
+    "12656, C:\\Windows\\System32\\ShellHost.exe, [N/A]",
+    "13788, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe, [N/A]",
+    "13184, C:\\Windows\\explorer.exe, [N/A]",
+    "15804, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]",
+    "15780, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe, [N/A]",
+    "17128, C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe, [N/A]",
+    "15756, C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe, [N/A]",
+    "18192, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe, [N/A]",
+    "21492, C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.26101.119.0_x64__8wekyb3d8bbwe\\PhoneExperienceHost.exe, [N/A]",
+    "15688, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]",
+    "12440, [Insufficient Permissions], [N/A]",
+    "23848, C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe, [N/A]",
+    "18428, C:\\Program Files (x86)\\Myth.Cool\\MythCool.exe, [N/A]",
+    "12104, C:\\Program Files\\Riot Vanguard\\vgtray.exe, [N/A]",
+    "15976, C:\\Program Files\\WindowsApps\\MicrosoftWindows.Client.WebExperience_526.28801.60.0_x64__cw5n1h2txyewy\\WidgetBoard.exe, [N/A]",
+    "25992, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe, [N/A]",
+    "26944, C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe, [N/A]",
+    "11884, C:\\Program Files (x86)\\Steam\\steam.exe, [N/A]",
+    "23172, C:\\Users\\kwakm\\AppData\\Local\\Programs\\Notion\\Notion.exe, [N/A]",
+    "23012, C:\\Program Files (x86)\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe, [N/A]",
+    "28952, C:\\Program Files (x86)\\Epic Games\\Launcher\\Engine\\Binaries\\Win64\\EpicWebHelper.exe, [N/A]",
+    "29552, C:\\Program Files (x86)\\Epic Games\\Epic Online Services\\managedArtifacts\\98bc04bc842e4906993fd6d6644ffb8d\\EOSOverlayRenderer-Win64-Shipping.exe, [N/A]",
+    "30324, C:\\Users\\kwakm\\AppData\\Local\\Discord\\app-1.0.9270\\Discord.exe, [N/A]",
+    "12872, C:\\Program Files (x86)\\Steam\\steamapps\\common\\wallpaper_engine\\wallpaper64.exe, [N/A]",
+    "15500, C:\\Users\\kwakm\\AppData\\Roaming\\Movavi Suite\\MovaviSuite.exe, [N/A]",
+    "31988, C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe, [N/A]",
+    "34436, C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe, [N/A]",
+    "32588, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe, [N/A]",
+    "39268, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]",
+    "5320, C:\\Program Files\\WindowsApps\\OpenAI.ChatGPT-Desktop_1.2026.190.0_x64__2p2nqsd0c76g0\\app\\ChatGPT Classic.exe, [N/A]",
+    "38980, C:\\Program Files\\WindowsApps\\9426MICRO-STARINTERNATION.MSICenter_2.0.76.0_x64__kzh8wxbdkxb8p\\DCv2\\DCv2.exe, [N/A]",
+    "16012, C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe, [N/A]",
+    "3400, C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\undocked_copilot\\copilotapphost.exe, [N/A]",
+    "39552, C:\\Program Files\\WindowsApps\\AdvancedMicroDevicesInc-2.AMDRadeonSoftware_10.24.30026.0_x64__0a9344xs7nr4m\\radeonsoftware\\RadeonSoftware.exe, [N/A]",
+    "31800, C:\\Windows\\System32\\ApplicationFrameHost.exe, [N/A]",
+    "39776, C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe, [N/A]",
+    "23988, [Insufficient Permissions], [N/A]",
+    "32436, C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe, [N/A]",
+    "40148, C:\\Users\\kwakm\\AppData\\Local\\Programs\\cursor\\Cursor.exe, [N/A]",
+    "49688, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]",
+    "46736, [Insufficient Permissions], [N/A]",
+    "51344, C:\\Program Files\\Python313\\pythonw.exe, [N/A]"
+  ],
+  "disks": [
+    {
+      "Name": "C",
+      "Used": 1794086678528,
+      "Free": 205394657280
+    },
+    {
+      "Name": "Temp",
+      "Used": 1794086678528,
+      "Free": 205394657280
+    }
+  ],
+  "gpu": [
+    "name, memory.total [MiB], memory.used [MiB], driver_version",
+    "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 1712 MiB, 610.88"
+  ],
+  "pagefile": [
+    {
+      "Name": "C:\\pagefile.sys",
+      "AllocatedBaseSize": 32768,
+      "CurrentUsage": 778,
+      "PeakUsage": 2675
+    }
+  ]
+}

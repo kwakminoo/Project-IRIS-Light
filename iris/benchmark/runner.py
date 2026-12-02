@@ -65,6 +65,16 @@ def make_plan(datasets):
     return plans
 
 
+def validate_plan(datasets, plan):
+    if not isinstance(plan, dict) or not plan or set(plan) - set(datasets):
+        raise ValueError('unknown or empty benchmark plan')
+    for benchmark, ids in plan.items():
+        if (not isinstance(ids, list) or not ids or any(not isinstance(i, str) for i in ids)
+                or len(ids) != len(set(ids)) or set(ids) - {r['id'] for r in datasets[benchmark]}):
+            raise ValueError('unknown, empty or duplicate task IDs: ' + benchmark)
+    return plan
+
+
 def report(store):
     rows = store.results()
     summary = summarize(rows)
@@ -126,6 +136,8 @@ def run_item(args, benchmark, row, track, profile, work):
         result["failure_type"] = None if result["success"] else "MODEL"
     except Exception as exc:
         kind = classify_failure(exc)
+        if args.stage == 'essential':
+            kind = {'TIMEOUT': 'BUDGET_EXCEEDED', 'TOOL': 'MODEL', 'UNVERIFIED': 'SYSTEM'}.get(kind, kind)
         result.update(status='FAIL' if kind == 'MODEL' else 'BLOCKED', error=str(exc), failure_type=kind)
     finally:
         if session is not None:
@@ -146,6 +158,8 @@ def run_item(args, benchmark, row, track, profile, work):
                       elapsed_seconds=time.monotonic() - start,
                       input_tokens=sum(c["input_tokens"] for c in calls) if calls and all(c.get("input_tokens") is not None for c in calls) else None,
                       generated_tokens=sum(c["generated_tokens"] for c in calls) if calls and all(c.get("generated_tokens") is not None for c in calls) else None,
+                      cached_tokens=sum(c['cached_tokens'] for c in calls) if calls and all(c.get('cached_tokens') is not None for c in calls) else None,
+                      peak_vram_mib=None,
                       finish_reasons=[c["finish_reason"] for c in calls],
                       provider_errors=[c["provider_error"] for c in all_calls if c.get("provider_error")],
                       context_overflow=result["failure_type"] == "CONTEXT")
@@ -155,7 +169,9 @@ def run_item(args, benchmark, row, track, profile, work):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", required=True)
-    parser.add_argument("--stage", choices=("smoke", "initial", "full"), default="smoke")
+    parser.add_argument("--stage", choices=("smoke", "initial", "full", "essential"), default="smoke")
+    parser.add_argument('--plan', type=Path, help='Frozen essential benchmark ID/cohort selection')
+    parser.add_argument('--prepare-only', action='store_true', help='Freeze manifest without inference')
     parser.add_argument("--benchmarks", nargs="+", choices=tuple(INITIAL), default=list(INITIAL))
     parser.add_argument("--tracks", nargs="+", choices=("B", "C"), default=["B", "C"])
     parser.add_argument("--profile", type=Path, required=True)
@@ -207,6 +223,15 @@ def main():
             raise RuntimeError("dataset revision changed")
         datasets[benchmark] = json.loads(file.read_text(encoding="utf-8"))
     plans = make_plan(datasets)
+    selection = None
+    if args.stage == 'essential':
+        if args.plan is None:
+            parser.error('essential evaluation requires --plan')
+        selection = json.loads(args.plan.read_text(encoding='utf-8'))
+        for benchmark, ids in validate_plan(datasets, selection['benchmarks']).items():
+            plans[benchmark]['essential'] = ids
+        if any('essential' not in plans[b] for b in args.benchmarks):
+            parser.error('essential plan does not cover requested benchmarks')
     if set(args.task_ids or []) - {i for b in args.benchmarks for i in plans[b][args.stage]}:
         parser.error('task IDs must belong to the frozen plan for the selected stage and benchmarks')
     profiles = {name: {**profile, **limits} for name, limits in {
@@ -225,7 +250,15 @@ def main():
                 'engine_packages': core_packages,
                 "engine_python": str(args.engine_python), "evaluation_python": str(args.eval_python),
                 "formal": False if args.allow_pilot else True}
+    if args.stage == 'essential':
+        manifest.update(selection=selection, time_budget_seconds=args.time_budget, stage='essential')
+        if profile['iris_code_version'] != args.code_version:
+            raise RuntimeError('frozen essential profile source hash changed')
     with RunStore(args.output / args.run_id, manifest, resume=args.resume) as store:
+        if args.prepare_only:
+            report(store)
+            print('Manifest frozen without inference: ' + str(store.root / 'manifest.json'))
+            return
         if args.stage == 'full' and any(not store.completed(b, t, i)
                 for b in args.benchmarks for t in args.tracks for i in plans[b]['initial']):
             raise RuntimeError('full evaluation requires the initial stage to be completed')
@@ -237,34 +270,40 @@ def main():
         started = time.monotonic()
         selected = {b: [next(r for r in datasets[b] if r["id"] == task_id) for task_id in plans[b][args.stage]
                         if not args.task_ids or task_id in args.task_ids] for b in args.benchmarks}
-        for index in range(max(map(len, selected.values()), default=0)):
-            for benchmark, tasks in selected.items():
-                if index >= len(tasks):
+        order = ([(i, b, tasks) for b, tasks in selected.items() for i in range(len(tasks))]
+                 if args.stage == 'essential' else
+                 [(i, b, tasks) for i in range(max(map(len, selected.values()), default=0))
+                  for b, tasks in selected.items()])
+        for index, benchmark, tasks in order:
+            if index >= len(tasks):
+                continue
+            for track in args.tracks if index % 2 == 0 else list(reversed(args.tracks)):
+                row = tasks[index]
+                if store.completed(benchmark, track, row["id"]):
                     continue
-                for track in args.tracks if index % 2 == 0 else list(reversed(args.tracks)):
-                    row = tasks[index]
-                    if store.completed(benchmark, track, row["id"]):
-                        continue
-                    if elapsed + time.monotonic() - started + profiles[benchmark]["max_seconds"] > args.time_budget:
-                        report(store)
-                        atomic_json(state_file, {"elapsed_seconds": elapsed + time.monotonic() - started})
-                        print("Time reserve exhausted; completed items are durable. Resume with the same run ID.")
-                        return
-                    task_work = store.root / "work" / hashlib.sha256((benchmark + track + row["id"]).encode()).hexdigest()
-                    attempt = len(list(task_work.glob('attempt-*'))) + 1
-                    work = task_work / f'attempt-{attempt}'
-                    work.mkdir(parents=True, exist_ok=False)
-                    atomic_json(state_file, {"elapsed_seconds": elapsed + time.monotonic() - started,
-                                             "inflight_started": time.time(), "task_id": row['id'], 'track': track})
-                    result = run_item(args, benchmark, row, track, profiles[benchmark], work)
-                    result.update(attempt=attempt, retried=attempt > 1)
-                    store.record(result)
-                    atomic_json(state_file, {"elapsed_seconds": elapsed + time.monotonic() - started})
+                if elapsed + time.monotonic() - started + profiles[benchmark]["max_seconds"] > args.time_budget:
                     report(store)
-                    print(json.dumps({k: result[k] for k in ("benchmark", "track", "task_id", "status", "score", "failure_type")}), flush=True)
-                    if result["failure_type"] == "PROVIDER":
-                        print("Provider circuit breaker stopped inference; repair before starting a new run.", flush=True)
-                        return
+                    atomic_json(state_file, {"elapsed_seconds": elapsed + time.monotonic() - started})
+                    print("Time reserve exhausted; completed items are durable. Resume with the same run ID.")
+                    return
+                task_work = store.root / "work" / hashlib.sha256((benchmark + track + row["id"]).encode()).hexdigest()
+                attempt = len(list(task_work.glob('attempt-*'))) + 1
+                work = task_work / f'attempt-{attempt}'
+                work.mkdir(parents=True, exist_ok=False)
+                atomic_json(state_file, {"elapsed_seconds": elapsed + time.monotonic() - started,
+                                         "inflight_started": time.time(), "task_id": row['id'], 'track': track})
+                result = run_item(args, benchmark, row, track, profiles[benchmark], work)
+                result.update(attempt=attempt, retried=attempt > 1)
+                store.record(result)
+                atomic_json(state_file, {"elapsed_seconds": elapsed + time.monotonic() - started})
+                report(store)
+                print(json.dumps({k: result[k] for k in ("benchmark", "track", "task_id", "status", "score", "failure_type")}), flush=True)
+                if result["failure_type"] == "PROVIDER":
+                    print("Provider circuit breaker stopped inference; repair before starting a new run.", flush=True)
+                    return
+                if 'memory resource gate' in result.get('error', ''):
+                    print('Commit safety reserve reached; resume only after resource recovery.', flush=True)
+                    return
 
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+creating QApplication
+importing MainWindow
+creating MainWindow
+updating live context gauge
+PASS real Qt gauge: allocation and effective context 131072
+[APP] closeEvent called
+[APP] main window destroyed

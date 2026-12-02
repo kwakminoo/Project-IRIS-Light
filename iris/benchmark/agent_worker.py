@@ -14,7 +14,7 @@ def main():
     validate_task(task)
     from agent.safe_worker_policy import _bind_safe_worker_policy
     _bind_safe_worker_policy(safe_mode=True, ignore_user_config=True, config={
-        "model": {"ollama_num_ctx": 64000},
+        "model": {"ollama_num_ctx": max(64000, task["profile"]["allocated_context"])},
         "agent": {"max_turns": task["profile"]["max_model_calls"], "tool_choice": "auto"},
         "compression": {"enabled": False},
     })

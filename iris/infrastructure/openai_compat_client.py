@@ -373,6 +373,7 @@ def stream_chat(
     auth_style: str = "bearer",
     timeout: float = 120.0,
     _include_usage: bool = True,
+    request_observer=None,
 ) -> Iterator[dict[str, Any]]:
     """Yield content, normalized token usage, and terminal state."""
     root = normalize_base_url(base_url)
@@ -387,6 +388,9 @@ def stream_chat(
         body["stream_options"] = {"include_usage": True}
     from iris.runtime.attachment_context import trace_payload
     trace_payload("openai_compat", body)
+    if request_observer is not None:
+        from iris.storage.execution_privacy import observe_request
+        observe_request(request_observer, body)
     data = json.dumps(body).encode("utf-8")
     req = Request(
         f"{root}/chat/completions",
@@ -411,6 +415,7 @@ def stream_chat(
                 auth_style=auth_style,
                 timeout=timeout,
                 _include_usage=False,
+                request_observer=request_observer,
             )
             return
         raise HttpFail(int(exc.code), detail or str(exc.reason)) from exc
@@ -442,7 +447,8 @@ def stream_chat(
                 raise RuntimeError(f"OpenAI-compatible stream: {str(detail or error)[:400]}")
             usage = parse_stream_usage(obj)
             if usage is not None:
-                yield {"content": None, "usage": usage, "done": False}
+                yield {"content": None, "usage": usage, "done": False,
+                       **({"raw": obj} if request_observer is not None else {})}
             choices = obj.get("choices") if isinstance(obj, dict) else None
             if not isinstance(choices, list) or not choices:
                 continue

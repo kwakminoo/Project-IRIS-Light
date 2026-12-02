@@ -1,0 +1,476 @@
+[
+  {
+    "ProcessId": 21472,
+    "Name": "ollama app.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama app.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama app.exe\" "
+  },
+  {
+    "ProcessId": 6916,
+    "Name": "ollama.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama.exe",
+    "CommandLine": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\ollama.exe serve"
+  },
+  {
+    "ProcessId": 23424,
+    "Name": "vmmemWSL",
+    "ExecutablePath": null,
+    "CommandLine": null
+  },
+  {
+    "ProcessId": 37396,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 37628,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 37220,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 38608,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\z9EuMragdTxBAamj\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\z9EuMragdTxBAamj\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\z9EuMragdTxBAamj\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 38640,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\z9EuMragdTxBAamj\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 25208,
+    "Name": "ollama.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe\" serve"
+  },
+  {
+    "ProcessId": 35780,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 40132,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 32700,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\HgmWYqlqzm0Ps_ht\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\HgmWYqlqzm0Ps_ht\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\HgmWYqlqzm0Ps_ht\\Scripts\\mcp-for-unity.exe\" --transport stdio"
+  },
+  {
+    "ProcessId": 42980,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.14-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\HgmWYqlqzm0Ps_ht\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\HgmWYqlqzm0Ps_ht\\Scripts\\mcp-for-unity.exe\" --transport stdio"
+  },
+  {
+    "ProcessId": 40216,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 42668,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 41468,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 41532,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.EXE\" mcp serve"
+  },
+  {
+    "ProcessId": 22148,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.EXE\" mcp serve"
+  },
+  {
+    "ProcessId": 44616,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 8704,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 43184,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 45060,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 42424,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 43780,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 32620,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 44888,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 6180,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 45120,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 47600,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 45856,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 46828,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 46704,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 46660,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 42688,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 48720,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 46656,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 45608,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 53156,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 42820,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 14632,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 50148,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 43824,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 45552,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 21908,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 44656,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 11484,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 10420,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 50208,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 35052,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 43676,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 49496,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 52212,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 52404,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 42988,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 44512,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 49220,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 46028,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 15416,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 52740,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 50716,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 53284,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 55132,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 54004,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 49288,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 45328,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 50024,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 16584,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 44160,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 47676,
+    "Name": "ollama.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe\" serve"
+  },
+  {
+    "ProcessId": 42496,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 55756,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 46008,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 46780,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 36648,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 44188,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Program Files\\Python313\\python.exe\" -m code_review_graph serve --repo C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main"
+  },
+  {
+    "ProcessId": 37416,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 31084,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Program Files\\Python313\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\tools\\headroom-ai\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\.local\\bin\\headroom.exe\" mcp serve"
+  },
+  {
+    "ProcessId": 54464,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  },
+  {
+    "ProcessId": 37212,
+    "Name": "python.exe",
+    "ExecutablePath": "C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe",
+    "CommandLine": "\"C:\\Users\\kwakm\\AppData\\Roaming\\uv\\python\\cpython-3.11-windows-x86_64-none\\python.exe\" \"C:\\Users\\kwakm\\AppData\\Local\\uv\\cache\\archive-v0\\wDiyf-dPxpIFJDVU\\Scripts\\blender-mcp.exe\""
+  }
+]

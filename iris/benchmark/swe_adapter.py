@@ -13,6 +13,15 @@ from .providers import LocalSession
 from .core import bounded_process
 
 
+CODING_CONTRACT = ('Work in the provided repository. Find the cause of the issue and actually modify the necessary '
+    'source files. Run relevant tests where possible. Inspect the actual changes and patch. '
+    'Finish with the changes and verification results supported by execution evidence.\n\n')
+
+
+def coding_prompt(row):
+    return CODING_CONTRACT + row['prompt']
+
+
 def grade_in_linux(spec, prediction, request, work, image_id, timeout):
     name = 'iris-evaluator-' + uuid.uuid4().hex
     worker = Path(__file__).with_name('swe_linux.py').resolve()
@@ -82,11 +91,11 @@ def run(request):
         network_disabled=True, mem_limit="4g", nano_cpus=2_000_000_000, pids_limit=256,
         labels={"iris.benchmark": request["run_id"]}, working_dir="/testbed")
     schema = {"type": "function", "function": {"name": "run_command",
-        "description": "Run a Bash command in the isolated /testbed repository. Network is disabled. Output is capped at 24000 characters.",
+        "description": "Run a Bash command in the isolated /testbed repository. Network is disabled. Returns stdout, stderr and exit_code.",
         "parameters": {"type": "object", "properties": {"command": {"type": "string"}},
                        "required": ["command"], "additionalProperties": False}}}
     generation_profile = {**request['profile'], 'max_seconds': max(1, int(deadline - time.monotonic()) - 600)}
-    session = LocalSession({"prompt": row["prompt"], "tools": [schema], "profile": generation_profile,
+    session = LocalSession({"prompt": coding_prompt(row), "tools": [schema], "profile": generation_profile,
                             "base_url": request["base_url"]}, work)
     result = {"score": None, "success": False, "resources": state, "image_digest": image_digest,
               'generation_seconds_reserved': generation_profile['max_seconds'], 'grading_seconds_reserved': 600}
@@ -96,7 +105,7 @@ def run(request):
             "bash", "-lc", args["command"]], capture_output=True, text=True, encoding="utf-8",
             errors="replace", timeout=timeout + 10)
         return {"ok": process.returncode == 0, "exit_code": process.returncode,
-                "stdout": process.stdout[:24000], "stderr": process.stderr[:12000]}
+                "stdout": process.stdout, "stderr": process.stderr}
     try:
         setup = container.exec_run(["git", "reset", "--hard", row["private"]["base_commit"]], workdir="/testbed")
         if setup.exit_code:
@@ -109,6 +118,13 @@ def run(request):
     except Exception as exc:
         result["error"] = str(exc)
     finally:
+        if not (work / 'model.patch').exists():
+            try:
+                partial = container.exec_run(['git', 'diff', '--binary', 'HEAD'], workdir='/testbed')
+                (work / 'model.patch').write_bytes(partial.output)
+                result['partial_patch_exit_code'] = partial.exit_code
+            except Exception as exc:
+                result['partial_patch_error'] = str(exc)
         container.remove(force=True)
         result.update(calls=session.calls, tools=session.tool_calls, internal_tool_calls=session.internal_tool_calls)
     if result.get("error"):

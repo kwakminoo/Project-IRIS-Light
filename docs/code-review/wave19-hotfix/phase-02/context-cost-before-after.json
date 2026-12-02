@@ -1,0 +1,1037 @@
+{
+  "measurement_notes": [
+    "Component runner token counts tokenize serialized JSON; these are not additive Harmony provider usage.",
+    "Estimated component tokens below are Core rough estimates; never presented as exact tokens.",
+    "One paired ordinary-turn sample only. Artifacts workload is not a before/after success comparison.",
+    "Resource samples are machine-wide at approximately one-second intervals, not process-only peaks."
+  ],
+  "cases": {
+    "chat": {
+      "8192": {
+        "before": {
+          "schema_tokens": 1174,
+          "schema_bytes": 4453,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "content_extract",
+            "read_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 126
+        },
+        "after": {
+          "schema_tokens": 372,
+          "schema_bytes": 1432,
+          "visible": [
+            "get_state",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 132
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3308,
+          "schema_bytes": 13181,
+          "visible": [
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 112
+        },
+        "after": {
+          "schema_tokens": 372,
+          "schema_bytes": 1432,
+          "visible": [
+            "get_state",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 132
+        }
+      }
+    },
+    "email": {
+      "8192": {
+        "before": {
+          "schema_tokens": 1174,
+          "schema_bytes": 4453,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "content_extract",
+            "read_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 126
+        },
+        "after": {
+          "schema_tokens": 533,
+          "schema_bytes": 2052,
+          "visible": [
+            "get_state",
+            "email_list_accounts",
+            "email_list_messages",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3308,
+          "schema_bytes": 13181,
+          "visible": [
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 112
+        },
+        "after": {
+          "schema_tokens": 533,
+          "schema_bytes": 2052,
+          "visible": [
+            "get_state",
+            "email_list_accounts",
+            "email_list_messages",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        }
+      }
+    },
+    "calendar": {
+      "8192": {
+        "before": {
+          "schema_tokens": 1174,
+          "schema_bytes": 4453,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "content_extract",
+            "read_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 126
+        },
+        "after": {
+          "schema_tokens": 417,
+          "schema_bytes": 1622,
+          "visible": [
+            "get_state",
+            "calendar_list_events",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 131
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3308,
+          "schema_bytes": 13181,
+          "visible": [
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 112
+        },
+        "after": {
+          "schema_tokens": 417,
+          "schema_bytes": 1622,
+          "visible": [
+            "get_state",
+            "calendar_list_events",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 131
+        }
+      }
+    },
+    "file": {
+      "8192": {
+        "before": {
+          "schema_tokens": 638,
+          "schema_bytes": 2409,
+          "visible": [
+            "get_state",
+            "local_read_file",
+            "search_files",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 129
+        },
+        "after": {
+          "schema_tokens": 638,
+          "schema_bytes": 2409,
+          "visible": [
+            "get_state",
+            "local_read_file",
+            "search_files",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3308,
+          "schema_bytes": 13181,
+          "visible": [
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 112
+        },
+        "after": {
+          "schema_tokens": 638,
+          "schema_bytes": 2409,
+          "visible": [
+            "get_state",
+            "local_read_file",
+            "search_files",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        }
+      }
+    },
+    "pdf": {
+      "8192": {
+        "before": {
+          "schema_tokens": 1174,
+          "schema_bytes": 4453,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "content_extract",
+            "read_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 126
+        },
+        "after": {
+          "schema_tokens": 543,
+          "schema_bytes": 2059,
+          "visible": [
+            "get_state",
+            "content_extract",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 131
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3308,
+          "schema_bytes": 13181,
+          "visible": [
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 112
+        },
+        "after": {
+          "schema_tokens": 543,
+          "schema_bytes": 2059,
+          "visible": [
+            "get_state",
+            "content_extract",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 131
+        }
+      }
+    },
+    "ide": {
+      "8192": {
+        "before": {
+          "schema_tokens": 1174,
+          "schema_bytes": 4453,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "content_extract",
+            "read_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 126
+        },
+        "after": {
+          "schema_tokens": 1030,
+          "schema_bytes": 3984,
+          "visible": [
+            "get_state",
+            "read_file",
+            "apply_patch",
+            "write_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 128
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3308,
+          "schema_bytes": 13181,
+          "visible": [
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 112
+        },
+        "after": {
+          "schema_tokens": 1030,
+          "schema_bytes": 3984,
+          "visible": [
+            "get_state",
+            "read_file",
+            "apply_patch",
+            "write_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 128
+        }
+      }
+    },
+    "terminal": {
+      "8192": {
+        "before": {
+          "schema_tokens": 957,
+          "schema_bytes": 3752,
+          "visible": [
+            "terminal",
+            "get_state",
+            "process_manage",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 129
+        },
+        "after": {
+          "schema_tokens": 957,
+          "schema_bytes": 3752,
+          "visible": [
+            "terminal",
+            "get_state",
+            "process_manage",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 1738,
+          "schema_bytes": 7256,
+          "visible": [
+            "terminal",
+            "process_manage",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        },
+        "after": {
+          "schema_tokens": 957,
+          "schema_bytes": 3752,
+          "visible": [
+            "terminal",
+            "get_state",
+            "process_manage",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        }
+      }
+    },
+    "web": {
+      "8192": {
+        "before": {
+          "schema_tokens": 1174,
+          "schema_bytes": 4453,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "content_extract",
+            "read_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 126
+        },
+        "after": {
+          "schema_tokens": 568,
+          "schema_bytes": 2137,
+          "visible": [
+            "get_state",
+            "web_search",
+            "web_extract",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3308,
+          "schema_bytes": 13181,
+          "visible": [
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 112
+        },
+        "after": {
+          "schema_tokens": 568,
+          "schema_bytes": 2137,
+          "visible": [
+            "get_state",
+            "web_search",
+            "web_extract",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 130
+        }
+      }
+    },
+    "memory": {
+      "8192": {
+        "before": {
+          "schema_tokens": 1248,
+          "schema_bytes": 4748,
+          "visible": [
+            "memory_search",
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "content_extract",
+            "read_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 125
+        },
+        "after": {
+          "schema_tokens": 615,
+          "schema_bytes": 2332,
+          "visible": [
+            "memory_search",
+            "get_state",
+            "wiki_search",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 129
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3385,
+          "schema_bytes": 13482,
+          "visible": [
+            "memory_search",
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 111
+        },
+        "after": {
+          "schema_tokens": 615,
+          "schema_bytes": 2332,
+          "visible": [
+            "memory_search",
+            "get_state",
+            "wiki_search",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 129
+        }
+      }
+    },
+    "mixed": {
+      "8192": {
+        "before": {
+          "schema_tokens": 1174,
+          "schema_bytes": 4453,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "content_extract",
+            "read_file",
+            "terminal",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 126
+        },
+        "after": {
+          "schema_tokens": 1134,
+          "schema_bytes": 4338,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "email_list_accounts",
+            "email_list_messages",
+            "calendar_list_events",
+            "write_file",
+            "apply_patch",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 125
+        }
+      },
+      "131072": {
+        "before": {
+          "schema_tokens": 3308,
+          "schema_bytes": 13181,
+          "visible": [
+            "ping",
+            "get_catalog",
+            "get_state",
+            "settings_get",
+            "wiki_list_notes",
+            "wiki_search",
+            "wiki_write_user_note",
+            "email_list_accounts",
+            "calendar_list_events",
+            "local_read_file",
+            "process_manage",
+            "terminal",
+            "session_search",
+            "chat_new_session",
+            "write_file",
+            "web_search",
+            "web_extract",
+            "read_file",
+            "apply_patch",
+            "wiki_open_note",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 112
+        },
+        "after": {
+          "schema_tokens": 1134,
+          "schema_bytes": 4338,
+          "visible": [
+            "get_state",
+            "search_files",
+            "local_read_file",
+            "email_list_accounts",
+            "email_list_messages",
+            "calendar_list_events",
+            "write_file",
+            "apply_patch",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "deferred": 125
+        }
+      }
+    }
+  },
+  "ordinary_turn": {
+    "before": {
+      "actual_input_tokens": 1075,
+      "actual_generated_tokens": 58,
+      "cached_tokens": null,
+      "finish_reason": "stop",
+      "provider_seconds": 2.303,
+      "total_seconds": 7.761737900000298,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "success": true,
+      "component_estimated_tokens": {
+        "system": 491,
+        "history": 23,
+        "attachment": 0,
+        "memory": 0,
+        "result": 0,
+        "schemas": 877
+      },
+      "peak_vram_mib": null,
+      "cpu_usage": null,
+      "ram_usage": null
+    },
+    "stage2": {
+      "actual_input_tokens": 668,
+      "actual_generated_tokens": 53,
+      "cached_tokens": null,
+      "finish_reason": "stop",
+      "provider_seconds": 1.319,
+      "total_seconds": 6.872581399999035,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "success": true,
+      "component_estimated_tokens": {
+        "system": 491,
+        "history": 23,
+        "attachment": 0,
+        "memory": 0,
+        "result": 0,
+        "schemas": 262
+      },
+      "peak_vram_mib": null,
+      "cpu_usage": null,
+      "ram_usage": null
+    },
+    "final": {
+      "actual_input_tokens": 668,
+      "actual_generated_tokens": 70,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "provider_seconds": 1.556,
+      "total_seconds": 6.846649399998569,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "success": true,
+      "component_estimated_tokens": {
+        "system": 491,
+        "history": 23,
+        "attachment": 0,
+        "memory": 0,
+        "result": 0,
+        "schemas": 262
+      },
+      "peak_vram_mib": null,
+      "cpu_usage": null,
+      "ram_usage": null
+    }
+  },
+  "training_eligible": false,
+  "provider_component_measurements": {
+    "method": "Actual runner tokenizer on each privacy-safe saved JSON group; not additive Harmony usage. Omitted captures exclude private reasoning and are not the full original payload.",
+    "training_eligible": false,
+    "cases": {
+      "live-simple-before": [
+        {
+          "capture_status": "complete",
+          "provider_usage": "See corresponding model_call; component serialization is not the provider chat template.",
+          "system_serialized_tokens": 399,
+          "user_serialized_tokens": 29,
+          "assistant_serialized_tokens": 0,
+          "tool_serialized_tokens": 0,
+          "tools_serialized_tokens": 1174
+        }
+      ],
+      "live-simple-final": [
+        {
+          "capture_status": "complete",
+          "provider_usage": "See corresponding model_call; component serialization is not the provider chat template.",
+          "system_serialized_tokens": 399,
+          "user_serialized_tokens": 29,
+          "assistant_serialized_tokens": 0,
+          "tool_serialized_tokens": 0,
+          "tools_serialized_tokens": 372
+        }
+      ],
+      "live-artifact-read": [
+        {
+          "capture_status": "complete",
+          "provider_usage": "See corresponding model_call; component serialization is not the provider chat template.",
+          "system_serialized_tokens": 399,
+          "user_serialized_tokens": 108,
+          "assistant_serialized_tokens": 0,
+          "tool_serialized_tokens": 0,
+          "tools_serialized_tokens": 473
+        },
+        {
+          "capture_status": "omitted",
+          "provider_usage": "See corresponding model_call; component serialization is not the provider chat template.",
+          "system_serialized_tokens": 399,
+          "user_serialized_tokens": 108,
+          "assistant_serialized_tokens": 42,
+          "tool_serialized_tokens": 316,
+          "tools_serialized_tokens": 473
+        },
+        {
+          "capture_status": "omitted",
+          "provider_usage": "See corresponding model_call; component serialization is not the provider chat template.",
+          "system_serialized_tokens": 399,
+          "user_serialized_tokens": 108,
+          "assistant_serialized_tokens": 83,
+          "tool_serialized_tokens": 637,
+          "tools_serialized_tokens": 473
+        }
+      ]
+    }
+  },
+  "artifact_attempt": {
+    "status": "FAILED: fixture rel_path handling; model invalid optional query bounds",
+    "model_calls": 17,
+    "native_source_calls": 11,
+    "actual_input_tokens": [
+      995,
+      9142,
+      9462,
+      9661,
+      10072,
+      10305,
+      10459,
+      11298,
+      11983,
+      12351,
+      12747,
+      12940,
+      13102,
+      13425,
+      13552,
+      14858,
+      4193
+    ],
+    "actual_generated_tokens": [
+      7444,
+      275,
+      154,
+      100,
+      207,
+      128,
+      692,
+      75,
+      322,
+      83,
+      167,
+      114,
+      297,
+      101,
+      1280,
+      8192,
+      421
+    ],
+    "finish_reasons": [
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "tool_calls",
+      "length",
+      "tool_calls"
+    ],
+    "seconds": 222.59492209999735,
+    "peak_vram_mib": 15857,
+    "min_commit_free_gib": 5.393989562988281,
+    "min_ram_free_gib": 15.393402099609375,
+    "unnecessary_original_log_reexecution": false,
+    "final_file_test_passed": false,
+    "context_blocked": false,
+    "corrected_gpu_rerun": "FAILED_RESOURCE_GUARD: see corrected_artifact_attempt",
+    "cpu_provider_error_recovery": "PASS: four actual installed-Core calls against scripted provider; source tool executed once"
+  },
+  "corrected_artifact_attempt": {
+    "status": "FAILED_RESOURCE_GUARD",
+    "evidence": "live-artifacts-verified.json",
+    "model_calls": 1,
+    "actual_input_tokens": [
+      1038
+    ],
+    "actual_generated_tokens": [
+      8192
+    ],
+    "cached_tokens": [
+      0
+    ],
+    "finish_reasons": [
+      "length"
+    ],
+    "seconds": 98.5977638000004,
+    "peak_vram_mib": 15483,
+    "min_commit_free_gib": 7.2820281982421875,
+    "min_ram_free_gib": 16.569438934326172,
+    "native_source_calls": 0,
+    "artifact_query_calls": 0,
+    "context_blocked": false,
+    "cpu_peak_percent": null,
+    "gpu_utilization_peak_percent": null,
+    "interrupted_call_not_in_completed_metrics": true,
+    "failure": "First call exhausted ordinary 8192 generation cap; next call cancelled at Commit free <8 GiB."
+  },
+  "focused_artifact_read": {
+    "status": "PASS",
+    "evidence": "live-artifact-read.json",
+    "model_calls": 3,
+    "actual_input_tokens": [
+      850,
+      1869,
+      2446
+    ],
+    "actual_generated_tokens": [
+      718,
+      268,
+      172
+    ],
+    "cached_tokens": [
+      0,
+      1552,
+      2121
+    ],
+    "finish_reasons": [
+      "tool_calls",
+      "tool_calls",
+      "stop"
+    ],
+    "seconds": 16.824027200000273,
+    "peak_vram_mib": 15470,
+    "min_commit_free_gib": 8.363021850585938,
+    "min_ram_free_gib": 16.73309326171875,
+    "native_source_calls": 0,
+    "artifact_query_calls": 2,
+    "context_blocked": false,
+    "cpu_peak_percent": null,
+    "gpu_utilization_peak_percent": null,
+    "source_reexecution": false,
+    "fixture": "Pre-saved synthetic 3000-line log; actual Core/native search and range read."
+  }
+}

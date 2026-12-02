@@ -1,0 +1,56 @@
+F........F                                                               [100%]
+================================== FAILURES ===================================
+____ test_request_domains_are_eager[Find recent email messages-expected0] _____
+
+prompt = 'Find recent email messages'
+expected = {'email_list_accounts', 'email_list_messages'}
+
+    @pytest.mark.parametrize('prompt,expected', [
+        ('Find recent email messages', {'email_list_accounts','email_list_messages'}),
+        ('내일 일정 확인', {'calendar_list_events'}),
+        ('Read a local file', {'local_read_file'}),
+        ('Analyze a PDF document', {'content_extract'}),
+        ('Edit code and run tests in the project', {'read_file','apply_patch','terminal'}),
+        ('Run a terminal command', {'terminal'}),
+        ('Search the web', {'web_search'}),
+        ('기억과 위키 검색', {'memory_search','wiki_search'}),
+        ('Find email then check calendar and write a file', {'email_list_accounts','calendar_list_events','write_file'}),
+        ('Read a PDF then run a terminal command', {'content_extract','terminal'}),
+    ])
+    def test_request_domains_are_eager(prompt, expected):
+>       assert expected <= names(prompt)
+E       AssertionError: assert {'email_list_...ist_messages'} <= {'email_list_...'tool_search'}
+E         
+E         Extra items in the left set:
+E         'email_list_messages'
+
+tests\test_wave19_hotfix_phase02.py:37: AssertionError
+_ test_request_domains_are_eager[Read a PDF then run a terminal command-expected9] _
+
+prompt = 'Read a PDF then run a terminal command'
+expected = {'content_extract', 'terminal'}
+
+    @pytest.mark.parametrize('prompt,expected', [
+        ('Find recent email messages', {'email_list_accounts','email_list_messages'}),
+        ('내일 일정 확인', {'calendar_list_events'}),
+        ('Read a local file', {'local_read_file'}),
+        ('Analyze a PDF document', {'content_extract'}),
+        ('Edit code and run tests in the project', {'read_file','apply_patch','terminal'}),
+        ('Run a terminal command', {'terminal'}),
+        ('Search the web', {'web_search'}),
+        ('기억과 위키 검색', {'memory_search','wiki_search'}),
+        ('Find email then check calendar and write a file', {'email_list_accounts','calendar_list_events','write_file'}),
+        ('Read a PDF then run a terminal command', {'content_extract','terminal'}),
+    ])
+    def test_request_domains_are_eager(prompt, expected):
+>       assert expected <= names(prompt)
+E       AssertionError: assert {'content_ext...', 'terminal'} <= {'get_state',...'tool_search'}
+E         
+E         Extra items in the left set:
+E         'content_extract'
+
+tests\test_wave19_hotfix_phase02.py:37: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_hotfix_phase02.py::test_request_domains_are_eager[Find recent email messages-expected0]
+FAILED tests/test_wave19_hotfix_phase02.py::test_request_domains_are_eager[Read a PDF then run a terminal command-expected9]
+2 failed, 8 passed, 17 deselected in 0.23s

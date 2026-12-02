@@ -1,0 +1,16 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+____________ test_provider_cached_tokens_are_observed_not_inferred ____________
+
+    def test_provider_cached_tokens_are_observed_not_inferred():
+        from types import SimpleNamespace as N
+        from iris.engine._sidecar_main import _provider_call_record
+        response=N(usage=N(prompt_tokens=200,completion_tokens=10,prompt_tokens_details=N(cached_tokens=150)),choices=[])
+>       assert _provider_call_record({},response,1)['cached_tokens']==150
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'cached_tokens'
+
+tests\test_wave19_hotfix_phase02.py:186: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_hotfix_phase02.py::test_provider_cached_tokens_are_observed_not_inferred
+1 failed, 20 deselected in 0.26s

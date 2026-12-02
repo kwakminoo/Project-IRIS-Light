@@ -31,14 +31,17 @@ def run(request):
     judge = LocalSession(base.copy(), work / 'judge')
     agent.external_tools = True
     driver = NativeStepDriver(agent, request['engine_python'])
+    active_role = 'environment'
 
     def local_generate(model, messages, tools=None, call_name=None, **kwargs):
+        nonlocal active_role
         roles = {'agent_response': agent, 'user_simulator_response': simulator,
                  'communicate_info_eval': judge, 'nl_assertions_eval': judge,
                  'classify_authentication': judge}
         if call_name not in roles:
             raise RuntimeError('official evaluator requested unconfigured model role: ' + str(call_name))
         active = roles[call_name]
+        active_role = 'agent' if active is agent else 'simulator' if active is simulator else 'judge'
         history = llm_utils.to_litellm_messages(messages)
         schemas = [t.openai_schema for t in tools or []]
         response = (driver.next(history, schemas) if active is agent and request['track'] == 'C'
@@ -65,6 +68,8 @@ def run(request):
         original_tool = orchestrator.environment.make_tool_call
 
         def counted_tool(tool_name, requestor='assistant', **kwargs):
+            nonlocal active_role
+            active_role = 'simulator_tool' if requestor == 'user' else 'agent_tool'
             active = simulator if requestor == 'user' else agent
             active.budget.before_tool()
             record = {'name': tool_name, 'arguments': kwargs, 'ok': False}
@@ -92,6 +97,7 @@ def run(request):
         result.update(score={'reward': reward}, success=reward == 1.0, official=official)
     except Exception as exc:
         result['error'] = str(exc)
+        result['failure_role'] = active_role
         result['diagnostic'] = traceback.format_exc()
     finally:
         driver.close()

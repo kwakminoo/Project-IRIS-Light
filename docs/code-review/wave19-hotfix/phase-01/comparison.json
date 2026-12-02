@@ -1,0 +1,300 @@
+{
+  "131072-q4_0": {
+    "calls": {
+      "short": {
+        "prompt_tokens": 90,
+        "generated_tokens": 213,
+        "finish_reason": "stop",
+        "seconds": 3.3531653999998525,
+        "peak_vram_mib": 15701,
+        "min_commit_free": 12214050816,
+        "min_ram_free": 20233736192,
+        "status": "PASS"
+      },
+      "long": {
+        "prompt_tokens": 104165,
+        "generated_tokens": 629,
+        "finish_reason": "stop",
+        "seconds": 33.02184269999998,
+        "peak_vram_mib": 15781,
+        "min_commit_free": 11866316800,
+        "min_ram_free": 20007149568,
+        "status": "PASS"
+      },
+      "long-tool-request": {
+        "prompt_tokens": 104203,
+        "generated_tokens": 1029,
+        "finish_reason": "stop",
+        "seconds": 38.68719010000132,
+        "peak_vram_mib": 15772,
+        "min_commit_free": 10870185984,
+        "min_ram_free": 18461921280,
+        "status": "PASS"
+      },
+      "reload-0": {
+        "prompt_tokens": 80,
+        "generated_tokens": 487,
+        "finish_reason": "stop",
+        "seconds": 4.143159300001571,
+        "peak_vram_mib": 15704,
+        "min_commit_free": 10764001280,
+        "min_ram_free": 18479759360,
+        "status": "PASS"
+      },
+      "reload-1": {
+        "prompt_tokens": 80,
+        "generated_tokens": 40,
+        "finish_reason": "stop",
+        "seconds": 1.2059985999985656,
+        "peak_vram_mib": 15695,
+        "min_commit_free": 10736246784,
+        "min_ram_free": 18392424448,
+        "status": "PASS"
+      }
+    },
+    "reload_allocations": [
+      {
+        "seconds": 12.079920400003175,
+        "ps": {
+          "models": [
+            {
+              "name": "gpt-oss:20b",
+              "model": "gpt-oss:20b",
+              "size": 13070908782,
+              "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "gpt-oss",
+                "families": [
+                  "gpt-oss"
+                ],
+                "parameter_size": "20.9B",
+                "quantization_level": "MXFP4"
+              },
+              "expires_at": "2026-12-02T16:04:02.6853518+09:00",
+              "size_vram": 13070908782,
+              "context_length": 131072,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "resources": {
+          "disk_free": 205390614528,
+          "ram_free": 18494078976,
+          "commit_free": 10808258560
+        }
+      },
+      {
+        "seconds": 8.88334290000057,
+        "ps": {
+          "models": [
+            {
+              "name": "gpt-oss:20b",
+              "model": "gpt-oss:20b",
+              "size": 13070908782,
+              "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "gpt-oss",
+                "families": [
+                  "gpt-oss"
+                ],
+                "parameter_size": "20.9B",
+                "quantization_level": "MXFP4"
+              },
+              "expires_at": "2026-12-02T16:04:14.8442469+09:00",
+              "size_vram": 13070908782,
+              "context_length": 131072,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "resources": {
+          "disk_free": 205390401536,
+          "ram_free": 18390196224,
+          "commit_free": 10738798592
+        }
+      }
+    ],
+    "retrieval": {
+      "correct": false,
+      "actual": null,
+      "expected": {
+        "start": "ORCHID-4179",
+        "middle": "COBALT-8263",
+        "end": "MAPLE-5902",
+        "total": 43,
+        "flag": "verified"
+      },
+      "retrieval_values_present": true,
+      "failure": "non-JSON text precedes JSON object"
+    },
+    "tools": {
+      "correct": false,
+      "tool_calls": 0,
+      "failure": "Model returned tool-like JSON as content; no real tool invocation"
+    }
+  },
+  "131072-q8_0": {
+    "calls": {
+      "short": {
+        "prompt_tokens": 90,
+        "generated_tokens": 198,
+        "finish_reason": "stop",
+        "seconds": 2.885356700000557,
+        "peak_vram_mib": 15772,
+        "min_commit_free": 11486134272,
+        "min_ram_free": 19235414016,
+        "status": "PASS"
+      },
+      "long": {
+        "prompt_tokens": 104165,
+        "generated_tokens": 362,
+        "finish_reason": "stop",
+        "seconds": 31.023142000001826,
+        "peak_vram_mib": 15785,
+        "min_commit_free": 11305390080,
+        "min_ram_free": 19208122368,
+        "status": "PASS"
+      },
+      "long-tool-request": {
+        "prompt_tokens": 104203,
+        "generated_tokens": 654,
+        "finish_reason": "tool_calls",
+        "seconds": 36.06457170000067,
+        "peak_vram_mib": 15790,
+        "min_commit_free": 9994661888,
+        "min_ram_free": 18163769344,
+        "status": "PASS"
+      },
+      "long-tool-followup": {
+        "prompt_tokens": 104270,
+        "generated_tokens": 18,
+        "finish_reason": "stop",
+        "seconds": 0.8106793999977526,
+        "peak_vram_mib": 15736,
+        "min_commit_free": 9983033344,
+        "min_ram_free": 18126614528,
+        "status": "PASS"
+      },
+      "reload-0": {
+        "prompt_tokens": 80,
+        "generated_tokens": 524,
+        "finish_reason": "stop",
+        "seconds": 4.9875634999989416,
+        "peak_vram_mib": 15781,
+        "min_commit_free": 11987677184,
+        "min_ram_free": 19650502656,
+        "status": "PASS"
+      },
+      "reload-1": {
+        "prompt_tokens": 80,
+        "generated_tokens": 73,
+        "finish_reason": "stop",
+        "seconds": 1.4916661999995995,
+        "peak_vram_mib": 15814,
+        "min_commit_free": 11928940544,
+        "min_ram_free": 19656753152,
+        "status": "PASS"
+      }
+    },
+    "reload_allocations": [
+      {
+        "seconds": 14.949438999999984,
+        "ps": {
+          "models": [
+            {
+              "name": "gpt-oss:20b",
+              "model": "gpt-oss:20b",
+              "size": 14393330889,
+              "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "gpt-oss",
+                "families": [
+                  "gpt-oss"
+                ],
+                "parameter_size": "20.9B",
+                "quantization_level": "MXFP4"
+              },
+              "expires_at": "2026-12-02T16:13:05.0928453+09:00",
+              "size_vram": 12792511854,
+              "context_length": 131072,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "resources": {
+          "disk_free": 205388587008,
+          "ram_free": 19691208704,
+          "commit_free": 12026998784
+        }
+      },
+      {
+        "seconds": 11.69945430000007,
+        "ps": {
+          "models": [
+            {
+              "name": "gpt-oss:20b",
+              "model": "gpt-oss:20b",
+              "size": 14393330889,
+              "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "gpt-oss",
+                "families": [
+                  "gpt-oss"
+                ],
+                "parameter_size": "20.9B",
+                "quantization_level": "MXFP4"
+              },
+              "expires_at": "2026-12-02T16:13:20.621671+09:00",
+              "size_vram": 12792511854,
+              "context_length": 131072,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "resources": {
+          "disk_free": 205388468224,
+          "ram_free": 19652034560,
+          "commit_free": 11920838656
+        }
+      }
+    ],
+    "retrieval": {
+      "correct": true,
+      "actual": {
+        "start": "ORCHID-4179",
+        "middle": "COBALT-8263",
+        "end": "MAPLE-5902",
+        "total": 43,
+        "flag": "verified"
+      },
+      "expected": {
+        "start": "ORCHID-4179",
+        "middle": "COBALT-8263",
+        "end": "MAPLE-5902",
+        "total": 43,
+        "flag": "verified"
+      },
+      "retrieval_values_present": true
+    },
+    "tools": {
+      "correct": false,
+      "tool_calls": 1,
+      "arguments": {
+        "end": "MAPLE-5902",
+        "middle": "COBALT-8263",
+        "start": "ORCHID-4179"
+      },
+      "receipt_present": true,
+      "actual_answer": "{\"receipt\": \"RECEIPT-AX-7391\"}",
+      "failure": "Receipt returned as JSON wrapper instead of exact bare string"
+    }
+  }
+}

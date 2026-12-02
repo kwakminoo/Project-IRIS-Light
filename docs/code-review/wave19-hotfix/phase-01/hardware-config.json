@@ -1,0 +1,30 @@
+{
+  "gpu": [
+    "name, memory.total [MiB], memory.used [MiB], driver_version",
+    "NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 15640 MiB, 610.88"
+  ],
+  "userEnvironment": {
+    "OLLAMA_CONTEXT_LENGTH": "32768",
+    "OLLAMA_NUM_PARALLEL": "1"
+  },
+  "pagefileSettings": [
+    {
+      "Name": "c:\\pagefile.sys",
+      "InitialSize": 32768,
+      "MaximumSize": 49152
+    }
+  ],
+  "physicalMemory": [
+    {
+      "Capacity": 25769803776,
+      "Speed": 4800,
+      "Manufacturer": "Unknown"
+    },
+    {
+      "Capacity": 25769803776,
+      "Speed": 4800,
+      "Manufacturer": "Unknown"
+    }
+  ],
+  "machineEnvironment": {}
+}

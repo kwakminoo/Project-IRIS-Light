@@ -1,0 +1,78 @@
+2026-12-02 15:47:36,998 INFO run_agent No .env file found. Using system environment variables.
+2026-12-02 15:47:37,527 WARNING tools.registry Could not import tool module tools.web_tools: No module named 'plugins.web'
+2026-12-02 15:47:37,584 INFO iris_agent_cli.plugins Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-02 15:47:37,587 INFO iris_agent_cli.plugins Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-02 15:47:37,590 INFO iris_agent_cli.plugins Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-02 15:47:37,644 INFO iris_agent_cli.plugins Plugin 'default' registered delegation provider: default
+2026-12-02 15:47:37,648 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-02 15:47:37,649 INFO iris_agent_cli.plugins Plugin 'fal' registered image_gen provider: fal
+2026-12-02 15:47:37,651 INFO iris_agent_cli.plugins Plugin 'krea' registered image_gen provider: krea
+2026-12-02 15:47:37,652 INFO iris_agent_cli.plugins Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-02 15:47:37,653 INFO iris_agent_cli.plugins Plugin 'openai' registered image_gen provider: openai
+2026-12-02 15:47:37,655 INFO iris_agent_cli.plugins Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-02 15:47:37,656 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-02 15:47:37,656 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: nous
+2026-12-02 15:47:37,657 INFO iris_agent_cli.plugins Plugin 'xai' registered image_gen provider: xai
+2026-12-02 15:47:37,695 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-02 15:47:37,698 INFO iris_agent_cli.plugins Plugin 'fal' registered video_gen provider: fal
+2026-12-02 15:47:37,701 INFO iris_agent_cli.plugins Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-02 15:47:37,703 INFO iris_agent_cli.plugins Plugin 'xai' registered video_gen provider: xai
+2026-12-02 15:47:37,705 INFO hermes_cli.plugins Plugin discovery complete: 51 found, 47 enabled
+2026-12-02 15:47:37,746 INFO __main__ ENGINE source=agent_core python=C:\Users\kwakm\.iris-light\agent\iris-agent.slot-fe0b0ccff366459b\venv\Scripts\python.exe module=C:\Users\kwakm\.iris-light\agent\iris-agent.slot-fe0b0ccff366459b\run_agent.py
+2026-12-02 15:47:51,927 INFO run_agent OpenAI client created (agent_init, shared=True) thread=MainThread:45276 provider=custom base_url=http://127.0.0.1:11437/v1 model=gpt-oss:20b
+2026-12-02 15:47:51,950 INFO tools.registry check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:51,953 INFO tools.registry check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:51,954 INFO tools.registry check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,005 INFO tools.registry check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,006 INFO tools.registry check_fn check_cronjob_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,008 INFO tools.registry check_fn check_discord_tool_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,009 INFO tools.registry check_fn _check_feishu returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,026 INFO tools.registry check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,028 INFO tools.registry check_fn check_react_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,078 INFO tools.registry check_fn check_tts_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,092 WARNING agent.auxiliary_unavailable Auxiliary Nous client unavailable: Nous Portal runtime credentials unavailable: Hermes is not logged into Nous Portal. Run `hermes model` to re-authenticate. (code: nous_auth_missing)
+2026-12-02 15:47:52,092 WARNING agent.auxiliary_client Auxiliary Nous client unavailable: no Nous authentication found (run: hermes auth).
+2026-12-02 15:47:52,092 WARNING agent.auxiliary_client resolve_provider_client: nous requested but Nous Portal not configured (run: hermes auth)
+2026-12-02 15:47:52,099 WARNING agent.auxiliary_client Auxiliary Nous client unavailable: no Nous authentication found (run: hermes auth).
+2026-12-02 15:47:52,099 WARNING agent.auxiliary_client resolve_provider_client: nous requested but Nous Portal not configured (run: hermes auth)
+2026-12-02 15:47:52,100 INFO tools.registry check_fn check_video_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,107 INFO agent.credential_pool credential pool: no available entries (all exhausted or empty)
+2026-12-02 15:47:52,109 INFO tools.registry check_fn check_video_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,116 WARNING agent.auxiliary_client Auxiliary Nous client unavailable: no Nous authentication found (run: hermes auth).
+2026-12-02 15:47:52,117 WARNING agent.auxiliary_client resolve_provider_client: nous requested but Nous Portal not configured (run: hermes auth)
+2026-12-02 15:47:52,124 WARNING agent.auxiliary_client Auxiliary Nous client unavailable: no Nous authentication found (run: hermes auth).
+2026-12-02 15:47:52,125 WARNING agent.auxiliary_client resolve_provider_client: nous requested but Nous Portal not configured (run: hermes auth)
+2026-12-02 15:47:52,125 INFO tools.registry check_fn check_vision_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,127 INFO agent.credential_pool credential pool: no available entries (all exhausted or empty)
+2026-12-02 15:47:52,129 INFO tools.registry check_fn check_x_search_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,130 INFO tools.registry check_fn _check_xai_video_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,141 INFO tools.registry check_fn _check_yuanbao returned False; dependent tools will be unavailable this turn
+2026-12-02 15:47:52,233 INFO tools.tool_search tool_search activated (tier 1): 0 core/visible tools kept, 29 deferred (~12747 tokens), listing full (budget ~4000 tokens)
+2026-12-02 15:47:52,282 INFO run_agent Compressor window clamped to Ollama num_ctx: 131072 -> 64000
+2026-12-02 15:47:52,314 INFO __main__ CONTEXT_BUDGET model=gpt-oss:20b advertised=131072 loaded_before_snapshot=131072 configured_num_ctx=64000 budget=131072 tools=True vision=False thinking=True streaming=negotiated
+2026-12-02 15:47:52,315 INFO __main__ TOOL_CONTEXT_INPUT model=gpt-oss:20b budget=8192 available=118765 messages=1 user_chars=43 tools=0
+2026-12-02 15:47:52,492 INFO iris_agent_cli.plugins Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-02 15:47:52,494 INFO iris_agent_cli.plugins Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-02 15:47:52,496 INFO iris_agent_cli.plugins Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-02 15:47:52,550 INFO iris_agent_cli.plugins Plugin 'default' registered delegation provider: default
+2026-12-02 15:47:52,552 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-02 15:47:52,553 INFO iris_agent_cli.plugins Plugin 'fal' registered image_gen provider: fal
+2026-12-02 15:47:52,555 INFO iris_agent_cli.plugins Plugin 'krea' registered image_gen provider: krea
+2026-12-02 15:47:52,557 INFO iris_agent_cli.plugins Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-02 15:47:52,558 INFO iris_agent_cli.plugins Plugin 'openai' registered image_gen provider: openai
+2026-12-02 15:47:52,560 INFO iris_agent_cli.plugins Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-02 15:47:52,562 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-02 15:47:52,563 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: nous
+2026-12-02 15:47:52,565 INFO iris_agent_cli.plugins Plugin 'xai' registered image_gen provider: xai
+2026-12-02 15:47:52,571 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-02 15:47:52,573 INFO iris_agent_cli.plugins Plugin 'fal' registered video_gen provider: fal
+2026-12-02 15:47:52,575 INFO iris_agent_cli.plugins Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-02 15:47:52,577 INFO iris_agent_cli.plugins Plugin 'xai' registered video_gen provider: xai
+2026-12-02 15:47:52,578 INFO iris_agent_cli.plugins Plugin discovery complete: 51 found, 47 enabled
+2026-12-02 15:47:52,588 INFO agent.turn_context conversation turn: session=20261202_154752_d8955b model=gpt-oss:20b provider=custom platform=unknown history=0 msg='Compute 27+35. Reply with the integer only.'
+2026-12-02 15:47:52,614 INFO __main__ PROVIDER_REQUEST model=gpt-oss:20b request_num_ctx=unsupported budget=131072 provider_max_tokens=8192 estimate=510 estimates_by_source={'system': 491, 'history': 19, 'attachment': 0, 'memory': 0, 'result': 0} estimated_schema_tokens=0 reserved_generation=8192 safety_margin=4096 estimated_free=118274 thinking_capable=True pruned_history=0
+2026-12-02 15:47:52,661 INFO run_agent OpenAI client created (chat_completion_stream_request, shared=False) thread=Thread-3 (<lambda>):50772 provider=custom base_url=http://127.0.0.1:11437/v1 model=gpt-oss:20b
+2026-12-02 15:47:55,033 INFO __main__ MODEL_CALL request_id=dd9c39b097804445a02d1095bab8b275:1 session_id=dd9c39b097804445a02d1095bab8b275 call=1 model=gpt-oss:20b effort=high max=8192 input=470 generated=83 finish=stop tools=False elapsed=2.426 status=completed
+2026-12-02 15:47:55,034 INFO agent.conversation_loop API call #1: model=gpt-oss:20b provider=custom in=470 out=83 total=553 latency=2.4s id=chatcmpl-723
+2026-12-02 15:47:55,109 INFO agent.conversation_loop Turn ended: reason=text_response(finish_reason=stop) model=gpt-oss:20b api_calls=1/9223372036854775807 budget=1/9223372036854775807 tool_turns=0 last_msg_role=assistant response_len=2 session=20261202_154752_d8955b
+2026-12-02 15:47:55,115 INFO __main__ PROVIDER_RESPONSE model=gpt-oss:20b status=ok last_response_prompt_tokens=470 last_response_completion_tokens=83 allocated_context=131072 allocation_status=MISMATCH streamed_chunks=1

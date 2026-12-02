@@ -1,0 +1,54 @@
+ M iris/benchmark/agent_worker.py
+ M iris/benchmark/providers.py
+ M iris/engine/_sidecar_main.py
+ M iris/engine/runtime.py
+ M iris/infrastructure/ollama_client.py
+ M iris/infrastructure/openai_compat_client.py
+ M iris/infrastructure/speak_capability.py
+ M iris/knowledge/content_extract.py
+ M iris/knowledge/iris_wiki.py
+ D iris/knowledge/lab_script_dump.py
+ M iris/knowledge/wiki_note_index.py
+ M iris/runtime/attachment_context.py
+ M iris/runtime/attachment_store.py
+ M iris/runtime/chat_context.py
+ M iris/storage/execution_history.py
+ M iris/system/_check_gateway_legacy_isolated.py
+ M iris/system/_check_speaktools_single_authority.py
+ M iris/system/iris_agent_memory_nudge.py
+ M iris/system/native_gateway.py
+ D iris/ui/_check_lab_script_dump.py
+ M iris/ui/control_actions/action_catalog.json
+ M iris/ui/control_actions/wiki.py
+ M iris/ui/settings/history_failover_box.py
+ M iris/ui/window/main_window.py
+ M iris/ui/workers/backend_call.py
+ M iris/ui/workers/iris_agent_workers.py
+ D iris/ui/workers/lab_dump_worker.py
+ M iris/ui/workers/routine_run_worker.py
+ M iris/ui/workspaces/obsidian_workspace_page.py
+ M scripts/check_attachment_live.py
+ M scripts/run_core_smoke.ps1
+ M tests/conftest.py
+ M tests/test_attachment_pipeline.py
+ M tests/test_execution_history.py
+ M tests/test_routine_execution_history.py
+ M tests/test_wave18_hotfix3_phase02.py
+ M tests/test_wave18_hotfix3_phase03.py
+?? .github/workflows/
+?? docs/code-review/execution-history-v2/
+?? docs/code-review/wave19-hotfix/
+?? iris/knowledge/document_structure.py
+?? iris/storage/execution_privacy.py
+?? iris/storage/execution_store.py
+?? pytest.ini
+?? requirements-dev.txt
+?? tests/test_core_self_checks.py
+?? tests/test_execution_capture_v2.py
+?? tests/test_execution_history_ui_v2.py
+?? tests/test_execution_history_v2.py
+?? tests/test_execution_management_v2.py
+?? tests/test_execution_store_v2.py
+?? tests/test_test_architecture.py
+?? tests/test_wave19_document_intelligence.py
+?? tests/test_wave19_hotfix_phase01.py

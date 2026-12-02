@@ -29,36 +29,6 @@ BRIDGE_TOOL_NAMES = frozenset(
     {TOOL_SEARCH_NAME, TOOL_DESCRIBE_NAME, TOOL_CALL_NAME}
 )
 
-# Ambient model-visible tools. File discovery stays deferred — measured FPR13
-# l04 competitor under tool_choice=required on gpt-oss:20b.
-IRIS_EAGER_MODEL_TOOLS = frozenset(
-    {
-        "terminal",
-        "ping",
-        "get_catalog",
-        "get_state",
-        "settings_get",
-        "process_manage",
-        "write_file",
-        "read_file",
-        "local_read_file",
-        "apply_patch",
-        "web_search",
-        "web_extract",
-        "wiki_list_notes",
-        "wiki_search",
-        "wiki_write_user_note",
-        "wiki_open_note",
-        "calendar_list_events",
-        "email_list_accounts",
-        "session_search",
-        "chat_new_session",
-    }
-)
-
-_COMPACT_TOOLS = ("search_files", "local_read_file", "content_extract", "read_file", "terminal")
-
-
 def _tool_name(tool_def: dict[str, Any]) -> str:
     fn = tool_def.get("function") if isinstance(tool_def, dict) else None
     if isinstance(fn, dict):
@@ -88,18 +58,12 @@ def _bridge_schema(name: str, description: str, properties: dict, required: list
     }
 
 
-def _bridge_tools(deferred_count: int, listing: str) -> list[dict[str, Any]]:
+def _bridge_tools(deferred_count: int) -> list[dict[str, Any]]:
     search_desc = (
         f"Find deferred tools ({deferred_count} hidden). "
         "Search by capability keywords, then tool_describe before tool_call. "
         "Prefer an already-visible tool (e.g. terminal) when the user named it."
     )
-    if listing:
-        search_desc += (
-            "\n\nEvery tool listed below exists: never call it unavailable, and go "
-            f"straight to `{TOOL_DESCRIBE_NAME}` when you see the exact name.\n\n"
-            + listing
-        )
     return [
         _bridge_schema(
             TOOL_SEARCH_NAME,
@@ -147,25 +111,6 @@ def _bridge_tools(deferred_count: int, listing: str) -> list[dict[str, Any]]:
     ]
 
 
-def _listing_lines(deferred: list[dict[str, Any]], *, max_chars: int = 3500) -> str:
-    lines: list[str] = []
-    used = 0
-    for row in deferred:
-        name = _tool_name(row)
-        if not name:
-            continue
-        desc = _tool_description(row).strip().replace("\n", " ")
-        if len(desc) > 60:
-            desc = desc[:57] + "…"
-        line = f"- {name}: {desc}" if desc else f"- {name}"
-        if used + len(line) + 1 > max_chars:
-            lines.append(f"- …and {len(deferred) - len(lines)} more via tool_search")
-            break
-        lines.append(line)
-        used += len(line) + 1
-    return "\n".join(lines)
-
-
 def _schema_bytes(rows: list[dict[str, Any]]) -> int:
     return len(json.dumps(rows, ensure_ascii=False).encode("utf-8"))
 
@@ -178,6 +123,18 @@ def _ordered_unique(names: list[str]) -> list[str]:
             seen.add(name)
             ordered.append(name)
     return ordered
+
+
+def selection_request(messages) -> str:
+    users = [row['content'].split('IRIS supplied attachment data', 1)[0].strip()
+             for row in messages if row.get('role') == 'user' and isinstance(row.get('content'), str)
+             and not row['content'].startswith(('IRIS retrieved memory', 'IRIS compacted conversation reference'))]
+    if not users:
+        return ''
+    current = users[-1]
+    if current.casefold().strip(' .!?') in {'continue','go on','next','proceed','계속','계속 진행해','이어서','다음'}:
+        return '\n'.join(users[-3:])[-8000:]
+    return current
 
 
 def assemble_iris_model_tools(
@@ -194,7 +151,6 @@ def assemble_iris_model_tools(
         if name and name not in BRIDGE_TOOL_NAMES:
             tools[name] = row
 
-    compact = context_length is not None and context_length <= 16_384
     # The attachment block includes generic tool instructions; select from the
     # user's request so those instructions cannot shadow the requested action.
     user_message = user_message.split("IRIS supplied attachment data", 1)[0]
@@ -208,39 +164,38 @@ def assemble_iris_model_tools(
             if service_words & words:
                 relevant.append(name)
     explicit_named = [name for name in tools if name.casefold() in exact_tokens]
-    preferred = (("get_state", *_COMPACT_TOOLS)
-                 if compact else tuple(name for name in tools if name in IRIS_EAGER_MODEL_TOOLS))
+    preferred = ()
     if words & {"shell", "command", "terminal", "stdout"} or "명령" in user_message:
         preferred = ("terminal", "process_manage")
-    elif compact and (words & {"todo", "todos"} or "할 일 목록" in user_message):
+    elif (words & {"todo", "todos"} or "할 일 목록" in user_message):
         preferred = ("todo_list",)
-    elif compact and (words & {"clarify", "clarification"} or "명확히 물" in user_message):
+    elif (words & {"clarify", "clarification"} or "명확히 물" in user_message):
         preferred = ("clarify",)
-    elif compact and (words & {"delegate", "delegation", "subagent"} or "하위 에이전트" in user_message):
+    elif (words & {"delegate", "delegation", "subagent"} or "하위 에이전트" in user_message):
         preferred = ("delegate_task",)
-    elif compact and (words & {"cronjob", "routine", "routines", "scheduled", "schedule"}
+    elif (words & {"cronjob", "routine", "routines", "scheduled", "schedule"}
                       or "루틴" in user_message or "예약" in user_message):
         preferred = ("cronjob_manage",)
-    elif compact and (words & {"vision", "photo", "picture"}
+    elif (words & {"vision", "photo", "picture"}
                       or "vision_analyze" in user_message or "이미지 분석" in user_message):
         preferred = ("vision_analyze",)
-    elif compact and (words & {"tts", "speech", "synthesize"}
+    elif (words & {"tts", "speech", "synthesize"}
                       or "음성 합성" in user_message):
         preferred = ("text_to_speech", "voice_play")
-    elif compact and ("content_extract" in user_message.casefold()
-                      or ("pdf" in words and words & {"page", "pages"})):
+    elif ("content_extract" in user_message.casefold()
+                      or "pdf" in words):
         preferred = ("content_extract",)
-    elif compact and (("attached" in words and "file" in words) or "첨부 파일" in user_message) and (
+    elif (("attached" in words and "file" in words) or "첨부 파일" in user_message) and (
         "read" in words or "읽" in user_message
     ):
         preferred = ("local_read_file", "search_files")
-    elif compact and (("local" in words and words & {"file", "files", "folder"}) or "로컬 파일" in user_message):
+    elif (("local" in words and words & {"file", "files", "folder"}) or "로컬 파일" in user_message):
         preferred = ("search_files", "local_read_file") if words & {"find", "search"} else ("local_read_file", "search_files")
-    elif compact and (words & {"skill", "skills"} or "스킬" in user_message):
+    elif (words & {"skill", "skills"} or "스킬" in user_message):
         preferred = (("skill_manage", "skills_list", "skill_view")
                      if words & {"create", "update", "edit", "enable", "disable", "archive"}
                      else ("skills_list", "skill_view"))
-    elif compact and ((words & {"session", "sessions", "conversation", "conversations"}
+    elif ((words & {"session", "sessions", "conversation", "conversations"}
                        and words & {"past", "previous", "search", "find"})
                       or "지난 대화" in user_message):
         preferred = ("session_search",)
@@ -253,8 +208,23 @@ def assemble_iris_model_tools(
             memory = (*memory, "memory_update")
         elif words & {"remember", "save", "store"} or "저장" in user_message:
             memory = ("memory_save", *memory)
-    # Intent branches may replace preferred; keep get_state ambient in compact.
-    if compact and "get_state" in tools:
+    # Independent domains accumulate for mixed tasks; context size only bounds bytes.
+    domains = (
+        (bool(words & {"file", "files", "folder"}) and bool(words & {"find", "search", "read"}),
+         ("search_files", "local_read_file")),
+        (bool(words & {"email", "mail", "inbox"}) or "메일" in user_message, ("email_list_accounts", "email_list_messages")),
+        ("pdf" in words, ("content_extract",)),
+        (bool(words & {"calendar", "appointment", "appointments"}) or "일정" in user_message, ("calendar_list_events",)),
+        (bool(words & {"web", "internet"}) or "웹" in user_message, ("web_search", "web_extract")),
+        ("wiki" in words or "위키" in user_message, ("wiki_search", "wiki_open_note")),
+        (bool(words & {"code", "ide", "test", "tests", "project"}) or "코드" in user_message,
+         ("read_file", "apply_patch", "write_file", "terminal")),
+        ("file" in words and bool(words & {"write", "edit", "create"}), ("write_file", "apply_patch")),
+    )
+    for matches, selected in domains:
+        if matches:
+            preferred = (*preferred, *selected)
+    if "get_state" in tools:
         preferred = ("get_state", *(name for name in preferred if name != "get_state"))
     names = _ordered_unique([
         *relevant[:2],
@@ -263,7 +233,7 @@ def assemble_iris_model_tools(
     ])
 
     # ponytail: UTF-8 size is a conservative schema proxy until providers expose token counts.
-    bridge_bytes = _schema_bytes(_bridge_tools(len(tools), ""))
+    bridge_bytes = _schema_bytes(_bridge_tools(len(tools)))
     budget = max(bridge_bytes, (context_length or 64_000) * 3 // 5)
     if available_tokens is not None:
         budget = min(budget, max(0, available_tokens) * 2)
@@ -271,17 +241,14 @@ def assemble_iris_model_tools(
     eager: list[dict[str, Any]] = []
     for name in names:
         candidate = [*eager, tools[name]]
-        bridge = _bridge_tools(len(tools) - len(candidate), "") if bridge_fits else []
+        bridge = _bridge_tools(len(tools) - len(candidate)) if bridge_fits else []
         if _schema_bytes(candidate + bridge) <= budget:
             eager = candidate
     eager_names = {_tool_name(row) for row in eager}
     deferred = [row for name, row in tools.items() if name not in eager_names]
     if not deferred or not bridge_fits:
         return eager, deferred, False
-    listing = "" if compact else _listing_lines(sorted(deferred, key=lambda row: row.get("source") != "mcp"))
-    visible = eager + _bridge_tools(len(deferred), listing)
-    if _schema_bytes(visible) > budget:
-        visible = eager + _bridge_tools(len(deferred), "")
+    visible = eager + _bridge_tools(len(deferred))
     logger.info(
         "iris tool surface: context=%s schema_bytes=%d budget_bytes=%d eager=%d deferred=%d",
         context_length,

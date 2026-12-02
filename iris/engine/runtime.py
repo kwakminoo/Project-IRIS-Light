@@ -14,6 +14,7 @@ import os
 import queue
 import re
 import socket
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -726,6 +727,11 @@ class Engine:
             "session_id": session_id,
             "workspace_id": workspace_id,
         }
+        recorder = getattr(self, "_execution_recorder", None)
+        try:
+            fields["record_execution"] = bool(recorder is not None and getattr(recorder, "enabled", lambda: True)() and not turn.benchmark)
+        except Exception:
+            fields["record_execution"] = False
         if turn.model.base_url:
             fields["base_url"] = turn.model.base_url
         if turn.model.ollama:
@@ -768,6 +774,7 @@ class Engine:
         cancel: CancelToken | None = None,
         host_evidence: list[dict] | None = None,
         completion_requirement: tuple[str, str, bool] | None = None,
+        benchmark: bool = False,
     ) -> None:
         request_id = str(raw.get("id") or "").strip()
         tool_call_id = str(raw.get("tool_call_id") or "")
@@ -829,6 +836,26 @@ class Engine:
             }
         elif not isinstance(args, dict):
             result = {"ok": False, "error": "tool arguments must be an object", "error_code": "invalid_arguments"}
+        elif action == "artifact.read":
+            try:
+                from iris.infrastructure.speak_capability import validate_tool_arguments
+                from iris.storage.result_artifacts import ResultArtifacts, ARTIFACT_SCHEMA
+
+                validate_tool_arguments(ARTIFACT_SCHEMA, args)
+                if binding is None or not expected_session_id:
+                    raise PermissionError("artifact requires a trusted binding and session")
+                if cancel is not None and cancel.cancelled():
+                    raise PermissionError("agent turn cancelled")
+                data = ResultArtifacts(Path(self._source.home) / "result-store" / ("benchmark" if benchmark else "user")).query(
+                    **args, session=expected_session_id, workspace=expected_workspace_id or "",
+                    principal=execution_context.principal if execution_context else "",
+                    allowed={row.canonical_action for row in (bindings or {}).values()},
+                )
+                result = {"ok":True,"action":action,"status":"success","data":data}
+                if seen_tool_calls is not None:
+                    seen_tool_calls.add(tool_call_id)
+            except (ValueError, PermissionError, OSError, sqlite3.Error) as exc:
+                result = {"ok":False,"action":action,"error":str(exc),"error_code":"artifact_unavailable"}
         elif self._tool_handler is None:
             result = {"ok": False, "error": "native tool bridge is not bound"}
         elif cancel is not None and cancel.cancelled():
@@ -973,6 +1000,24 @@ class Engine:
                                               "path": read_data.get("path"), "content": read_data.get("content")})
                         result = {**result, "data": {**payload, "bounded_read": read_data}}
                         _watch_trace(f"TOOL_RECOVERY request_id={recovery_id} action=local.read_file ok=true")
+        projected = result
+        if (binding is not None and not binding_error and expected_session_id
+                and action != "artifact.read" and "artifact_read" in (bindings or {})
+                and len(json.dumps(result, ensure_ascii=False)) > 2000):
+            try:
+                from iris.storage.result_artifacts import ResultArtifacts, project_result
+
+                reference = ResultArtifacts(Path(self._source.home) / "result-store" / ("benchmark" if benchmark else "user")).save(
+                    result, session=expected_session_id, workspace=expected_workspace_id or "",
+                    principal=execution_context.principal if execution_context else "",
+                    action=action, execution=(execution_context.run_id if execution_context else "") or expected_turn_id,
+                    call=tool_call_id,
+                )
+                projected = project_result(result, reference)
+                result = {**result, "artifact":reference}
+            except (OSError, ValueError, sqlite3.Error) as exc:
+                # ponytail: storage failure preserves the full result; the input budget may refuse it.
+                projected = {**result, "artifact_storage_error":type(exc).__name__}
         self._record_execution("tool_result", {
             "action": action, "tool_call_id": tool_call_id, "request_id": request_id,
             "ok": ok, "error_code": error_code, "result": result,
@@ -984,7 +1029,7 @@ class Engine:
             encode_host_command(
                 "tool_result", id=request_id, tool_call_id=tool_call_id,
                 turn_id=turn_id, session_id=session_id, workspace_id=workspace_id,
-                result=result,
+                result=projected,
             )
         )
         child.stdin.flush()
@@ -1024,6 +1069,7 @@ class Engine:
         mcp_bindings: tuple[MCPToolBinding, ...] = (),
         allowed_actions: frozenset[str] | None = None,
         goal: str = "",
+        benchmark: bool = False,
     ) -> Iterator[TurnEvent]:
         # The previous turn may finish over UDP while stdout is still blocked.
         # Keep one reader per child so it cannot steal the next turn's delta.
@@ -1117,6 +1163,11 @@ class Engine:
                 if turn_id and isinstance(raw, dict) and raw.get("turn_id") != turn_id:
                     continue
                 idle_deadline = time.monotonic() + _TURN_IDLE_SEC
+                if isinstance(raw, dict) and raw.get("t") == "execution_record":
+                    self._record_execution(str(raw.get("event_type") or "model_input"), {
+                        key: value for key, value in raw.items() if key not in {"t", "turn_id", "event_type"}
+                    })
+                    continue
                 if isinstance(raw, dict) and raw.get("t") == "model_call":
                     self._record_execution("model_call", {
                         key: value for key, value in raw.items() if key not in {"t", "turn_id"}
@@ -1142,6 +1193,7 @@ class Engine:
                             cancel=cancel,
                             host_evidence=host_evidence,
                             completion_requirement=requirement,
+                            benchmark=benchmark,
                         )
                     except (OSError, ValueError) as exc:
                         self._forget_if_current(child)
@@ -1285,6 +1337,7 @@ class Engine:
                     mcp_bindings=mcp_bindings,
                     allowed_actions=turn.allowed_actions,
                     goal=turn.transcript.messages[-1].content if context is not None and self._tool_handler else "",
+                    benchmark=turn.benchmark,
                 )
             finally:
                 _ACTIVE_HOST_TURN.reset(active_turn)

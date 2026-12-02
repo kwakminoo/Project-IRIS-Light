@@ -1,0 +1,30 @@
+[
+  {
+    "pid": 47676,
+    "exe": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe",
+    "environment": {
+      "OLLAMA_HOST": "127.0.0.1:11437",
+      "OLLAMA_CONTEXT_LENGTH": "131072",
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_MAX_LOADED_MODELS": "1",
+      "OLLAMA_FLASH_ATTENTION": "1",
+      "OLLAMA_KV_CACHE_TYPE": "q8_0",
+      "OLLAMA_NO_CLOUD": "1",
+      "CUDA_MODULE_LOADING": "EAGER"
+    }
+  },
+  {
+    "pid": 45016,
+    "exe": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe",
+    "environment": {
+      "OLLAMA_HOST": "127.0.0.1:11437",
+      "OLLAMA_CONTEXT_LENGTH": "131072",
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_MAX_LOADED_MODELS": "1",
+      "OLLAMA_FLASH_ATTENTION": "1",
+      "OLLAMA_KV_CACHE_TYPE": "q8_0",
+      "OLLAMA_NO_CLOUD": "1",
+      "CUDA_MODULE_LOADING": "EAGER"
+    }
+  }
+]

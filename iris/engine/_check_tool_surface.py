@@ -1,23 +1,16 @@
-"""Iris eager tool surface keeps terminal visible and defers search_files."""
+"""Iris selects named work tools while keeping unrelated tools discoverable."""
 
 from __future__ import annotations
 
 import json
 
 from iris.engine.tool_surface import (
-    IRIS_EAGER_MODEL_TOOLS,
     assemble_iris_model_tools,
     dispatch_iris_bridge,
 )
 
 
 def main() -> None:
-    assert "terminal" in IRIS_EAGER_MODEL_TOOLS
-    assert "search_files" not in IRIS_EAGER_MODEL_TOOLS
-    # FFC-03 Unit 4a: absorbed name replaces underscore eager pin
-    assert "session_search" in IRIS_EAGER_MODEL_TOOLS
-    assert "chat_search_past" not in IRIS_EAGER_MODEL_TOOLS
-
     def schema(name: str, summary: str = "", required: tuple[str, ...] = ()) -> dict:
         return {
             "type": "function",
@@ -39,7 +32,8 @@ def main() -> None:
         schema("browser_navigate", "open url"),
         {**schema("mcp_demo_get_status", "Get status from demo MCP"), "source": "mcp", "source_name": "demo"},
     ]
-    visible, deferred, activated = assemble_iris_model_tools(tools, context_length=64000)
+    visible, deferred, activated = assemble_iris_model_tools(
+        tools, context_length=131072, user_message="Use terminal then write_file.")
     names = {
         str((row.get("function") or {}).get("name") or "")
         for row in visible

@@ -1,0 +1,59 @@
+{
+  "details": {
+    "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+    "format": "gguf",
+    "family": "gpt-oss",
+    "families": [
+      "gpt-oss"
+    ],
+    "parameter_size": "20.9B",
+    "quantization_level": "MXFP4",
+    "runner": "llamacpp"
+  },
+  "parameters": "temperature                    1",
+  "model_info": {
+    "general.architecture": "gpt-oss",
+    "general.file_type": 4,
+    "general.parameter_count": 20914757184,
+    "general.quantization_version": 2,
+    "gpt-oss.attention.head_count": 64,
+    "gpt-oss.attention.head_count_kv": 8,
+    "gpt-oss.attention.key_length": 64,
+    "gpt-oss.attention.layer_norm_rms_epsilon": 1e-05,
+    "gpt-oss.attention.sliding_window": 128,
+    "gpt-oss.attention.value_length": 64,
+    "gpt-oss.block_count": 24,
+    "gpt-oss.context_length": 131072,
+    "gpt-oss.embedding_length": 2880,
+    "gpt-oss.expert_count": 32,
+    "gpt-oss.expert_feed_forward_length": 2880,
+    "gpt-oss.expert_used_count": 4,
+    "gpt-oss.feed_forward_length": 2880,
+    "gpt-oss.rope.freq_base": 150000,
+    "gpt-oss.rope.scaling.factor": 32,
+    "gpt-oss.rope.scaling.original_context_length": 4096,
+    "gpt-oss.rope.scaling.type": "yarn",
+    "tokenizer.ggml.add_bos_token": false,
+    "tokenizer.ggml.add_eos_token": false,
+    "tokenizer.ggml.add_padding_token": false,
+    "tokenizer.ggml.bos_token_id": 199998,
+    "tokenizer.ggml.eos_token_id": 199999,
+    "tokenizer.ggml.eos_token_ids": [
+      199999,
+      200002,
+      200012
+    ],
+    "tokenizer.ggml.merges": [],
+    "tokenizer.ggml.model": "gpt2",
+    "tokenizer.ggml.padding_token_id": 199999,
+    "tokenizer.ggml.pre": "gpt-4o",
+    "tokenizer.ggml.scores": [],
+    "tokenizer.ggml.token_type": [],
+    "tokenizer.ggml.tokens": []
+  },
+  "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+  ]
+}

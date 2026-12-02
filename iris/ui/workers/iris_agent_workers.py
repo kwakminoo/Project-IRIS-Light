@@ -346,7 +346,7 @@ class IrisAgentChatWorker(QThread):
         if self._execution_history is not None and run_id:
             bind_recorder = getattr(engine, "bind_execution_recorder", None)
             if callable(bind_recorder):
-                bind_recorder(lambda kind, payload: self._execution_history.event(run_id, kind, payload))
+                bind_recorder(self._execution_history.recorder(run_id))
         bind_tools = getattr(engine, "bind_tool_handler", None)
         if callable(bind_tools):
             bind_tools(self.invoke_native_tool)

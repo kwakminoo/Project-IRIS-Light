@@ -1,0 +1,50 @@
+{
+  "label": "long-tool-followup",
+  "tokenizer_input_with_json_framing": 104294,
+  "context": 131072,
+  "reserved_generation": 16384,
+  "input_budget": 110592,
+  "response": {
+    "id": "chatcmpl-340",
+    "object": "chat.completion",
+    "created": 1796193383,
+    "model": "gpt-oss:20b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"receipt\": \"RECEIPT-AX-7391\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 104270,
+      "prompt_tokens_details": {
+        "cached_tokens": 104198
+      },
+      "completion_tokens": 18,
+      "total_tokens": 104288
+    }
+  },
+  "prompt_tokens": 104270,
+  "generated_tokens": 18,
+  "finish_reason": "stop",
+  "status": "PASS",
+  "seconds": 0.8106793999977526,
+  "peak_vram_mib": 15736,
+  "min_commit_free": 9983033344,
+  "min_ram_free": 18126614528,
+  "samples": [
+    {
+      "disk_free": 205391151104,
+      "ram_free": 18126614528,
+      "commit_free": 9983033344,
+      "gpu_used_mib": 15736,
+      "gpu_utilization": 88,
+      "time": 1796193382.9030035
+    }
+  ]
+}

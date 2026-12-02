@@ -1,0 +1,9 @@
+{
+  "reference": "Phase 01 historical-results-hashes.json",
+  "unchanged": 233,
+  "different": [
+    "docs\\code-review\\wave19\\recovery-02\\server.stderr.log",
+    "docs\\code-review\\wave19\\recovery-02\\server.stdout.log"
+  ],
+  "note": "The recovery server stdout/stderr are live logs and changed during ongoing server activity; benchmark result files were not edited. This comparison does not prove log prefix preservation."
+}

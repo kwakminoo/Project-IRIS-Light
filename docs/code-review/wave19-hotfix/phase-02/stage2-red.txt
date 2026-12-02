@@ -1,0 +1,64 @@
+F...F.....F                                                              [100%]
+================================== FAILURES ===================================
+_________________ test_greeting_does_not_expand_with_context __________________
+
+    def test_greeting_does_not_expand_with_context():
+>       assert names('Explain why the sky is blue.') == names('Explain why the sky is blue.', 8192)
+E       AssertionError: assert {'apply_patch...t_state', ...} == {'content_ext...erminal', ...}
+E         
+E         Extra items in the left set:
+E         'wiki_open_note'
+E         'apply_patch'
+E         'wiki_search'
+E         'web_search'
+E         'get_catalog'...
+E         
+E         ...Full output truncated (15 lines hidden), use '-vv' to show
+
+tests\test_wave19_hotfix_phase02.py:20: AssertionError
+______ test_request_domains_are_eager[Analyze a PDF document-expected3] _______
+
+prompt = 'Analyze a PDF document', expected = {'content_extract'}
+
+    @pytest.mark.parametrize('prompt,expected', [
+        ('Find recent email messages', {'email_list_accounts'}),
+        ('내일 일정 확인', {'calendar_list_events'}),
+        ('Read a local file', {'local_read_file'}),
+        ('Analyze a PDF document', {'content_extract'}),
+        ('Edit code and run tests in the project', {'read_file','apply_patch','terminal'}),
+        ('Run a terminal command', {'terminal'}),
+        ('Search the web', {'web_search'}),
+        ('기억과 위키 검색', {'memory_search','wiki_search'}),
+        ('Find email then check calendar and write a file', {'email_list_accounts','calendar_list_events','write_file'}),
+    ])
+    def test_request_domains_are_eager(prompt, expected):
+>       assert expected <= names(prompt)
+E       AssertionError: assert {'content_extract'} <= {'apply_patch...t_state', ...}
+E         
+E         Extra items in the left set:
+E         'content_extract'
+
+tests\test_wave19_hotfix_phase02.py:36: AssertionError
+_________ test_missed_selection_can_recover_without_catalog_in_prompt _________
+
+    def test_missed_selection_can_recover_without_catalog_in_prompt():
+        visible, deferred, _ = assemble_iris_model_tools(tools(), context_length=131072, user_message='hello')
+        search = next(r for r in visible if r['function']['name']=='tool_search')
+>       assert 'Every tool listed' not in search['function']['description']
+E       AssertionError: assert 'Every tool listed' not in 'Find deferr... tool_search'
+E         
+E         'Every tool listed' is contained here:
+E           amed it.
+E           
+E           Every tool listed below exists: never call it unavailable, and go straight to `tool_describe` when you see the exact name.
+E         ? +++++++++++++++++
+E           ...
+E         
+E         ...Full output truncated (52 lines hidden), use '-vv' to show
+
+tests\test_wave19_hotfix_phase02.py:42: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_hotfix_phase02.py::test_greeting_does_not_expand_with_context
+FAILED tests/test_wave19_hotfix_phase02.py::test_request_domains_are_eager[Analyze a PDF document-expected3]
+FAILED tests/test_wave19_hotfix_phase02.py::test_missed_selection_can_recover_without_catalog_in_prompt
+3 failed, 8 passed in 0.22s

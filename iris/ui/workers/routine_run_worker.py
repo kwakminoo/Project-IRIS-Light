@@ -82,13 +82,14 @@ class RoutineRunWorker(QThread):
             if self._cancel:
                 return
         try:
-            self._record("model_request", {"messages": self._messages, "model": self._route.model, "provider": self._route.backend})
+            self._record("model_request", {"model": self._route.model, "provider": self._route.backend, "capture_stage": "prepared_metadata"})
             text = collect_reply(
                 self._route,
                 self._messages,
                 timeout_sec=self._timeout_sec,
                 cancelled=lambda: self._cancel,
                 think=False,
+                request_observer=self._on_event,
             )
         except Exception as exc:  # noqa: BLE001
             self._record("model_error", {"error": str(exc)})

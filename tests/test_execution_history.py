@@ -19,7 +19,7 @@ def test_opt_in_run_events_persist_in_wiki_and_delete_cleanly(tmp_path):
     assert store.finish("turn-1", "success", "Created app.py")
     assert [e["type"] for e in store.events("turn-1")] == ["request", "tool_call", "tool_result", "final_response"]
     assert store.list_runs()[0]["training_eligible"] is False
-    assert store.list_runs()[0]["schema_version"] == 1
+    assert store.list_runs()[0]["schema_version"] == 2
     notes = wiki.list_notes(include_executions=True)
     note = next(n for n in notes if "history/executions/" in n.rel_path)
     body = wiki.read_note(note.rel_path, allow_executions=True)
@@ -54,6 +54,9 @@ def test_incomplete_run_and_retention(tmp_path):
     assert store.start("first", conversation_id=1, session_id="s", request="one", model="m", provider="p")
     assert store.list_runs()[0]["status"] == "running"
     assert store.start("second", conversation_id=1, session_id="s", request="two", model="m", provider="p")
+    assert [r["execution_id"] for r in store.list_runs()] == ["second", "first"]
+    assert store.finish("first", "success", "done")
+    assert store.finish("second", "success", "done")
     assert [r["execution_id"] for r in store.list_runs()] == ["second"]
     assert store.delete_all() == 1
     assert store.list_runs() == []
@@ -108,14 +111,16 @@ def test_delete_keeps_record_if_wiki_copy_cannot_be_removed(tmp_path, monkeypatc
     assert store.list_runs()[0]["execution_id"] == "turn"
 
 
-def test_command_text_is_withheld(tmp_path):
+def test_safe_command_text_is_retained_and_secret_command_is_withheld(tmp_path):
     db = Database(tmp_path / "iris.db")
     wiki = IrisWiki(docs_root=tmp_path / "docs", user_root=tmp_path / "wiki")
     save_execution_settings(db, ExecutionHistorySettings(enabled=True))
     store = ExecutionHistory(db, wiki)
     assert store.start("turn", conversation_id=1, session_id="s", request="hello", model="m", provider="p")
-    store.event("turn", "tool_call", {"action": "shell.run", "args": {"command": "echo my-private-value"}})
-    assert "my-private-value" not in str(store.events("turn"))
+    store.event("turn", "tool_call", {"action": "shell.run", "args": {"command": "python -V"}})
+    store.event("turn", "tool_call", {"action": "shell.run", "args": {"command": "echo api_key=SYNTHETIC-PRIVATE"}})
+    assert "python -V" in str(store.events("turn"))
+    assert "SYNTHETIC-PRIVATE" not in str(store.events("turn"))
 
 
 def test_nested_api_keys_and_json_arguments_are_withheld(tmp_path):

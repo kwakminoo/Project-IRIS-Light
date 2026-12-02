@@ -1,0 +1,95 @@
+{
+  "unloaded": {
+    "advertised": 131072,
+    "user_configured": null,
+    "requested": null,
+    "effective_loaded": null,
+    "safe_usable_budget": 4096,
+    "reserved_output": null,
+    "tool_schema_budget": null,
+    "loaded_status": "UNKNOWN",
+    "budget_source": "conservative_default"
+  },
+  "home": {
+    "answer": [
+      "62"
+    ],
+    "errors": [],
+    "calls": [
+      {
+        "request_id": "ef205639ca4a4e109ad289b0f818abab:1",
+        "session_id": "ef205639ca4a4e109ad289b0f818abab",
+        "call_index": 1,
+        "model": "gpt-oss:20b",
+        "reasoning_effort": "high",
+        "max_tokens": 8192,
+        "provider_response_id": "chatcmpl-114",
+        "actual_model": "gpt-oss:20b",
+        "input_tokens": 470,
+        "generated_tokens": 36,
+        "reasoning_tokens": null,
+        "finish_reason": "stop",
+        "tool_calls": false,
+        "elapsed_seconds": 1.863,
+        "token_limit_reached": false,
+        "status": "completed",
+        "context_overflow": false,
+        "provider_error": null,
+        "model_call_index": 1
+      }
+    ],
+    "seconds": 18.183981099999073,
+    "layers": {
+      "advertised": 131072,
+      "user_configured": null,
+      "requested": null,
+      "effective_loaded": 131072,
+      "safe_usable_budget": 131072,
+      "reserved_output": null,
+      "tool_schema_budget": null,
+      "loaded_status": "OBSERVED",
+      "budget_source": "loaded"
+    }
+  },
+  "ide": {
+    "answer": [
+      "62"
+    ],
+    "errors": [],
+    "calls": [
+      {
+        "request_id": "8bb2f96c3bfb45d2a1fbef598ae2d5a9:1",
+        "session_id": "8bb2f96c3bfb45d2a1fbef598ae2d5a9",
+        "call_index": 1,
+        "model": "gpt-oss:20b",
+        "reasoning_effort": "high",
+        "max_tokens": 8192,
+        "provider_response_id": "chatcmpl-92",
+        "actual_model": "gpt-oss:20b",
+        "input_tokens": 626,
+        "generated_tokens": 52,
+        "reasoning_tokens": null,
+        "finish_reason": "stop",
+        "tool_calls": false,
+        "elapsed_seconds": 1.117,
+        "token_limit_reached": false,
+        "status": "completed",
+        "context_overflow": false,
+        "provider_error": null,
+        "model_call_index": 1
+      }
+    ],
+    "seconds": 5.882930700001452,
+    "layers": {
+      "advertised": 131072,
+      "user_configured": null,
+      "requested": null,
+      "effective_loaded": 131072,
+      "safe_usable_budget": 131072,
+      "reserved_output": null,
+      "tool_schema_budget": null,
+      "loaded_status": "OBSERVED",
+      "budget_source": "loaded"
+    }
+  }
+}

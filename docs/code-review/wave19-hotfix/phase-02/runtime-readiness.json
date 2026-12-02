@@ -1,0 +1,62 @@
+{
+  "observed_at": "2026-12-02T17:42:17.395629+09:00",
+  "overall": "CONDITIONAL_READY",
+  "implementation_ready": true,
+  "cpu_validation_ready": true,
+  "phase03_ready": "CONDITIONAL: targeted remaining validation, not unconditional release acceptance",
+  "model": "gpt-oss:20b",
+  "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "weight_quantization": "MXFP4",
+  "base_url": "http://127.0.0.1:11437",
+  "model_max_context": 131072,
+  "configured_dedicated_context": 131072,
+  "observed_allocation": 131072,
+  "runner_n_ctx": 131072,
+  "runner_n_seq_max": 1,
+  "core_effective_context": 131072,
+  "user_default_context_request": 64000,
+  "user_default_model_changed": false,
+  "user_default_endpoint_changed": false,
+  "ordinary_output_reserve": 8192,
+  "experimental_benchmark_output_reserve": 16384,
+  "safety_reserve": 4096,
+  "ordinary_input_budget": 118784,
+  "experimental_benchmark_input_budget": 110592,
+  "kv_k": "q8_0",
+  "kv_v": "q8_0",
+  "flash_attention": true,
+  "cuda_module_loading": "EAGER",
+  "parallel": 1,
+  "max_loaded_models_per_dedicated_server": 1,
+  "reasoning_effort": "high",
+  "cloud_fallback": false,
+  "cpu_offloading": {
+    "status": "partial MoE buffers",
+    "gpu_layers": "25/25 with two overflowing portions",
+    "cuda_host_model_buffer_mib": 1374.61,
+    "ps_size_minus_vram_bytes": 1600819035,
+    "acceptable_scope": "bounded verified requests; concurrent workload stability not established",
+    "causal_slowdown": null
+  },
+  "common_runtime_blocker_observed": false,
+  "limitations": [
+    "Corrected combined task exhausted ordinary generation cap and was cancelled by Commit guard.",
+    "Fresh complete multi-step file/document GPU validation remains incomplete.",
+    "Q8 final-format obedience miss remains documented, not attributed to KV precision.",
+    "UI visual inspection was not repeated; no claim based solely on a configured number."
+  ],
+  "final_memory_snapshot": {
+    "AvailableMBytes": 18879,
+    "CommittedBytes": 72579252224,
+    "CommitLimit": 84885753856
+  },
+  "final_commit_free_bytes": 12306501632,
+  "evidence": [
+    "final-model-show.json",
+    "final-allocation.json",
+    "runtime-log-extract.txt",
+    "live-simple-final.json",
+    "live-artifact-read.json"
+  ],
+  "training_eligible": false
+}

@@ -1,0 +1,18 @@
+{
+  "correct": true,
+  "actual": {
+    "start": "ORCHID-4179",
+    "middle": "COBALT-8263",
+    "end": "MAPLE-5902",
+    "total": 43,
+    "flag": "verified"
+  },
+  "expected": {
+    "start": "ORCHID-4179",
+    "middle": "COBALT-8263",
+    "end": "MAPLE-5902",
+    "total": 43,
+    "flag": "verified"
+  },
+  "retrieval_values_present": true
+}

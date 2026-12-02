@@ -1,0 +1,43 @@
+{
+  "prior_reports_unchanged": {
+    "docs/code-review/wave19-hotfix/01_LEGACY_REGRESSION_AUDIT.md": true,
+    "docs/code-review/wave19-hotfix/02_DOCUMENT_INTELLIGENCE_AUDIT.md": true,
+    "docs/code-review/wave19-hotfix/03_TEST_INVENTORY.md": true,
+    "docs/code-review/wave19-hotfix/04_IMPLEMENTATION_PLAN.md": true,
+    "docs/code-review/wave19-hotfix/05_IMPLEMENTATION_REPORT.md": true,
+    "docs/code-review/wave19-hotfix/06_TEST_MIGRATION_REPORT.md": true,
+    "docs/code-review/wave19-hotfix/07_REGRESSION_TEST_MATRIX.md": true,
+    "docs/code-review/wave19-hotfix/08_TEST_EXECUTION_REPORT.md": true,
+    "docs/code-review/wave19-hotfix/phase-01/README.md": true,
+    "docs/code-review/wave19-hotfix/phase-01/plan.md": true,
+    "docs/code-review/wave19-hotfix/phase-01/remaining-work.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/artifact-store-contract.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/context-architecture-after.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/context-architecture-before.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/context-component-audit.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/context-manager-contract.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/design-references.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/final-handoff.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/implementation.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/phase01-supplemental-gate.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/phase03-entry-gate.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/plan.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/q8-format-error-analysis.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/root-cause.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/task-state-contract.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/tool-loading-contract.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/training-contract-delta.md": true,
+    "docs/code-review/wave19-hotfix/phase-02/validation-results.md": true
+  },
+  "focused_unique_status_counts": {
+    "PASS": 56
+  },
+  "source_hashes": {
+    "iris/knowledge/wiki_save_intent.py": "336d16889105018032f696325396764cd5114ed72a31be59c0e8986d27f0db81",
+    "tests/test_document_contracts.py": "bb7a1b25119ea7af1765b9eb5150c024084f304b159853f40e5c61746dd2168b",
+    "iris/knowledge/content_extract.py": "7cde8ed31dc34cd7ba5eb9e725da21eb51483e8161d187d5742359e7677e8fd9",
+    "iris/engine/runtime.py": "849910351c7c1aea83c2b26b3c1971acbff108037bdf148ec47ecdaa4a9f08bf",
+    "iris/engine/tool_surface.py": "75a177c8506e99e7bf1cb21486609083b4364636778b383072daae0e47ef581b",
+    "iris/benchmark/providers.py": "95b7e0f99a8bfd43c2b99d6e4a3dc1f9dd5b8306e81521f1dfe7e9319f7cf266"
+  }
+}

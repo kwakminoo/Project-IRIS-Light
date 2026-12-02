@@ -1,0 +1,12 @@
+[
+  {
+    "path": "리엑트2실습\\src\\App.tsx",
+    "bytes": 178,
+    "sha256": "aa65584f918bca34d6812216c917acf7249e298ffe9393c941a348b998b34c54"
+  },
+  {
+    "path": "리엑트2실습\\src\\TodoList.tsx",
+    "bytes": 725,
+    "sha256": "cc824eecb1d70ce78134e15311deabedb693202ffa6be126b49383384ffc7211"
+  }
+]

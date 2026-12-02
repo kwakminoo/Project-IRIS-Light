@@ -1,0 +1,32 @@
+{
+  "unloaded": {
+    "advertised": 131072,
+    "user_configured": null,
+    "requested": null,
+    "effective_loaded": null,
+    "safe_usable_budget": 4096,
+    "reserved_output": null,
+    "tool_schema_budget": null,
+    "loaded_status": "UNKNOWN",
+    "budget_source": "conservative_default"
+  },
+  "home": {
+    "answer": [],
+    "errors": [
+      "No LLM provider configured. Run `hermes model` to select a provider, or run `hermes setup` for first-time configuration."
+    ],
+    "calls": [],
+    "seconds": 14.455527999998594,
+    "layers": {
+      "advertised": 131072,
+      "user_configured": null,
+      "requested": null,
+      "effective_loaded": 131072,
+      "safe_usable_budget": 131072,
+      "reserved_output": null,
+      "tool_schema_budget": null,
+      "loaded_status": "OBSERVED",
+      "budget_source": "loaded"
+    }
+  }
+}

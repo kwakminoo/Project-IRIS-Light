@@ -17,21 +17,9 @@ def check_sidecar_replaces_tools() -> None:
 def check_absorbed_baked_in_vendor() -> None:
     root = Path(__file__).resolve().parents[2] / "vendor" / "iris-agent-core"
     stamp = root / ".iris-agent-baseline"
-    assert stamp.is_file(), "baseline stamp missing — overlays not baked"
-    # absorbed overlay marker or toolset snippet presence
-    hit = False
-    for path in root.rglob("*.py"):
-        try:
-            text = path.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        if "absorbed_toolsets" in text or "IRIS_ABSORBED" in text or "iris absorbed" in text.lower():
-            hit = True
-            break
-    # soft: stamp is enough if absorbed writes config; still require stamp SHA
+    assert stamp.is_file(), "baseline stamp missing"
     sha = stamp.read_text(encoding="utf-8").strip().splitlines()[0]
     assert len(sha) >= 7
-    _ = hit  # informational; stamp proves bake ran
 
 
 def check_no_new_bypass_runtime() -> None:
@@ -42,8 +30,12 @@ def check_no_new_bypass_runtime() -> None:
     assert "_request_native_tool" in src
 
 
-if __name__ == "__main__":
+def main() -> None:
     check_sidecar_replaces_tools()
     check_absorbed_baked_in_vendor()
     check_no_new_bypass_runtime()
     print("speaktools single authority ok")
+
+
+if __name__ == "__main__":
+    main()

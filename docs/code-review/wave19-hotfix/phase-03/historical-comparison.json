@@ -1,0 +1,44 @@
+{
+  "planned": 200,
+  "attempted": 200,
+  "scoring_eligible": 194,
+  "valid_scored_excluding_17_caveats": 125,
+  "caveats_preserved": 17,
+  "verified_success": 76,
+  "raw_statuses": {
+    "BLOCKED": 52,
+    "PASS": 83,
+    "FAIL": 65
+  },
+  "failure_types": {
+    "PROVIDER": 1,
+    "MODEL": 65,
+    "CONTEXT": 36,
+    "SYSTEM": 2,
+    "ENVIRONMENT": 12,
+    "BUDGET_EXCEEDED": 1
+  },
+  "token_and_time_observations": {
+    "input_tokens": {
+      "sum": 3314311,
+      "known_records": 186
+    },
+    "generated_tokens": {
+      "sum": 837562,
+      "known_records": 186
+    },
+    "elapsed_seconds": {
+      "sum": 8655.681553099997,
+      "known_records": 200
+    },
+    "model_calls": {
+      "sum": 859,
+      "known_records": 200
+    },
+    "tool_calls": {
+      "sum": 516,
+      "known_records": 200
+    }
+  },
+  "score_means_pooled": false
+}

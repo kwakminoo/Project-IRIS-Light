@@ -1,0 +1,12 @@
+[APP] closeEvent called
+iris_startup ok init=2.07s
+[APP] main window destroyed
+iris_agent_engine_setup_step ok
+agent required self-check ok
+Exception ignored in: <_io.BufferedWriter name=3>
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\ui\_check_control_scenarios.py", line 269, in main
+    mcp = mcp_stdio_tools_list()
+OSError: [Errno 22] Invalid argument
+{"wrote": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\iris\\.iris_light_test_tmp\\control_scenario_report.json", "diagnosis": {"iris_control_http": "UP", "hermes_mcp_registered": true, "iris_control_skills_installed": true, "likely_chat_behavior": "Hermes has no iris-control MCP in config.yaml, so NL requests fall back to terminal/chat prep instead of ide.enter_companion"}, "mcp_tools": null}
+iris_ide_companion_tile check ok PyQt6.QtCore.QRect(0, 0, 1536, 1032) PyQt6.QtCore.QRect(1536, 0, 384, 1032) unified [795, 199] column-orb-backdrop

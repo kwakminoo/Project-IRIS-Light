@@ -129,7 +129,10 @@ class IrisWiki:
                 folder = f"{USER_PREFIX}{folder}"
             heading = ""
             try:
-                heading = markdown_heading(path.read_text(encoding="utf-8", errors="replace")[:800])
+                if rel.startswith("history/executions/") or self._is_execution_path(resolved):
+                    heading = "Execution " + path.stem if re.fullmatch(r"[A-Za-z0-9_-]{1,80}", path.stem) else "Protected execution"
+                else:
+                    heading = markdown_heading(path.read_text(encoding="utf-8", errors="replace")[:800])
             except OSError:
                 heading = ""
             notes.append(
@@ -175,6 +178,9 @@ class IrisWiki:
             raise FileNotFoundError(rel_path)
         if not path.is_file():
             raise FileNotFoundError(rel_path)
+        if self._is_execution_path(path):
+            reader = getattr(self, "execution_reader", None)
+            return reader(path.stem) if reader else "[실행 기록 저장소를 연결해야 안전하게 열람할 수 있습니다.]"
         return path.read_text(encoding="utf-8")
 
     def write_user_note(self, rel_path: str, content: str) -> Path:

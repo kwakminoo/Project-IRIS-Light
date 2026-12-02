@@ -1,0 +1,17 @@
+[
+  {
+    "matchesRecovery": true,
+    "path": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe",
+    "sha256": "4ca54dab7b50c93d6844513a8e7c4d5df7ae277f02b4a97d08e59f09754101f1"
+  },
+  {
+    "matchesRecovery": true,
+    "path": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\ggml-base.dll",
+    "sha256": "5711ccc197d7e88d6e846cbb9cbede2cb3b058a3f9a34cf6fbd6b369a3171257"
+  },
+  {
+    "matchesRecovery": true,
+    "path": "C:\\Users\\kwakm\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13\\ggml-cuda.dll",
+    "sha256": "6d166ef20c898178546a941ba8ccd3190bc86c664d43860c7567cd14b0925b6b"
+  }
+]

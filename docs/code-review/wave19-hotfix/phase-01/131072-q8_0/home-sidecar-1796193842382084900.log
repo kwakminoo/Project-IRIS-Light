@@ -1,0 +1,22 @@
+2026-12-02 15:44:02,827 INFO run_agent No .env file found. Using system environment variables.
+2026-12-02 15:44:03,469 WARNING tools.registry Could not import tool module tools.web_tools: No module named 'plugins.web'
+2026-12-02 15:44:03,537 INFO iris_agent_cli.plugins Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-02 15:44:03,541 INFO iris_agent_cli.plugins Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-02 15:44:03,544 INFO iris_agent_cli.plugins Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-02 15:44:03,608 INFO iris_agent_cli.plugins Plugin 'default' registered delegation provider: default
+2026-12-02 15:44:03,612 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-02 15:44:03,614 INFO iris_agent_cli.plugins Plugin 'fal' registered image_gen provider: fal
+2026-12-02 15:44:03,616 INFO iris_agent_cli.plugins Plugin 'krea' registered image_gen provider: krea
+2026-12-02 15:44:03,617 INFO iris_agent_cli.plugins Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-02 15:44:03,619 INFO iris_agent_cli.plugins Plugin 'openai' registered image_gen provider: openai
+2026-12-02 15:44:03,620 INFO iris_agent_cli.plugins Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-02 15:44:03,621 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-02 15:44:03,621 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: nous
+2026-12-02 15:44:03,623 INFO iris_agent_cli.plugins Plugin 'xai' registered image_gen provider: xai
+2026-12-02 15:44:03,661 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-02 15:44:03,664 INFO iris_agent_cli.plugins Plugin 'fal' registered video_gen provider: fal
+2026-12-02 15:44:03,666 INFO iris_agent_cli.plugins Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-02 15:44:03,668 INFO iris_agent_cli.plugins Plugin 'xai' registered video_gen provider: xai
+2026-12-02 15:44:03,669 INFO hermes_cli.plugins Plugin discovery complete: 51 found, 47 enabled
+2026-12-02 15:44:03,715 INFO __main__ ENGINE source=agent_core python=C:\Users\kwakm\.iris-light\agent\iris-agent.slot-fe0b0ccff366459b\venv\Scripts\python.exe module=C:\Users\kwakm\.iris-light\agent\iris-agent.slot-fe0b0ccff366459b\run_agent.py
+2026-12-02 15:44:14,193 WARNING agent.auxiliary_client resolve_provider_client: custom/main requested but no endpoint credentials found

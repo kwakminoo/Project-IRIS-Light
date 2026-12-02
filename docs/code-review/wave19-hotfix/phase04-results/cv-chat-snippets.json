@@ -1,0 +1,88 @@
+{
+  "scope": "Chat snippets only, no files created and no model execution",
+  "results": [
+    {
+      "snippet": 1,
+      "syntax": "PASS",
+      "imports": {
+        "cv2": true,
+        "numpy": true,
+        "os": true,
+        "pathlib": true,
+        "sys": true
+      }
+    },
+    {
+      "snippet": 2,
+      "syntax": "PASS",
+      "imports": {
+        "cv2": true,
+        "pathlib": true,
+        "sys": true,
+        "yolo_v3_static": false
+      }
+    },
+    {
+      "snippet": 3,
+      "syntax": "PASS",
+      "imports": {
+        "cv2": true,
+        "numpy": true,
+        "os": true,
+        "random": true,
+        "tensorflow": true
+      }
+    },
+    {
+      "snippet": 4,
+      "syntax": "PASS",
+      "imports": {
+        "numpy": true,
+        "os": true,
+        "pathlib": true,
+        "tensorflow": true,
+        "unet_model": false
+      }
+    },
+    {
+      "snippet": 5,
+      "syntax": "PASS",
+      "imports": {
+        "cv2": true,
+        "numpy": true,
+        "pathlib": true,
+        "pixellib": false
+      }
+    },
+    {
+      "snippet": 6,
+      "syntax": "PASS",
+      "imports": {
+        "cv2": true,
+        "pathlib": true,
+        "pixellib": false,
+        "sys": true
+      }
+    },
+    {
+      "snippet": 7,
+      "syntax": "PASS",
+      "imports": {
+        "cv2": true,
+        "pathlib": true,
+        "pixellib": false,
+        "sys": true
+      }
+    },
+    {
+      "snippet": 8,
+      "syntax": "PASS",
+      "imports": {
+        "cv2": true,
+        "pathlib": true,
+        "pixellib": false,
+        "sys": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "seconds": 14.949438999999984,
+    "ps": {
+      "models": [
+        {
+          "name": "gpt-oss:20b",
+          "model": "gpt-oss:20b",
+          "size": 14393330889,
+          "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gpt-oss",
+            "families": [
+              "gpt-oss"
+            ],
+            "parameter_size": "20.9B",
+            "quantization_level": "MXFP4"
+          },
+          "expires_at": "2026-12-02T16:13:05.0928453+09:00",
+          "size_vram": 12792511854,
+          "context_length": 131072,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "resources": {
+      "disk_free": 205388587008,
+      "ram_free": 19691208704,
+      "commit_free": 12026998784
+    }
+  },
+  {
+    "seconds": 11.69945430000007,
+    "ps": {
+      "models": [
+        {
+          "name": "gpt-oss:20b",
+          "model": "gpt-oss:20b",
+          "size": 14393330889,
+          "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gpt-oss",
+            "families": [
+              "gpt-oss"
+            ],
+            "parameter_size": "20.9B",
+            "quantization_level": "MXFP4"
+          },
+          "expires_at": "2026-12-02T16:13:20.621671+09:00",
+          "size_vram": 12792511854,
+          "context_length": 131072,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "resources": {
+      "disk_free": 205388468224,
+      "ram_free": 19652034560,
+      "commit_free": 11920838656
+    }
+  }
+]

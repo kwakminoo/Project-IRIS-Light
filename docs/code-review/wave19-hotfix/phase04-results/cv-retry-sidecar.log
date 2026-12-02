@@ -1,0 +1,214 @@
+2026-12-02 18:15:31,883 INFO run_agent Loaded environment variables from C:\Users\kwakm\.iris-light\agent\.env
+2026-12-02 18:15:32,459 WARNING tools.registry Could not import tool module tools.web_tools: No module named 'plugins.web'
+2026-12-02 18:15:32,535 INFO iris_agent_cli.plugins Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-02 18:15:32,538 INFO iris_agent_cli.plugins Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-02 18:15:32,541 INFO iris_agent_cli.plugins Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-02 18:15:32,596 INFO iris_agent_cli.plugins Plugin 'default' registered delegation provider: default
+2026-12-02 18:15:32,600 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-02 18:15:32,601 INFO iris_agent_cli.plugins Plugin 'fal' registered image_gen provider: fal
+2026-12-02 18:15:32,603 INFO iris_agent_cli.plugins Plugin 'krea' registered image_gen provider: krea
+2026-12-02 18:15:32,604 INFO iris_agent_cli.plugins Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-02 18:15:32,605 INFO iris_agent_cli.plugins Plugin 'openai' registered image_gen provider: openai
+2026-12-02 18:15:32,607 INFO iris_agent_cli.plugins Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-02 18:15:32,608 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-02 18:15:32,608 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: nous
+2026-12-02 18:15:32,610 INFO iris_agent_cli.plugins Plugin 'xai' registered image_gen provider: xai
+2026-12-02 18:15:32,642 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-02 18:15:32,644 INFO iris_agent_cli.plugins Plugin 'fal' registered video_gen provider: fal
+2026-12-02 18:15:32,646 INFO iris_agent_cli.plugins Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-02 18:15:32,647 INFO iris_agent_cli.plugins Plugin 'xai' registered video_gen provider: xai
+2026-12-02 18:15:32,648 INFO hermes_cli.plugins Plugin discovery complete: 51 found, 47 enabled
+2026-12-02 18:15:32,691 INFO __main__ ENGINE source=agent_core python=C:\Users\kwakm\.iris-light\agent\iris-agent.slot-fe0b0ccff366459b\venv\Scripts\python.exe module=C:\Users\kwakm\.iris-light\agent\iris-agent.slot-fe0b0ccff366459b\run_agent.py
+2026-12-02 18:15:33,860 INFO run_agent OpenAI client created (agent_init, shared=True) thread=MainThread:56680 provider=custom base_url=http://127.0.0.1:11437/v1 model=gpt-oss:20b
+2026-12-02 18:15:33,884 INFO tools.registry check_fn _a2a_tools_available returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:33,887 INFO tools.registry check_fn _browser_cdp_check returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:33,888 INFO tools.registry check_fn _browser_dialog_check returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,148 INFO tools.registry check_fn check_computer_use_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,148 INFO tools.registry check_fn check_cronjob_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,150 INFO tools.registry check_fn check_discord_tool_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,151 INFO tools.registry check_fn _check_feishu returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,161 INFO tools.registry check_fn check_image_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,163 INFO tools.registry check_fn check_react_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,200 INFO tools.registry check_fn check_tts_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,230 INFO agent.auxiliary_client Vision auto-detect: using main provider custom (gemma4:e2b)
+2026-12-02 18:15:34,235 INFO agent.credential_pool credential pool: no available entries (all exhausted or empty)
+2026-12-02 18:15:34,237 INFO tools.registry check_fn check_video_generation_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,290 INFO agent.auxiliary_client Vision auto-detect: using main provider custom (gemma4:e2b)
+2026-12-02 18:15:34,292 INFO agent.credential_pool credential pool: no available entries (all exhausted or empty)
+2026-12-02 18:15:34,294 INFO tools.registry check_fn check_x_search_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,295 INFO tools.registry check_fn _check_xai_video_requirements returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,305 INFO tools.registry check_fn _check_yuanbao returned False; dependent tools will be unavailable this turn
+2026-12-02 18:15:34,525 INFO agent.model_metadata Could not detect context length for model 'gemma4:e2b' at http://127.0.0.1:11434/v1 — defaulting to 256,000 tokens (probe-down). Set model.context_length in config.yaml to override.
+2026-12-02 18:15:34,526 INFO agent.model_metadata Using hardcoded context length 256,000 for model 'gemma4:e2b' (custom endpoint, catalog match on 'gemma4')
+2026-12-02 18:15:34,546 INFO tools.tool_search tool_search activated (tier 1): 0 core/visible tools kept, 31 deferred (~13148 tokens), listing full (budget ~4000 tokens)
+2026-12-02 18:15:34,618 INFO run_agent Compressor window clamped to Ollama num_ctx: 131072 -> 64000
+2026-12-02 18:15:34,645 INFO __main__ TOOL_BIND name=ping owner=iris action=ping fingerprint=4429dd411fb8a8b492a8cd48cf85afa5fb0b0df1f65368fd7d41283d16a9f214
+2026-12-02 18:15:34,645 INFO __main__ TOOL_BIND name=get_catalog owner=iris action=get_catalog fingerprint=7612e5e04e6083205b3cacd0a2b811488afd3b5024f6f4dd4152a39acbb469fb
+2026-12-02 18:15:34,645 INFO __main__ TOOL_BIND name=get_state owner=iris action=get_state fingerprint=bfbbea172dec636347664ad42d5a8c927b56544bfde7f7d0847c1affe99a2de4
+2026-12-02 18:15:34,645 INFO __main__ TOOL_BIND name=settings_get owner=iris action=settings.get fingerprint=db3514fc52a4eea2e3c0b10f78f83b5067607ff34554999097451c10152ede1d
+2026-12-02 18:15:34,646 INFO __main__ TOOL_BIND name=artifact_read owner=iris action=artifact.read fingerprint=42646cef6010854c438729d28487d6ed0d5115428fea8a0b90874ee598690805
+2026-12-02 18:15:34,646 INFO __main__ TOOL_BIND name=memory_search owner=iris action=memory.search fingerprint=95df1f1bd60217a0aa4c509f028d69c6ed96bc66d497aff2e7263d39719be6fb
+2026-12-02 18:15:34,646 INFO __main__ TOOL_BIND name=memory_save owner=iris action=memory.save fingerprint=845972384a818bd56be4a10c0a4c3bb9071952974a07020023b8cdd2bdd65178
+2026-12-02 18:15:34,646 INFO __main__ TOOL_BIND name=memory_update owner=iris action=memory.update fingerprint=24ecdfa98f1e311916a4fa05c21f9f3f93ef301d1f01b2faf9d21f18cec50bc6
+2026-12-02 18:15:34,647 INFO __main__ TOOL_BIND name=memory_delete owner=iris action=memory.delete fingerprint=7e7c2b789758efc21b2d37fa4ef89662ace69f907576e13fe3768016fbcf73aa
+2026-12-02 18:15:34,647 INFO __main__ TOOL_BIND name=wiki_list_notes owner=iris action=wiki.list_notes fingerprint=0610d1553d37c8235da443d574d0a07f643fd189f9346cdaa5cbb5c8e1032e2d
+2026-12-02 18:15:34,647 INFO __main__ TOOL_BIND name=wiki_search owner=iris action=wiki.search fingerprint=8ba1886b17939182dbc6bb98e09a78fd5db111b2e57a33516417ffc1fd6658e7
+2026-12-02 18:15:34,647 INFO __main__ TOOL_BIND name=wiki_write_user_note owner=iris action=wiki.write_user_note fingerprint=1413cb90e7b995a5554af7c59dc2a878c2afcc7e7d43a3d22a5099bd138c66de
+2026-12-02 18:15:34,648 INFO __main__ TOOL_BIND name=email_list_accounts owner=iris action=email.list_accounts fingerprint=05b7fa39c56aa72bd0473346b492cc1698375cc5813bca2667cb345553985457
+2026-12-02 18:15:34,648 INFO __main__ TOOL_BIND name=calendar_list_events owner=iris action=calendar.list_events fingerprint=5562018ec497cc7e766c676c8cf2ecfb925d7a8afe6a4c1d83d860914f6ac279
+2026-12-02 18:15:34,648 INFO __main__ TOOL_BIND name=local_read_file owner=iris action=local.read_file fingerprint=ec41e62079b56d554832651c7d9f0b5b09c7046cfcae027ff9931f91e488ec88
+2026-12-02 18:15:34,649 INFO __main__ TOOL_BIND name=search_files owner=iris action=local.search_files fingerprint=06e804d0b2205309363c27445d9448f077e9557d0509340fd4807278da97f6eb
+2026-12-02 18:15:34,649 INFO __main__ TOOL_BIND name=ide_open_folder owner=iris action=ide.open_folder fingerprint=155353f131acc5eb3d41798bef172f25809b4de894f14c33775435cf14fbe51a
+2026-12-02 18:15:34,649 INFO __main__ TOOL_BIND name=project_open_similar owner=iris action=project.open_similar fingerprint=4a764ee3c0e767cbffffcf6cb04a2d70ab3587474c891ac62e37b9e7eff1b9a4
+2026-12-02 18:15:34,649 INFO __main__ TOOL_BIND name=attachment_copy_to owner=iris action=attachment.copy_to fingerprint=c6b1b4fb31516b4a954118b11b401bb9cfddb51a473a567376bddba8d6ff1a14
+2026-12-02 18:15:34,649 INFO __main__ TOOL_BIND name=attachment_move_to owner=iris action=attachment.move_to fingerprint=5b7ada43b7b4af0ac3adfbcfb4aed7beea24a37f0a5f7666dd7c159442598e8f
+2026-12-02 18:15:34,650 INFO __main__ TOOL_BIND name=project_import_attachment owner=iris action=project.import_attachment fingerprint=ecb1f926c82dbc62f601d0bad77e8644c79b2af2ac8b3340a5b719f1c595c6cc
+2026-12-02 18:15:34,650 INFO __main__ TOOL_BIND name=terminal owner=iris action=project.run fingerprint=e7252ea6f78e03ee9804f9a6caeafab59d6249e2806ad578cdd282eba7a6e367
+2026-12-02 18:15:34,650 INFO __main__ TOOL_BIND name=process_manage owner=iris action=process.manage fingerprint=bbcfd6ec4d88be7b7f9c3de599f807130fa2894442f854a5868928a3ad8a73b4
+2026-12-02 18:15:34,650 INFO __main__ TOOL_BIND name=session_search owner=iris action=chat.search_past fingerprint=ac697b275472d7656cf5b57a84af5a520f89eafb137177775c64d1315be369ed
+2026-12-02 18:15:34,650 INFO __main__ TOOL_BIND name=chat_new_session owner=iris action=chat.new_session fingerprint=45fb9b8323f3e4573b987cc65bbbb074af3b103a7343dcd16ca660267f46d128
+2026-12-02 18:15:34,650 INFO __main__ TOOL_BIND name=app_demo_ping owner=iris action=app.demo_ping fingerprint=0bc73fdad4014efb0cb9f6698035a6e750d5316c2e69e545256f84fc7c7652c1
+2026-12-02 18:15:34,651 INFO __main__ TOOL_BIND name=app_directory_list owner=iris action=app.directory_list fingerprint=5394442a6ecf4a7436cece202136f3b77a313139e56347f875ea0b6e42958ffe
+2026-12-02 18:15:34,651 INFO __main__ TOOL_BIND name=note_export_pdf owner=iris action=note.export_pdf fingerprint=07497b881c741ef64dc571cb42571a50d60a249bc2a200890ff243cdb8117509
+2026-12-02 18:15:34,651 INFO __main__ TOOL_BIND name=diagram_render owner=iris action=diagram.render fingerprint=5ddd296468df6c64f5407293dbfd5021e9e6389e6dc9383f050c6da64d07ad54
+2026-12-02 18:15:34,651 INFO __main__ TOOL_BIND name=email_list_messages owner=iris action=email.list_messages fingerprint=fd27f9c9240c05113a7b3fb649d3ac572b9eff53ec0ae6dd8dfe2d1d87faaec0
+2026-12-02 18:15:34,651 INFO __main__ TOOL_BIND name=email_read_message owner=iris action=email.read_message fingerprint=d7a3b5c603b69a371f57854b2d3ec5eb1852c8504033093cb8785c65f7b85889
+2026-12-02 18:15:34,652 INFO __main__ TOOL_BIND name=extension_install_github owner=iris action=extension.install_github fingerprint=3d950d35af8a6b89f790d418f0b666fecce05363ee1751eeda34dc4cf97cd93f
+2026-12-02 18:15:34,652 INFO __main__ TOOL_BIND name=ide_debug owner=iris action=ide.debug fingerprint=2964039281a53c4d30bbea30eb81fa0a6169266e69749d7cf014ed0ba4e71b01
+2026-12-02 18:15:34,652 INFO __main__ TOOL_BIND name=ide_definition owner=iris action=ide.definition fingerprint=ca7673dafff7549fe64df2114b7c1d3f03a3280e97337fd314ab6a6d5ba6cb38
+2026-12-02 18:15:34,652 INFO __main__ TOOL_BIND name=ide_diagnostics owner=iris action=ide.diagnostics fingerprint=a9e847e0f16acad6ebf28dbc7e1df7a3679d257df7fa2384ee66b03c43570949
+2026-12-02 18:15:34,652 INFO __main__ TOOL_BIND name=ide_edit owner=iris action=ide.edit fingerprint=cb42159fdacb79446af1c28109fb2fe4c78ebe3d737ae42edd1c51a893e171c5
+2026-12-02 18:15:34,653 INFO __main__ TOOL_BIND name=ide_enter_companion owner=iris action=ide.enter_companion fingerprint=706bb078e966480da44460db4f72e1ae44d07d4303700750dd6af583fb11f8ca
+2026-12-02 18:15:34,653 INFO __main__ TOOL_BIND name=ide_exit_companion owner=iris action=ide.exit_companion fingerprint=547774b29b6cf3080f33c19b7630a28124b2dc66fd84728280f285d5726d3fb0
+2026-12-02 18:15:34,653 INFO __main__ TOOL_BIND name=ide_marketplace_install owner=iris action=ide.marketplace_install fingerprint=92350e122924d3fd5df257304526389d0f25dfc9251a7461a843c40ac5189227
+2026-12-02 18:15:34,653 INFO __main__ TOOL_BIND name=ide_marketplace_search owner=iris action=ide.marketplace_search fingerprint=7afee8fd39a9113b1762b688ef47020cd0b68c9addb273d45dd881275a2effd1
+2026-12-02 18:15:34,654 INFO __main__ TOOL_BIND name=ide_project_log owner=iris action=ide.project_log fingerprint=59ef4b1bd98e2ac4158b2de0c8989a8077738a9b7bf6f319def99e3fa54a8780
+2026-12-02 18:15:34,654 INFO __main__ TOOL_BIND name=ide_references owner=iris action=ide.references fingerprint=73f6f172572f94e6b98ab335575b479c8f9b319a41e7f010497db40a623c973a
+2026-12-02 18:15:34,654 INFO __main__ TOOL_BIND name=ide_save owner=iris action=ide.save fingerprint=2ec75b328d595ab03cce5bad136a9a8d6bd0de84e659243bfece531d645be16b
+2026-12-02 18:15:34,654 INFO __main__ TOOL_BIND name=ide_symbols owner=iris action=ide.symbols fingerprint=8192d8c3a34a82f6afdf31a80634bc285180e26ad7bd1a424c4c8ec9c67492d1
+2026-12-02 18:15:34,654 INFO __main__ TOOL_BIND name=ide_task owner=iris action=ide.task fingerprint=1d08deebfe00708d8752ebca09f02a5a0dddb8de9da9e453d30d47a48be37395
+2026-12-02 18:15:34,655 INFO __main__ TOOL_BIND name=learning_list owner=iris action=learning.list fingerprint=ab32407c636d8def1d1bdc0a9ef0a234e9ff0c027cbf53bb0c7503a1272446b7
+2026-12-02 18:15:34,655 INFO __main__ TOOL_BIND name=learning_run owner=iris action=learning.run fingerprint=545ab76591ca8244447eca94a3731c8e1863ebbfece242b395cefacb727e3f2a
+2026-12-02 18:15:34,655 INFO __main__ TOOL_BIND name=learning_start owner=iris action=learning.start fingerprint=cb4e22c3d1f18351c16a9297bd7cc74067079f0ac0f01f0162d350b772e5c639
+2026-12-02 18:15:34,656 INFO __main__ TOOL_BIND name=learning_stop owner=iris action=learning.stop fingerprint=2d6861fef915f5ca4d66c59914fd9b5d1a2030731bf621932a45016dcca57df5
+2026-12-02 18:15:34,656 INFO __main__ TOOL_BIND name=project_rename_file owner=iris action=project.rename_file fingerprint=2740d928928db08f19585502a2d1f5b5c1e9242e6b6eedb365f54c8526122595
+2026-12-02 18:15:34,656 INFO __main__ TOOL_BIND name=write_file owner=iris action=project.write_file fingerprint=3d70e85dc27c97c2d6b9f239c788f97a291db17821642179dd22117f3278cbce
+2026-12-02 18:15:34,656 INFO __main__ TOOL_BIND name=project_write_image_code owner=iris action=project.write_image_code fingerprint=6a3912c90764aae5a394cdc48eb67e5ddaa859a152764d763812ef3b6f94d662
+2026-12-02 18:15:34,657 INFO __main__ TOOL_BIND name=routine_create owner=iris action=routine.create fingerprint=0f65d7474c96561d642201e81b0eb31212297d77760793674053b5ad20739b76
+2026-12-02 18:15:34,657 INFO __main__ TOOL_BIND name=routine_delete owner=iris action=routine.delete fingerprint=11e95c9ba20dff914d224556385fb256479ef27bf9436b22b9229490beea948b
+2026-12-02 18:15:34,657 INFO __main__ TOOL_BIND name=routine_list owner=iris action=routine.list fingerprint=9199622227049b7b7c15660890f751e0ceca1dd84f2fc3bd5fb788f5909243d4
+2026-12-02 18:15:34,657 INFO __main__ TOOL_BIND name=routine_run owner=iris action=routine.run fingerprint=ff3f78904e043f0b15b295e7b48ae03a44af8d705b29c4401179e68dcba8e5a7
+2026-12-02 18:15:34,657 INFO __main__ TOOL_BIND name=routine_update owner=iris action=routine.update fingerprint=2bb9fa2dfe755c15d5919209de29f9cbebf24c6c6f9953d39119d7fbeea45b27
+2026-12-02 18:15:34,658 INFO __main__ TOOL_BIND name=cronjob_manage owner=iris action=routine.manage fingerprint=4aceb7e18f51214b0cb33571fbde3bb43c1368123e8e004ff737bdd6b0ec42da
+2026-12-02 18:15:34,658 INFO __main__ TOOL_BIND name=manage_connections owner=iris action=connections.status fingerprint=59f0d43e5c824c0d075e95a17c3390b6339173c5759114ce6885e264402117ec
+2026-12-02 18:15:34,658 INFO __main__ TOOL_BIND name=computer_use owner=iris action=computer.surfaces fingerprint=0ffe89dc6311b88af8cdd030c40dc4c3f6eb1adf47d81c61f275869c6ea3ca1d
+2026-12-02 18:15:34,658 INFO __main__ TOOL_BIND name=image_generate owner=iris action=image.status fingerprint=6fd5958bfffbe7c8885dd9bf3d63a8d2fe973fba27393eac4c00f24604a6fb02
+2026-12-02 18:15:34,659 INFO __main__ TOOL_BIND name=voice_tts_status owner=iris action=voice.tts_status fingerprint=fea7392131fe4e298106416bf4d57f58455595b6dfc18e18ddc63328041bfb0d
+2026-12-02 18:15:34,659 INFO __main__ TOOL_BIND name=text_to_speech owner=iris action=voice.synthesize fingerprint=ffa7d71b3364bda37e46cd8635b82a065fce04c0044b7d3740d84374cafa9e4b
+2026-12-02 18:15:34,659 INFO __main__ TOOL_BIND name=voice_play owner=iris action=voice.play fingerprint=aef63ded175a6dff10718a2bcbdddd4bb313e32a189ca8f779af248c00086832
+2026-12-02 18:15:34,659 INFO __main__ TOOL_BIND name=voice_mic_off owner=iris action=voice.mic_off fingerprint=dc60356419a065d8fb2d6962c68ef2f6a9b166d5c20ce06568f9caa967fbbbe5
+2026-12-02 18:15:34,659 INFO __main__ TOOL_BIND name=voice_mic_on owner=iris action=voice.mic_on fingerprint=67076f887e8b17d26fc243699d1f107214945cc10db39d94285a97c1995a4db7
+2026-12-02 18:15:34,660 INFO __main__ TOOL_BIND name=voice_toggle_mic owner=iris action=voice.toggle_mic fingerprint=5d919db7c494aa5db3fe47c90e80ec46555c24bf81c1f0d5b6f294bcd175bdb7
+2026-12-02 18:15:34,660 INFO __main__ TOOL_BIND name=wiki_import_content owner=iris action=wiki.import_content fingerprint=8f82bd57293ab188838011170ec8afc8afb09bb6ad5bc6550b0183cb18301df9
+2026-12-02 18:15:34,661 INFO __main__ TOOL_BIND name=wiki_import_pages owner=iris action=wiki.import_pages fingerprint=e36bcbc71d5825ea5ab1e45c610c9993355f7b5b5999d0a2a0a7ec1b509761d9
+2026-12-02 18:15:34,661 INFO __main__ TOOL_BIND name=workspace_open_assistant owner=iris action=workspace.open_assistant fingerprint=11d50fcdcdf48b912a827b7ccd208020cc43d0e3c74d40b775c46d0764bede87
+2026-12-02 18:15:34,661 INFO __main__ TOOL_BIND name=workspace_open_calendar owner=iris action=workspace.open_calendar fingerprint=c7e683612bfd5797c96d5cc579be44165886496b735ae9a959b678a124497c96
+2026-12-02 18:15:34,661 INFO __main__ TOOL_BIND name=workspace_open_email owner=iris action=workspace.open_email fingerprint=d0dc567d3c55afe723757df32d229242bc89ad49e0dc75e5bca6e1687114c72c
+2026-12-02 18:15:34,661 INFO __main__ TOOL_BIND name=workspace_open_obsidian owner=iris action=workspace.open_obsidian fingerprint=4c35eccdb4d8ec50199e8e15141688aeacbf7365fcde6c6306c8115875bcd7d8
+2026-12-02 18:15:34,662 INFO __main__ TOOL_BIND name=browser_back owner=iris action=browser.back fingerprint=3fc22b4f5e093eae61ec8124fd63256811683f570cc2f74826ac1e5029cf14bd
+2026-12-02 18:15:34,662 INFO __main__ TOOL_BIND name=browser_click owner=iris action=browser.click fingerprint=2bc7cc373011adb11c31c82fe74fa96366111cfa727532678edcc44132a209f0
+2026-12-02 18:15:34,662 INFO __main__ TOOL_BIND name=browser_extract owner=iris action=browser.extract fingerprint=0f2259758ae4c5c76598980671c82abf37b9ae2d0c93a28f468d7e59df98120c
+2026-12-02 18:15:34,662 INFO __main__ TOOL_BIND name=browser_forward owner=iris action=browser.forward fingerprint=decce56491ec4d7849ae908a5405075b0f6ca0fd91e498b000e907c188c9a859
+2026-12-02 18:15:34,663 INFO __main__ TOOL_BIND name=browser_media owner=iris action=browser.media fingerprint=f0a9d8f03f457466fa5c5560419c64a38f87d1d3bae754611824f9ea81582cf3
+2026-12-02 18:15:34,663 INFO __main__ TOOL_BIND name=browser_mini_player owner=iris action=browser.mini_player fingerprint=404e2b988a437692e82284820879bf0fbb37e430ffa58d72316c15e51d07df5a
+2026-12-02 18:15:34,663 INFO __main__ TOOL_BIND name=browser_navigate owner=iris action=browser.navigate fingerprint=45f31e8cb8f18cba39be60d4f0d448a93f79dbd13092a63a4212b479dd85045f
+2026-12-02 18:15:34,663 INFO __main__ TOOL_BIND name=browser_open owner=iris action=browser.open fingerprint=5fcf136924c2253d1aa170e5f786338701ab1c139997217441397b578af1e93b
+2026-12-02 18:15:34,663 INFO __main__ TOOL_BIND name=browser_reload owner=iris action=browser.reload fingerprint=0d7ff07da014b62347db4b6ea7e407972d3876b39bda550478e83cf00ded641f
+2026-12-02 18:15:34,664 INFO __main__ TOOL_BIND name=browser_scroll owner=iris action=browser.scroll fingerprint=1156a875b2689c0fa285bded14d50c6c97b5b971ff51863e210e5ff6112253cd
+2026-12-02 18:15:34,664 INFO __main__ TOOL_BIND name=browser_search owner=iris action=browser.search fingerprint=0254cf4eb6581a6cd95ae852dc6eedb20a2eeb24a63f03ef324bc82484e29cb9
+2026-12-02 18:15:34,664 INFO __main__ TOOL_BIND name=browser_snapshot owner=iris action=browser.snapshot fingerprint=705f0c05b7fc7789dfd90c6b3c4ec7610d77a4187cc8c69514875dcf527b86f9
+2026-12-02 18:15:34,664 INFO __main__ TOOL_BIND name=browser_type owner=iris action=browser.type fingerprint=2f34daaae1e41c0a73b8c130dce48f334b2f32278353797cf4131bc34dabf7fd
+2026-12-02 18:15:34,665 INFO __main__ TOOL_BIND name=web_search owner=iris action=web.run_search fingerprint=75cb012901c4121592a37122b1f7ee4aafca082ea969d8f18a9b7dca843aca5c
+2026-12-02 18:15:34,665 INFO __main__ TOOL_BIND name=web_extract owner=iris action=web.run_extract fingerprint=f46efb5ace79f26eb36c92ca1713ca7ddc195d514f3b2129dd1262bf6f36303f
+2026-12-02 18:15:34,665 INFO __main__ TOOL_BIND name=calendar_add_event owner=iris action=calendar.add_event fingerprint=1839d6bd6260700d43d857df40dc4a4316658a4ba752e09965d13eab3ad3386e
+2026-12-02 18:15:34,665 INFO __main__ TOOL_BIND name=calendar_delete_event owner=iris action=calendar.delete_event fingerprint=1a6c86bfd17f1e049a140717ed6e0dc6dc39454d7cd26374b90fddf989a9e3e1
+2026-12-02 18:15:34,665 INFO __main__ TOOL_BIND name=calendar_refresh_holidays owner=iris action=calendar.refresh_holidays fingerprint=c7e228368a8303932fcc6a9129a48585448c110f55ec323025a3ddad8910d4a1
+2026-12-02 18:15:34,665 INFO __main__ TOOL_BIND name=calendar_select_day owner=iris action=calendar.select_day fingerprint=b7ad30b88ff3922a8d1ade865af8d7a2da74208d894f74af2e7d17ec428808ea
+2026-12-02 18:15:34,665 INFO __main__ TOOL_BIND name=calendar_set_month owner=iris action=calendar.set_month fingerprint=cff4b5ee53d1506d201143e5be85a827796123564cabb7d42d573744d457332f
+2026-12-02 18:15:34,666 INFO __main__ TOOL_BIND name=calendar_status owner=iris action=calendar.status fingerprint=2f8b3079c502088bd915b36b5c31f659e35d2616337ee32213c6249c9d7345ff
+2026-12-02 18:15:34,666 INFO __main__ TOOL_BIND name=skills_list owner=iris action=skill.list fingerprint=23681d7ed45f07a9529946f3b7a9b997ea1808dbd00faf93586ea1e4e45e4c97
+2026-12-02 18:15:34,666 INFO __main__ TOOL_BIND name=skill_view owner=iris action=skill.view fingerprint=d36b966781fb71a127559d7eb176ee2c84624c125096c5b349eff51827bb7c2c
+2026-12-02 18:15:34,666 INFO __main__ TOOL_BIND name=skill_manage owner=iris action=skill.manage fingerprint=40a03e9481fd928e42dd2dd202a16a198aa5ed6444aea72fe6c2ce84db26c404
+2026-12-02 18:15:34,666 INFO __main__ TOOL_BIND name=todo_list owner=iris action=todo.manage fingerprint=fae245dce86bcad7ff3a045ccd0ca10e423e48479d13c6217106ba069c48bde0
+2026-12-02 18:15:34,667 INFO __main__ TOOL_BIND name=clarify owner=iris action=clarify.manage fingerprint=6b7219b78357ad648847c16e1bd6ce0605259dd7e6b91ae1f3fb82bc0ef72cc9
+2026-12-02 18:15:34,667 INFO __main__ TOOL_BIND name=delegate_task owner=iris action=delegate.manage fingerprint=a5a9ed5765d24bd73fc7875eb8b89039edd3a65690e705ae0ac440b14bb08e7d
+2026-12-02 18:15:34,667 INFO __main__ TOOL_BIND name=content_extract owner=iris action=content.extract fingerprint=892fad8e074c57d99c473caa2985f8444adfbc6fc5524f9f74c9f1c0e6f347aa
+2026-12-02 18:15:34,667 INFO __main__ TOOL_BIND name=vision_analyze owner=iris action=vision.analyze_attachment fingerprint=dc5f3d2b8ec04d14a3be370535a924fef1fb673c1539b3dbb373d6f83016b531
+2026-12-02 18:15:34,667 INFO __main__ TOOL_BIND name=email_open_compose owner=iris action=email.open_compose fingerprint=c5acce23e170d7f409c324b132d8d3bbac6d9a04eba9c59e173bde0d9193fea3
+2026-12-02 18:15:34,668 INFO __main__ TOOL_BIND name=email_send owner=iris action=email.send fingerprint=ab5ed59f60a1d50c52ab5ec6ae46341be70de34b5dc673fa29e5c1674e5edbcb
+2026-12-02 18:15:34,668 INFO __main__ TOOL_BIND name=emulator_input_text owner=iris action=emulator.input_text fingerprint=617501ca5f8880a245ec390b0b63d9b2f803713f00681a12f308e2c82cbe8eba
+2026-12-02 18:15:34,668 INFO __main__ TOOL_BIND name=emulator_install owner=iris action=emulator.install fingerprint=e9b2fe31198cc2cff096f23a8c93617b12195d3f8c9b7fdd15199c2c64c3ea40
+2026-12-02 18:15:34,668 INFO __main__ TOOL_BIND name=emulator_key owner=iris action=emulator.key fingerprint=e9cd8ad2405d481f87369ca917ebd17009f01f4b0b18ef5761c7163f428ac09d
+2026-12-02 18:15:34,669 INFO __main__ TOOL_BIND name=emulator_kill owner=iris action=emulator.kill fingerprint=c32c2a95eea0ca65fc47abd00747309978d200000acb97698bb13cdea50992f0
+2026-12-02 18:15:34,669 INFO __main__ TOOL_BIND name=emulator_launch owner=iris action=emulator.launch fingerprint=b92f1a6598efebf8fa7dfea6819560c3ec2ac9030c5358e7fe8e1d29143f7e5f
+2026-12-02 18:15:34,669 INFO __main__ TOOL_BIND name=emulator_logcat_tail owner=iris action=emulator.logcat_tail fingerprint=0b38e5ce25b31de4691d1f56207618e09207b9c6619a857993f98388062b0aea
+2026-12-02 18:15:34,669 INFO __main__ TOOL_BIND name=emulator_play_install owner=iris action=emulator.play_install fingerprint=e1bba1296c842b4759c5390b0285914d7ae02533d95a1daf6b7e6887ae0d3d16
+2026-12-02 18:15:34,669 INFO __main__ TOOL_BIND name=emulator_screenshot owner=iris action=emulator.screenshot fingerprint=ebdadbe142cb7f30f2318a3ab1fc4b22431b804125cddaa5287ad209511f0a7f
+2026-12-02 18:15:34,670 INFO __main__ TOOL_BIND name=emulator_start_app owner=iris action=emulator.start_app fingerprint=efd8f7340db50c059338dcb6590049f406e4c2364fccd92f9c4559f6b573d5c5
+2026-12-02 18:15:34,670 INFO __main__ TOOL_BIND name=emulator_status owner=iris action=emulator.status fingerprint=c69049113b8a332aa62db81b3634b2be62de062ab285a71ff07eb71c542f5ee2
+2026-12-02 18:15:34,670 INFO __main__ TOOL_BIND name=emulator_swipe owner=iris action=emulator.swipe fingerprint=bdc2ec174e989fac7936aa6b7ebbeda84824053c1cebb69913df34cdc295b9cf
+2026-12-02 18:15:34,670 INFO __main__ TOOL_BIND name=emulator_tap owner=iris action=emulator.tap fingerprint=c5eae469785cbc05eb1a624a889f40691093e24c9fcbe89de5bf2ee528985908
+2026-12-02 18:15:34,671 INFO __main__ TOOL_BIND name=emulator_tap_text owner=iris action=emulator.tap_text fingerprint=8c25eb7b7cc881d6bb6973b0c17a95592f2daf744bb2d7c19c45e6c7f1fde6f2
+2026-12-02 18:15:34,671 INFO __main__ TOOL_BIND name=emulator_ui_texts owner=iris action=emulator.ui_texts fingerprint=503e4e72308d18a18da7b9176b8179e750af554537c5d7864192a1b1d4eafef1
+2026-12-02 18:15:34,671 INFO __main__ TOOL_BIND name=emulator_wait_ready owner=iris action=emulator.wait_ready fingerprint=c4e81e1ade3aac0b6983ea001900244a7c12a2ccf527455cb1796f62fce7599c
+2026-12-02 18:15:34,672 INFO __main__ TOOL_BIND name=learning_status owner=iris action=learning.status fingerprint=ef62d82d72b3d3ed9d334d41cccd92da744c63aff052cdb8408c9e3ab8245fa9
+2026-12-02 18:15:34,672 INFO __main__ TOOL_BIND name=project_create_scaffold owner=iris action=project.create_scaffold fingerprint=1ed8c50ee356b0580d83938fff0cbeff9f117aaa8b1b089b44d5876f6614dbb2
+2026-12-02 18:15:34,672 INFO __main__ TOOL_BIND name=project_list_files owner=iris action=project.list_files fingerprint=de131795468cbad7f0a88599e88ebf4d8b6be37bd3abba9443a25473a7e26108
+2026-12-02 18:15:34,673 INFO __main__ TOOL_BIND name=project_list_parents owner=iris action=project.list_parents fingerprint=5e9179d650a5be94d779d492dac040c157a89a009ff63eb8902da669fcb1f624
+2026-12-02 18:15:34,673 INFO __main__ TOOL_BIND name=read_file owner=iris action=project.read_file fingerprint=d773c0a82364db9b5a0d12390504b32b0c6f37c360cf997356bf8676e36e7790
+2026-12-02 18:15:34,673 INFO __main__ TOOL_BIND name=apply_patch owner=iris action=project.apply_patch fingerprint=16dfda350c723425f0c486627b41e8b49e58970be2f51215ee0beb0b11adfede
+2026-12-02 18:15:34,674 INFO __main__ TOOL_BIND name=wiki_move_notes owner=iris action=wiki.move_notes fingerprint=c81504d20068ddc627f6444538a2e9bfce3e08ca43e333f1863691b15b16acf9
+2026-12-02 18:15:34,674 INFO __main__ TOOL_BIND name=wiki_open_note owner=iris action=wiki.open_note fingerprint=f973f80a822b8e3954a1bcb354aaf8c1a21bdd5c5d9b607cb8325a9478c65452
+2026-12-02 18:15:34,674 INFO __main__ TOOL_BIND name=wiki_reload owner=iris action=wiki.reload fingerprint=613fd8f624a857fd80b69714a80a2191faf355f4a1c5f4bdd920b2c353ebd9d5
+2026-12-02 18:15:34,674 INFO __main__ TOOL_BIND name=workspace_open_mobile owner=iris action=workspace.open_mobile fingerprint=792e2593bc7db4410ec7341bde197d73cd6a09bd7b9774cee101f7fca48b29be
+2026-12-02 18:15:34,674 INFO __main__ TOOL_BIND name=chat_exec_python owner=iris action=chat.exec_python fingerprint=30f8f5cd6eb185f571fcd0f4c0fda94b57195f16fb776723509381b181863d18
+2026-12-02 18:15:34,675 INFO __main__ TOOL_BIND name=ide_open_file owner=iris action=ide.open_file fingerprint=efdbc6d5458829ce5496a1fa9fe4697cd40912c8e2eae530661b8dd2c6b5693f
+2026-12-02 18:15:34,675 INFO __main__ TOOL_BIND name=project_delete owner=iris action=project.delete fingerprint=1ff18c69450628ebd42b1a376ace2ecbf06b324f3dc9b2b1a4fdea139a7ad177
+2026-12-02 18:15:34,675 INFO __main__ TOOL_BIND name=voice_mic_status owner=iris action=voice.mic_status fingerprint=aa334f316eb423a5788cef1daa73f9f254639c81030e3bf25ed104a77260f063
+2026-12-02 18:15:34,678 INFO __main__ CONTEXT_COMPRESSION disabled model=gpt-oss:20b budget=131072 reason=iris_preserves_source_context
+2026-12-02 18:15:34,683 INFO __main__ CONTEXT_BUDGET model=gpt-oss:20b advertised=131072 loaded_before_snapshot=131072 configured_num_ctx=64000 budget=131072 tools=True vision=False thinking=True streaming=negotiated
+2026-12-02 18:15:34,683 INFO __main__ TOOL_CONTEXT_INPUT model=gpt-oss:20b budget=8192 available=101976 messages=4 user_chars=138 tools=133
+2026-12-02 18:15:34,684 INFO _iris_sidecar_tool_surface iris tool surface: context=8192 schema_bytes=4292 budget_bytes=4915 eager=5 deferred=128
+2026-12-02 18:15:34,857 INFO iris_agent_cli.plugins Plugin 'browser-browser-use' registered browser provider: browser-use
+2026-12-02 18:15:34,859 INFO iris_agent_cli.plugins Plugin 'browser-browserbase' registered browser provider: browserbase
+2026-12-02 18:15:34,861 INFO iris_agent_cli.plugins Plugin 'browser-firecrawl' registered browser provider: firecrawl
+2026-12-02 18:15:34,904 INFO iris_agent_cli.plugins Plugin 'default' registered delegation provider: default
+2026-12-02 18:15:34,906 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered image_gen provider: deepinfra
+2026-12-02 18:15:34,908 INFO iris_agent_cli.plugins Plugin 'fal' registered image_gen provider: fal
+2026-12-02 18:15:34,910 INFO iris_agent_cli.plugins Plugin 'krea' registered image_gen provider: krea
+2026-12-02 18:15:34,912 INFO iris_agent_cli.plugins Plugin 'meta-ai-image-gen' registered image_gen provider: meta-ai
+2026-12-02 18:15:34,913 INFO iris_agent_cli.plugins Plugin 'openai' registered image_gen provider: openai
+2026-12-02 18:15:34,915 INFO iris_agent_cli.plugins Plugin 'openai-codex' registered image_gen provider: openai-codex
+2026-12-02 18:15:34,917 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: openrouter
+2026-12-02 18:15:34,917 INFO iris_agent_cli.plugins Plugin 'openrouter' registered image_gen provider: nous
+2026-12-02 18:15:34,920 INFO iris_agent_cli.plugins Plugin 'xai' registered image_gen provider: xai
+2026-12-02 18:15:34,926 INFO iris_agent_cli.plugins Plugin 'deepinfra' registered video_gen provider: deepinfra
+2026-12-02 18:15:34,928 INFO iris_agent_cli.plugins Plugin 'fal' registered video_gen provider: fal
+2026-12-02 18:15:34,930 INFO iris_agent_cli.plugins Plugin 'openrouter' registered video_gen provider: openrouter
+2026-12-02 18:15:34,932 INFO iris_agent_cli.plugins Plugin 'xai' registered video_gen provider: xai
+2026-12-02 18:15:34,933 INFO iris_agent_cli.plugins Plugin discovery complete: 51 found, 47 enabled
+2026-12-02 18:15:34,946 INFO agent.turn_context conversation turn: session=20261202_181534_8a9be1 model=gpt-oss:20b provider=custom platform=unknown history=3 msg='이 자료에 있는 실습 코드들을 각각 구현해줘. 검증은 구문 검사와 필요한 import 확인, 가벼운 실행만 수행해줘. 대규모 학습이나 장시간 G...'
+2026-12-02 18:15:34,977 INFO __main__ PROVIDER_REQUEST model=gpt-oss:20b request_num_ctx=unsupported budget=131072 provider_max_tokens=8192 estimate=21085 estimates_by_source={'system': 3661, 'history': 0, 'attachment': 16447, 'memory': 0, 'result': 0} estimated_schema_tokens=977 reserved_generation=8192 safety_margin=4096 estimated_free=97699 thinking_capable=True pruned_history=0
+2026-12-02 18:15:35,109 INFO run_agent OpenAI client created (chat_completion_stream_request, shared=False) thread=Thread-3 (<lambda>):46132 provider=custom base_url=http://127.0.0.1:11437/v1 model=gpt-oss:20b
+2026-12-02 18:16:57,275 INFO __main__ MODEL_CALL request_id=40fbb9e5953e4b2fa21f631324511943:1 session_id=5 call=1 model=gpt-oss:20b effort=high max=8192 input=22068 generated=8192 finish=length tools=False elapsed=82.303 status=token_limit
+2026-12-02 18:16:57,278 INFO agent.conversation_loop Repaired 1 message-alternation violations before request (session=20261202_181534_8a9be1)
+2026-12-02 18:16:57,278 INFO agent.conversation_loop Re-anchored stale current_turn_user_idx 3 -> 3 (session=20261202_181534_8a9be1)
+2026-12-02 18:16:57,284 INFO __main__ PROVIDER_REQUEST model=gpt-oss:20b request_num_ctx=unsupported budget=131072 provider_max_tokens=8192 estimate=21130 estimates_by_source={'system': 3661, 'history': 0, 'attachment': 16492, 'memory': 0, 'result': 0} estimated_schema_tokens=977 reserved_generation=8192 safety_margin=4096 estimated_free=97654 thinking_capable=True pruned_history=0
+2026-12-02 18:18:15,780 INFO __main__ MODEL_CALL request_id=40fbb9e5953e4b2fa21f631324511943:2 session_id=5 call=2 model=gpt-oss:20b effort=high max=8192 input=22102 generated=8192 finish=length tools=False elapsed=78.495 status=token_limit
+2026-12-02 18:18:15,789 INFO agent.conversation_loop Re-anchored stale current_turn_user_idx 3 -> 3 (session=20261202_181534_8a9be1)
+2026-12-02 18:18:15,795 INFO __main__ PROVIDER_REQUEST model=gpt-oss:20b request_num_ctx=unsupported budget=131072 provider_max_tokens=8192 estimate=29546 estimates_by_source={'system': 3661, 'history': 8416, 'attachment': 16492, 'memory': 0, 'result': 0} estimated_schema_tokens=977 reserved_generation=8192 safety_margin=4096 estimated_free=89238 thinking_capable=True pruned_history=0
+2026-12-02 18:18:49,589 INFO run_agent Interrupt requested (hard): explicit stop requested
+2026-12-02 18:18:49,593 WARNING agent.chat_completion_helpers Clean EOF, no finish_reason: server ended the stream (no transport exception) after delivering text with no tool calls. The server or a proxy closed the stream cleanly.
+2026-12-02 18:18:49,594 INFO agent.chat_completion_helpers Shut down the stale stream's socket to unblock the reader (attempt superseded; model=gpt-oss:20b).
+2026-12-02 18:18:49,594 WARNING __main__ MODEL_CALL_ERROR request_id=40fbb9e5953e4b2fa21f631324511943:3 session_id=5 call=3 elapsed=33.797 status=provider_error error=InterruptedError
+2026-12-02 18:18:49,599 INFO agent.conversation_loop Turn ended: reason=interrupted_during_api_call model=gpt-oss:20b api_calls=3/9223372036854775807 budget=3/9223372036854775807 tool_turns=0 last_msg_role=assistant response_len=7630 session=20261202_181534_8a9be1

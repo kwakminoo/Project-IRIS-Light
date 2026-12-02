@@ -1,0 +1,154 @@
+{
+  "unloaded": {
+    "advertised": 131072,
+    "user_configured": null,
+    "requested": null,
+    "effective_loaded": null,
+    "safe_usable_budget": 4096,
+    "reserved_output": null,
+    "tool_schema_budget": null,
+    "loaded_status": "UNKNOWN",
+    "budget_source": "conservative_default"
+  },
+  "home": {
+    "answer": [
+      "62"
+    ],
+    "errors": [],
+    "calls": [
+      {
+        "request_id": "dd9c39b097804445a02d1095bab8b275:1",
+        "session_id": "dd9c39b097804445a02d1095bab8b275",
+        "call_index": 1,
+        "model": "gpt-oss:20b",
+        "reasoning_effort": "high",
+        "max_tokens": 8192,
+        "provider_response_id": "chatcmpl-723",
+        "actual_model": "gpt-oss:20b",
+        "input_tokens": 470,
+        "generated_tokens": 83,
+        "reasoning_tokens": null,
+        "finish_reason": "stop",
+        "tool_calls": false,
+        "elapsed_seconds": 2.426,
+        "token_limit_reached": false,
+        "status": "completed",
+        "context_overflow": false,
+        "provider_error": null,
+        "model_call_index": 1
+      }
+    ],
+    "seconds": 20.827117500000895,
+    "layers": {
+      "advertised": 131072,
+      "user_configured": null,
+      "requested": null,
+      "effective_loaded": 131072,
+      "safe_usable_budget": 131072,
+      "reserved_output": null,
+      "tool_schema_budget": null,
+      "loaded_status": "OBSERVED",
+      "budget_source": "loaded"
+    },
+    "peak_vram_mib": 15790,
+    "min_commit_free": 13763440640,
+    "min_ram_free": 20482080768
+  },
+  "ide": {
+    "answer": [
+      "62"
+    ],
+    "errors": [],
+    "calls": [
+      {
+        "request_id": "7856a303da3a4520afb40ed425d16ac4:1",
+        "session_id": "7856a303da3a4520afb40ed425d16ac4",
+        "call_index": 1,
+        "model": "gpt-oss:20b",
+        "reasoning_effort": "high",
+        "max_tokens": 8192,
+        "provider_response_id": "chatcmpl-469",
+        "actual_model": "gpt-oss:20b",
+        "input_tokens": 626,
+        "generated_tokens": 173,
+        "reasoning_tokens": null,
+        "finish_reason": "stop",
+        "tool_calls": false,
+        "elapsed_seconds": 2.161,
+        "token_limit_reached": false,
+        "status": "completed",
+        "context_overflow": false,
+        "provider_error": null,
+        "model_call_index": 1
+      }
+    ],
+    "seconds": 7.066916300002049,
+    "layers": {
+      "advertised": 131072,
+      "user_configured": null,
+      "requested": null,
+      "effective_loaded": 131072,
+      "safe_usable_budget": 131072,
+      "reserved_output": null,
+      "tool_schema_budget": null,
+      "loaded_status": "OBSERVED",
+      "budget_source": "loaded"
+    },
+    "peak_vram_mib": 15823,
+    "min_commit_free": 13553373184,
+    "min_ram_free": 20275277824
+  },
+  "api_chat": {
+    "answer": "62",
+    "terminal": {
+      "content": "",
+      "usage": {
+        "tokens_in": 79,
+        "tokens_out": 48
+      },
+      "done": true,
+      "done_reason": "stop",
+      "raw": {
+        "model": "gpt-oss:20b",
+        "created_at": "2026-12-02T06:48:04.0610247Z",
+        "message": {
+          "role": "assistant",
+          "content": ""
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 412699400,
+        "load_duration": 3174400,
+        "prompt_eval_count": 79,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 47200000,
+        "eval_count": 48,
+        "eval_duration": 354660000
+      }
+    },
+    "seconds": 0.4350570999995398,
+    "layers": {
+      "advertised": 131072,
+      "user_configured": null,
+      "requested": null,
+      "effective_loaded": 131072,
+      "safe_usable_budget": 131072,
+      "reserved_output": null,
+      "tool_schema_budget": null,
+      "loaded_status": "OBSERVED",
+      "budget_source": "loaded"
+    },
+    "peak_vram_mib": 15748,
+    "min_commit_free": 13950304256,
+    "min_ram_free": 20531933184
+  },
+  "ui": {
+    "allocated": 131072,
+    "effective": 131072,
+    "ordinary_generation_reserve": 8192,
+    "ordinary_input_budget": 118784,
+    "benchmark_generation_reserve": 16384,
+    "benchmark_input_budget": 110592,
+    "source": "Real MainWindow gauge, live /api/ps, isolated test-mode Qt window"
+  }
+}

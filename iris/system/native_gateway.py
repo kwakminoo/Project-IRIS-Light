@@ -403,7 +403,7 @@ class NativeGateway:
             engine.bind_tool_handler(speak_invoke_agent_tool)
             bind_recorder = getattr(engine, "bind_execution_recorder", None)
             if self._execution_history is not None and callable(bind_recorder):
-                bind_recorder(lambda kind, payload: self._execution_history.event(run.run_id, kind, payload))
+                bind_recorder(self._execution_history.recorder(run.run_id))
             if run.allow_mcp:
                 engine.bind_mcp_approval(lambda spec, preview: self._approve_mcp(run, spec, preview))
             for event in engine.run_turn(turn):

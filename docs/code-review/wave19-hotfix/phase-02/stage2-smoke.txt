@@ -1,0 +1,10 @@
+........................................................................ [ 96%]
+...                                                                      [100%]
+============================== warnings summary ===============================
+tests/test_core_self_checks.py::test_existing_self_check[iris.ui._check_calendar-main]
+  C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\storage\calendar_events.py:137: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime.utcnow().isoformat(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\kwakm\AppData\Local\Temp\iris-tests-1bf54791f5b747ef97d43debdbbcd550\fast.xml -
+75 passed, 1617 deselected, 1 warning in 4.88s

@@ -1,6 +1,7 @@
 """Phase 02: active context is separate from immutable chat history."""
 
 from pathlib import Path
+import json
 
 import pytest
 
@@ -56,7 +57,7 @@ def test_compaction_uses_input_budget_and_keeps_source_and_current_work(tmp_path
     assert history_dicts(reopened, cid) == original
 
 
-def test_compaction_preserves_middle_constraint_and_execution_reference(tmp_path: Path):
+def test_compaction_preserves_middle_constraint_without_benchmark_records(tmp_path: Path):
     db = Database(tmp_path / "iris.db")
     session = ChatSession(db)
     cid = session.conversation_id
@@ -85,8 +86,8 @@ def test_compaction_preserves_middle_constraint_and_execution_reference(tmp_path
     assert "attachment ref A-9" in summary
     assert "read file #17 succeeded" in summary
     assert "message ids" in summary
-    assert "execution-17" in summary
-    assert "tool-17" in summary and "local.read_file" in summary
+    assert "execution-17" not in summary
+    assert "tool-17" not in summary and "local.read_file" not in summary
     assert "not a new request or approval" in summary
     assert history_dicts(db, cid) == original
 
@@ -129,7 +130,7 @@ def test_selective_cleanup_starts_at_sixty_percent_of_input_budget():
     metadata.estimate_request_tokens_rough = lambda rows, tools=None: _estimate(rows)
     messages = [
         {"role": "system", "content": "s" * 30},
-        {"role": "tool", "tool_call_id": "old", "content": "x" * 300},
+        {"role": "tool", "tool_call_id": "old", "content": json.dumps({"artifact_id":"a"*32,"preview":"x"*300})},
         {"role": "tool", "tool_call_id": "recent", "content": "y" * 100},
         {"role": "user", "content": "u" * 100},
     ]
@@ -138,9 +139,10 @@ def test_selective_cleanup_starts_at_sixty_percent_of_input_budget():
         _instrument_ollama_context(agent, {"model": "gpt-oss:20b", "messages": []}, 1000, True)
         payload = agent._build_api_kwargs()
     assert payload["messages"][1]["tool_call_id"] == "old"
-    assert "omitted" in payload["messages"][1]["content"]
+    assert "artifact_read" in payload["messages"][1]["content"]
+    assert "a"*32 in payload["messages"][1]["content"]
     assert payload["messages"][2] == messages[2]
-    assert messages[1]["content"] == "x" * 300
+    assert json.loads(messages[1]["content"])["preview"] == "x" * 300
 
 
 def test_storage_deletion_clears_context_state_for_project_delete(tmp_path: Path):

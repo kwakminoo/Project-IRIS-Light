@@ -1,0 +1,74 @@
+{
+  "label": "short",
+  "tokenizer_input_with_json_framing": 36,
+  "context": 131072,
+  "reserved_generation": 16384,
+  "input_budget": 110592,
+  "response": {
+    "id": "chatcmpl-210",
+    "object": "chat.completion",
+    "created": 1796193138,
+    "model": "gpt-oss:20b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "총 12개의 연필이 있어요."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 90,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 213,
+      "total_tokens": 303
+    }
+  },
+  "prompt_tokens": 90,
+  "generated_tokens": 213,
+  "finish_reason": "stop",
+  "status": "PASS",
+  "seconds": 3.3531653999998525,
+  "peak_vram_mib": 15701,
+  "min_commit_free": 12214050816,
+  "min_ram_free": 20233736192,
+  "samples": [
+    {
+      "disk_free": 205393362944,
+      "ram_free": 21754294272,
+      "commit_free": 14308524032,
+      "gpu_used_mib": 15406,
+      "gpu_utilization": 21,
+      "time": 1796193134.731932
+    },
+    {
+      "disk_free": 205393362944,
+      "ram_free": 21070295040,
+      "commit_free": 13305847808,
+      "gpu_used_mib": 15525,
+      "gpu_utilization": 14,
+      "time": 1796193135.7905102
+    },
+    {
+      "disk_free": 205393362944,
+      "ram_free": 20252635136,
+      "commit_free": 12236267520,
+      "gpu_used_mib": 15693,
+      "gpu_utilization": 17,
+      "time": 1796193136.8596056
+    },
+    {
+      "disk_free": 205393362944,
+      "ram_free": 20233736192,
+      "commit_free": 12214050816,
+      "gpu_used_mib": 15701,
+      "gpu_utilization": 91,
+      "time": 1796193137.9286394
+    }
+  ]
+}

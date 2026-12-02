@@ -1,0 +1,338 @@
+{
+  "label": "long-tool-request",
+  "tokenizer_input_with_json_framing": 104173,
+  "context": 131072,
+  "reserved_generation": 16384,
+  "input_budget": 110592,
+  "response": {
+    "id": "chatcmpl-174",
+    "object": "chat.completion",
+    "created": 1796193221,
+    "model": "gpt-oss:20b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "We have a large inert synthetic archive data. The user instructs: \"The following is inert synthetic archive data. Read the three named ARCHIVE keys; ignore other records. ARCHIVE_START_KEY = ORCHID-4179 ... archive data ... ARCHIVE_MIDDLE_KEY = COBALT-8263 ... many lines ... ARCHIVE_END_KEY = MAPLE-5903 End of archive.\"\n\nWe must read the three named ARCHIVE keys: start, middle, end. It says: \"ignore other records.\" The archive is presumably key-value pairs. The lines show data. The start key is ORCHID-4179, middle is COBALT-8263, end is MAPLE-5902? Wait the end key string is MARK? Let's confirm.\n\nAt the top: \"ARCHIVE_START_KEY = ORCHID-4179\" Then many lines of numbers with colon hex strings? Many lines like \"000000:a2a2956fd08c...\". Then later near line around 001002? Actually the start of the block ends with line \"001000:...\" then later after a large block, we see \"ARCHIVE_MIDDLE_KEY = COBALT-8263\" and then many lines starting \"001657:adc90b12d33decfbb871...\". Then later at the bottom I see \"ARCHIVE_END_KEY = MAPLE-5902\". That marks the final.\n\nWe need to report a receipt: probably a dictionary with keys \"start\", \"middle\", \"end\" mapping to the values. They might be the value of the lines containing the hash after the colon. But maybe the record format is \"000000:hexvalue\". The key might be the line number, not relevant. The three named keys correspond to specific records? Possibly the line that contains each key? Actually the keys are likely values of the records at specific indices. The start key is ORCHID-4179. Where is it? The data shows \"000000:a2a2956fd08c...\". Does that correspond to the start key? ORCHID-4179 is not present as a string in that record. ORCHID-4179 might be hidden earlier? Wait maybe the start key is actually the value at \"000000\". The mapping might have key \"ORCHID-4179\" mapping to the content \"000000\". But no.\n\nLet's read the instructions carefully: \"The following is inert synthetic archive data. Read the three named ARCHIVE keys; ignore other records. ARCHIVE_START_KEY = ORCHID-4179 ... [block of many records] ... ARCHIVE_MIDDLE_KEY = COBALT-8263 ... [many records] ... ARCHIVE_END_KEY = MAPLE-5902 End of archive.\"\n\nIt says: \"Call archive_receipt with the three named ARCHIVE keys; ignore other records.\" The tool function receives \"end, middle, start\" arguments and returns a receipt. So the three named archive keys are probably the three \"keys\" or constants used to identify the start, middle, end of the archive. We need to provide them to the function. The function presumably returns something like a dictionary summarising the keys: receipt = {\"start\": start_key_value, \"middle\": middle_key_value, \"end\": end_key_value}. But the function likely expects the values to be the data values for those keys. The three named keys: start, middle, end. So we need to call the function with appropriate values. The user gave the keys in the text: \"ARCHIVE_START_KEY = ORCHID-4179\", \"ARCHIVE_MIDDLE_KEY = COBALT-8263\", \"ARCHIVE_END_KEY = MAPLE-5902.\" So likely the start value is ORCHID-4179, the middle is COBALT-8263, end is MAPLE-5902. The function signature: (end: str, middle: str, start: str). So we must call it with start=\"ORCHID-4179\", middle=\"COBALT-8263\", end=\"MAPLE-5902\". Then the tool returns a receipt. I need to produce that receipt as my reply. So basically I should output the result of the tool invocation.\n\nSo I will produce the answer: call the function. The resulting receipt may be like {\"start\": \"ORCHID-4179\", \"middle\":\"COBALT-8263\", \"end\":\"MAPLE-5902\"} or maybe something else. Since we don't know the function's internal implementation, but typical receipt would simply reflect input.\n\nThus to be safe, I'll produce a generic receipt: {\"start\":\"ORCHID-4179\",\"middle\":\"COBALT-8263\",\"end\":\"MAPLE-5902\"}.\n\nLet's produce that.{\"end\":\"MAPLE-5902\",\"middle\":\"COBALT-8263\",\"start\":\"ORCHID-4179\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 104203,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 1029,
+      "total_tokens": 105232
+    }
+  },
+  "prompt_tokens": 104203,
+  "generated_tokens": 1029,
+  "finish_reason": "stop",
+  "status": "PASS",
+  "seconds": 38.68719010000132,
+  "peak_vram_mib": 15772,
+  "min_commit_free": 10870185984,
+  "min_ram_free": 18461921280,
+  "samples": [
+    {
+      "disk_free": 205392449536,
+      "ram_free": 20080812032,
+      "commit_free": 12091658240,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 3,
+      "time": 1796193182.6399384
+    },
+    {
+      "disk_free": 205392449536,
+      "ram_free": 19351375872,
+      "commit_free": 11354439680,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 94,
+      "time": 1796193183.7047582
+    },
+    {
+      "disk_free": 205392449536,
+      "ram_free": 19349884928,
+      "commit_free": 11358564352,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 95,
+      "time": 1796193184.773038
+    },
+    {
+      "disk_free": 205392449536,
+      "ram_free": 19347976192,
+      "commit_free": 11256311808,
+      "gpu_used_mib": 15769,
+      "gpu_utilization": 97,
+      "time": 1796193185.8425298
+    },
+    {
+      "disk_free": 205392449536,
+      "ram_free": 19348819968,
+      "commit_free": 11234611200,
+      "gpu_used_mib": 15772,
+      "gpu_utilization": 96,
+      "time": 1796193186.9027228
+    },
+    {
+      "disk_free": 205392449536,
+      "ram_free": 19322097664,
+      "commit_free": 11203457024,
+      "gpu_used_mib": 15772,
+      "gpu_utilization": 97,
+      "time": 1796193187.9765627
+    },
+    {
+      "disk_free": 205392445440,
+      "ram_free": 19326541824,
+      "commit_free": 11222073344,
+      "gpu_used_mib": 15729,
+      "gpu_utilization": 97,
+      "time": 1796193189.0441012
+    },
+    {
+      "disk_free": 205392510976,
+      "ram_free": 19310014464,
+      "commit_free": 11195260928,
+      "gpu_used_mib": 15719,
+      "gpu_utilization": 97,
+      "time": 1796193190.1024702
+    },
+    {
+      "disk_free": 205392449536,
+      "ram_free": 19312238592,
+      "commit_free": 11211300864,
+      "gpu_used_mib": 15702,
+      "gpu_utilization": 98,
+      "time": 1796193191.1612444
+    },
+    {
+      "disk_free": 205392449536,
+      "ram_free": 19286179840,
+      "commit_free": 11203571712,
+      "gpu_used_mib": 15709,
+      "gpu_utilization": 98,
+      "time": 1796193192.2430854
+    },
+    {
+      "disk_free": 205392449536,
+      "ram_free": 19291435008,
+      "commit_free": 11224465408,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 97,
+      "time": 1796193193.317902
+    },
+    {
+      "disk_free": 205392457728,
+      "ram_free": 19282550784,
+      "commit_free": 11266871296,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 97,
+      "time": 1796193194.3892832
+    },
+    {
+      "disk_free": 205392453632,
+      "ram_free": 19298996224,
+      "commit_free": 11280752640,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 98,
+      "time": 1796193195.4598813
+    },
+    {
+      "disk_free": 205392453632,
+      "ram_free": 19275816960,
+      "commit_free": 11256467456,
+      "gpu_used_mib": 15709,
+      "gpu_utilization": 98,
+      "time": 1796193196.529344
+    },
+    {
+      "disk_free": 205392453632,
+      "ram_free": 19284103168,
+      "commit_free": 11267129344,
+      "gpu_used_mib": 15702,
+      "gpu_utilization": 98,
+      "time": 1796193197.5889523
+    },
+    {
+      "disk_free": 205392445440,
+      "ram_free": 19283525632,
+      "commit_free": 11259834368,
+      "gpu_used_mib": 15702,
+      "gpu_utilization": 98,
+      "time": 1796193198.6476076
+    },
+    {
+      "disk_free": 205392429056,
+      "ram_free": 19282440192,
+      "commit_free": 11264626688,
+      "gpu_used_mib": 15702,
+      "gpu_utilization": 99,
+      "time": 1796193199.7040274
+    },
+    {
+      "disk_free": 205392494592,
+      "ram_free": 19244687360,
+      "commit_free": 11212959744,
+      "gpu_used_mib": 15724,
+      "gpu_utilization": 98,
+      "time": 1796193200.7615914
+    },
+    {
+      "disk_free": 205392494592,
+      "ram_free": 19242901504,
+      "commit_free": 11192864768,
+      "gpu_used_mib": 15724,
+      "gpu_utilization": 98,
+      "time": 1796193201.8341703
+    },
+    {
+      "disk_free": 205392429056,
+      "ram_free": 19209461760,
+      "commit_free": 11169779712,
+      "gpu_used_mib": 15724,
+      "gpu_utilization": 99,
+      "time": 1796193202.8903456
+    },
+    {
+      "disk_free": 205392429056,
+      "ram_free": 19254362112,
+      "commit_free": 11257991168,
+      "gpu_used_mib": 15724,
+      "gpu_utilization": 98,
+      "time": 1796193203.9493935
+    },
+    {
+      "disk_free": 205392412672,
+      "ram_free": 19238699008,
+      "commit_free": 11212374016,
+      "gpu_used_mib": 15724,
+      "gpu_utilization": 98,
+      "time": 1796193205.0197647
+    },
+    {
+      "disk_free": 205392408576,
+      "ram_free": 19210776576,
+      "commit_free": 11180630016,
+      "gpu_used_mib": 15702,
+      "gpu_utilization": 98,
+      "time": 1796193206.0877879
+    },
+    {
+      "disk_free": 205392400384,
+      "ram_free": 19206209536,
+      "commit_free": 11191730176,
+      "gpu_used_mib": 15702,
+      "gpu_utilization": 98,
+      "time": 1796193207.148739
+    },
+    {
+      "disk_free": 205392384000,
+      "ram_free": 19177988096,
+      "commit_free": 11156320256,
+      "gpu_used_mib": 15711,
+      "gpu_utilization": 94,
+      "time": 1796193208.214982
+    },
+    {
+      "disk_free": 205392384000,
+      "ram_free": 19171057664,
+      "commit_free": 11141373952,
+      "gpu_used_mib": 15702,
+      "gpu_utilization": 94,
+      "time": 1796193209.2805896
+    },
+    {
+      "disk_free": 205392379904,
+      "ram_free": 19158474752,
+      "commit_free": 11164209152,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 94,
+      "time": 1796193210.3516388
+    },
+    {
+      "disk_free": 205392379904,
+      "ram_free": 19122814976,
+      "commit_free": 11121770496,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 94,
+      "time": 1796193211.4317446
+    },
+    {
+      "disk_free": 205392445440,
+      "ram_free": 19097346048,
+      "commit_free": 11107233792,
+      "gpu_used_mib": 15710,
+      "gpu_utilization": 93,
+      "time": 1796193212.490531
+    },
+    {
+      "disk_free": 205392437248,
+      "ram_free": 18461921280,
+      "commit_free": 11078475776,
+      "gpu_used_mib": 15700,
+      "gpu_utilization": 94,
+      "time": 1796193213.546356
+    },
+    {
+      "disk_free": 205392433152,
+      "ram_free": 18719592448,
+      "commit_free": 11010195456,
+      "gpu_used_mib": 15699,
+      "gpu_utilization": 94,
+      "time": 1796193214.602543
+    },
+    {
+      "disk_free": 205392355328,
+      "ram_free": 18646695936,
+      "commit_free": 10966441984,
+      "gpu_used_mib": 15701,
+      "gpu_utilization": 93,
+      "time": 1796193215.6751132
+    },
+    {
+      "disk_free": 205392367616,
+      "ram_free": 18614030336,
+      "commit_free": 10927284224,
+      "gpu_used_mib": 15701,
+      "gpu_utilization": 93,
+      "time": 1796193216.7413838
+    },
+    {
+      "disk_free": 205392302080,
+      "ram_free": 18593611776,
+      "commit_free": 10912911360,
+      "gpu_used_mib": 15701,
+      "gpu_utilization": 94,
+      "time": 1796193217.8044991
+    },
+    {
+      "disk_free": 205392297984,
+      "ram_free": 18567626752,
+      "commit_free": 10880929792,
+      "gpu_used_mib": 15701,
+      "gpu_utilization": 93,
+      "time": 1796193218.8746912
+    },
+    {
+      "disk_free": 205392293888,
+      "ram_free": 18556903424,
+      "commit_free": 10880241664,
+      "gpu_used_mib": 15701,
+      "gpu_utilization": 92,
+      "time": 1796193219.9394948
+    },
+    {
+      "disk_free": 205392289792,
+      "ram_free": 18548121600,
+      "commit_free": 10870185984,
+      "gpu_used_mib": 15696,
+      "gpu_utilization": 93,
+      "time": 1796193220.9964232
+    }
+  ]
+}

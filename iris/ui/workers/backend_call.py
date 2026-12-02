@@ -43,6 +43,7 @@ def collect_reply(
     timeout_sec: float = DEFAULT_TIMEOUT_SEC,
     cancelled: Callable[[], bool] | None = None,
     think: bool = False,
+    request_observer=None,
 ) -> str:
     """스트림을 끝까지 받아 본문만 이어 붙인다."""
     stop = cancelled or (lambda: False)
@@ -60,20 +61,22 @@ def collect_reply(
         )
         backend = route.backend
     if backend == BACKEND_API:
-        return _api(route, messages, timeout_sec, stop)
-    return _ollama(route, messages, timeout_sec, stop, think)
+        return _api(route, messages, timeout_sec, stop, request_observer)
+    return _ollama(route, messages, timeout_sec, stop, think, request_observer)
 
 
-def _ollama(route, messages, timeout_sec, stop, think) -> str:
+def _ollama(route, messages, timeout_sec, stop, think, request_observer=None) -> str:
     from iris.infrastructure.ollama_client import OllamaClient
 
     client = OllamaClient(
         route.base_url or "http://127.0.0.1:11434/v1", timeout_sec=timeout_sec
     )
     parts: list[str] = []
-    for ev in client.stream_chat(route.model, messages, think=think):
+    options = {"request_observer": request_observer} if request_observer else {}
+    for ev in client.stream_chat(route.model, messages, think=think, **options):
         if stop():
             break
+        _record_usage(request_observer, ev)
         chunk = ev.get("content")
         if isinstance(chunk, str) and chunk:
             parts.append(chunk)
@@ -82,10 +85,11 @@ def _ollama(route, messages, timeout_sec, stop, think) -> str:
     return "".join(parts)
 
 
-def _api(route, messages, timeout_sec, stop) -> str:
+def _api(route, messages, timeout_sec, stop, request_observer=None) -> str:
     from iris.infrastructure.openai_compat_client import stream_chat
 
     parts: list[str] = []
+    options = {"request_observer": request_observer} if request_observer else {}
     for ev in stream_chat(
         route.base_url,
         route.api_key,
@@ -93,15 +97,34 @@ def _api(route, messages, timeout_sec, stop) -> str:
         messages,
         auth_style=route.auth_style,
         timeout=timeout_sec,
+        **options,
     ):
         if stop():
             break
+        _record_usage(request_observer, ev)
         chunk = ev.get("content")
         if isinstance(chunk, str) and chunk:
             parts.append(chunk)
         if ev.get("done"):
             break
     return "".join(parts)
+
+
+def _record_usage(observer, event):
+    if observer is None or not (event.get("usage") is not None or event.get("done")):
+        return
+    try:
+        if not getattr(observer, "enabled", lambda: True)():
+            return
+        raw = event.get("raw") or {}
+        usage = raw.get("usage") or {}
+        incoming = usage.get("prompt_tokens", usage.get("input_tokens", raw.get("prompt_eval_count")))
+        outgoing = usage.get("completion_tokens", usage.get("output_tokens", raw.get("eval_count")))
+        observer("model_usage", {"input_tokens": incoming if type(incoming) is int and incoming >= 0 else None,
+                                 "output_tokens": outgoing if type(outgoing) is int and outgoing >= 0 else None,
+                                 "request_id": None})
+    except Exception:
+        pass  # Recording must not interrupt consumption of the response stream.
 
 
 if __name__ == "__main__":

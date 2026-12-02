@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.806" timestamp="2026-12-02T17:44:29.917489+09:00" hostname="PC1"><testcase classname="tests.test_document_contracts" name="test_real_ocr_matches_synthetic_image_tokens[value = (42 + 1)-False-value=(42+1)]" time="0.486" /><testcase classname="tests.test_document_contracts" name="test_real_ocr_matches_synthetic_image_tokens[\uac80\uc99d CODE 7284-True-\uac80\uc99dCODE7284]" time="0.207"><failure message="AssertionError: assert '검증CODE7284' in '[쪽1]4SCODE7284'&#10; +  where '[쪽1]4SCODE7284' = &lt;built-in method join of str object at 0x00007FFC5267C6C0&gt;(['[쪽', '1]', '4S', 'CODE', '7284'])&#10; +    where &lt;built-in method join of str object at 0x00007FFC5267C6C0&gt; = ''.join&#10; +    and   ['[쪽', '1]', '4S', 'CODE', '7284'] = &lt;built-in method split of str object at 0x000001F35FD08E70&gt;()&#10; +      where &lt;built-in method split of str object at 0x000001F35FD08E70&gt; = '[쪽 1]\n4S CODE 7284'.split">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-718/test_real_ocr_matches_syntheti1')
+text = '검증 CODE 7284', korean = True, expected = '검증CODE7284'
+
+    @pytest.mark.parametrize("text,korean,expected", [
+        ("value = (42 + 1)", False, "value=(42+1)"),
+        ("검증 CODE 7284", True, "검증CODE7284"),
+    ])
+    def test_real_ocr_matches_synthetic_image_tokens(tmp_path, text, korean, expected):
+        from iris.knowledge.content_extract import _ensure_tesseract
+        try:
+            _, _, languages = _ensure_tesseract()
+        except DocumentExtractionError as exc:
+            pytest.skip(f"BLOCKED: local OCR unavailable: {exc.code}")
+        if not {"kor", "eng"} &lt;= set(languages):
+            pytest.skip("BLOCKED: local Korean/English OCR language packs unavailable")
+        path = _pdf_with_image(tmp_path / "image.pdf", image_text=text, korean=korean)
+        result = read_pdf_pages(path)
+&gt;       assert expected in "".join(result["text"].split())
+E       AssertionError: assert '검증CODE7284' in '[쪽1]4SCODE7284'
+E        +  where '[쪽1]4SCODE7284' = &lt;built-in method join of str object at 0x00007FFC5267C6C0&gt;(['[쪽', '1]', '4S', 'CODE', '7284'])
+E        +    where &lt;built-in method join of str object at 0x00007FFC5267C6C0&gt; = ''.join
+E        +    and   ['[쪽', '1]', '4S', 'CODE', '7284'] = &lt;built-in method split of str object at 0x000001F35FD08E70&gt;()
+E        +      where &lt;built-in method split of str object at 0x000001F35FD08E70&gt; = '[쪽 1]\n4S CODE 7284'.split
+
+tests\test_document_contracts.py:144: AssertionError</failure></testcase></testsuite></testsuites>

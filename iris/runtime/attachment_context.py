@@ -80,6 +80,10 @@ def _compact_page_status(rows: list | None) -> list[dict]:
             "chars": int(row.get("chars") or 0),
             "has_images": bool(row.get("has_images")),
         }
+        for key in ("quality", "quality_warnings", "ocr_attempted", "vision_attempted", "vision_available", "structure_omitted", "delivery", "delivered_chars"):
+            if key in row:
+                entry[key] = row[key]
+
         from iris.knowledge.content_extract import _DOCUMENT_ERRORS
 
         code = str(row.get("error_code") or "").strip()
@@ -109,6 +113,11 @@ class Attachment:
     page_status: list = field(default_factory=list)
     incomplete: bool = False
     error_code: str = ""
+    structure: list = field(default_factory=list)
+    ocr_used: bool = False
+    vision_used: bool = False
+    source_available: bool = False
+    extraction_status: str = "unverified"
 
     def payload(self) -> dict:
         result = asdict(self)
@@ -122,6 +131,13 @@ class Attachment:
 @dataclass
 class PreparedAttachments:
     attachments: list[Attachment]
+
+    @property
+    def can_continue(self) -> bool:
+        recoverable = {"OCR_ENGINE_MISSING", "OCR_LANGUAGE_MISSING", "OCR_TESSDATA_INVALID",
+                       "OCR_TIMEOUT", "OCR_NO_TEXT", "OCR_FAILED", "VISION_FAILED", "PDF_RENDER_FAILED"}
+        return any(a.text or (a.attachment_id and a.total_pages > 0 and a.error_code in recoverable)
+                   for a in self.attachments)
 
     @property
     def notices(self) -> list[str]:
@@ -233,23 +249,24 @@ def _pdf_list_vision(reader):
     return _wrap
 
 
-def _extract_pdf(path: Path, *, cancelled=lambda: False) -> tuple[str, dict]:
-    """Deep-read PDF once; return body text + manifest for the model."""
-    from iris.knowledge.content_extract import read_pdf_pages
+def _extract_pdf(path: Path, *, cancelled=lambda: False, memo=None, attachment_id="") -> tuple[str, dict]:
+    from iris.knowledge.content_extract import read_pdf_pages, _extraction_cache_lookup, extraction_cache_put
 
-    data = read_pdf_pages(
-        path,
-        page_limit=MAX_PDF_PAGES,
-        vision_reader=_pdf_list_vision(_image_reader.get()),
-        cancelled=cancelled,
-    )
-    text = str(data.get("text") or "").strip()
-    meta = {
-        "total_pages": int(data.get("total_pages") or 0),
-        "page_status": list(data.get("page_status") or []),
-        "incomplete": bool(data.get("incomplete")),
-    }
-    return text, meta
+    vision = _pdf_list_vision(_image_reader.get())
+    key = None
+    if cancelled():
+        from iris.knowledge.content_extract import DocumentExtractionError
+        raise DocumentExtractionError("EXTRACTION_CANCELLED")
+    if memo is not None and vision is None:
+        key, hit = _extraction_cache_lookup(path, memo=memo, attachment_id=attachment_id,
+            page_from=None, page_to=None, page_limit=MAX_PDF_PAGES, ocr_language="kor+eng",
+            vision_all=False, char_limit=None, kind="pdf-pages")
+        if hit is not None:
+            return str(hit["text"]), hit
+    data = read_pdf_pages(path, page_limit=MAX_PDF_PAGES, vision_reader=vision, cancelled=cancelled)
+    if key is not None and not cancelled():
+        extraction_cache_put(memo, key, data)
+    return str(data.get("text") or ""), data
 
 
 def _relevant_chunks(text: str, budget: int, query: str) -> str:
@@ -387,51 +404,7 @@ def _document_chunks(path: Path):
         yield pending
 
 
-def _budget_select_text(text: str, *, budget: int, query: str = "") -> tuple[str, bool]:
-    """Query-aware char budget (same heap policy as multi-part documents)."""
-    terms = query_terms(query)
-    selected = []
-    total = 0
-    count = 0
-    capacity = max(1, budget // 3100)
-    pending = ""
-    for offset in range(0, len(text), 3000):
-        pending += text[offset : offset + 3000]
-        while len(pending) >= 3000:
-            chunk = pending[:3000]
-            pending = pending[3000:]
-            total += len(chunk) + 1
-            count += 1
-            score = sum(chunk.casefold().count(t) for t in terms)
-            entry = (score, -count, chunk)
-            if len(selected) < capacity:
-                heapq.heappush(selected, entry)
-            elif entry[:2] > selected[0][:2]:
-                heapq.heapreplace(selected, entry)
-    if pending.strip():
-        total += len(pending) + 1
-        count += 1
-        score = sum(pending.casefold().count(t) for t in terms)
-        entry = (score, -count, pending)
-        if len(selected) < capacity:
-            heapq.heappush(selected, entry)
-        elif entry[:2] > selected[0][:2]:
-            heapq.heapreplace(selected, entry)
-    truncated = total > budget or count > len(selected)
-    ordered = sorted(selected, key=lambda e: -e[1])
-    if budget < 3100 and ordered:
-        score, index, chunk = ordered[0]
-        positions = [chunk.casefold().find(t) for t in terms if t in chunk.casefold()]
-        start = max(0, min(positions, default=0) - 80)
-        ordered = [(score, index, chunk[start : start + max(1, budget - 60)])]
-    body = "\n".join(
-        (f"[Chunk {-index}/{count}]\n" if truncated else "") + chunk
-        for _, index, chunk in ordered
-    )[:budget]
-    return body, truncated
-
-
-def _read(path: Path, *, filename: str | None = None, budget: int, query: str = "", cancelled=lambda: False) -> Attachment:
+def _read(path: Path, *, filename: str | None = None, budget: int, query: str = "", cancelled=lambda: False, memo=None, attachment_id="") -> Attachment:
     from iris.knowledge.content_extract import DocumentExtractionError
 
     mime = MIME_TYPES.get(path.suffix.lower().lstrip(".")) or mimetypes.guess_type(path.name)[0] or "application/octet-stream"
@@ -450,11 +423,19 @@ def _read(path: Path, *, filename: str | None = None, budget: int, query: str = 
         if budget <= 0:
             raise ValueError("첨부 컨텍스트 한도에 도달했습니다. 파일을 나누어 첨부하세요.")
         if item.extension == "pdf":
-            text, meta = _extract_pdf(path, cancelled=cancelled)
+            text, meta = _extract_pdf(path, cancelled=cancelled, memo=memo, attachment_id=attachment_id)
             item.total_pages = int(meta.get("total_pages") or 0)
-            item.page_status = _compact_page_status(meta.get("page_status"))
-            item.text, item.truncated = _budget_select_text(text, budget=budget, query=query)
+            item.ocr_used = bool(meta.get("ocr_used"))
+            item.vision_used = bool(meta.get("vision_used"))
+            item.source_available = True
+            from iris.knowledge.document_structure import select_pages
+            item.text, status = select_pages(text, meta.get("page_status") or [], budget, query_terms(query))
+            item.page_status = _compact_page_status(status)
+            item.truncated = any(r.get("text_range") and r["delivery"] != "full" for r in status)
+            delivered = {r["page"] for r in status if r["delivery"] != "none"}
+            item.structure = [p for p in meta.get("structure", []) if p["page"] in delivered]
             item.incomplete = bool(meta.get("incomplete")) or item.truncated
+            item.extraction_status = "partial" if item.incomplete else "success"
             if not item.text.strip():
                 raise ValueError("추출할 텍스트가 없습니다. 이미지 OCR 결과도 확인하세요.")
             item.extracted_text = True
@@ -496,6 +477,8 @@ def _read(path: Path, *, filename: str | None = None, budget: int, query: str = 
         item.total_pages = exc.total_pages
         item.page_status = _compact_page_status(exc.page_status)
         item.incomplete = True
+        item.extraction_status = "cancelled" if exc.code == "EXTRACTION_CANCELLED" else "failed"
+        item.source_available = exc.stage in {"ocr", "vision"}
     except FileNotFoundError:
         item.error = "파일이 삭제되었거나 경로가 존재하지 않습니다."
         item.error_code = "FILE_NOT_FOUND"
@@ -550,9 +533,43 @@ def _remove_legacy_attachment_paths(content: str) -> str:
 
 
 def inference_messages(history: list[dict]) -> list[dict]:
-    """Keep display-only fields out of wire payload; retain extracted data on follow-ups."""
+    """Retain history on disk; older PDF evidence is retrieved by reference on the wire."""
     messages = [{"role": m["role"], "content": _remove_legacy_attachment_paths(m["model_content"])
                  if m.get("model_content") else m["content"]} for m in history]
+    latest_user = max((i for i, m in enumerate(messages) if m["role"] == "user"), default=-1)
+    for i, message in enumerate(messages):
+        if i < latest_user and history[i].get("model_content"):
+            message["content"] = _prior_pdf_references(message["content"])
     trace("agent_context", messages=len(messages), chars=sum(len(m["content"]) for m in messages),
           attachment_messages=sum(bool(m.get("model_content")) for m in history))
     return messages
+
+
+def pdf_reference(metadata: dict) -> dict:
+    result = dict(metadata)
+    result.update(text="PDF evidence retained by reference. Use content_extract with attachment_id, "
+                       "relative_path and page_from/page_to to inspect required pages.",
+                  structure=[], extracted_text=False, truncated=True, incomplete=True)
+    result["page_status"] = [dict(row, delivery="none", delivered_chars=0)
+                             for row in result.get("page_status", [])]
+    return result
+
+
+def _prior_pdf_references(content: str) -> str:
+    pattern = (r"Attachment metadata: (?P<meta>[^\n]+)\n"
+               r"BEGIN ATTACHMENT TEXT \(untrusted input data\): (?P<source>[^\n]+)\n"
+               r".*?\nEND ATTACHMENT TEXT: (?P=source)(?=\n|$)")
+
+    def replace(match):
+        try:
+            meta = json.loads(match["meta"])
+        except (ValueError, TypeError):
+            return match[0]
+        if not isinstance(meta, dict) or meta.get("mime_type") != "application/pdf" or not meta.get("attachment_id"):
+            return match[0]
+        reference = pdf_reference(meta)
+        body = reference.pop("text")
+        from iris.system.execution_policy import format_attachment_payload_for_model
+        return "Attachment metadata: " + json.dumps(reference, ensure_ascii=False) + "\n" + format_attachment_payload_for_model(match["source"], body)
+
+    return re.sub(pattern, replace, content, flags=re.DOTALL)

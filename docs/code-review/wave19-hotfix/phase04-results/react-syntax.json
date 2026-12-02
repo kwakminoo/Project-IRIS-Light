@@ -1,0 +1,27 @@
+{
+  "typescript": "5.4.5",
+  "root": "C:/Users/kwakm/AppData/Local/Temp/iris-phase04-react-xylce7vu/리엑트2실습",
+  "files": [
+    {
+      "file": "src/App.tsx",
+      "syntax_errors": [
+        {
+          "code": 1005,
+          "message": "'>' expected.",
+          "position": 131
+        },
+        {
+          "code": 1382,
+          "message": "Unexpected token. Did you mean `{'>'}` or `&gt;`?",
+          "position": 136
+        }
+      ]
+    },
+    {
+      "file": "src/TodoList.tsx",
+      "syntax_errors": []
+    }
+  ],
+  "package_json_exists": false,
+  "build": "BLOCKED: agent did not create package.json, configuration or dependencies"
+}

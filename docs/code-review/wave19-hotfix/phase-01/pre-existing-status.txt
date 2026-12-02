@@ -1,0 +1,28 @@
+ M iris/engine/_sidecar_main.py
+ M iris/engine/runtime.py
+ M iris/infrastructure/ollama_client.py
+ M iris/infrastructure/openai_compat_client.py
+ M iris/knowledge/iris_wiki.py
+ M iris/knowledge/wiki_note_index.py
+ M iris/runtime/chat_context.py
+ M iris/storage/execution_history.py
+ M iris/system/native_gateway.py
+ M iris/ui/settings/history_failover_box.py
+ M iris/ui/window/main_window.py
+ M iris/ui/workers/backend_call.py
+ M iris/ui/workers/iris_agent_workers.py
+ M iris/ui/workers/routine_run_worker.py
+ M iris/ui/workspaces/obsidian_workspace_page.py
+ M tests/test_execution_history.py
+ M tests/test_routine_execution_history.py
+ M tests/test_wave18_hotfix3_phase02.py
+ M tests/test_wave18_hotfix3_phase03.py
+?? docs/code-review/execution-history-v2/
+?? docs/code-review/wave19-hotfix/
+?? iris/storage/execution_privacy.py
+?? iris/storage/execution_store.py
+?? tests/test_execution_capture_v2.py
+?? tests/test_execution_history_ui_v2.py
+?? tests/test_execution_history_v2.py
+?? tests/test_execution_management_v2.py
+?? tests/test_execution_store_v2.py

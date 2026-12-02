@@ -16,6 +16,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+from iris.knowledge.document_structure import join_pages, page_delivery
+
 from iris.knowledge.extraction_cache import (
     default_engine_probe,
     fingerprint_for,
@@ -38,7 +40,6 @@ _OFFICE_SUFFIXES = {".docx", ".pptx", ".xlsx"}
 _IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 _HWP_SUFFIXES = {".hwp", ".hwpx"}
 _LAYER_MIN = 40
-_OCR_KEEP = 8
 VISION_PAGE_CAP = 4
 _TESSDATA_LANGS = ("kor", "eng")
 _WIN_TESSERACT_CANDIDATES = (
@@ -282,7 +283,7 @@ def _ocr_png_bytes(png: bytes, *, language: str = "kor+eng") -> tuple[str, str]:
     languages = language.split("+")
     if not set(languages).issubset(available):
         return "", "OCR_LANGUAGE_MISSING"
-    command = [cmd, "stdin", "stdout", "-l", language]
+    command = [cmd, "stdin", "stdout", "-l", language, "-c", "preserve_interword_spaces=1"]
     if tessdata is not None:
         command.extend(["--tessdata-dir", str(tessdata)])
     deadline = monotonic() + 12
@@ -317,7 +318,7 @@ def _ocr_png_bytes(png: bytes, *, language: str = "kor+eng") -> tuple[str, str]:
                 return "", "OCR_TESSDATA_INVALID"
             if proc.returncode:
                 return "", "OCR_FAILED"
-            text = stdout.decode("utf-8", errors="replace").strip()
+            text = stdout.decode("utf-8", errors="replace").strip("\r\n")
             if text or b"Empty page!!" not in stderr:
                 return text, ""
     return "", ""
@@ -354,6 +355,9 @@ def _page_status(
     error: str = "",
 ) -> dict[str, object]:
     row = {
+        "delivery": "none",
+        "delivered_chars": 0,
+        "quality": "unverified" if kind not in {"unread", "failed", "empty"} else "unread" if kind == "unread" else "failed",
         "page": int(page),
         "kind": str(kind),
         "chars": int(chars),
@@ -399,11 +403,13 @@ def _read_pypdf_pages(path: Path, *, page_from, page_to, page_limit, cancelled) 
         status[number - 1] = _page_status(number, kind="text" if text else "empty", chars=len(text),
                                           has_images=has_images, error=error)
         if text:
-            parts.append(f"[쪽 {number}]\n{text}")
+            parts.append((number, f"[쪽 {number}]\n{text}"))
     if not parts:
         code = "PDF_RENDER_FAILED" if any(row.get("error_code") == "PDF_RENDER_FAILED" for row in status) else "PDF_EMPTY"
         raise DocumentExtractionError(code, total_pages=total, page_status=status)
-    return {"text": "\n\n".join(parts), "total_pages": total, "page_status": status,
+    text = join_pages(parts, status)
+    return {"text": text, "total_pages": total, "page_status": page_delivery(status, [(0, len(text))]),
+            "structure": [], "structure_unavailable": True,
             "ocr_used": False, "vision_used": False, "incomplete": _incomplete_from_status(status)}
 
 
@@ -452,7 +458,9 @@ def read_pdf_pages(
         if total > 4000:
             raise DocumentExtractionError("PDF_PAGE_LIMIT", total_pages=total)
         status = [_page_status(number, kind="unread") for number in range(1, total + 1)]
-        parts: list[str] = []
+        parts: list[tuple[int, str]] = []
+        structure = []
+        structure_chars = 0
         ocr_used = vision_used = False
         vision_calls = 0
         pypdf_fallback = None
@@ -467,8 +475,10 @@ def read_pdf_pages(
             layer = ""
             kind = "empty"
             body = ""
+            ocr_attempted = vision_attempted = False
+            warnings = []
             try:
-                layer = page.get_text().strip()
+                layer = page.get_text().strip("\r\n")
                 has_images = bool(page.get_images())
                 marks = page.get_bboxlog()
                 if not layer and not has_images:
@@ -486,37 +496,63 @@ def read_pdf_pages(
                     kind, body = "text", layer
                 else:
                     png = _page_png(page)
+                    from iris.knowledge.document_structure import ocr_quality
+                    ocr_attempted = True
                     ocr, error = _ocr_for_document(png, ocr_language, cancelled)
                     if cancelled():
                         raise DocumentExtractionError("EXTRACTION_CANCELLED", total_pages=total, page_status=status)
-                    if _letters(ocr) >= _OCR_KEEP:
+                    warnings = ocr_quality(ocr)
+                    if ocr.strip() and "no_readable_tokens" not in warnings:
                         ocr_used = True
                         kind = "hybrid" if layer else "ocr"
-                        body = layer + "\n\n" + ocr.strip() if layer else ocr.strip()
+                        body = layer + "\n\n" + ocr.strip("\r\n") if layer else ocr.strip("\r\n")
                     else:
                         error = (error if error in _DOCUMENT_ERRORS else "OCR_FAILED") if error else "OCR_NO_TEXT"
                         kind, body = ("text", layer) if layer else ("failed", "")
+                    if warnings or error:
                         if vision_reader is not None and (vision_all or vision_calls < VISION_PAGE_CAP):
                             vision_calls += 1
+                            vision_attempted = True
                             try:
-                                vision = str(vision_reader([png]) or "").strip()
+                                vision = str(vision_reader([png]) or "").strip("\r\n")
                             except Exception:
                                 error = "VISION_FAILED"
                             else:
-                                if vision:
+                                if vision.strip():
                                     kind, vision_used, error = "vision", True, ""
                                     body = layer + "\n\n[이미지]\n" + vision if layer else vision
+                                else:
+                                    error = "VISION_FAILED"
+                        else:
+                            warnings.append("vision_unavailable" if vision_reader is None else "vision_budget_exhausted")
             except DocumentExtractionError:
                 raise
             except (RuntimeError, ValueError, OSError):
                 kind, body, error = "failed", layer, "PDF_RENDER_FAILED"
             status[index] = _page_status(number, kind=kind, chars=len(body), has_images=has_images, error=error)
+            status[index].update(ocr_attempted=ocr_attempted, vision_attempted=vision_attempted,
+                                 vision_available=vision_reader is not None, quality_warnings=warnings)
+            from iris.knowledge.document_structure import page_structure
+            layout = page_structure(page, number, body, kind)
+            if structure:
+                previous = structure[-1]
+                shared = {f["filename"] for f in layout["file_candidates"]} & {f["filename"] for f in previous["file_candidates"]}
+                if previous["page"] == number - 1 and shared:
+                    layout["related_pages"] = [number - 1]
+            size = len(json.dumps(layout, ensure_ascii=False))
+            if structure_chars + size <= 16000:
+                structure.append(layout)
+                structure_chars += size
+            else:
+                status[index]["structure_omitted"] = True
+
             if body:
                 suffix = " 이미지" if kind == "vision" and not layer else ""
-                parts.append(f"[쪽 {number}{suffix}]\n{body}")
+                parts.append((number, f"[쪽 {number}{suffix}]\n{body}"))
         if cancelled():
             raise DocumentExtractionError("EXTRACTION_CANCELLED", total_pages=total, page_status=status)
-        text = "\n\n".join(parts).strip()
+        text = join_pages(parts, status)
+        status = page_delivery(status, [(0, len(text))])
         notes = []
         if page_from is not None or page_to is not None:
             notes.append(f"{start}–{end}쪽만 읽었습니다. 전체 {total}쪽.")
@@ -533,6 +569,7 @@ def read_pdf_pages(
             "note": " ".join(notes),
             "total_pages": total,
             "page_status": status,
+            "structure": structure,
             "incomplete": _incomplete_from_status(status),
         }
 
@@ -771,7 +808,7 @@ def _extraction_cache_lookup(
         vision_all=vision_all,
         char_limit=char_limit,
         engine_probe=default_engine_probe(),
-        kind=kind,
+        kind=kind + ":" + str(path.resolve()),
     )
     key = extraction_cache_make_key(memo, fp, attachment_id=attachment_id or "")
     return key, extraction_cache_get(memo, key)
@@ -852,11 +889,16 @@ def extract_from_source(
             cancelled=cancelled,
             ocr_language=ocr_language,
         )
-        text, truncated = _truncate(str(data.get("text") or ""), limit=char_limit)
+        raw_text = str(data.get("text") or "")
+        # Keep page offsets tied to original evidence, excluding truncation notices.
+        text = raw_text if char_limit is None else raw_text[:max(0, char_limit)]
+        truncated = len(text) < len(raw_text)
+        page_status = page_delivery(list(data.get("page_status") or []), [(0, len(text))])
         note = str(data.get("note") or "").strip()
+        if truncated:
+            text += "\n\n… (truncated; retrieve a narrower page range)"
         if note:
             text = f"{note}\n\n{text}"
-        page_status = list(data.get("page_status") or [])
         incomplete = _incomplete_from_status(page_status, truncated=truncated)
         result = {
             "kind": "pdf",
@@ -869,6 +911,10 @@ def extract_from_source(
             "note": note,
             "total_pages": int(data.get("total_pages") or 0),
             "page_status": page_status,
+            "structure": [p for p in data.get("structure", []) if page_status[p["page"] - 1]["delivery"] != "none"],
+            "structure_unavailable": bool(data.get("structure_unavailable")),
+            "source_available": True,
+            "extraction_status": "partial" if incomplete else "success",
             "incomplete": incomplete,
         }
         if use_cache and cache_key is not None:

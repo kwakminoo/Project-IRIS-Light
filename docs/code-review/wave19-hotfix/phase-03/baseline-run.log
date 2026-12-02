@@ -1,0 +1,1 @@
+{"status": "BLOCKED", "reasons": ["Need 10 GiB warm-start Commit headroom; calls stop below 8 GiB. Smoke exhausted the reserve.", "docker-desktop: training absence cannot be established."], "run_id": "wave19-hotfix03-essential-01"}

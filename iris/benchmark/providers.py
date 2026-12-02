@@ -12,11 +12,13 @@ import threading
 import time
 import urllib.request
 import urllib.error
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from .core import Budget, BudgetExceeded, canonical, digest, stop_worker
+from iris.context_budget import input_budget
 
 
 @contextlib.contextmanager
@@ -42,7 +44,7 @@ def validate_task(task):
     p = task["profile"]
     if (p["model"] != "gpt-oss:20b" or not p["model_digest"] or p["concurrency"] != 1
             or p["reasoning_effort"] != "high" or p["compression_policy"] != "off"
-            or p["allocated_context"] - p["max_generation_tokens"] - 1024 <= 0):
+            or input_budget(p["allocated_context"], generation_tokens=p["max_generation_tokens"]) <= 0):
         raise ValueError("invalid fixed benchmark profile")
     if not isinstance(task["prompt"], str) or not task["prompt"].strip():
         raise ValueError("empty task prompt")
@@ -104,6 +106,7 @@ class LocalSession:
         self.on_request = None
         self.native_active = False
         self.internal_tool_calls = []
+        self.artifact_scope = uuid.uuid4().hex
 
     def verify(self):
         models = http_json(self.task["base_url"], "/api/ps")["models"]
@@ -123,11 +126,15 @@ class LocalSession:
                 self.on_request()
             if self.cancelled:
                 raise RuntimeError("benchmark session closed")
+            if self.profile.get('min_commit_free_bytes'):
+                from .swe_adapter import resources
+                if resources().get('commit_free', 0) < self.profile['min_commit_free_bytes']:
+                    raise RuntimeError('memory resource gate: insufficient Windows Commit headroom')
             self.verify()
             maximum = self.budget.before_model(self.profile["max_generation_tokens"])
             # ponytail: use the same conservative preflight for both tracks; exact tokens come from Ollama.
             estimated = (len(canonical(messages)) + len(canonical(tools))) // 3 + 64
-            if estimated + maximum + 1024 > self.profile["allocated_context"]:
+            if estimated > input_budget(self.profile["allocated_context"], generation_tokens=maximum):
                 raise RuntimeError("context window exceeded before Provider call")
             payload = request_payload(self.profile, messages, tools, maximum)
             start = time.monotonic()
@@ -139,18 +146,21 @@ class LocalSession:
                                      timeout=self.budget.remaining_seconds())
                 usage = response.get("usage", {})
                 row.update(input_tokens=usage.get("prompt_tokens"), generated_tokens=usage.get("completion_tokens"),
+                           cached_tokens=(usage.get('prompt_tokens_details') or {}).get('cached_tokens'),
                            finish_reason=response["choices"][0].get("finish_reason", "unknown"),
                            response_id=response.get("id"))
                 self.budget.after_model(usage.get("completion_tokens"))
                 actual_input = usage.get('prompt_tokens')
                 if type(actual_input) is not int or actual_input < 0:
                     raise RuntimeError('unverified Provider input token usage')
-                if actual_input + maximum + 1024 > self.profile['allocated_context']:
+                if actual_input > input_budget(self.profile['allocated_context'], generation_tokens=maximum):
                     raise RuntimeError('context window exceeded the verified input reservation')
                 # Keep tool calls and final text, never store the private reasoning stream.
                 row["response"] = clean_response(response)
                 if self.native_active:
                     allowed = {t['function']['name'] for t in self.task['tools']}
+                    if self.profile.get('result_artifacts'):
+                        allowed.add('artifact_read')
                     for call in response['choices'][0]['message'].get('tool_calls') or []:
                         name = call['function']['name']
                         if name in {'tool_search', 'tool_describe'} or name not in allowed | {'tool_call'}:
@@ -201,6 +211,39 @@ class LocalSession:
             for call in calls:
                 result = self.invoke(call["function"]["name"], json.loads(call["function"]["arguments"]), handler)
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result)})
+
+    def invoke_native(self, name, args, handler):
+        if not self.profile.get('result_artifacts'):
+            return self.invoke(name, args, handler)
+        from iris.storage.result_artifacts import ResultArtifacts, project_result, ARTIFACT_SCHEMA
+        from iris.infrastructure.speak_capability import validate_tool_arguments
+        artifacts = ResultArtifacts(self.workspace / 'result-store')
+        scope = dict(session=self.artifact_scope, workspace=str(self.workspace), principal='benchmark')
+        if name == 'artifact_read':
+            self.budget.before_tool()
+            record = {'name': name, 'arguments': args, 'outcome': 'artifact_query'}
+            self.internal_tool_calls.append(record)
+            try:
+                validate_tool_arguments(ARTIFACT_SCHEMA, args)
+                result = {'ok': True, 'data': artifacts.query(**args, **scope,
+                    allowed={t['function']['name'] for t in self.task['tools']})}
+            except (ValueError, PermissionError, OSError) as exc:
+                result = {'ok': False, 'error': str(exc)}
+            record['result'] = result
+            return result
+        result = self.invoke(name, args, handler)
+        if len(json.dumps(result, ensure_ascii=False)) <= 2000:
+            return result
+        from .core import tool_result_ok
+        import sqlite3
+        saved = result if isinstance(result, dict) else {'ok': tool_result_ok(result), 'data': result}
+        try:
+            reference = artifacts.save(saved, **scope, action=name, execution=self.artifact_scope,
+                                       call=str(self.budget.tools))
+            return project_result(saved, reference)
+        except (OSError, ValueError, sqlite3.Error):
+            # ponytail: mirror the host's lossless fallback; the context guard can refuse it.
+            return result
 
     def iris(self, engine_python, handler=None):
         session = self
@@ -275,6 +318,13 @@ class LocalSession:
                    TEMP=str(home), TMP=str(home), HERMES_HOME=str(home), IRIS_AGENT_HOME=str(home),
                    PYTHON_DOTENV_DISABLED="1", HERMES_DISABLE_LAZY_INSTALLS="1")
         task = {**self.task, "base_url": f"http://127.0.0.1:{server.server_port}"}
+        if self.profile.get('result_artifacts') and task['tools']:
+            from iris.storage.result_artifacts import ARTIFACT_SCHEMA
+            if any(t['function']['name'] == 'artifact_read' for t in task['tools']):
+                raise ValueError('benchmark tool name collides with artifact_read')
+            task = {**task, 'tools': [*task['tools'], {'type': 'function', 'function': {
+                'name': 'artifact_read', 'description': 'Read or search a saved tool result without repeating its action.',
+                'parameters': ARTIFACT_SCHEMA}}]}
         lines = queue.Queue()
         stderr = (self.workspace / "agent.stderr.log").open("w", encoding="utf-8")
         child = subprocess.Popen([str(engine_python), "-I", str(root / "iris/benchmark/agent_worker.py")],
@@ -303,7 +353,7 @@ class LocalSession:
                     raise RuntimeError("IRIS worker exited without final result; inspect agent.stderr.log")
                 event = json.loads(line)
                 if event["t"] == "benchmark_tool":
-                    result = self.invoke(event["name"], event["args"], handler)
+                    result = self.invoke_native(event["name"], event["args"], handler)
                     child.stdin.write(json.dumps(result) + "\n")
                     child.stdin.flush()
                 elif event["t"] == "done":

@@ -376,12 +376,16 @@ class AttachmentStore:
         path = self._resolve(attachment_id, relative_path)
         root = self.roots[attachment_id]
         item = _read(path, filename=f"{root.path.name}/{relative_path}" if root.directory else path.name,
-                     budget=min(max(0, budget), MAX_CONTEXT_CHARS), query=query, cancelled=cancelled)
+                     budget=min(max(0, budget), MAX_CONTEXT_CHARS), query=query, cancelled=cancelled,
+                     memo=memo_for_store(self), attachment_id=attachment_id)
         item.id = attachment_id + ":" + relative_path
         item.attachment_id = attachment_id
         item.relative_path = relative_path
         item.folder_root = str(root.path) if root.directory else ""
         root.files[relative_path]["extracted_text"] = item.extracted_text
+        if item.extension == "pdf" and PreparedAttachments([item]).can_continue:
+            from .attachment_context import pdf_reference
+            root.files[relative_path]["pdf_reference"] = pdf_reference(item.payload())
         return item
 
     def list_attached_directory(self, attachment_id, relative_path=""):
@@ -494,7 +498,15 @@ class AttachmentStore:
             try:
                 root = self.roots[aid]
                 meta = root.files[relative]
-                if (page_request and meta["extension"] == "pdf"
+                reference = meta.get("pdf_reference")
+                path = self._resolve(aid, relative)
+                stat = path.stat()
+                if reference and (stat.st_size != reference["size"] or stat.st_mtime != reference["modified_time"]):
+                    meta.pop("pdf_reference", None)
+                    reference = None
+                if reference:
+                    item = Attachment(path=str(path), folder_root=str(root.path) if root.directory else "", **reference)
+                elif (page_request and meta["extension"] == "pdf"
                         and 0 < meta["size"] <= MAX_FILE_BYTES):
                     # ponytail: an explicit page window is read by content_extract;
                     # eagerly injecting the full PDF can exceed a local model window.

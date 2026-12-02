@@ -1,0 +1,48 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+____________ test_overflow_does_not_delete_prior_user_constraints _____________
+
+    def test_overflow_does_not_delete_prior_user_constraints():
+        from iris.engine._sidecar_main import _prune_request_history
+        messages=[{'role':'user','content':'Never modify billing.csv; preserve KEEP-7391.'},
+                  {'role':'assistant','content':'Decision: edit calc.py only.'},
+                  {'role':'user','content':'Continue'}]
+>       assert _prune_request_history(messages,lambda rows:sum(len(r['content']) for r in rows),20)==messages
+E       AssertionError: assert [{'content': ...ole': 'user'}] == [{'content': ...ole': 'user'}]
+E         
+E         At index 0 diff: {'role': 'user', 'content': 'Continue'} != {'role': 'user', 'content': 'Never modify billing.csv; preserve KEEP-7391.'}
+E         Right contains 2 more items, first extra item: {'content': 'Decision: edit calc.py only.', 'role': 'assistant'}
+E         Use -v to get more diff
+
+tests\test_wave19_hotfix_phase02.py:198: AssertionError
+_________ test_continuation_uses_recent_user_task_for_tool_selection __________
+
+    def test_continuation_uses_recent_user_task_for_tool_selection():
+>       from iris.engine.tool_surface import selection_request
+E       ImportError: cannot import name 'selection_request' from 'iris.engine.tool_surface' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\engine\tool_surface.py)
+
+tests\test_wave19_hotfix_phase02.py:202: ImportError
+____________ test_existing_todo_state_and_evidence_survive_resume _____________
+
+tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-708/test_existing_todo_state_and_e0')
+
+    def test_existing_todo_state_and_evidence_survive_resume(tmp_path):
+        from iris.runtime.turn_todo import TurnTodoStore
+        from iris.runtime.todo_evidence_ledger import HostEvidenceLedger
+        ledger=HostEvidenceLedger()
+        store=TurnTodoStore('task-session',ledger=ledger,persist_dir=tmp_path)
+        store.upsert('edit','Goal: fix calc.py; preserve billing.csv; artifact A1',status='in_progress',expected_action='project.write_file')
+        proof=ledger.mint('tool_result','calc.py verified; artifact A1',session_id='task-session',item_id='edit',turn_id='turn',action='project.write_file')
+        store.complete('edit',evidence=proof)
+        store.upsert('verify','Run tests; remaining: check failure',depends_on=('edit',),expected_action='shell.run')
+        loaded=TurnTodoStore.load('task-session',persist_dir=tmp_path,ledger=HostEvidenceLedger())
+>       assert loaded.get('edit').status=='completed'
+               ^^^^^^^^^^
+E       AttributeError: 'TurnTodoStore' object has no attribute 'get'
+
+tests\test_wave19_hotfix_phase02.py:221: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_hotfix_phase02.py::test_overflow_does_not_delete_prior_user_constraints
+FAILED tests/test_wave19_hotfix_phase02.py::test_continuation_uses_recent_user_task_for_tool_selection
+FAILED tests/test_wave19_hotfix_phase02.py::test_existing_todo_state_and_evidence_survive_resume
+3 failed, 21 deselected in 0.16s

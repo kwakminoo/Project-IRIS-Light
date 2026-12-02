@@ -246,12 +246,6 @@
     "confirm_required": false
   },
   {
-    "name": "content.dump_lab_scripts",
-    "summary": "Extract lab programs from a lecture PDF attachment and write the scripts under the project. Use attachment_id and, for a folder attachment, relative_path.",
-    "risk": "medium",
-    "confirm_required": false
-  },
-  {
     "name": "content.extract",
     "summary": "Extract text from PDF/Office/text/image/URL. Args: source|path|url or attachment_id; optional page_from/page_to (1-based). Returns total_pages, page_status, incomplete when truncated or unread pages remain.",
     "risk": "low",

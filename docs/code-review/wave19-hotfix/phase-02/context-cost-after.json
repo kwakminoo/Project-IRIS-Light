@@ -1,0 +1,295 @@
+{
+  "component_token_method": "actual runner tokenizer of serialized JSON; NOT additive provider usage",
+  "training_eligible": false,
+  "cases": {
+    "chat": {
+      "8192": {
+        "schema_tokens": 372,
+        "schema_bytes": 1432,
+        "visible": [
+          "get_state",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 132
+      },
+      "131072": {
+        "schema_tokens": 372,
+        "schema_bytes": 1432,
+        "visible": [
+          "get_state",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 132
+      }
+    },
+    "email": {
+      "8192": {
+        "schema_tokens": 533,
+        "schema_bytes": 2052,
+        "visible": [
+          "get_state",
+          "email_list_accounts",
+          "email_list_messages",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 130
+      },
+      "131072": {
+        "schema_tokens": 533,
+        "schema_bytes": 2052,
+        "visible": [
+          "get_state",
+          "email_list_accounts",
+          "email_list_messages",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 130
+      }
+    },
+    "calendar": {
+      "8192": {
+        "schema_tokens": 417,
+        "schema_bytes": 1622,
+        "visible": [
+          "get_state",
+          "calendar_list_events",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 131
+      },
+      "131072": {
+        "schema_tokens": 417,
+        "schema_bytes": 1622,
+        "visible": [
+          "get_state",
+          "calendar_list_events",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 131
+      }
+    },
+    "file": {
+      "8192": {
+        "schema_tokens": 638,
+        "schema_bytes": 2409,
+        "visible": [
+          "get_state",
+          "local_read_file",
+          "search_files",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 130
+      },
+      "131072": {
+        "schema_tokens": 638,
+        "schema_bytes": 2409,
+        "visible": [
+          "get_state",
+          "local_read_file",
+          "search_files",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 130
+      }
+    },
+    "pdf": {
+      "8192": {
+        "schema_tokens": 543,
+        "schema_bytes": 2059,
+        "visible": [
+          "get_state",
+          "content_extract",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 131
+      },
+      "131072": {
+        "schema_tokens": 543,
+        "schema_bytes": 2059,
+        "visible": [
+          "get_state",
+          "content_extract",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 131
+      }
+    },
+    "ide": {
+      "8192": {
+        "schema_tokens": 1030,
+        "schema_bytes": 3984,
+        "visible": [
+          "get_state",
+          "read_file",
+          "apply_patch",
+          "write_file",
+          "terminal",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 128
+      },
+      "131072": {
+        "schema_tokens": 1030,
+        "schema_bytes": 3984,
+        "visible": [
+          "get_state",
+          "read_file",
+          "apply_patch",
+          "write_file",
+          "terminal",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 128
+      }
+    },
+    "terminal": {
+      "8192": {
+        "schema_tokens": 957,
+        "schema_bytes": 3752,
+        "visible": [
+          "terminal",
+          "get_state",
+          "process_manage",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 130
+      },
+      "131072": {
+        "schema_tokens": 957,
+        "schema_bytes": 3752,
+        "visible": [
+          "terminal",
+          "get_state",
+          "process_manage",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 130
+      }
+    },
+    "web": {
+      "8192": {
+        "schema_tokens": 568,
+        "schema_bytes": 2137,
+        "visible": [
+          "get_state",
+          "web_search",
+          "web_extract",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 130
+      },
+      "131072": {
+        "schema_tokens": 568,
+        "schema_bytes": 2137,
+        "visible": [
+          "get_state",
+          "web_search",
+          "web_extract",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 130
+      }
+    },
+    "memory": {
+      "8192": {
+        "schema_tokens": 615,
+        "schema_bytes": 2332,
+        "visible": [
+          "memory_search",
+          "get_state",
+          "wiki_search",
+          "wiki_open_note",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 129
+      },
+      "131072": {
+        "schema_tokens": 615,
+        "schema_bytes": 2332,
+        "visible": [
+          "memory_search",
+          "get_state",
+          "wiki_search",
+          "wiki_open_note",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 129
+      }
+    },
+    "mixed": {
+      "8192": {
+        "schema_tokens": 1134,
+        "schema_bytes": 4338,
+        "visible": [
+          "get_state",
+          "search_files",
+          "local_read_file",
+          "email_list_accounts",
+          "email_list_messages",
+          "calendar_list_events",
+          "write_file",
+          "apply_patch",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 125
+      },
+      "131072": {
+        "schema_tokens": 1134,
+        "schema_bytes": 4338,
+        "visible": [
+          "get_state",
+          "search_files",
+          "local_read_file",
+          "email_list_accounts",
+          "email_list_messages",
+          "calendar_list_events",
+          "write_file",
+          "apply_patch",
+          "tool_search",
+          "tool_describe",
+          "tool_call"
+        ],
+        "deferred": 125
+      }
+    }
+  },
+  "all_schemas_tokens": 12144
+}

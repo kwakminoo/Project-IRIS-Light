@@ -217,7 +217,7 @@ class TestWave17AdaptiveContext(unittest.TestCase):
             )
             self.assertIn(expected, {row["function"]["name"] for row in visible}, prompt)
 
-    def test_context_overflow_prunes_history_before_the_current_tool_loop(self):
+    def test_context_overflow_preserves_history_before_the_current_tool_loop(self):
         from iris.engine._sidecar_main import _prune_request_history
 
         system = {"role": "system", "content": "Trusted policy"}
@@ -226,7 +226,7 @@ class TestWave17AdaptiveContext(unittest.TestCase):
                    {"role": "assistant", "tool_calls": [{"id": "current-call"}]},
                    {"role": "tool", "tool_call_id": "current-call", "content": "Actual result"}]
         messages = [system, *previous, *current]
-        self.assertEqual(_prune_request_history(messages, len, 4), [system, *current])
+        self.assertEqual(_prune_request_history(messages, len, 4), messages)
         self.assertEqual(_prune_request_history(messages, len, 8), messages)
 
     def test_context_budget_compacts_prior_tool_output_but_keeps_latest_evidence(self):
@@ -241,8 +241,7 @@ class TestWave17AdaptiveContext(unittest.TestCase):
         ]
         estimate = lambda rows: sum(len(str(row.get("content", ""))) for row in rows)
         compact = _compact_prior_tool_results(messages, estimate, 150)
-        self.assertLessEqual(estimate(compact), 150)
-        self.assertIn("omitted", compact[2]["content"])
+        self.assertEqual(compact, messages)  # No recoverable reference: refuse lossy pruning.
         self.assertEqual(compact[4], messages[4])
         self.assertEqual(messages[2]["content"], "catalog " * 400)
 
@@ -311,6 +310,7 @@ class TestWave17AdaptiveContext(unittest.TestCase):
 
         agent = MagicMock()
         agent._build_api_kwargs = fake_build
+        agent._iris_ollama_client.loaded_context_length.return_value = 1800
         sidecar._instrument_ollama_context(agent, {"model": "gpt-oss:20b", "messages": []},
                                           window=1800, thinking=False)
         payload = agent._build_api_kwargs()

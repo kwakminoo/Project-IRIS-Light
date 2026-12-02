@@ -1,0 +1,9 @@
+{
+  "path": "C:\\Users\\kwakm\\AppData\\Local\\Temp\\iris-ocr-data-diagnostic-s222umra",
+  "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/kor.traineddata",
+  "size": 1677415,
+  "sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+  "text": "검증 CODE 7284\r\n",
+  "stderr": "Detected 3 diacritics\r\n",
+  "seconds": 0.12016099999891594
+}

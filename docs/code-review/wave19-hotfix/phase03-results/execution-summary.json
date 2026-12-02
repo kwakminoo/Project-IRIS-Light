@@ -1,0 +1,2195 @@
+{
+  "groups": {
+    "documents.xml": {
+      "counts": {
+        "PASS": 89,
+        "FAIL": 1
+      },
+      "tests": [
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_actual_windows_exclusive_file_lock_is_per_file_error",
+          "status": "PASS",
+          "seconds": "0.140"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_attachment_reference_survives_session_reopen_and_stays_private",
+          "status": "PASS",
+          "seconds": "0.053"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_blank_scanned_encrypted_and_corrupted_pdfs_have_distinct_errors",
+          "status": "PASS",
+          "seconds": "0.146"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_content_extract_does_not_resolve_attachment_from_another_conversation",
+          "status": "PASS",
+          "seconds": "0.016"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_folder_exclusions_and_contents",
+          "status": "PASS",
+          "seconds": "0.012"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_image_ocr_and_clear_failure",
+          "status": "PASS",
+          "seconds": "0.007"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_image_vision_then_path",
+          "status": "PASS",
+          "seconds": "0.068"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_large_text_selects_query_related_tail",
+          "status": "PASS",
+          "seconds": "0.023"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_ocr_retries_empty_layout_and_reports_invalid_language_data",
+          "status": "PASS",
+          "seconds": "0.008"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_old_attachment_metadata_does_not_leak_on_followup",
+          "status": "PASS",
+          "seconds": "0.006"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_per_file_errors_and_deleted_file",
+          "status": "PASS",
+          "seconds": "0.043"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_persistence_and_followup_separate_display_from_model",
+          "status": "PASS",
+          "seconds": "0.047"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_required_file_formats_and_metadata",
+          "status": "PASS",
+          "seconds": "0.046"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_size_budget_is_explicit",
+          "status": "PASS",
+          "seconds": "0.013"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_text_formats_encodings",
+          "status": "PASS",
+          "seconds": "0.022"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_background_worker_delivers_bytes_as_text",
+          "status": "PASS",
+          "seconds": "0.028"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_native_folder_picker_uses_shared_callback",
+          "status": "PASS",
+          "seconds": "0.045"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_picker_drop_and_ide_mount_use_same_pipeline",
+          "status": "PASS",
+          "seconds": "0.145"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_production_main_window_dispatch_and_deleted_after_selection",
+          "status": "PASS",
+          "seconds": "0.602"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_window_waits_for_title_and_wiki_workers_before_close",
+          "status": "PASS",
+          "seconds": "3.131"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.WirePayloadTests::test_actual_hermes_http_request_contains_body_and_no_local_path",
+          "status": "PASS",
+          "seconds": "0.522"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_actual_project_mcp_search",
+          "status": "PASS",
+          "seconds": "2.243"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_actual_windows_junction_swap_is_blocked",
+          "status": "PASS",
+          "seconds": "0.041"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_attachment_limit_keeps_successes_and_bounded_error_state",
+          "status": "PASS",
+          "seconds": "0.137"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_chat_isolation",
+          "status": "PASS",
+          "seconds": "0.044"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_copy_and_move_preserve_original_bytes",
+          "status": "PASS",
+          "seconds": "0.020"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_exclusions_custom_patterns_and_no_reads_at_index_time",
+          "status": "PASS",
+          "seconds": "0.012"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_folder_selects_late_file_without_extracting_everything",
+          "status": "PASS",
+          "seconds": "0.572"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_folder_unknown_extension_stays_available_to_scoped_file_tools",
+          "status": "PASS",
+          "seconds": "0.015"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_korean_particle_and_tiny_budget_keep_matching_tail",
+          "status": "PASS",
+          "seconds": "0.024"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_many_small_document_parts_are_packed",
+          "status": "PASS",
+          "seconds": "0.010"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_mixed_multiple_and_followup",
+          "status": "PASS",
+          "seconds": "0.027"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_pdf_late_page_retrieval",
+          "status": "PASS",
+          "seconds": "0.116"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_replaced_directory_link_cannot_escape",
+          "status": "PASS",
+          "seconds": "0.010"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_search_metadata_and_scoped_tools",
+          "status": "PASS",
+          "seconds": "0.013"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_transfer_rejects_relative_destination_and_folder_attachment",
+          "status": "PASS",
+          "seconds": "0.009"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_pdf_page_range-main]",
+          "status": "PASS",
+          "seconds": "0.068"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.knowledge._check_extraction_cache-main]",
+          "status": "PASS",
+          "seconds": "0.049"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.infrastructure._check_native_tool_hermes_disabled-main]",
+          "status": "PASS",
+          "seconds": "0.014"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_speaktools_single_authority-main]",
+          "status": "PASS",
+          "seconds": "0.003"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_product_no_gateway_spawn_module]",
+          "status": "PASS",
+          "seconds": "0.004"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_supervisor_default_no_gateway]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_sidecar_only_engine_source]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_apply_env_to_hermes_script_retired]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_sidecar_cleanup_is_owned]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_calendar-main]",
+          "status": "PASS",
+          "seconds": "0.042"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_calendar-check_legacy_text_compat]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_document_contracts::test_multilanguage_multpage_code_matches_source",
+          "status": "PASS",
+          "seconds": "0.037"
+        },
+        {
+          "id": "tests.test_document_contracts::test_prose_two_columns_preserves_regions_without_claiming_order",
+          "status": "PASS",
+          "seconds": "0.011"
+        },
+        {
+          "id": "tests.test_document_contracts::test_partial_page_failure_then_range_recovery",
+          "status": "PASS",
+          "seconds": "0.073"
+        },
+        {
+          "id": "tests.test_document_contracts::test_cancellation_during_ocr_keeps_unread_pages_and_does_not_fallback",
+          "status": "PASS",
+          "seconds": "0.033"
+        },
+        {
+          "id": "tests.test_document_contracts::test_worker_cancel_does_not_publish_prepared_result",
+          "status": "PASS",
+          "seconds": "0.021"
+        },
+        {
+          "id": "tests.test_document_contracts::test_repeat_ocr_failure_is_reference_not_automatic_retry",
+          "status": "PASS",
+          "seconds": "0.024"
+        },
+        {
+          "id": "tests.test_document_contracts::test_document_instructions_do_not_become_tool_authority",
+          "status": "PASS",
+          "seconds": "0.013"
+        },
+        {
+          "id": "tests.test_document_contracts::test_real_ocr_matches_synthetic_image_tokens[value = (42 + 1)-False-value=(42+1)]",
+          "status": "PASS",
+          "seconds": "0.240"
+        },
+        {
+          "id": "tests.test_document_contracts::test_real_ocr_matches_synthetic_image_tokens[\\uac80\\uc99d CODE 7284-True-\\uac80\\uc99dCODE7284]",
+          "status": "FAIL",
+          "seconds": "0.217"
+        },
+        {
+          "id": "tests.test_document_contracts::test_behavior_gate_rejects_reintroduced_early_exit",
+          "status": "PASS",
+          "seconds": "0.021"
+        },
+        {
+          "id": "tests.test_document_contracts::test_retired_compatibility_never_executes_or_exposes_parser",
+          "status": "PASS",
+          "seconds": "0.029"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_explicit_invalid_page_window_never_reads_other_pages[88-87]",
+          "status": "PASS",
+          "seconds": "0.131"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_explicit_invalid_page_window_never_reads_other_pages[202-87]",
+          "status": "PASS",
+          "seconds": "0.119"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_explicit_invalid_page_window_never_reads_other_pages[87-0]",
+          "status": "PASS",
+          "seconds": "0.121"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_explicit_invalid_page_window_never_reads_other_pages[0-87]",
+          "status": "PASS",
+          "seconds": "0.113"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_explicit_invalid_page_window_never_reads_other_pages[87-202]",
+          "status": "PASS",
+          "seconds": "0.117"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_page_87_only_excludes_unread_pages",
+          "status": "PASS",
+          "seconds": "0.118"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_explicit_pdf_page_request_defers_eager_attachment_body",
+          "status": "PASS",
+          "seconds": "0.107"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_scanned_pdf_real_ocr[\\ubb38\\uc11c \\uac80\\uc99d 7284-True-\\ubb38\\uc11c]",
+          "status": "PASS",
+          "seconds": "0.214"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_scanned_pdf_real_ocr[IRIS DOCUMENT 7284-False-DOCUMENT]",
+          "status": "PASS",
+          "seconds": "0.210"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_mixed_text_and_raster_pdf_reads_both",
+          "status": "PASS",
+          "seconds": "0.228"
+        },
+        {
+          "id": "tests.test_wave18_document_reliability::test_rotated_text_page_preserves_page_number_and_content",
+          "status": "PASS",
+          "seconds": "0.011"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_lab_interceptor_and_parser_are_retired",
+          "status": "PASS",
+          "seconds": "0.003"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_old_control_action_returns_retired_without_io",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_system_teaching_uses_generic_document_workflow",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_old_memory_teaching_is_migrated_without_deleting_user_memory",
+          "status": "PASS",
+          "seconds": "0.011"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_folder_cache_distinguishes_same_size_and_mtime_sources",
+          "status": "PASS",
+          "seconds": "0.033"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_structure_without_legacy_labels",
+          "status": "PASS",
+          "seconds": "0.013"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_delivery_distinguishes_extraction_from_payload",
+          "status": "PASS",
+          "seconds": "0.017"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_pypdf_fallback_has_page_ranges_and_explicit_layout_limit",
+          "status": "PASS",
+          "seconds": "0.012"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_attachment_cache_reuse_and_page_delivery",
+          "status": "PASS",
+          "seconds": "0.017"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_prior_pdf_body_becomes_retrievable_reference",
+          "status": "PASS",
+          "seconds": "0.017"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_recoverable_pdf_failure_continues_normal_agent_turn",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_followup_preview_uses_reference_and_changed_file_is_reread",
+          "status": "PASS",
+          "seconds": "0.031"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_nonrecoverable_failure_is_not_forwarded[FILE_ACCESS_DENIED]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_nonrecoverable_failure_is_not_forwarded[PDF_CORRUPTED]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_nonrecoverable_failure_is_not_forwarded[EXTRACTION_CANCELLED]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_attachment_worker_routes_lab_request_into_normal_continuation[vision_spec0]",
+          "status": "PASS",
+          "seconds": "0.018"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_attachment_worker_routes_lab_request_into_normal_continuation[vision_spec1]",
+          "status": "PASS",
+          "seconds": "0.016"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_mixed_image_code_quality_and_targeted_vision",
+          "status": "PASS",
+          "seconds": "0.026"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_short_code_is_preserved_without_claiming_ocr_accuracy",
+          "status": "PASS",
+          "seconds": "0.023"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_table_geometry_and_columns_are_candidates",
+          "status": "PASS",
+          "seconds": "0.224"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_vision_repair_is_bounded_and_no_vision_stays_unverified",
+          "status": "PASS",
+          "seconds": "0.083"
+        }
+      ]
+    },
+    "fast.xml": {
+      "counts": {
+        "PASS": 78
+      },
+      "tests": [
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_pdf_page_range-main]",
+          "status": "PASS",
+          "seconds": "0.322"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.knowledge._check_extraction_cache-main]",
+          "status": "PASS",
+          "seconds": "0.073"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.infrastructure._check_native_tool_hermes_disabled-main]",
+          "status": "PASS",
+          "seconds": "0.016"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_speaktools_single_authority-main]",
+          "status": "PASS",
+          "seconds": "0.003"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_product_no_gateway_spawn_module]",
+          "status": "PASS",
+          "seconds": "0.004"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_supervisor_default_no_gateway]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_sidecar_only_engine_source]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_apply_env_to_hermes_script_retired]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_sidecar_cleanup_is_owned]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_calendar-main]",
+          "status": "PASS",
+          "seconds": "0.046"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_calendar-check_legacy_text_compat]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_document_contracts::test_behavior_gate_rejects_reintroduced_early_exit",
+          "status": "PASS",
+          "seconds": "0.044"
+        },
+        {
+          "id": "tests.test_document_contracts::test_retired_compatibility_never_executes_or_exposes_parser",
+          "status": "PASS",
+          "seconds": "0.039"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalHealthWorkerTests::test_constructs_without_gateway_url",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalHealthWorkerTests::test_engine_failed_emits_diagnostic_detail",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalHealthWorkerTests::test_engine_ready_finishes_ok_without_starting_8642",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalHealthWorkerTests::test_engine_ready_syncs_engine_home_without_reconnecting_gateway",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalChatWorkerTests::test_cancel_before_send_does_not_start_a_turn",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalChatWorkerTests::test_constructs_without_gateway_url",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalChatWorkerTests::test_internal_chat_uses_an_independent_sidecar_fork",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalChatWorkerTests::test_maps_delta_and_finished",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalChatWorkerTests::test_turn_cancelled_is_silent",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.CloseEventShutdownTests::test_close_event_source_calls_shared_engine_shutdown",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.ControlSyncWorkerTests::test_control_sync_finishes_from_report_without_gateway",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalModelSyncTests::test_model_sync_is_noop_on_sidecar_path",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_hermes_workers_engine.InternalModelSyncTests::test_sync_iris_agent_model_skips_worker_for_sidecar",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_iris_engine_turn_pipe.SidecarTurnPipeTests::test_native_tool_request_survives_unavailable_stdout",
+          "status": "PASS",
+          "seconds": "0.006"
+        },
+        {
+          "id": "tests.test_iris_engine_turn_pipe.SidecarTurnPipeTests::test_stdin_close_exits_0",
+          "status": "PASS",
+          "seconds": "0.165"
+        },
+        {
+          "id": "tests.test_iris_engine_turn_pipe.SidecarTurnPipeTests::test_turn_fails_unknown_then_stop_exits_0",
+          "status": "PASS",
+          "seconds": "0.200"
+        },
+        {
+          "id": "tests.test_iris_engine_turn_pipe.SidecarTurnPipeTests::test_unknown_command_is_protocol_and_child_stays_up",
+          "status": "PASS",
+          "seconds": "0.211"
+        },
+        {
+          "id": "tests.test_iris_engine_turn_pipe.EngineTurnPipeTests::test_terminal_udp_cannot_block_dispatch_behind_streamed_events",
+          "status": "PASS",
+          "seconds": "0.030"
+        },
+        {
+          "id": "tests.test_iris_engine_turn_pipe.EngineTurnPipeTests::test_two_turns_keep_the_same_child",
+          "status": "PASS",
+          "seconds": "0.481"
+        },
+        {
+          "id": "tests.test_iris_engine_types.ChatTranscriptTests::test_parse_accepts_system_history_and_trailing_user",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_iris_engine_types.ChatTranscriptTests::test_parse_rejects_empty_list",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_iris_engine_types.ChatTranscriptTests::test_parse_rejects_missing_content",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_iris_engine_types.ChatTranscriptTests::test_parse_rejects_unknown_role",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_iris_engine_types.ChatTranscriptTests::test_parse_returns_frozen_transcript",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_iris_engine_types.ChatTranscriptTests::test_parse_uses_display_content_when_model_content_is_empty",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_iris_engine_types.ChatTranscriptTests::test_split_for_agent_rejects_non_user_tail",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_iris_engine_types.EngineTypeExportTests::test_chat_transcript_is_public_and_tool_catalog_is_not",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_iris_engine_types.EngineTypeExportTests::test_private_catalogs_match_the_grafts",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_iris_engine_types.EngineTypeExportTests::test_stateless_turn_reuses_iris_agent_inference_target",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_test_architecture::test_default_runner_is_pytest_fast_gate",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_test_architecture::test_required_regressions_are_in_default_group",
+          "status": "PASS",
+          "seconds": "2.236"
+        },
+        {
+          "id": "tests.test_user_turn_dispatcher.UserTurnDispatcherTests::test_busy_submit_waits_until_finish",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_user_turn_dispatcher.UserTurnDispatcherTests::test_clear_pending_for_leaves_other_sessions",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_user_turn_dispatcher.UserTurnDispatcherTests::test_clear_pending_returns_items",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_user_turn_dispatcher.UserTurnDispatcherTests::test_default_ten_sessions_run_and_eleventh_waits",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_user_turn_dispatcher.UserTurnDispatcherTests::test_idle_submit_dispatches_immediately",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_user_turn_dispatcher.UserTurnDispatcherTests::test_overflow_emits_dropped_signal",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_user_turn_dispatcher.UserTurnDispatcherTests::test_queue_preserves_fifo_order",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_user_turn_dispatcher.UserTurnDispatcherTests::test_two_sessions_run_and_third_waits",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave17_control_surface::test_native_registry_survives_disabled_http_or_bind_failure[False]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave17_control_surface::test_native_registry_survives_disabled_http_or_bind_failure[True]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave18_tool_surface_compact::test_compact_prompt_keeps_explicit_get_state_token_visible",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave18_tool_surface_compact::test_compact_surface_has_get_state_ambient_visibility",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave18_tool_surface_compact::test_compact_todo_intent_keeps_get_state_ambient",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_lab_interceptor_and_parser_are_retired",
+          "status": "PASS",
+          "seconds": "0.004"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_old_control_action_returns_retired_without_io",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_system_teaching_uses_generic_document_workflow",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_old_memory_teaching_is_migrated_without_deleting_user_memory",
+          "status": "PASS",
+          "seconds": "0.019"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_folder_cache_distinguishes_same_size_and_mtime_sources",
+          "status": "PASS",
+          "seconds": "0.046"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_structure_without_legacy_labels",
+          "status": "PASS",
+          "seconds": "0.019"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_delivery_distinguishes_extraction_from_payload",
+          "status": "PASS",
+          "seconds": "0.023"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_pypdf_fallback_has_page_ranges_and_explicit_layout_limit",
+          "status": "PASS",
+          "seconds": "0.018"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_attachment_cache_reuse_and_page_delivery",
+          "status": "PASS",
+          "seconds": "0.026"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_prior_pdf_body_becomes_retrievable_reference",
+          "status": "PASS",
+          "seconds": "0.024"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_recoverable_pdf_failure_continues_normal_agent_turn",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_followup_preview_uses_reference_and_changed_file_is_reread",
+          "status": "PASS",
+          "seconds": "0.049"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_nonrecoverable_failure_is_not_forwarded[FILE_ACCESS_DENIED]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_nonrecoverable_failure_is_not_forwarded[PDF_CORRUPTED]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_nonrecoverable_failure_is_not_forwarded[EXTRACTION_CANCELLED]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_attachment_worker_routes_lab_request_into_normal_continuation[vision_spec0]",
+          "status": "PASS",
+          "seconds": "0.027"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_attachment_worker_routes_lab_request_into_normal_continuation[vision_spec1]",
+          "status": "PASS",
+          "seconds": "0.028"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_mixed_image_code_quality_and_targeted_vision",
+          "status": "PASS",
+          "seconds": "0.045"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_short_code_is_preserved_without_claiming_ocr_accuracy",
+          "status": "PASS",
+          "seconds": "0.030"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_table_geometry_and_columns_are_candidates",
+          "status": "PASS",
+          "seconds": "0.356"
+        },
+        {
+          "id": "tests.test_wave19_document_intelligence::test_vision_repair_is_bounded_and_no_vision_stays_unverified",
+          "status": "PASS",
+          "seconds": "0.116"
+        }
+      ]
+    },
+    "impact-additions.xml": {
+      "counts": {
+        "PASS": 24
+      },
+      "tests": [
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_greeting_does_not_expand_with_context",
+          "status": "PASS",
+          "seconds": "0.021"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[Find recent email messages-expected0]",
+          "status": "PASS",
+          "seconds": "0.008"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[\\ub0b4\\uc77c \\uc77c\\uc815 \\ud655\\uc778-expected1]",
+          "status": "PASS",
+          "seconds": "0.008"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[Read a local file-expected2]",
+          "status": "PASS",
+          "seconds": "0.007"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[Analyze a PDF document-expected3]",
+          "status": "PASS",
+          "seconds": "0.008"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[Edit code and run tests in the project-expected4]",
+          "status": "PASS",
+          "seconds": "0.007"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[Run a terminal command-expected5]",
+          "status": "PASS",
+          "seconds": "0.008"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[Search the web-expected6]",
+          "status": "PASS",
+          "seconds": "0.007"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[\\uae30\\uc5b5\\uacfc \\uc704\\ud0a4 \\uac80\\uc0c9-expected7]",
+          "status": "PASS",
+          "seconds": "0.007"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_request_domains_are_eager[Find email then check calendar and write a file-expected8]",
+          "status": "PASS",
+          "seconds": "0.008"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_missed_selection_can_recover_without_catalog_in_prompt",
+          "status": "PASS",
+          "seconds": "0.007"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_long_result_roundtrip_range_search_and_integrity",
+          "status": "PASS",
+          "seconds": "0.129"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_artifact_access_fails_closed[change0]",
+          "status": "PASS",
+          "seconds": "0.068"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_artifact_access_fails_closed[change1]",
+          "status": "PASS",
+          "seconds": "0.072"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_artifact_access_fails_closed[change2]",
+          "status": "PASS",
+          "seconds": "0.069"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_artifact_access_fails_closed[change3]",
+          "status": "PASS",
+          "seconds": "0.070"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_long_json_and_private_fields_are_not_silently_lost",
+          "status": "PASS",
+          "seconds": "0.074"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_context_compaction_retains_artifact_and_never_invites_reexecution",
+          "status": "PASS",
+          "seconds": "0.004"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_host_preserves_then_reads_result_without_reexecution",
+          "status": "PASS",
+          "seconds": "0.089"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_scripted_provider_reads_archived_output_after_tool_error",
+          "status": "PASS",
+          "seconds": "7.245"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_provider_cached_tokens_are_observed_not_inferred",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_overflow_does_not_delete_prior_user_constraints",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_continuation_uses_recent_user_task_for_tool_selection",
+          "status": "PASS",
+          "seconds": "0.007"
+        },
+        {
+          "id": "tests.test_wave19_hotfix_phase02::test_existing_todo_state_and_evidence_survive_resume",
+          "status": "PASS",
+          "seconds": "0.012"
+        }
+      ]
+    },
+    "impact.xml": {
+      "counts": {
+        "PASS": 203,
+        "SKIP": 1
+      },
+      "tests": [
+        {
+          "id": "tests.browser.test_browser_intent.BrowserIntentTests::test_chat_does_not_drive_browser",
+          "status": "PASS",
+          "seconds": "0.003"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserIntentTests::test_gate_stays_a_bool",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserIntentTests::test_intercept_is_gone",
+          "status": "PASS",
+          "seconds": "0.005"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserIntentTests::test_must_not_claim_output",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserIntentTests::test_page_block_reason",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserIntentTests::test_parse_media",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_dense_nodes_drop_excerpt_and_keep_every_ref",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_home_screen_payload_teaches_and_wraps",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_hostile_title_stays_inside_page_text",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_last_result_lands_in_trusted_block",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_looks_sensitive_ignores_context",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_packer_module_does_not_import_tts",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_page_text_marks_frame_and_offscreen",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_page_text_true_only_flags_and_ctx",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_password_value_absent_from_page_text",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_teaching_derives_names_from_specs",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.BrowserPackerTests::test_teaching_names_search_play_and_media",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.ConfirmHudTests::test_looks_sensitive_browser_act",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.ConfirmHudTests::test_wire_confirm_cannot_self_pass",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.StaleRefRecoveryTests::test_ambiguous_or_missing_needs_reapproval",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.StaleRefRecoveryTests::test_control_path_wires_single_retry",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.StaleRefRecoveryTests::test_exact_match_plans_one_retry",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.StaleRefRecoveryTests::test_sensitive_identity_change_blocks_blind_retry",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_intent.StaleRefRecoveryTests::test_session_keeps_prev_intent_across_restamp",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_registry_sync.BrowserRegistrySyncTests::test_browser_py_has_no_playwright",
+          "status": "PASS",
+          "seconds": "0.003"
+        },
+        {
+          "id": "tests.browser.test_browser_registry_sync.BrowserRegistrySyncTests::test_control_names_unique",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.browser.test_browser_registry_sync.BrowserRegistrySyncTests::test_parse_mini_player",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_actual_project_mcp_search",
+          "status": "PASS",
+          "seconds": "4.396"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_actual_windows_junction_swap_is_blocked",
+          "status": "PASS",
+          "seconds": "0.067"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_attachment_limit_keeps_successes_and_bounded_error_state",
+          "status": "PASS",
+          "seconds": "0.195"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_chat_isolation",
+          "status": "PASS",
+          "seconds": "0.048"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_copy_and_move_preserve_original_bytes",
+          "status": "PASS",
+          "seconds": "0.021"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_exclusions_custom_patterns_and_no_reads_at_index_time",
+          "status": "PASS",
+          "seconds": "0.027"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_folder_selects_late_file_without_extracting_everything",
+          "status": "PASS",
+          "seconds": "1.094"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_folder_unknown_extension_stays_available_to_scoped_file_tools",
+          "status": "PASS",
+          "seconds": "0.025"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_korean_particle_and_tiny_budget_keep_matching_tail",
+          "status": "PASS",
+          "seconds": "0.040"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_many_small_document_parts_are_packed",
+          "status": "PASS",
+          "seconds": "0.017"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_mixed_multiple_and_followup",
+          "status": "PASS",
+          "seconds": "0.047"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_pdf_late_page_retrieval",
+          "status": "PASS",
+          "seconds": "0.224"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_replaced_directory_link_cannot_escape",
+          "status": "PASS",
+          "seconds": "0.015"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_search_metadata_and_scoped_tools",
+          "status": "PASS",
+          "seconds": "0.021"
+        },
+        {
+          "id": "tests.test_attachment_store.StoreTests::test_transfer_rejects_relative_destination_and_folder_attachment",
+          "status": "PASS",
+          "seconds": "0.016"
+        },
+        {
+          "id": "tests.test_chat_projects.ChatListSelectTests::test_ctrl_toggles_and_shift_selects_the_span",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_chat_projects.ChatProjectStoreTests::test_projects_keep_chats_and_rename_history",
+          "status": "PASS",
+          "seconds": "0.128"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_pdf_page_range-main]",
+          "status": "PASS",
+          "seconds": "0.269"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.knowledge._check_extraction_cache-main]",
+          "status": "PASS",
+          "seconds": "0.074"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.infrastructure._check_native_tool_hermes_disabled-main]",
+          "status": "PASS",
+          "seconds": "0.014"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_speaktools_single_authority-main]",
+          "status": "PASS",
+          "seconds": "0.004"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_product_no_gateway_spawn_module]",
+          "status": "PASS",
+          "seconds": "0.006"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_supervisor_default_no_gateway]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_sidecar_only_engine_source]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_apply_env_to_hermes_script_retired]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_sidecar_cleanup_is_owned]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_calendar-main]",
+          "status": "PASS",
+          "seconds": "0.052"
+        },
+        {
+          "id": "tests.test_core_self_checks::test_existing_self_check[iris.ui._check_calendar-check_legacy_text_compat]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_email_list_paging::test_mail_page_size_is_50",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_email_list_paging::test_page_seqs_newest_first_with_offset",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_email_list_paging::test_page_seqs_empty_and_bounds",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_email_list_paging::test_mail_date_group_label",
+          "status": "PASS",
+          "seconds": "0.004"
+        },
+        {
+          "id": "tests.test_email_list_paging::test_mail_row_time_label",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_execution_capture_v2::test_direct_http_request_matches_capture_with_original_secrets_untouched",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_capture_v2::test_actual_request_capture_is_opt_in_sanitized_and_observer_failure_isolated",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_capture_v2::test_installed_core_sidecar_captures_actual_scripted_provider_input",
+          "status": "PASS",
+          "seconds": "11.658"
+        },
+        {
+          "id": "tests.test_execution_capture_v2::test_routine_ollama_http_capture_and_observed_usage_do_not_change_request",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_execution_capture_v2::test_engine_recorder_enable_failure_does_not_change_turn",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_capture_v2::test_routine_openai_usage_preserves_known_counts_and_unknowns",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history::test_opt_in_run_events_persist_in_wiki_and_delete_cleanly",
+          "status": "PASS",
+          "seconds": "0.213"
+        },
+        {
+          "id": "tests.test_execution_history::test_sensitive_text_is_withheld_before_storage",
+          "status": "PASS",
+          "seconds": "0.139"
+        },
+        {
+          "id": "tests.test_execution_history::test_incomplete_run_and_retention",
+          "status": "PASS",
+          "seconds": "0.273"
+        },
+        {
+          "id": "tests.test_execution_history::test_execution_note_is_not_in_default_wiki_context",
+          "status": "PASS",
+          "seconds": "0.158"
+        },
+        {
+          "id": "tests.test_execution_history::test_delete_keeps_record_if_wiki_copy_cannot_be_removed",
+          "status": "PASS",
+          "seconds": "0.123"
+        },
+        {
+          "id": "tests.test_execution_history::test_safe_command_text_is_retained_and_secret_command_is_withheld",
+          "status": "PASS",
+          "seconds": "0.152"
+        },
+        {
+          "id": "tests.test_execution_history::test_nested_api_keys_and_json_arguments_are_withheld",
+          "status": "PASS",
+          "seconds": "0.122"
+        },
+        {
+          "id": "tests.test_execution_history::test_default_wiki_listing_excludes_symlink_to_execution_note",
+          "status": "PASS",
+          "seconds": "0.104"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_safe_text_is_not_a_preview",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_safe_list_is_not_limited_to_fifty",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_hf2_ind_privacy_01_unlabelled_key",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sanitized_detail_and_reasoning_do_not_mutate_request",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_limits_are_explicit_and_unicode_safe",
+          "status": "PASS",
+          "seconds": "0.070"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[a-1999]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[a-2000]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[a-2001]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[a-10000]",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[a-100000]",
+          "status": "PASS",
+          "seconds": "0.028"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\ud55c-1999]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\ud55c-2000]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\ud55c-2001]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\ud55c-10000]",
+          "status": "PASS",
+          "seconds": "0.003"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\ud55c-100000]",
+          "status": "PASS",
+          "seconds": "0.022"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\U0001f600-1999]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\U0001f600-2000]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\U0001f600-2001]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\U0001f600-10000]",
+          "status": "PASS",
+          "seconds": "0.003"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_string_boundaries[\\U0001f600-100000]",
+          "status": "PASS",
+          "seconds": "0.030"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_list_boundaries[49]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_list_boundaries[50]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_list_boundaries[51]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_required_list_boundaries[100]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[sk-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[ghp_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[Bearer synthetic]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[password='synthetic']",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[person@example.invalid]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[010-1234-5678]",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[C:\\\\Users\\\\Private\\\\file.txt]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[/home/private/file]",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_text_never_survives_in_code_or_terminal[AKIA1234567890ABCDEF]",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_safe_json_escaping_over_budget_preserves_prefix",
+          "status": "PASS",
+          "seconds": "0.319"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_observer_enabled_failure_cannot_break_provider",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_capture_redaction_remains_visible_after_storage_sanitization",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_sensitive_keys_and_uninspectable_binary_are_not_retained",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_execution_history_v2::test_unknown_types_cycles_and_deep_values_are_explicit",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_capacity_counts_wiki_but_excludes_benchmark",
+          "status": "PASS",
+          "seconds": "0.255"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_delete_active_and_queued_events_never_resurrect",
+          "status": "PASS",
+          "seconds": "0.326"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_off_midrun_still_finishes_without_new_content",
+          "status": "PASS",
+          "seconds": "0.133"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_small_events_stop_at_quota",
+          "status": "PASS",
+          "seconds": "1.191"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_v1_read_is_safe_and_originals_stay_unchanged",
+          "status": "PASS",
+          "seconds": "0.047"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_recover_dead_owner_orphan_and_corrupt_reference",
+          "status": "PASS",
+          "seconds": "0.136"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_wiki_symlink_cannot_redirect_writes",
+          "status": "SKIP",
+          "seconds": "0.035"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_failed_recording_and_full_queue_leave_explicit_status",
+          "status": "PASS",
+          "seconds": "0.131"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_redirected_wiki_path_rejected_without_symlink_privilege",
+          "status": "PASS",
+          "seconds": "0.111"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_execution_records_cannot_be_indexed_for_rag",
+          "status": "PASS",
+          "seconds": "0.115"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_recording_off_creates_no_store_and_retention_preserves_active",
+          "status": "PASS",
+          "seconds": "0.183"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_new_run_can_reclaim_completed_storage_before_admission",
+          "status": "PASS",
+          "seconds": "0.180"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_delete_all_consumes_all_pages",
+          "status": "PASS",
+          "seconds": "0.034"
+        },
+        {
+          "id": "tests.test_execution_management_v2::test_legacy_execution_metadata_is_not_injected_into_model_context",
+          "status": "PASS",
+          "seconds": "0.075"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_artifact_roundtrip_single_source_and_dedup",
+          "status": "PASS",
+          "seconds": "0.096"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_concurrent_sequences_and_terminal_state",
+          "status": "PASS",
+          "seconds": "0.258"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_failed_file_never_commits_reference_and_corruption_is_explicit",
+          "status": "PASS",
+          "seconds": "0.094"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_versions_and_event_identity_are_explicit",
+          "status": "PASS",
+          "seconds": "0.078"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_invalid_artifacts_are_explicit_and_bounded[missing]",
+          "status": "PASS",
+          "seconds": "0.092"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_invalid_artifacts_are_explicit_and_bounded[hash]",
+          "status": "PASS",
+          "seconds": "0.104"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_invalid_artifacts_are_explicit_and_bounded[oversized]",
+          "status": "PASS",
+          "seconds": "0.117"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_invalid_artifacts_are_explicit_and_bounded[traversal]",
+          "status": "PASS",
+          "seconds": "0.097"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_multiple_store_instances_keep_runs_and_sequences_isolated",
+          "status": "PASS",
+          "seconds": "0.303"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_run_limit_drops_preview_too_and_marks_actual_stored_length",
+          "status": "PASS",
+          "seconds": "0.080"
+        },
+        {
+          "id": "tests.test_execution_store_v2::test_corrupt_cross_run_reference_cannot_delete_another_runs_artifact",
+          "status": "PASS",
+          "seconds": "0.128"
+        },
+        {
+          "id": "tests.test_iris_engine_approval.DangerousActionsConfirmTests::test_invoke_without_hud_is_rejected",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_iris_engine_approval.DangerousActionsConfirmTests::test_live_registry_marks_dangerous_actions_confirm_required",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_iris_engine_approval.DangerousActionsConfirmTests::test_stripped_confirm_fails_the_boot_assert",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_iris_engine_approval.EngineToolsCatalogTests::test_duplicate_names_fail_the_catalog_check",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_iris_engine_approval.EngineToolsCatalogTests::test_iris_engine_tools_has_no_duplicates",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_iris_engine_approval.EngineToolsCatalogTests::test_speak_tools_replace_the_removed_stdio_catalog",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_routine_execution_history::test_routine_worker_reports_actual_prepared_request_and_response",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave17_native_gateway::test_gateway_dispatch_grants_only_safe_capabilities",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave17_native_gateway::test_gateway_token_scope_ownership_rotation_and_revocation",
+          "status": "PASS",
+          "seconds": "0.419"
+        },
+        {
+          "id": "tests.test_wave17_native_gateway::test_gateway_approval_requires_control_bearer",
+          "status": "PASS",
+          "seconds": "0.537"
+        },
+        {
+          "id": "tests.test_wave17_native_gateway::test_authenticated_http_runs_use_owned_engine_and_owned_sessions",
+          "status": "PASS",
+          "seconds": "0.392"
+        },
+        {
+          "id": "tests.test_wave18_context_effective.TestWave18ContextEffective::test_context_ring_tooltip_distinguishes_advertised_when_different",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_wave18_context_effective.TestWave18ContextEffective::test_gui_context_limit_uses_safe_usable_not_advertised",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave18_context_effective.TestWave18ContextEffective::test_gui_unknown_local_allocation_does_not_show_model_maximum",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave18_context_effective.TestWave18ContextEffective::test_layers_advertised_without_modelfile_uses_conservative_budget",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave18_context_effective.TestWave18ContextEffective::test_layers_modelfile_num_ctx_caps_by_advertised",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave18_context_effective.TestWave18ContextEffective::test_loaded_context_is_effective_even_when_default_or_profile_disagrees",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_call_ledger_records_length_before_recovery",
+          "status": "PASS",
+          "seconds": "10.164"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[read]",
+          "status": "PASS",
+          "seconds": "9.782"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[high]",
+          "status": "PASS",
+          "seconds": "9.167"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[low]",
+          "status": "PASS",
+          "seconds": "10.231"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[invalid_effort]",
+          "status": "PASS",
+          "seconds": "8.824"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[fabricated]",
+          "status": "PASS",
+          "seconds": "9.524"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[invalid_arguments]",
+          "status": "PASS",
+          "seconds": "9.048"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[unauthorized]",
+          "status": "PASS",
+          "seconds": "8.503"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[recovery]",
+          "status": "PASS",
+          "seconds": "7.623"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[duplicate]",
+          "status": "PASS",
+          "seconds": "6.546"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[shell_approved]",
+          "status": "PASS",
+          "seconds": "6.656"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_native_read_has_real_host_evidence[shell_denied]",
+          "status": "PASS",
+          "seconds": "6.579"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_mcp_uses_real_server_and_evidence[mcp]",
+          "status": "PASS",
+          "seconds": "8.906"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_mcp_uses_real_server_and_evidence[mixed]",
+          "status": "PASS",
+          "seconds": "8.817"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_mcp_uses_real_server_and_evidence[denied]",
+          "status": "PASS",
+          "seconds": "7.654"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_mcp_uses_real_server_and_evidence[fabricated]",
+          "status": "PASS",
+          "seconds": "7.516"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_todo_and_delegate_contracts[todo]",
+          "status": "PASS",
+          "seconds": "7.196"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_todo_and_delegate_contracts[delegate_aggregate]",
+          "status": "PASS",
+          "seconds": "6.739"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_todo_and_delegate_contracts[delegate_invalid]",
+          "status": "PASS",
+          "seconds": "6.737"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_todo_and_delegate_contracts[clarify_open]",
+          "status": "PASS",
+          "seconds": "7.141"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_skill_excerpt_uses_real_host_view[IRISSKILL42-True]",
+          "status": "PASS",
+          "seconds": "7.411"
+        },
+        {
+          "id": "tests.test_wave18_hotfix2_provider_e2e::test_provider_boundary_skill_excerpt_uses_real_host_view[FABRICATED42-False]",
+          "status": "PASS",
+          "seconds": "6.883"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase02::test_new_chat_and_switch_restore_only_own_context",
+          "status": "PASS",
+          "seconds": "0.052"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase02::test_compaction_uses_input_budget_and_keeps_source_and_current_work",
+          "status": "PASS",
+          "seconds": "0.063"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase02::test_compaction_preserves_middle_constraint_without_benchmark_records",
+          "status": "PASS",
+          "seconds": "0.108"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase02::test_reset_and_failed_compaction_leave_original_safe",
+          "status": "PASS",
+          "seconds": "0.063"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase02::test_selective_cleanup_starts_at_sixty_percent_of_input_budget",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase02::test_storage_deletion_clears_context_state_for_project_delete",
+          "status": "PASS",
+          "seconds": "0.041"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase02::test_direct_local_turn_stops_before_oversized_provider_request",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_reasoning_effort_reaches_sidecar_wire",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_context_controls_are_per_chat_and_tooltip_is_honest",
+          "status": "PASS",
+          "seconds": "0.062"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_benchmark_profile_freezes_observed_runtime_and_reports_drift",
+          "status": "PASS",
+          "seconds": "0.384"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_benchmark_turn_is_one_problem_with_no_tools_or_history",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_benchmark_execution_record_stays_out_of_wiki_and_preserves_metrics",
+          "status": "PASS",
+          "seconds": "0.107"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_benchmark_provider_request_rejects_context_drift_and_extra_call",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_gauge_reads_active_chat_again_after_switch_and_compaction",
+          "status": "PASS",
+          "seconds": "0.058"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_disabled_auto_compact_does_not_prune_provider_history",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_small_loaded_window_marks_and_bounds_large_user_identity",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wave18_hotfix3_phase03::test_benchmark_agent_suppresses_user_home_context_files",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wiki_save_flow.WikiSaveFlowTests::test_answer_save",
+          "status": "PASS",
+          "seconds": "0.069"
+        },
+        {
+          "id": "tests.test_wiki_save_flow.WikiSaveFlowTests::test_missing_content",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wiki_save_flow.WikiSaveFlowTests::test_pdf",
+          "status": "PASS",
+          "seconds": "0.029"
+        },
+        {
+          "id": "tests.test_wiki_save_flow.WikiSaveFlowTests::test_research_routing",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wiki_save_flow.WikiSaveFlowTests::test_save_keeps_full_text",
+          "status": "PASS",
+          "seconds": "0.012"
+        },
+        {
+          "id": "tests.test_wiki_save_flow.WikiSaveFlowTests::test_vision_reads_each_image_page",
+          "status": "PASS",
+          "seconds": "0.049"
+        },
+        {
+          "id": "tests.test_wiki_selected_model::test_api_runtime_id_goes_to_that_provider",
+          "status": "PASS",
+          "seconds": "0.002"
+        },
+        {
+          "id": "tests.test_wiki_selected_model::test_ollama_name_stays_on_ollama",
+          "status": "PASS",
+          "seconds": "0.000"
+        },
+        {
+          "id": "tests.test_wiki_selected_model::test_missing_provider_does_not_call_ollama",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wiki_selected_model::test_wiki_summary_keeps_runtime_id",
+          "status": "PASS",
+          "seconds": "0.001"
+        },
+        {
+          "id": "tests.test_wiki_selected_model::test_classifier_uses_selected_model",
+          "status": "PASS",
+          "seconds": "0.001"
+        }
+      ]
+    },
+    "product.xml": {
+      "counts": {
+        "PASS": 32
+      },
+      "tests": [
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_actual_windows_exclusive_file_lock_is_per_file_error",
+          "status": "PASS",
+          "seconds": "0.198"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_attachment_reference_survives_session_reopen_and_stays_private",
+          "status": "PASS",
+          "seconds": "0.062"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_blank_scanned_encrypted_and_corrupted_pdfs_have_distinct_errors",
+          "status": "PASS",
+          "seconds": "0.204"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_content_extract_does_not_resolve_attachment_from_another_conversation",
+          "status": "PASS",
+          "seconds": "0.021"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_folder_exclusions_and_contents",
+          "status": "PASS",
+          "seconds": "0.020"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_image_ocr_and_clear_failure",
+          "status": "PASS",
+          "seconds": "0.013"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_image_vision_then_path",
+          "status": "PASS",
+          "seconds": "0.091"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_large_text_selects_query_related_tail",
+          "status": "PASS",
+          "seconds": "0.030"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_ocr_retries_empty_layout_and_reports_invalid_language_data",
+          "status": "PASS",
+          "seconds": "0.010"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_old_attachment_metadata_does_not_leak_on_followup",
+          "status": "PASS",
+          "seconds": "0.007"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_per_file_errors_and_deleted_file",
+          "status": "PASS",
+          "seconds": "0.064"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_persistence_and_followup_separate_display_from_model",
+          "status": "PASS",
+          "seconds": "0.053"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_required_file_formats_and_metadata",
+          "status": "PASS",
+          "seconds": "0.069"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_size_budget_is_explicit",
+          "status": "PASS",
+          "seconds": "0.020"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.AttachmentTests::test_text_formats_encodings",
+          "status": "PASS",
+          "seconds": "0.033"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_background_worker_delivers_bytes_as_text",
+          "status": "PASS",
+          "seconds": "0.030"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_native_folder_picker_uses_shared_callback",
+          "status": "PASS",
+          "seconds": "0.080"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_picker_drop_and_ide_mount_use_same_pipeline",
+          "status": "PASS",
+          "seconds": "0.290"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_production_main_window_dispatch_and_deleted_after_selection",
+          "status": "PASS",
+          "seconds": "0.991"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.QtAttachmentTests::test_window_waits_for_title_and_wiki_workers_before_close",
+          "status": "PASS",
+          "seconds": "4.138"
+        },
+        {
+          "id": "tests.test_attachment_pipeline.WirePayloadTests::test_actual_hermes_http_request_contains_body_and_no_local_path",
+          "status": "PASS",
+          "seconds": "0.539"
+        },
+        {
+          "id": "tests.test_chat_message_parts_persist.ChatMessagePartsPersistTests::test_append_parts_round_trips_across_reopen",
+          "status": "PASS",
+          "seconds": "0.048"
+        },
+        {
+          "id": "tests.test_chat_message_parts_persist.ChatMessagePartsPersistTests::test_content_equals_parts_display_md_when_parts_given",
+          "status": "PASS",
+          "seconds": "0.044"
+        },
+        {
+          "id": "tests.test_chat_message_parts_persist.ChatMessagePartsPersistTests::test_ensure_chat_schema_adds_parts_json_to_legacy_db",
+          "status": "PASS",
+          "seconds": "0.037"
+        },
+        {
+          "id": "tests.test_chat_message_parts_persist.ChatMessagePartsPersistTests::test_legacy_empty_parts_json_hydrates_text_from_content",
+          "status": "PASS",
+          "seconds": "0.039"
+        },
+        {
+          "id": "tests.test_document_product_flow::test_document_tools_create_requested_project_and_record_evidence[True]",
+          "status": "PASS",
+          "seconds": "12.926"
+        },
+        {
+          "id": "tests.test_document_product_flow::test_document_tools_create_requested_project_and_record_evidence[False]",
+          "status": "PASS",
+          "seconds": "10.973"
+        },
+        {
+          "id": "tests.test_execution_history_ui_v2::test_storage_limit_setting_roundtrip",
+          "status": "PASS",
+          "seconds": "0.029"
+        },
+        {
+          "id": "tests.test_execution_history_ui_v2::test_detail_pages_keep_long_payload_out_of_preview",
+          "status": "PASS",
+          "seconds": "0.200"
+        },
+        {
+          "id": "tests.test_execution_history_ui_v2::test_delete_failure_is_visible_instead_of_crashing",
+          "status": "PASS",
+          "seconds": "0.014"
+        },
+        {
+          "id": "tests.test_ide_chat_attachments.IdeChatAttachmentTests::test_files_folders_and_workspace_root_keep_exact_paths",
+          "status": "PASS",
+          "seconds": "0.065"
+        },
+        {
+          "id": "tests.test_workspace_chat.WorkspaceChatTests::test_shared_host_keyboard_attachment_and_stop",
+          "status": "PASS",
+          "seconds": "0.250"
+        }
+      ]
+    }
+  },
+  "unique": {
+    "PASS": 345,
+    "FAIL": 1,
+    "SKIP": 1
+  },
+  "runtime_hashes": {
+    "iris/engine/_sidecar_main.py": "0c5beb97bc3fad9e121b503264979a502c9b7a7cf7a0e8688beed7059551f5fa",
+    "iris/engine/runtime.py": "cdd0266da4f4b83454ed9ae2bbe544cd468202a561c6471a7ad285e67b31cc12",
+    "iris/engine/tool_surface.py": "3825568dde01b54d41b191af4f507c915477f59b11cc6a05241051fb0c6729c7",
+    "iris/runtime/attachment_context.py": "64d723e82fee8d114a6ffe7774cd4acfcd2da56d2f672bae2526b68940b310ec",
+    "iris/knowledge/content_extract.py": "7cde8ed31dc34cd7ba5eb9e725da21eb51483e8161d187d5742359e7677e8fd9",
+    "tests/test_wave18_hotfix3_phase02.py": "87c3fbf117f1a605ddad376b6a2b8d3dfaaed23e776d2d6b89d5e32b09c3e37b",
+    "tests/test_wave19_hotfix_phase02.py": "b951f2b4e880ddac47289aa68611af40ac3301e8292977da305fc5d5b70af562"
+  }
+}

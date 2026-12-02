@@ -1,0 +1,9 @@
+{
+  "iris/engine/_sidecar_main.py": true,
+  "iris/engine/runtime.py": false,
+  "iris/engine/tool_surface.py": false,
+  "iris/runtime/attachment_context.py": true,
+  "iris/knowledge/content_extract.py": true,
+  "tests/test_wave18_hotfix3_phase02.py": true,
+  "tests/test_wave19_hotfix_phase02.py": false
+}

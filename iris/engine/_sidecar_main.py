@@ -447,6 +447,8 @@ def _local_ollama_probe(raw: dict):
 
     client = OllamaClient(endpoint, timeout_sec=2)
     metadata = client.show_model(model, timeout_sec=2, strict=raw.get("ollama") is True)
+    if metadata and model.lower() == "gpt-oss:20b" and raw.get("ollama") is True and not raw.get("benchmark"):
+        OllamaClient(endpoint, timeout_sec=180).ensure_loaded_context(model)
     return (client, metadata) if metadata else None
 
 
@@ -556,11 +558,12 @@ def _install_iris_engine_tools(
             thinking = "thinking" in capabilities if isinstance(capabilities, list) else None
             if compressor is not None:
                 compressor.context_length = context_length
-            if (context_length < 64_000 or trusted.get("auto_compact") is False) and getattr(agent, "compression_enabled", False):
-                # ponytail: Core's auxiliary compressor requires >=64K; Iris prunes local requests instead.
+            if (context_length < 64_000 or trusted.get("auto_compact") is False
+                    or model.lower() == "gpt-oss:20b") and getattr(agent, "compression_enabled", False):
+                # ponytail: GPT-OSS uses recoverable result compaction; do not summarize away user constraints.
                 agent.compression_enabled = False
                 logging.getLogger(__name__).info(
-                    "CONTEXT_COMPRESSION disabled model=%s budget=%d reason=auxiliary_minimum_64000",
+                    "CONTEXT_COMPRESSION disabled model=%s budget=%d reason=iris_preserves_source_context",
                     model, context_length,
                 )
             if hasattr(agent, "_ollama_num_ctx"):
@@ -604,10 +607,7 @@ def _install_iris_engine_tools(
                 model, maximum, loaded, requested, context_length, supports_tools, vision, thinking,
             )
     messages = trusted.get("messages") or ()
-    user_message = next(
-        (row.get("content", "") for row in reversed(messages) if row.get("role") == "user"),
-        "",
-    )
+    user_message = tool_surface.selection_request(messages)
     logging.getLogger(__name__).info(
         "TOOL_CONTEXT_INPUT model=%s budget=%s available=%s messages=%d user_chars=%d tools=%d",
         model, tool_window, available_tokens, len(messages), len(user_message), len(iris_tools),
@@ -691,21 +691,8 @@ def _install_iris_engine_tools(
 
 
 def _prune_request_history(messages: list[dict], estimate, budget: int) -> list[dict]:
-    excess = estimate(messages) - budget
-    if excess <= 0:
-        return messages
-    last_user = max((i for i, row in enumerate(messages) if row.get("role") == "user"), default=0)
-    removed: set[int] = set()
-    for i in range(last_user - 1):
-        user, reply = messages[i:i + 2]
-        if (user.get("role") == "user" and reply.get("role") == "assistant"
-                and not reply.get("tool_calls") and isinstance(user.get("content"), str)
-                and not user["content"].startswith(("IRIS supplied attachment data", "IRIS retrieved memory"))):
-            removed.update((i, i + 1))
-            excess -= estimate([user, reply])
-            if excess <= 0:
-                break
-    return [row for i, row in enumerate(messages) if i not in removed] if removed else messages
+    # ponytail: without a lossless replacement, preserve constraints and fail the budget gate.
+    return messages
 
 
 def _compact_prior_tool_results(messages: list[dict], estimate, budget: int) -> list[dict]:
@@ -719,7 +706,15 @@ def _compact_prior_tool_results(messages: list[dict], estimate, budget: int) -> 
             continue
         if len(row["content"]) < 256:
             continue
-        compact[i] = {**row, "content": "[Earlier tool result omitted to fit local context; call the tool again if needed.]"}
+        try:
+            result = json.loads(row["content"])
+        except (ValueError, TypeError):
+            continue
+        if not isinstance(result, dict) or not result.get("artifact_id"):
+            continue
+        retained = {key:result[key] for key in ("ok", "status", "error_code", "artifact_id", "storage_status") if key in result}
+        retained["retrieval"] = "Use artifact_read for saved output. Do not repeat the original action to recover output."
+        compact[i] = {**row, "content": json.dumps(retained, ensure_ascii=False)}
         if estimate(compact) <= budget:
             break
     return compact
@@ -771,6 +766,10 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         nonlocal model_calls
         payload = build(*args, **kwargs)
         model_calls += 1
+        client = getattr(agent, "_iris_ollama_client", None)
+        if benchmark_profile is None and raw.get("model", "").lower() == "gpt-oss:20b" and client is not None:
+            if client.loaded_context_length(raw.get("model")) != window:
+                raise _IrisContextOverflow("allocated_context changed or could not be verified; retry the turn")
         if benchmark_profile is not None:
             if getattr(agent, "_iris_total_generated", 0) >= benchmark_profile["max_total_generation_tokens"]:
                 raise _IrisContextOverflow("benchmark total generation budget exhausted")
@@ -865,6 +864,34 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
     return input_budget(window, generation_tokens=reserve) - estimate_messages_tokens_rough(raw.get("messages") or [])
 
 
+def _capture_execution_requests(agent, raw, emit=None):
+    """Observe the final transport arguments on this instance, including installed cores."""
+    if raw.get("record_execution") is not True or raw.get("benchmark") is True:
+        return
+    from iris.storage.execution_privacy import sanitize
+
+    emit = emit or _emit
+    def wrap(original):
+        def observed(payload, *args, **kwargs):
+            try:
+                agent._iris_capture_index = getattr(agent, "_iris_capture_index", 0) + 1
+                request_id = f"{raw.get('turn_id', 'turn')}:capture:{agent._iris_capture_index}"
+                safe, privacy = sanitize(payload)
+                agent._iris_capture_request_id = request_id
+                emit({"t": "execution_record", "event_type": "model_input", "request_id": request_id,
+                      "model_request_id": (getattr(agent, "_iris_last_model_request", None) or {}).get("request_id"),
+                      "provider": raw.get("provider"), "capture_stage": "provider_transport_arguments",
+                      "payload": safe, "capture_metadata": privacy})
+            except Exception:
+                logging.getLogger(__name__).warning("Execution input capture unavailable")
+            return original(payload, *args, **kwargs)
+        return observed
+    for name in ("_interruptible_api_call", "_interruptible_streaming_api_call"):
+        original = getattr(agent, name, None)
+        if callable(original):
+            setattr(agent, name, wrap(original))
+
+
 def _provider_call_record(request: dict, response: object, elapsed: float) -> dict:
     """One completed Provider call; never infer a finish reason from token counts."""
     usage = getattr(response, "usage", None)
@@ -888,10 +915,13 @@ def _provider_call_record(request: dict, response: object, elapsed: float) -> di
     message = getattr(choice, "message", None)
     details = getattr(usage, "completion_tokens_details", None)
     reasoning = getattr(details, "reasoning_tokens", None)
+    prompt_details = usage.get("prompt_tokens_details") if isinstance(usage, dict) else getattr(usage, "prompt_tokens_details", None)
+    cached = prompt_details.get("cached_tokens") if isinstance(prompt_details, dict) else getattr(prompt_details, "cached_tokens", None)
     return {**request, "provider_response_id": (None if getattr(response, "_clean_eof", False)
                                                  else getattr(response, "id", None)),
             "actual_model": getattr(response, "model", None) or request.get("model"),
             "input_tokens": metric("prompt_tokens"), "generated_tokens": generated,
+            "cached_tokens": cached if type(cached) is int and cached >= 0 else None,
             "reasoning_tokens": reasoning if type(reasoning) is int and reasoning >= 0 else None,
             "finish_reason": reason, "tool_calls": bool(getattr(message, "tool_calls", None)),
             "elapsed_seconds": round(elapsed, 3), "token_limit_reached": reached,
@@ -1332,8 +1362,11 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
     api_key = raw.get("api_key")
     if isinstance(api_key, str) and api_key:
         wanted["api_key"] = api_key
+    elif ollama_probe is not None and str(raw.get("model") or "").lower() == "gpt-oss:20b":
+        wanted["api_key"] = "ollama"
     agent = cls(**_init_kwargs(cls, wanted))
     agent_ref["agent"] = agent
+    _capture_execution_requests(agent, raw)
     if raw.get("benchmark") is True:
         agent._iris_benchmark_started_at = time.monotonic()
     original_build = agent._build_api_kwargs
@@ -1352,6 +1385,22 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
         return payload
     agent._build_api_kwargs = build_with_call_identity
     def on_model_call(response: object, elapsed: float, call_index: int) -> None:
+        if raw.get("record_execution") is True and raw.get("benchmark") is not True:
+            try:
+                from iris.storage.execution_privacy import sanitize
+                choices = getattr(response, "choices", None) or []
+                message = getattr(choices[0], "message", None) if choices else None
+                visible = {"text": getattr(message, "content", None), "tool_calls": [
+                    {"id": getattr(tool, "id", None), "function": {
+                        "name": getattr(getattr(tool, "function", None), "name", None),
+                        "arguments": getattr(getattr(tool, "function", None), "arguments", None)}}
+                    for tool in (getattr(message, "tool_calls", None) or [])]}
+                safe, privacy = sanitize(visible)
+                _emit({"t": "execution_record", "event_type": "model_output",
+                       "request_id": getattr(agent, "_iris_capture_request_id", None),
+                       "payload": safe, "capture_metadata": privacy})
+            except Exception:
+                logging.getLogger(__name__).warning("Execution output capture unavailable")
         request = getattr(agent, "_iris_last_model_request", None)
         if isinstance(request, dict):
             record = _provider_call_record(request, response, elapsed)

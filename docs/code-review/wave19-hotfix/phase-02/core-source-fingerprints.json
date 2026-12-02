@@ -1,0 +1,18 @@
+{
+  "agent/system_prompt.py": {
+    "installed": "8bdab617accd5ae04335c6588638336d377174a468f6ff5d7100cc8098c68b20",
+    "vendor": "8bdab617accd5ae04335c6588638336d377174a468f6ff5d7100cc8098c68b20"
+  },
+  "agent/tool_executor.py": {
+    "installed": "09e80e07ae759281119bd7f39f75e167eb7473671582f141b3ed601cad62dcc8",
+    "vendor": "09e80e07ae759281119bd7f39f75e167eb7473671582f141b3ed601cad62dcc8"
+  },
+  "tools/tool_result_storage.py": {
+    "installed": "95635888a64178214fb5584c0241ed5366aca66e0f5e0f84e5e44a95f1c42ed1",
+    "vendor": "95635888a64178214fb5584c0241ed5366aca66e0f5e0f84e5e44a95f1c42ed1"
+  },
+  "agent/context_compressor.py": {
+    "installed": "7be1bb3f0323adb92690a6d465fcfca4fdb3fe8e823339cc51fedd44fa7a74c0",
+    "vendor": "7be1bb3f0323adb92690a6d465fcfca4fdb3fe8e823339cc51fedd44fa7a74c0"
+  }
+}

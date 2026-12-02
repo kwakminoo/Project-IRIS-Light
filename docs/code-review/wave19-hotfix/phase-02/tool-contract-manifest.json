@@ -1,0 +1,3051 @@
+{
+  "head": "c75b75cdeb497429224457488ec5044b5eaa5832",
+  "dirty_worktree": true,
+  "source_sha256": {
+    "iris/engine/tool_surface.py": "75a177c8506e99e7bf1cb21486609083b4364636778b383072daae0e47ef581b",
+    "iris/engine/_check_tool_surface.py": "fdf6abe16a43d8870202711f8c9f54fbbbd52eeec621b3ca8365451acb9fa70c",
+    "iris/engine/_sidecar_main.py": "0c5beb97bc3fad9e121b503264979a502c9b7a7cf7a0e8688beed7059551f5fa",
+    "iris/engine/runtime.py": "849910351c7c1aea83c2b26b3c1971acbff108037bdf148ec47ecdaa4a9f08bf",
+    "iris/storage/result_artifacts.py": "bec335b781d20429007cf9579c9155f729589e56e811cf19607f07a34c9897bc",
+    "iris/storage/execution_privacy.py": "e3aa655eef62873aa38ba561898fad6e69c94d8e056b4b7a96ecba04a6f6fcaf",
+    "iris/infrastructure/speak_capability.py": "b95c0b46b2b1c7f3485da0877212389f8260fb5f4c8f204228c673bed63d0338",
+    "tests/test_wave19_hotfix_phase02.py": "83ebfd9995c0abf885114b46c8f90e6ce86e4c6cb8fa3664c2f67b134961e670",
+    "tests/test_wave17_adaptive_context.py": "5e6279fa6879fd0509a24e8c2dee58cd1485bc9f905702f55b87be0c5ba5ea61",
+    "tests/test_wave18_hotfix3_phase02.py": "87c3fbf117f1a605ddad376b6a2b8d3dfaaed23e776d2d6b89d5e32b09c3e37b"
+  },
+  "retained": [
+    "app_demo_ping",
+    "app_directory_list",
+    "apply_patch",
+    "attachment_copy_to",
+    "attachment_move_to",
+    "browser_back",
+    "browser_click",
+    "browser_extract",
+    "browser_forward",
+    "browser_media",
+    "browser_mini_player",
+    "browser_navigate",
+    "browser_open",
+    "browser_reload",
+    "browser_scroll",
+    "browser_search",
+    "browser_snapshot",
+    "browser_type",
+    "calendar_add_event",
+    "calendar_delete_event",
+    "calendar_list_events",
+    "calendar_refresh_holidays",
+    "calendar_select_day",
+    "calendar_set_month",
+    "calendar_status",
+    "chat_exec_python",
+    "chat_new_session",
+    "clarify",
+    "computer_use",
+    "content_extract",
+    "cronjob_manage",
+    "delegate_task",
+    "diagram_render",
+    "email_list_accounts",
+    "email_list_messages",
+    "email_open_compose",
+    "email_read_message",
+    "email_send",
+    "emulator_input_text",
+    "emulator_install",
+    "emulator_key",
+    "emulator_kill",
+    "emulator_launch",
+    "emulator_logcat_tail",
+    "emulator_play_install",
+    "emulator_screenshot",
+    "emulator_start_app",
+    "emulator_status",
+    "emulator_swipe",
+    "emulator_tap",
+    "emulator_tap_text",
+    "emulator_ui_texts",
+    "emulator_wait_ready",
+    "extension_install_github",
+    "get_catalog",
+    "get_state",
+    "ide_debug",
+    "ide_definition",
+    "ide_diagnostics",
+    "ide_edit",
+    "ide_enter_companion",
+    "ide_exit_companion",
+    "ide_marketplace_install",
+    "ide_marketplace_search",
+    "ide_open_file",
+    "ide_open_folder",
+    "ide_project_log",
+    "ide_references",
+    "ide_save",
+    "ide_symbols",
+    "ide_task",
+    "image_generate",
+    "learning_list",
+    "learning_run",
+    "learning_start",
+    "learning_status",
+    "learning_stop",
+    "local_read_file",
+    "manage_connections",
+    "memory_delete",
+    "memory_save",
+    "memory_search",
+    "memory_update",
+    "note_export_pdf",
+    "ping",
+    "process_manage",
+    "project_create_scaffold",
+    "project_delete",
+    "project_import_attachment",
+    "project_list_files",
+    "project_list_parents",
+    "project_open_similar",
+    "project_rename_file",
+    "project_write_image_code",
+    "read_file",
+    "routine_create",
+    "routine_delete",
+    "routine_list",
+    "routine_run",
+    "routine_update",
+    "search_files",
+    "session_search",
+    "settings_get",
+    "skill_manage",
+    "skill_view",
+    "skills_list",
+    "terminal",
+    "text_to_speech",
+    "todo_list",
+    "vision_analyze",
+    "voice_mic_off",
+    "voice_mic_on",
+    "voice_mic_status",
+    "voice_play",
+    "voice_toggle_mic",
+    "voice_tts_status",
+    "web_extract",
+    "web_search",
+    "wiki_import_content",
+    "wiki_import_pages",
+    "wiki_list_notes",
+    "wiki_move_notes",
+    "wiki_open_note",
+    "wiki_reload",
+    "wiki_search",
+    "wiki_write_user_note",
+    "workspace_open_assistant",
+    "workspace_open_calendar",
+    "workspace_open_email",
+    "workspace_open_mobile",
+    "workspace_open_obsidian",
+    "write_file"
+  ],
+  "new": [
+    "artifact_read"
+  ],
+  "retired": [],
+  "changed_schemas": [],
+  "changed_descriptions": [
+    "content_extract"
+  ],
+  "functions": [
+    {
+      "name": "ping",
+      "description": "Iris Agent alive check",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_catalog",
+      "description": "List speak/control catalog projection",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_state",
+      "description": "Current Iris UI/session state",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "settings_get",
+      "description": "Get Ollama and Iris Agent version",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "artifact_read",
+      "description": "Read metadata, lines or keyword matches from a saved tool result by artifact_id. Never re-executes the source tool.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "metadata",
+              "read",
+              "search"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "JSON pointer, e.g. /data/stdout; empty selects the result JSON."
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based line number; omit to start at 1."
+          },
+          "line_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "1 to 100 lines or matches; omit for 100."
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Character offset for continuing one long line."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "artifact_id"
+        ]
+      }
+    },
+    {
+      "name": "memory_search",
+      "description": "Find active Iris memories by keyword in the user's current scope",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "memory_save",
+      "description": "Save a new Iris memory with user approval. Use scope user for recall across chats.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "user",
+              "project",
+              "session"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "preference",
+              "procedure"
+            ],
+            "default": "fact"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 600
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "scope",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "memory_update",
+      "description": "Update one Iris memory with user approval. Look up its id and revision with memory_search first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 600
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "revision",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "memory_delete",
+      "description": "Forget one Iris memory with user approval. Look up its id and revision with memory_search first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "revision"
+        ]
+      }
+    },
+    {
+      "name": "wiki_list_notes",
+      "description": "List Iris Wiki note paths",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "wiki_search",
+      "description": "Search Iris Wiki notes",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "wiki_write_user_note",
+      "description": "Save markdown into Iris Wiki; title and content required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "rel_path": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "open": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "title"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "content"
+            ]
+          },
+          {
+            "required": [
+              "body"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "email_list_accounts",
+      "description": "List email accounts",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calendar_list_events",
+      "description": "List calendar events",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "local_read_file",
+      "description": "Read an attached or absolute local text file within the configured read scope (optional start_line/end_line 1-based inclusive; max_bytes truncation)",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048576
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "search_files",
+      "description": "Search under one absolute root; mode=name matches paths, mode=content matches file text",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "name",
+              "content"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "root",
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "ide_open_folder",
+      "description": "Open a folder in the IDE Companion",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "new_window": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "project_open_similar",
+      "description": "Find and open a similar project folder",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "new_window": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "attachment_copy_to",
+      "description": "Copy an attached original to an absolute destination",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "attachment_id": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "attachment_id",
+          "destination"
+        ]
+      }
+    },
+    {
+      "name": "attachment_move_to",
+      "description": "Move an attached original after explicit human confirmation",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "attachment_id": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "attachment_id",
+          "destination"
+        ]
+      }
+    },
+    {
+      "name": "project_import_attachment",
+      "description": "Copy an attached original into the bound IDE workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "attachment_id": {
+            "type": "string"
+          },
+          "rel_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "attachment_id",
+          "rel_path"
+        ]
+      }
+    },
+    {
+      "name": "process_manage",
+      "description": "Long-running or background Iris Execution Runtime Local Subprocess (headless; not a sandbox). Track with run_id (status|read_output|wait|cancel). Not for sync simple one-shot shell/echo — use terminal (shell.run on home, project.run in IDE Companion) instead. Required: action (start|list|status|read_output|wait|cancel). start: exactly one of argv (list of strings) XOR shell (string; command alias ok); returns run_id on success (never ok without a started process). run_id required for status|read_output|wait|cancel. write_stdin is not supported. ACL/list scoped by trusted Control ExecutionContext (not model session_id). start needs human confirm + cwd under trusted workspace/home.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "status",
+              "read_output",
+              "wait",
+              "cancel",
+              "start"
+            ]
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Background run id from start; required after start"
+          },
+          "argv": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shell": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "environment_id": {
+            "type": "string"
+          },
+          "env_id": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "string",
+            "enum": [
+              "stdout",
+              "stderr"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timeout_s": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "terminal",
+      "description": "Sync simple home-surface shell command (model name: terminal; no console window; chat Iris Shell card). Prefer this for short one-shot commands like echo — not process_manage. Required: command as a plain string (Windows example: echo HELLO) — not a Python/JSON list literal and not an unnecessary bash -lc wrapper. Optional cwd under user home. Use project.run in IDE Companion. For long-running or background jobs that need run_id, use process.manage.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Plain sync simple command string (not bash -lc list literal)"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "timeout_s": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 300
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "command"
+        ]
+      }
+    },
+    {
+      "name": "session_search",
+      "description": "Search prior chat conversations (not wiki notes)",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "chat_new_session",
+      "description": "Start a new chat session",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "app_demo_ping",
+      "description": "Open the App Host demo (app_host_ping.html)",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "app_directory_list",
+      "description": "List or search App Host directory apps",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "note_export_pdf",
+      "description": "Create a verified PDF from content and/or source files.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Text to write into the PDF."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional source file paths to append."
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional output .pdf path."
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "content"
+            ]
+          },
+          {
+            "required": [
+              "sources"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "diagram_render",
+      "description": "Render typed JSON IR to an interactive diagram in the Iris chat column (kind=architecture|workflow|sequence|dataflow|lifecycle). Do not write standalone HTML diagram files.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "architecture",
+              "workflow",
+              "sequence",
+              "dataflow",
+              "lifecycle"
+            ]
+          },
+          "ir": {
+            "description": "Diagram IR object or JSON string for the chosen kind"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "ir"
+        ]
+      }
+    },
+    {
+      "name": "email_list_messages",
+      "description": "Fetch inbox summaries; optional since, today, limit, cached, refresh",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string"
+          },
+          "today": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cached": {
+            "type": "boolean"
+          },
+          "refresh": {
+            "type": "boolean"
+          },
+          "account": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "email_read_message",
+      "description": "Read and open an email message; uid required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "account": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "uid"
+            ]
+          },
+          {
+            "required": [
+              "id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "extension_install_github",
+      "description": "Install a GitHub MCP or skill; url required, optional kind and scope",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "ide_debug",
+      "description": "Start an IDE debug session",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_definition",
+      "description": "Find definition at the IDE cursor or path, line and column",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "symbol": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_diagnostics",
+      "description": "Get IDE diagnostics; check reported before claiming clean",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_edit",
+      "description": "Edit the open IDE buffer. Supported op only: insert|replace_selection|replace_range|apply (not replace). text required; optional path/range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "insert",
+              "replace_selection",
+              "replace_range",
+              "apply"
+            ],
+            "description": "Supported ops only; bare replace is rejected"
+          },
+          "text": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "range": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "op",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "ide_enter_companion",
+      "description": "Enter IDE Companion",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_exit_companion",
+      "description": "Exit IDE Companion",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_marketplace_install",
+      "description": "Install an Open VSX extension; publisher.name id required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "extension": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "extension"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ide_marketplace_search",
+      "description": "Search Open VSX extensions; query required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "ide_project_log",
+      "description": "Record an IDE project plan, decision, issue or progress",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_references",
+      "description": "Find references at the IDE cursor or path, line and column",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "symbol": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_save",
+      "description": "Save the open IDE buffer; optional path or all=true",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "all": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_symbols",
+      "description": "Get IDE document symbols; optional symbol filter and path",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ide_task",
+      "description": "Run an IDE tasks.json task by name",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "name"
+            ]
+          },
+          {
+            "required": [
+              "task"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "learning_list",
+      "description": "List learned computer-use workflows",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "learning_run",
+      "description": "Run a learned workflow; id and params from learning.list required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "learning_start",
+      "description": "Start demonstration recording",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "learning_stop",
+      "description": "Stop demonstration recording",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "project_rename_file",
+      "description": "Rename a bound-project file; path and new_path required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "rel_path": {
+            "type": "string"
+          },
+          "new_path": {
+            "type": "string"
+          },
+          "project_root": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "new_path"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "path"
+            ]
+          },
+          {
+            "required": [
+              "rel_path"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Write a requested file in the bound IDE project; rel_path and content required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "rel_path": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "project_root": {
+            "type": "string"
+          },
+          "open": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "content"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "rel_path"
+            ]
+          },
+          {
+            "required": [
+              "path"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "project_write_image_code",
+      "description": "Write code from an image; image path and rel_path required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "rel_path": {
+            "type": "string"
+          },
+          "project_root": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "rel_path"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "image"
+            ]
+          },
+          {
+            "required": [
+              "path"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "routine_create",
+      "description": "Create a routine; task must be the user's exact request, kind and schedule required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "task",
+          "kind",
+          "schedule"
+        ]
+      }
+    },
+    {
+      "name": "routine_delete",
+      "description": "Delete a routine by id or name",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "name"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "routine_list",
+      "description": "List registered routines",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "routine_run",
+      "description": "Run a registered routine once",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "name"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "routine_update",
+      "description": "Update a routine by id or name; enabled=false pauses it",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "task": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "name"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "cronjob_manage",
+      "description": "Manage routines via operation=create|list|update|delete|run (Hermes cronjob_manage). Dispatcher to routine.create/list/update/delete/run.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "create",
+              "list",
+              "update",
+              "delete",
+              "run"
+            ]
+          },
+          "task": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "interval",
+              "once"
+            ]
+          },
+          "time_of_day": {
+            "type": "string",
+            "description": "HH:MM for daily or weekly"
+          },
+          "weekdays": {
+            "type": "string",
+            "description": "Comma-separated days for weekly"
+          },
+          "interval_minutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "at": {
+            "type": "string",
+            "description": "ISO datetime for once"
+          },
+          "deliver": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "wake_when_closed": {
+            "type": "boolean"
+          },
+          "search": {
+            "type": "string"
+          },
+          "search_engine": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "operation"
+        ]
+      }
+    },
+    {
+      "name": "manage_connections",
+      "description": "Non-secret MCP/Gateway connection status (name, connected, last_error). Never returns tokens. Hermes manage_connections absorb.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "computer_use",
+      "description": "List Iris-supported computer surfaces (browser/IDE/emulator/learning) and mark raw_desktop unsupported. No desktop click API. Hermes computer_use absorb.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image_generate",
+      "description": "Probe image-generation provider availability. Returns not_installed when unsupported. Never returns image bytes. Hermes image_generate absorb.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "voice_tts_status",
+      "description": "Probe Desktop Voice TTS availability and approval requirements. Never returns audio bytes.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "text_to_speech",
+      "description": "Synthesize text with the configured local Desktop Voice and return a real WAV artifact path after user approval. Required: text. Optional: save_path (absolute .wav under user home, no overwrite). Does not play audio.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "save_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "voice_play",
+      "description": "Queue text for playback through the configured Desktop Voice after user approval. Returns queued status, not playback completion.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "voice_mic_off",
+      "description": "Turn microphone listening off",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "voice_mic_on",
+      "description": "Turn microphone listening on",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "voice_toggle_mic",
+      "description": "Toggle microphone listening",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "wiki_import_content",
+      "description": "Import and summarize one PDF, URL or file into Iris Wiki; source required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "attachment_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "rel_path": {
+            "type": "string"
+          },
+          "open": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "source"
+            ]
+          },
+          {
+            "required": [
+              "path"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          },
+          {
+            "required": [
+              "attachment_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "wiki_import_pages",
+      "description": "Import and summarize multiple pages into Iris Wiki; sources required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mode": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "sources"
+        ]
+      }
+    },
+    {
+      "name": "workspace_open_assistant",
+      "description": "Open the assistant home workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "workspace_open_calendar",
+      "description": "Open the calendar workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "workspace_open_email",
+      "description": "Open the email inbox workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "workspace_open_obsidian",
+      "description": "Open the Iris Wiki workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "browser_back",
+      "description": "Go back in the visible Iris browser",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "browser_click",
+      "description": "Click a browser element by snapshot ref",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "target": {
+            "type": "object"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "ref"
+            ]
+          },
+          {
+            "required": [
+              "target"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_extract",
+      "description": "Extract visible page article or document text",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "article",
+              "document"
+            ]
+          },
+          "ref": {
+            "type": "string"
+          },
+          "max_chars": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "browser_forward",
+      "description": "Go forward in the visible Iris browser",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "browser_media",
+      "description": "Play, pause or resume visible browser media",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "media": {
+            "type": "string",
+            "enum": [
+              "play",
+              "pause",
+              "resume"
+            ]
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "play",
+              "pause",
+              "resume"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "media"
+            ]
+          },
+          {
+            "required": [
+              "op"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_mini_player",
+      "description": "Toggle the visible browser mini player",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "on"
+        ]
+      }
+    },
+    {
+      "name": "browser_navigate",
+      "description": "Navigate the visible Iris browser; url required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "browser_open",
+      "description": "Open the Iris browser workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "browser_reload",
+      "description": "Reload the visible Iris browser page",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "browser_scroll",
+      "description": "Scroll the visible Iris browser page or a ref",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ]
+          },
+          "dx": {
+            "type": "integer"
+          },
+          "dy": {
+            "type": "integer"
+          },
+          "delta_x": {
+            "type": "integer"
+          },
+          "delta_y": {
+            "type": "integer"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "browser_search",
+      "description": "Search the web or YouTube in the visible Iris browser; query required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "q": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "play": {
+            "type": "boolean"
+          },
+          "autoplay": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "query"
+            ]
+          },
+          {
+            "required": [
+              "q"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser_snapshot",
+      "description": "Read the visible Iris browser controls and refs",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "browser_type",
+      "description": "Type into a browser element by ref; text required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "clear": {
+            "type": "boolean"
+          },
+          "target": {
+            "type": "object"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "web_search",
+      "description": "Search the web (Iris Control; model name web_search).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "web_extract",
+      "description": "Extract page text from URLs (Iris Control; model name web_extract).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "format": {
+            "type": "string"
+          },
+          "char_limit": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "urls"
+        ]
+      }
+    },
+    {
+      "name": "calendar_add_event",
+      "description": "Add a calendar event; title and start_at required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "start_at": {
+            "type": "string"
+          },
+          "end_at": {
+            "type": "string"
+          },
+          "all_day": {
+            "type": "boolean"
+          },
+          "remind_minutes": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "start_at"
+        ]
+      }
+    },
+    {
+      "name": "calendar_delete_event",
+      "description": "Delete a calendar event by id",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "calendar_refresh_holidays",
+      "description": "Refresh Korean public holidays",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calendar_select_day",
+      "description": "Select calendar day by date",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "date"
+            ]
+          },
+          {
+            "required": [
+              "day"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "calendar_set_month",
+      "description": "Set calendar year and month",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1970
+          },
+          "month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "year",
+          "month"
+        ]
+      }
+    },
+    {
+      "name": "calendar_status",
+      "description": "Get selected calendar day and events",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "skills_list",
+      "description": "List installed IRIS skills. Use query to find a named skill; results are capped at 20.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "skill_view",
+      "description": "Read an installed skill and its relative text resources",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "skill_manage",
+      "description": "Create, update, enable, disable, or archive a skill with user approval",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "create",
+              "update",
+              "enable",
+              "disable",
+              "remove"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "todo_list",
+      "description": "Session todo list. Operations: list, upsert, cancel, fail, complete. For upsert, set expected_action to the canonical tool action before executing it. Complete only with the host evidence_token returned by that successful tool result.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "list",
+              "upsert",
+              "cancel",
+              "fail",
+              "complete"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Todo id for upsert"
+          },
+          "item_id": {
+            "type": "string",
+            "description": "Todo id for cancel|fail|complete"
+          },
+          "content": {
+            "type": "string"
+          },
+          "expected_action": {
+            "type": "string",
+            "description": "Canonical tool action required for a completion proof"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "in_progress",
+              "blocked",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": "string"
+          },
+          "evidence_token": {
+            "type": "string",
+            "description": "Host-minted token required for complete"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "operation"
+        ]
+      }
+    },
+    {
+      "name": "clarify",
+      "description": "Ask a clarifying question. GUI input auto-resumes with a one-use host ticket; model-supplied answers cannot resume. Operations: open, resume, cancel, expire.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resume",
+              "cancel",
+              "expire"
+            ],
+            "description": "open only for a new question; GUI answers auto-resume, and resume only claims an outstanding host ticket"
+          },
+          "question_id": {
+            "type": "string"
+          },
+          "question_text": {
+            "type": "string",
+            "description": "Question text for open (not a continue token)"
+          },
+          "original_goal": {
+            "type": "string"
+          },
+          "progress_note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "operation"
+        ]
+      }
+    },
+    {
+      "name": "delegate_task",
+      "description": "Run a child task in a separate agent turn (spawn, cancel, aggregate). Use aggregate to read host-observed child results. Child tools require explicit grants from the parent's Speak scope.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "spawn",
+              "cancel",
+              "aggregate"
+            ]
+          },
+          "task": {
+            "type": "string",
+            "description": "Task text for spawn"
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Allowed parent Speak action ids for the child; defaults to no tools"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096,
+            "description": "Approximate emitted output ceiling; not total provider tokens"
+          },
+          "max_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 300
+          },
+          "max_children": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "max_depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "child_id": {
+            "type": "string",
+            "description": "Child id for cancel"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "operation"
+        ]
+      }
+    },
+    {
+      "name": "content_extract",
+      "description": "Read a PDF document or chat attachment by attachment_id and optional relative_path, or an authorized file or URL. Optional page_from/page_to.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "attachment_id": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "page_from": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page_to": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ocr_language": {
+            "type": "string",
+            "enum": [
+              "kor+eng",
+              "kor",
+              "eng"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "vision_analyze",
+      "description": "Analyze an image attachment or one PDF page with the local vision model",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "attachment_id": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "attachment_id"
+        ]
+      }
+    },
+    {
+      "name": "email_open_compose",
+      "description": "Open the email compose screen",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "email_send",
+      "description": "Send email; to, subject and body required; human confirmation required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "cc": {
+            "type": "string"
+          },
+          "bcc": {
+            "type": "string"
+          },
+          "account": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "emulator_input_text",
+      "description": "Type ASCII text into the Iris Android emulator",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "emulator_install",
+      "description": "Install an APK by absolute apk path",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "apk": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "apk"
+            ]
+          },
+          {
+            "required": [
+              "path"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "emulator_key",
+      "description": "Press an Android emulator key",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "keycode": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "key"
+            ]
+          },
+          {
+            "required": [
+              "keycode"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "emulator_kill",
+      "description": "Stop the Iris Android emulator",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "emulator_launch",
+      "description": "Start the Iris Android emulator",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "emulator_logcat_tail",
+      "description": "Read the Android emulator logcat tail",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "emulator_play_install",
+      "description": "Install an Android app through Play Store UI",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "emulator_screenshot",
+      "description": "Capture the Iris Android emulator screenshot",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "emulator_start_app",
+      "description": "Start an installed Android app by package",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "package": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "package"
+        ]
+      }
+    },
+    {
+      "name": "emulator_status",
+      "description": "Get Iris Android emulator status",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "emulator_swipe",
+      "description": "Swipe the Android emulator between coordinates",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "x1": {
+            "type": "number"
+          },
+          "y1": {
+            "type": "number"
+          },
+          "x2": {
+            "type": "number"
+          },
+          "y2": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2"
+        ]
+      }
+    },
+    {
+      "name": "emulator_tap",
+      "description": "Tap Android emulator coordinates",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "name": "emulator_tap_text",
+      "description": "Tap visible text in the Android emulator",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "emulator_ui_texts",
+      "description": "List visible Android emulator text",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "emulator_wait_ready",
+      "description": "Wait for the Android emulator to finish booting",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "learning_status",
+      "description": "Get demonstration recording status",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "project_create_scaffold",
+      "description": "Create and open a project folder; name and parent required",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          },
+          "new_window": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "parent"
+        ]
+      }
+    },
+    {
+      "name": "project_list_files",
+      "description": "List files in the bound IDE project",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "project_list_parents",
+      "description": "List permitted parent folders for new projects",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_file",
+      "description": "Read a UTF-8 file relative to the bound IDE project (rel_path or path; optional start_line/end_line/max_bytes). For an attachment, use local_read_file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "rel_path": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048576
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "rel_path"
+            ]
+          },
+          {
+            "required": [
+              "path"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "apply_patch",
+      "description": "Apply a Hermes-style or unified-diff patch under the bound IDE project. Required: patch_text. Conflicts when expected context or disk fingerprint missing. Model name apply_patch (Hermes patch is an internal alias — not dual-exposed).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "patch_text": {
+            "type": "string"
+          },
+          "patch": {
+            "type": "string"
+          },
+          "project_root": {
+            "type": "string"
+          },
+          "expected_sha256": {
+            "type": "object"
+          },
+          "expected_mtime_ns": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "patch_text"
+            ]
+          },
+          {
+            "required": [
+              "patch"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "wiki_move_notes",
+      "description": "Move Wiki notes by sources and dest_folder",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dest_folder": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "rel_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "dest_folder"
+        ]
+      }
+    },
+    {
+      "name": "wiki_open_note",
+      "description": "Open a Wiki note by rel_path",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "rel_path": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "rel_path"
+            ]
+          },
+          {
+            "required": [
+              "path"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "wiki_reload",
+      "description": "Reload the Iris Wiki workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "workspace_open_mobile",
+      "description": "Open the Iris Android emulator workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "chat_exec_python",
+      "description": "Run Python for a chat plot and return chat_markdown",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "code"
+            ]
+          },
+          {
+            "required": [
+              "source"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ide_open_file",
+      "description": "Open an existing file in the bound IDE workspace",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "rel_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "path"
+            ]
+          },
+          {
+            "required": [
+              "rel_path"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "project_delete",
+      "description": "Delete a project folder or relative path after confirmation",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "rel_path": {
+            "type": "string"
+          },
+          "project_root": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "voice_mic_status",
+      "description": "Read microphone listening status",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "training_eligible": false
+}

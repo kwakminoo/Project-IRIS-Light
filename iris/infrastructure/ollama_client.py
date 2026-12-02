@@ -473,6 +473,16 @@ class OllamaClient:
             pass
         return None
 
+    def ensure_loaded_context(self, model: str) -> int:
+        """Load using the daemon's validated default, then observe the real allocation."""
+        loaded = self.loaded_context_length(model)
+        if loaded is None:
+            self._post_json("/api/generate", {"model": model, "stream": False}, timeout_sec=180)
+            loaded = self.loaded_context_length(model)
+        if loaded is None:
+            raise RuntimeError("Ollama context allocation could not be verified after loading")
+        return loaded
+
     def model_supports_tools(self, runtime_name: str, *, timeout_sec: float = 15.0) -> bool:
         """Ollama /api/show capabilities에 'tools'가 있으면 True.
         조회 실패 시엔 관대하게 True — 일시적 오류로 모델을 임의로 숨기지 않는다."""
@@ -623,28 +633,39 @@ class OllamaClient:
         messages: list[dict[str, str]],
         *,
         think: bool | str = True,
+        request_observer=None,
     ) -> Iterator[dict[str, Any]]:
         """
         /api/chat NDJSON 스트림.
         yield: thinking/content, normalized usage, terminal state, and raw provider data.
         """
-        # ponytail: 64K caps memory use; raise only when Iris gains a user-tunable context budget.
-        # Ollama otherwise uses the runtime default context (commonly 2K).
-        num_ctx = min(
-            self.model_context_length(model, default=OLLAMA_CHAT_CONTEXT_CAP),
-            OLLAMA_CHAT_CONTEXT_CAP,
-        )
+        local_gpt_oss = (model.lower() == "gpt-oss:20b"
+                         and urlparse(self.base_url).hostname in {"127.0.0.1", "localhost", "::1"})
+        if local_gpt_oss:
+            from iris.context_budget import generation_reserve
+
+            # ponytail: the pinned GPT-OSS daemon owns context sizing; never infer allocation from /show.
+            num_ctx = self.ensure_loaded_context(model)
+            num_predict = generation_reserve(num_ctx)
+            think = "high" if think is True else think
+        else:
+            num_ctx = min(self.model_context_length(model, default=OLLAMA_CHAT_CONTEXT_CAP),
+                          OLLAMA_CHAT_CONTEXT_CAP)
+            num_predict = -1
         payload = {
             "model": model,
             "messages": messages,
             "stream": True,
             "think": think,
-            "options": {"num_ctx": num_ctx, "num_predict": -1},
+            "options": {"num_ctx": num_ctx, "num_predict": num_predict},
         }
         from iris.runtime.attachment_context import trace_payload
         from iris.runtime.stream_usage import parse_stream_usage
 
         trace_payload("ollama", payload)
+        if request_observer is not None:
+            from iris.storage.execution_privacy import observe_request
+            observe_request(request_observer, payload)
         req = Request(
             f"{self.base_url}/api/chat",
             data=json.dumps(payload).encode("utf-8"),

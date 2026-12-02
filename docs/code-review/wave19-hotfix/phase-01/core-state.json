@@ -1,0 +1,14 @@
+{
+  "before": {
+    "context": 64000,
+    "threshold": 54400,
+    "configured_num_ctx": 64000
+  },
+  "after": {
+    "context": 131072,
+    "threshold": 98304,
+    "request_num_ctx": null,
+    "compression_enabled": true,
+    "loaded_context": 131072
+  }
+}

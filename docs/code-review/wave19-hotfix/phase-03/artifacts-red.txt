@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-hotfix\phase-03\check_artifacts.py", line 8, in <module>
+    assert all((OUT / name).is_file() for name in required), [name for name in required if not (OUT / name).is_file()]
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['pre-training-evaluation-contract.md', 'reproduction-resume.md', 'final-handoff.md']

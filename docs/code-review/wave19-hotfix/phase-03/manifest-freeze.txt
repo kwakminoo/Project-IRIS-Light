@@ -1,0 +1,1 @@
+Manifest frozen without inference: C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\.tmp\iris-benchmark\runs\wave19-hotfix03-essential-01\manifest.json

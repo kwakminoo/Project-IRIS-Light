@@ -14,5 +14,5 @@ def test_routine_worker_reports_actual_prepared_request_and_response():
     with patch("iris.ui.workers.routine_run_worker.collect_reply", return_value="finished fixture"):
         worker.run()
     assert [kind for kind, _ in events] == ["model_request", "model_response"]
-    assert events[0][1]["messages"][0]["content"] == "run fixture"
+    assert events[0][1]["capture_stage"] == "prepared_metadata"
     assert events[1][1]["text"] == "finished fixture"

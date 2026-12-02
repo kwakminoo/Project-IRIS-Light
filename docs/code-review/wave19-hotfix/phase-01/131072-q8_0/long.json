@@ -1,0 +1,282 @@
+{
+  "label": "long",
+  "tokenizer_input_with_json_framing": 104113,
+  "context": 131072,
+  "reserved_generation": 16384,
+  "input_budget": 110592,
+  "response": {
+    "id": "chatcmpl-199",
+    "object": "chat.completion",
+    "created": 1796193333,
+    "model": "gpt-oss:20b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"start\":\"ORCHID-4179\",\"middle\":\"COBALT-8263\",\"end\":\"MAPLE-5902\",\"total\":43,\"flag\":\"verified\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 104165,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 362,
+      "total_tokens": 104527
+    }
+  },
+  "prompt_tokens": 104165,
+  "generated_tokens": 362,
+  "finish_reason": "stop",
+  "status": "PASS",
+  "seconds": 31.023142000001826,
+  "peak_vram_mib": 15785,
+  "min_commit_free": 11305390080,
+  "min_ram_free": 19208122368,
+  "samples": [
+    {
+      "disk_free": 205389942784,
+      "ram_free": 19336355840,
+      "commit_free": 11499319296,
+      "gpu_used_mib": 15753,
+      "gpu_utilization": 80,
+      "time": 1796193302.004148
+    },
+    {
+      "disk_free": 205389942784,
+      "ram_free": 19305226240,
+      "commit_free": 11467120640,
+      "gpu_used_mib": 15753,
+      "gpu_utilization": 71,
+      "time": 1796193303.0715601
+    },
+    {
+      "disk_free": 205389893632,
+      "ram_free": 19310960640,
+      "commit_free": 11509379072,
+      "gpu_used_mib": 15748,
+      "gpu_utilization": 94,
+      "time": 1796193304.1383078
+    },
+    {
+      "disk_free": 205389893632,
+      "ram_free": 19289079808,
+      "commit_free": 11484815360,
+      "gpu_used_mib": 15748,
+      "gpu_utilization": 94,
+      "time": 1796193305.2040682
+    },
+    {
+      "disk_free": 205389893632,
+      "ram_free": 19285110784,
+      "commit_free": 11482771456,
+      "gpu_used_mib": 15748,
+      "gpu_utilization": 94,
+      "time": 1796193306.2721622
+    },
+    {
+      "disk_free": 205389828096,
+      "ram_free": 19284381696,
+      "commit_free": 11484532736,
+      "gpu_used_mib": 15748,
+      "gpu_utilization": 94,
+      "time": 1796193307.3382082
+    },
+    {
+      "disk_free": 205389893632,
+      "ram_free": 19273601024,
+      "commit_free": 11468640256,
+      "gpu_used_mib": 15757,
+      "gpu_utilization": 93,
+      "time": 1796193308.3948474
+    },
+    {
+      "disk_free": 205389635584,
+      "ram_free": 19257184256,
+      "commit_free": 11420852224,
+      "gpu_used_mib": 15777,
+      "gpu_utilization": 93,
+      "time": 1796193309.465857
+    },
+    {
+      "disk_free": 205389643776,
+      "ram_free": 19238666240,
+      "commit_free": 11383963648,
+      "gpu_used_mib": 15785,
+      "gpu_utilization": 98,
+      "time": 1796193310.532194
+    },
+    {
+      "disk_free": 205389578240,
+      "ram_free": 19213176832,
+      "commit_free": 11305390080,
+      "gpu_used_mib": 15752,
+      "gpu_utilization": 93,
+      "time": 1796193311.5900338
+    },
+    {
+      "disk_free": 205389578240,
+      "ram_free": 19229732864,
+      "commit_free": 11377713152,
+      "gpu_used_mib": 15762,
+      "gpu_utilization": 98,
+      "time": 1796193312.6461189
+    },
+    {
+      "disk_free": 205389639680,
+      "ram_free": 19224850432,
+      "commit_free": 11368480768,
+      "gpu_used_mib": 15752,
+      "gpu_utilization": 93,
+      "time": 1796193313.704341
+    },
+    {
+      "disk_free": 205389570048,
+      "ram_free": 19228884992,
+      "commit_free": 11393527808,
+      "gpu_used_mib": 15752,
+      "gpu_utilization": 93,
+      "time": 1796193314.772389
+    },
+    {
+      "disk_free": 205389570048,
+      "ram_free": 19233824768,
+      "commit_free": 11432783872,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 93,
+      "time": 1796193315.841415
+    },
+    {
+      "disk_free": 205389549568,
+      "ram_free": 19219886080,
+      "commit_free": 11426975744,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 98,
+      "time": 1796193316.901113
+    },
+    {
+      "disk_free": 205389545472,
+      "ram_free": 19214512128,
+      "commit_free": 11423068160,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 92,
+      "time": 1796193317.9729288
+    },
+    {
+      "disk_free": 205389467648,
+      "ram_free": 19212042240,
+      "commit_free": 11418984448,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 92,
+      "time": 1796193319.0425208
+    },
+    {
+      "disk_free": 205389459456,
+      "ram_free": 19221327872,
+      "commit_free": 11434086400,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 92,
+      "time": 1796193320.1042602
+    },
+    {
+      "disk_free": 205389459456,
+      "ram_free": 19220856832,
+      "commit_free": 11430510592,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 98,
+      "time": 1796193321.1742902
+    },
+    {
+      "disk_free": 205389459456,
+      "ram_free": 19231477760,
+      "commit_free": 11440517120,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 91,
+      "time": 1796193322.2324584
+    },
+    {
+      "disk_free": 205389455360,
+      "ram_free": 19221643264,
+      "commit_free": 11433676800,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 92,
+      "time": 1796193323.303628
+    },
+    {
+      "disk_free": 205389451264,
+      "ram_free": 19208122368,
+      "commit_free": 11405062144,
+      "gpu_used_mib": 15776,
+      "gpu_utilization": 92,
+      "time": 1796193324.362511
+    },
+    {
+      "disk_free": 205389447168,
+      "ram_free": 19208863744,
+      "commit_free": 11406159872,
+      "gpu_used_mib": 15771,
+      "gpu_utilization": 92,
+      "time": 1796193325.4176695
+    },
+    {
+      "disk_free": 205389451264,
+      "ram_free": 19209957376,
+      "commit_free": 11403124736,
+      "gpu_used_mib": 15770,
+      "gpu_utilization": 92,
+      "time": 1796193326.4751313
+    },
+    {
+      "disk_free": 205389324288,
+      "ram_free": 19270971392,
+      "commit_free": 11430215680,
+      "gpu_used_mib": 15767,
+      "gpu_utilization": 98,
+      "time": 1796193327.5386236
+    },
+    {
+      "disk_free": 205389320192,
+      "ram_free": 19438215168,
+      "commit_free": 11422658560,
+      "gpu_used_mib": 15777,
+      "gpu_utilization": 87,
+      "time": 1796193328.6221607
+    },
+    {
+      "disk_free": 205389320192,
+      "ram_free": 19543101440,
+      "commit_free": 11428331520,
+      "gpu_used_mib": 15767,
+      "gpu_utilization": 88,
+      "time": 1796193329.7056782
+    },
+    {
+      "disk_free": 205389316096,
+      "ram_free": 19590131712,
+      "commit_free": 11433869312,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 88,
+      "time": 1796193330.77657
+    },
+    {
+      "disk_free": 205389316096,
+      "ram_free": 19598176256,
+      "commit_free": 11453493248,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 86,
+      "time": 1796193331.843165
+    },
+    {
+      "disk_free": 205389312000,
+      "ram_free": 19598041088,
+      "commit_free": 11443650560,
+      "gpu_used_mib": 15747,
+      "gpu_utilization": 88,
+      "time": 1796193332.9112647
+    }
+  ]
+}

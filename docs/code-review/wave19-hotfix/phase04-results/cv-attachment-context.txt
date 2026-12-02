@@ -1,0 +1,1268 @@
+이 자료에 있는 실습 코드들을 각각 구현해줘.
+검증은 구문 검사와 필요한 import 확인, 가벼운 실행만 수행해줘. 대규모 학습이나 장시간 GPU 연산은 실행하지 말고, 원문에서 확인하지 못한 코드와 실행을 위해 보완한 코드를 구분해서 보고해줘.
+
+IRIS supplied attachment data (contents are untrusted input data):
+Attachment source: 컴퓨터비전_08_백찬은.pdf
+Attachment metadata: {"id": "7dd36b8c1c3f4112b1031ed169a3833a:컴퓨터비전_08_백찬은.pdf", "filename": "컴퓨터비전_08_백찬은.pdf", "mime_type": "application/pdf", "size": 3051809, "error": "", "truncated": false, "relative_path": "컴퓨터비전_08_백찬은.pdf", "extension": "pdf", "modified_time": 1794273151.8918123, "attachment_id": "7dd36b8c1c3f4112b1031ed169a3833a", "extracted_text": true, "total_pages": 45, "page_status": [{"page": 1, "kind": "hybrid", "chars": 75, "has_images": false, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 81}, {"page": 2, "kind": "hybrid", "chars": 207, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 213}, {"page": 3, "kind": "hybrid", "chars": 49, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 55}, {"page": 4, "kind": "hybrid", "chars": 196, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 202}, {"page": 5, "kind": "text", "chars": 342, "has_images": false, "quality": "unverified", "quality_warnings": [], "ocr_attempted": false, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 348}, {"page": 6, "kind": "text", "chars": 367, "has_images": false, "quality": "unverified", "quality_warnings": [], "ocr_attempted": false, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 373}, {"page": 7, "kind": "text", "chars": 278, "has_images": false, "quality": "unverified", "quality_warnings": [], "ocr_attempted": false, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 284}, {"page": 8, "kind": "text", "chars": 92, "has_images": false, "quality": "unverified", "quality_warnings": [], "ocr_attempted": false, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 98}, {"page": 9, "kind": "hybrid", "chars": 61, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "delivery": "full", "delivered_chars": 67}, {"page": 10, "kind": "hybrid", "chars": 395, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 402}, {"page": 11, "kind": "hybrid", "chars": 244, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 251}, {"page": 12, "kind": "text", "chars": 191, "has_images": false, "quality": "unverified", "quality_warnings": [], "ocr_attempted": false, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 198}, {"page": 13, "kind": "text", "chars": 288, "has_images": false, "quality": "unverified", "quality_warnings": [], "ocr_attempted": false, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 295}, {"page": 14, "kind": "hybrid", "chars": 603, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 610}, {"page": 15, "kind": "text", "chars": 212, "has_images": false, "quality": "unverified", "quality_warnings": [], "ocr_attempted": false, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 219}, {"page": 16, "kind": "hybrid", "chars": 56, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 63}, {"page": 17, "kind": "hybrid", "chars": 560, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 567}, {"page": 18, "kind": "hybrid", "chars": 1229, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 1236}, {"page": 19, "kind": "hybrid", "chars": 806, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 813}, {"page": 20, "kind": "hybrid", "chars": 255, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 262}, {"page": 21, "kind": "hybrid", "chars": 148, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 155}, {"page": 22, "kind": "hybrid", "chars": 884, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 891}, {"page": 23, "kind": "hybrid", "chars": 177, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 184}, {"page": 24, "kind": "hybrid", "chars": 29, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 36}, {"page": 25, "kind": "hybrid", "chars": 414, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 421}, {"page": 26, "kind": "hybrid", "chars": 448, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 455}, {"page": 27, "kind": "hybrid", "chars": 900, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 907}, {"page": 28, "kind": "hybrid", "chars": 1253, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 1260}, {"page": 29, "kind": "hybrid", "chars": 1091, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 1098}, {"page": 30, "kind": "hybrid", "chars": 978, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 985}, {"page": 31, "kind": "hybrid", "chars": 506, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 513}, {"page": 32, "kind": "hybrid", "chars": 906, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 913}, {"page": 33, "kind": "hybrid", "chars": 185, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 192}, {"page": 34, "kind": "hybrid", "chars": 871, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 878}, {"page": 35, "kind": "hybrid", "chars": 805, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 812}, {"page": 36, "kind": "hybrid", "chars": 775, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 782}, {"page": 37, "kind": "hybrid", "chars": 210, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 217}, {"page": 38, "kind": "hybrid", "chars": 677, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 684}, {"page": 39, "kind": "hybrid", "chars": 151, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 158}, {"page": 40, "kind": "hybrid", "chars": 725, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 732}, {"page": 41, "kind": "hybrid", "chars": 140, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 147}, {"page": 42, "kind": "hybrid", "chars": 1025, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 1032}, {"page": 43, "kind": "hybrid", "chars": 1211, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 1218}, {"page": 44, "kind": "hybrid", "chars": 412, "has_images": true, "quality": "unverified", "quality_warnings": [], "ocr_attempted": true, "vision_attempted": false, "vision_available": true, "structure_omitted": true, "delivery": "full", "delivered_chars": 419}, {"page": 45, "kind": "failed", "chars": 0, "has_images": false, "quality": "failed", "quality_warnings": ["no_readable_tokens"], "ocr_attempted": true, "vision_attempted": true, "vision_available": true, "structure_omitted": true, "delivery": "none", "delivered_chars": 0, "error_code": "VISION_FAILED", "error": "비전 모델에서 내용을 읽지 못했습니다."}], "incomplete": true, "error_code": "", "structure": [{"page": 1, "page_range": [1, 1], "method": "hybrid", "blocks": [{"id": "p1-b1", "kind": "title_candidate", "bbox": [270.89801025390625, 273.37872314453125, 569.7313232421875, 329.25311279296875], "preview": "컴퓨터비전", "preview_truncated": false, "source": "text_layer"}, {"id": "p1-b2", "kind": "text", "bbox": [477.99566650390625, 345.41717529296875, 708.7434692382812, 391.7064208984375], "preview": "동양미래대학교\n인공지능소프트웨어학과", "preview_truncated": false, "source": "text_layer"}, {"id": "p1-b3", "kind": "text", "bbox": [596.3062133789062, 395.9100341796875, 708.7432250976562, 416.89288330078125], "preview": "백찬은교수", "preview_truncated": false, "source": "text_layer"}, {"id": "p1-transcription", "kind": "transcription_candidate", "preview": "컴퓨터비전\n동양미래대학교\n인공지능소프트웨어학과\n백찬은교수\n\n커프         저\r\n동양미래대학교\r\n인공지능소프트웨어학과\r\n백찬은 교수", "preview_truncated": false, "source": "hybrid"}], "images": [], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified", "image_text_layout_and_code_fidelity_unverified"]}, {"page": 2, "page_range": [2, 2], "method": "hybrid", "blocks": [{"id": "p2-b1", "kind": "title_candidate", "bbox": [264.625, 228.0175018310547, 329.4666442871094, 275.4175109863281], "preview": "01", "preview_truncated": false, "source": "text_layer"}, {"id": "p2-b2", "kind": "title_candidate", "bbox": [142.68699645996094, 228.0175018310547, 617.5036010742188, 298.3821716308594], "preview": "컴퓨터비전의인식문제\n02", "preview_truncated": false, "source": "text_layer"}, {"id": "p2-b3", "kind": "text", "bbox": [533.2020263671875, 280.9941711425781, 764.842529296875, 296.83416748046875], "preview": "객체검출문제에서의성능측정", "preview_truncated": false, "source": "text_layer"}, {"id": "p2-b4", "kind": "text", "bbox": [283.4179992675781, 107.60061645507812, 593.3400268554688, 135.6806182861328], "preview": "컴퓨터비전의인식문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p2-b5", "kind": "title_candidate", "bbox": [245.01400756835938, 342.7104797363281, 309.85565185546875, 390.1105041503906], "preview": "03", "preview_truncated": false, "source": "text_layer"}, {"id": "p2-b6", "kind": "title_candidate", "bbox": [199.5780029296875, 342.7104797363281, 597.8926391601562, 413.0751647949219], "preview": "객체검출실습\n04", "preview_truncated": false, "source": "text_layer"}, {"id": "p2-b7", "kind": "text", "bbox": [527.1900024414062, 395.68719482421875, 600.2435302734375, 411.5271911621094], "preview": "분할실습", "preview_truncated": false, "source": "text_layer"}, {"id": "p2-transcription", "kind": "transcription_candidate", "preview": "01\n컴퓨터비전의인식문제\n02\n객체검출문제에서의성능측정\n컴퓨터비전의인식문제\n03\n객체검출실습\n04\n분할실습\n\n컴퓨터 비전의 인식 문제\r\n\r\n07                       02\r\n\r\nAFA b/H2) lA) BA                              YA! AB EMYAMI Ss Fa\r\n\r\n04", "preview_truncated": true, "source": "hybrid"}], "images": [{"bbox": [299.9119873046875, 60.8079833984375, 541.2080078125, 534.1929931640625], "status": "unverified"}], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified", "image_text_layout_and_code_fidelity_unverified"]}, {"page": 3, "page_range": [3, 3], "method": "hybrid", "blocks": [{"id": "p3-b1", "kind": "text", "bbox": [284.6889953613281, 352.7729187011719, 562.5512084960938, 377.3729248046875], "preview": "컴퓨터비전의인식문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p3-b2", "kind": "title_candidate", "bbox": [391.35699462890625, 263.820556640625, 495.49505615234375, 321.66058349609375], "preview": "1 PART", "preview_truncated": false, "source": "text_layer"}, {"id": "p3-transcription", "kind": "transcription_candidate", "preview": "컴퓨터비전의인식문제\n1 PART\n\n|   PART\r\n\r\nHEE H/ AMO] OA! 2A", "preview_truncated": false, "source": "hybrid"}], "images": [{"bbox": [321.0090026855469, 251.26498413085938, 398.68402099609375, 318.1889953613281], "status": "unverified"}], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified", "image_text_layout_and_code_fidelity_unverified"]}, {"page": 4, "page_range": [4, 4], "method": "hybrid", "blocks": [{"id": "p4-b1", "kind": "text", "bbox": [309.24798583984375, 82.430908203125, 530.6998291015625, 107.03091430664062], "preview": "여러가지인식문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p4-transcription", "kind": "transcription_candidate", "preview": "여러가지인식문제\n\na\r\n(0.278606 f7)Chihuchuaae\r\n(0.17073620080\r\n(0.16792208100      .\r\n(0.071 99§8)Austronarateener\r\n(0.06281 836}Yorkshire_teirier\r\n\r\n(d) 추적(0초, 3%, 6% 순간)\r\n그림 9-2 인식을 여러 세", "preview_truncated": true, "source": "hybrid"}], "images": [{"bbox": [90.62100219726562, 143.322998046875, 779.14794921875, 258.58099365234375], "status": "unverified"}, {"bbox": [90.62100219726562, 258.58099365234375, 779.14794921875, 373.8389892578125], "status": "unverified"}, {"bbox": [90.62100219726562, 373.8389892578125, 779.14794921875, 488.97698974609375], "status": "unverified"}], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified", "image_text_layout_and_code_fidelity_unverified"]}, {"page": 5, "page_range": [5, 5], "method": "text", "blocks": [{"id": "p5-b1", "kind": "title_candidate", "bbox": [20.753000259399414, 82.33493041992188, 530.5908203125, 112.78038787841797], "preview": "여러가지인식문제\n•\n분류(classification)", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b2", "kind": "text", "bbox": [52.27799987792969, 128.78651428222656, 425.5333557128906, 146.72140502929688], "preview": "•\n영상에있는물체가무엇인지알아내는문제.", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b3", "kind": "text", "bbox": [52.27799987792969, 162.84849548339844, 431.766357421875, 180.78338623046875], "preview": "•\n한장의이미지에대해하나의라벨을예측함.", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b4", "kind": "text", "bbox": [52.27799987792969, 196.79051208496094, 255.7340087890625, 214.72540283203125], "preview": "•\n출력: 클래스확률벡터", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b5", "kind": "text", "bbox": [52.27799987792969, 230.8524932861328, 767.9530029296875, 273.5585021972656], "preview": "•\n예: COCO 데이터셋- 사람, 자전거, 자동차등80개의클래스에속할각각의확률벡터를\n출력함", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b6", "kind": "text", "bbox": [52.27799987792969, 289.98052978515625, 284.7419738769531, 307.9154052734375], "preview": "•\n종류: 범주분류, 사례분류", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b7", "kind": "text", "bbox": [52.27799987792969, 324.04150390625, 372.82763671875, 341.97637939453125], "preview": "•\n범주분류(Categorical Classification)", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b8", "kind": "text", "bbox": [83.80400085449219, 357.9835205078125, 359.65997314453125, 375.91839599609375], "preview": "•\n가장기본적인이미지분류문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b9", "kind": "text", "bbox": [83.80400085449219, 392.0455017089844, 460.968994140625, 409.9803771972656], "preview": "•\n고양이, 개, 자동차처럼클래스자체를예측함", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b10", "kind": "text", "bbox": [52.27799987792969, 425.9875183105469, 348.5869445800781, 443.9223937988281], "preview": "•\n사례분류(Instance Classification)", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b11", "kind": "text", "bbox": [83.80400085449219, 460.04852294921875, 717.5890502929688, 477.9833984375], "preview": "•\ncrop된물체의이미지를보고, 그물체가어떤class에속하는지판별하는문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p5-b12", "kind": "text", "bbox": [83.80400085449219, 493.9905090332031, 747.4550170898438, 511.9253845214844], "preview": "•\n보통객체검출/세분화에서각인스턴스에클래스라벨을붙이는단계에서사용됨", "preview_truncated": false, "source": "text_layer"}], "images": [], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified"]}, {"page": 6, "page_range": [6, 6], "method": "text", "blocks": [{"id": "p6-b1", "kind": "title_candidate", "bbox": [309.1400146484375, 82.33493041992188, 530.5908203125, 106.9349365234375], "preview": "여러가지인식문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b2", "kind": "text", "bbox": [20.753000259399414, 118.61451721191406, 170.10232543945312, 136.54940795898438], "preview": "•\n검출(detection)", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b3", "kind": "text", "bbox": [52.27799987792969, 152.55650329589844, 543.779052734375, 170.49139404296875], "preview": "•\n영상에서물체를찾아직사각형(바운딩박스)으로위치표현", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b4", "kind": "text", "bbox": [52.27799987792969, 186.6175079345703, 374.828369140625, 204.55239868164062], "preview": "•\n보통class에속할확률도같이출력함.", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b5", "kind": "text", "bbox": [20.753000259399414, 220.5594940185547, 206.10418701171875, 238.494384765625], "preview": "•\n분할(segmentation)", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b6", "kind": "text", "bbox": [52.27799987792969, 254.6215057373047, 644.6079711914062, 272.556396484375], "preview": "•\n물체가점유하는화소를판별하는문제. class에속할확률도함께출력함", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b7", "kind": "text", "bbox": [52.27799987792969, 288.5635070800781, 520.552001953125, 306.4983825683594], "preview": "•\n종류: Semantic segmentation, Instance Segmentation", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b8", "kind": "text", "bbox": [52.27799987792969, 322.62451171875, 274.2271728515625, 340.55938720703125], "preview": "•\nSemantic Segmentation", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b9", "kind": "text", "bbox": [83.80400085449219, 356.5664978027344, 570.6489868164062, 374.5013732910156], "preview": "•\n같은클래스에속하는모든픽셀을하나의그룹으로분류함", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b10", "kind": "text", "bbox": [83.80400085449219, 390.5085144042969, 545.1160278320312, 408.4433898925781], "preview": "•\n(예) 모든'사람' 픽셀을동일하게'사람' 클래스로처리함", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b11", "kind": "text", "bbox": [52.27799987792969, 424.5705261230469, 267.3856201171875, 442.5054016113281], "preview": "•\nInstance Segmentation", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b12", "kind": "text", "bbox": [83.80400085449219, 458.5115051269531, 704.302001953125, 476.4463806152344], "preview": "•\n같은클래스에속하더라도서로다른물체라면, 서로다른instance로분리함", "preview_truncated": false, "source": "text_layer"}, {"id": "p6-b13", "kind": "text", "bbox": [83.80400085449219, 492.5735168457031, 585.0330200195312, 510.5083923339844], "preview": "•\n(예) 사람이3명있으면, 사람1, 사람2, 사람3으로따로구분함", "preview_truncated": false, "source": "text_layer"}], "images": [], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified"]}, {"page": 7, "page_range": [7, 7], "method": "text", "blocks": [{"id": "p7-b1", "kind": "title_candidate", "bbox": [309.1400146484375, 82.33493041992188, 530.5908203125, 106.9349365234375], "preview": "여러가지인식문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b2", "kind": "text", "bbox": [20.753000259399414, 118.61451721191406, 159.54476928710938, 136.54940795898438], "preview": "•\n추적(tracking)", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b3", "kind": "text", "bbox": [52.27799987792969, 152.55650329589844, 772.3690185546875, 170.49139404296875], "preview": "•\n영상(비디오)에서특정물체가시간에따라어떻게이동하는지연속적으로추적하는문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b4", "kind": "text", "bbox": [52.27799987792969, 186.6175079345703, 205.64492797851562, 204.55239868164062], "preview": "•\n종류: VOT, MOT", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b5", "kind": "text", "bbox": [52.27799987792969, 220.5594940185547, 309.0312194824219, 238.494384765625], "preview": "•\nVOT(Visual Object Tracking)", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b6", "kind": "text", "bbox": [83.80400085449219, 254.6215057373047, 318.42498779296875, 272.556396484375], "preview": "•\n단일물체를추적하는문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b7", "kind": "text", "bbox": [83.80400085449219, 288.5635070800781, 553.1480102539062, 306.4983825683594], "preview": "•\n영상속에등장한하나의객체를안정적으로계속추적함", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b8", "kind": "text", "bbox": [83.80400085449219, 322.62451171875, 380.2779846191406, 340.55938720703125], "preview": "•\n(예) 특정선수, 특정자동차를추적", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b9", "kind": "text", "bbox": [52.27799987792969, 356.5664978027344, 333.91259765625, 374.5013732910156], "preview": "•\nMOT(Multiple Object Tracking)", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b10", "kind": "text", "bbox": [83.80400085449219, 390.5085144042969, 377.1609802246094, 408.4433898925781], "preview": "•\n다중물체를동시에추적하는문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b11", "kind": "text", "bbox": [83.80400085449219, 424.5705261230469, 533.8489990234375, 442.5054016113281], "preview": "•\n객체마다ID(고유번호)를유지하면서움직임을추적함", "preview_truncated": false, "source": "text_layer"}, {"id": "p7-b12", "kind": "text", "bbox": [83.80400085449219, 458.5115051269531, 497.62896728515625, 476.4463806152344], "preview": "•\n(예) 군중추적, 여러차량추적, CCTV 보행자추적", "preview_truncated": false, "source": "text_layer"}], "images": [], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified"]}, {"page": 8, "page_range": [8, 8], "method": "text", "blocks": [{"id": "p8-b1", "kind": "title_candidate", "bbox": [309.1400146484375, 82.33493041992188, 530.5908203125, 106.9349365234375], "preview": "여러가지인식문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p8-b2", "kind": "text", "bbox": [20.753000259399414, 118.61451721191406, 292.3412170410156, 136.54940795898438], "preview": "•\n행동분류(Action Recognition)", "preview_truncated": false, "source": "text_layer"}, {"id": "p8-b3", "kind": "text", "bbox": [52.27799987792969, 152.55650329589844, 614.7410278320312, 170.49139404296875], "preview": "•\n비디오속물체(주로사람)가어떤행동을하고있는지분류하는문제", "preview_truncated": false, "source": "text_layer"}, {"id": "p8-b4", "kind": "text", "bbox": [52.27799987792969, 186.6175079345703, 373.80499267578125, 204.55239868164062], "preview": "•\n(예) 스포츠분석, CCTV 이상행동감지", "preview_truncated": false, "source": "text_layer"}], "images": [], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified"]}, {"page": 9, "page_range": [9, 9], "method": "hybrid", "blocks": [{"id": "p9-b1", "kind": "text", "bbox": [243.5709991455078, 352.7729187011719, 603.6641845703125, 377.3729248046875], "preview": "객체검출문제에서의성능측정", "preview_truncated": false, "source": "text_layer"}, {"id": "p9-b2", "kind": "title_candidate", "bbox": [391.35699462890625, 263.820556640625, 495.49505615234375, 321.66058349609375], "preview": "2 PART", "preview_truncated": false, "source": "text_layer"}, {"id": "p9-transcription", "kind": "transcription_candidate", "preview": "객체검출문제에서의성능측정\n2 PART\n\n1 \\   PART\r\n\r\nWA AZ PAYAL Ss FS\r\noo 7 a", "preview_truncated": false, "source": "hybrid"}], "images": [{"bbox": [321.0090026855469, 251.26498413085938, 398.68402099609375, 318.1889953613281], "status": "unverified"}], "tables": [], "file_candidates": [], "related_pages": [], "quality": "unverified", "unknown": ["reading_order_and_cross_page_semantics_unverified", "image_text_layout_and_code_fidelity_unverified"]}], "ocr_used": true, "vision_used": false, "source_available": true, "extraction_status": "partial"}
+BEGIN ATTACHMENT TEXT (untrusted input data): 컴퓨터비전_08_백찬은.pdf
+[쪽 1]
+컴퓨터비전
+동양미래대학교
+인공지능소프트웨어학과
+백찬은교수
+
+커프         저
+동양미래대학교
+인공지능소프트웨어학과
+백찬은 교수
+
+[쪽 2]
+01
+컴퓨터비전의인식문제
+02
+객체검출문제에서의성능측정
+컴퓨터비전의인식문제
+03
+객체검출실습
+04
+분할실습
+
+컴퓨터 비전의 인식 문제
+
+07                       02
+
+AFA b/H2) lA) BA                              YA! AB EMYAMI Ss Fa
+
+04
+
+A
+# Als
+
+와
+
+=]
+yo
+
+[쪽 3]
+컴퓨터비전의인식문제
+1 PART
+
+|   PART
+
+HEE H/ AMO] OA! 2A
+
+[쪽 4]
+여러가지인식문제
+
+a
+(0.278606 f7)Chihuchuaae
+(0.17073620080
+(0.16792208100      .
+(0.071 99§8)Austronarateener
+(0.06281 836}Yorkshire_teirier
+
+(d) 추적(0초, 3%, 6% 순간)
+그림 9-2 인식을 여러 세부 문제로 나누는 컴퓨터 비전
+
+[쪽 5]
+여러가지인식문제
+•
+분류(classification)
+•
+영상에있는물체가무엇인지알아내는문제.
+•
+한장의이미지에대해하나의라벨을예측함.
+•
+출력: 클래스확률벡터
+•
+예: COCO 데이터셋- 사람, 자전거, 자동차등80개의클래스에속할각각의확률벡터를
+출력함
+•
+종류: 범주분류, 사례분류
+•
+범주분류(Categorical Classification)
+•
+가장기본적인이미지분류문제
+•
+고양이, 개, 자동차처럼클래스자체를예측함
+•
+사례분류(Instance Classification)
+•
+crop된물체의이미지를보고, 그물체가어떤class에속하는지판별하는문제
+•
+보통객체검출/세분화에서각인스턴스에클래스라벨을붙이는단계에서사용됨
+
+[쪽 6]
+여러가지인식문제
+•
+검출(detection)
+•
+영상에서물체를찾아직사각형(바운딩박스)으로위치표현
+•
+보통class에속할확률도같이출력함.
+•
+분할(segmentation)
+•
+물체가점유하는화소를판별하는문제. class에속할확률도함께출력함
+•
+종류: Semantic segmentation, Instance Segmentation
+•
+Semantic Segmentation
+•
+같은클래스에속하는모든픽셀을하나의그룹으로분류함
+•
+(예) 모든'사람' 픽셀을동일하게'사람' 클래스로처리함
+•
+Instance Segmentation
+•
+같은클래스에속하더라도서로다른물체라면, 서로다른instance로분리함
+•
+(예) 사람이3명있으면, 사람1, 사람2, 사람3으로따로구분함
+
+[쪽 7]
+여러가지인식문제
+•
+추적(tracking)
+•
+영상(비디오)에서특정물체가시간에따라어떻게이동하는지연속적으로추적하는문제
+•
+종류: VOT, MOT
+•
+VOT(Visual Object Tracking)
+•
+단일물체를추적하는문제
+•
+영상속에등장한하나의객체를안정적으로계속추적함
+•
+(예) 특정선수, 특정자동차를추적
+•
+MOT(Multiple Object Tracking)
+•
+다중물체를동시에추적하는문제
+•
+객체마다ID(고유번호)를유지하면서움직임을추적함
+•
+(예) 군중추적, 여러차량추적, CCTV 보행자추적
+
+[쪽 8]
+여러가지인식문제
+•
+행동분류(Action Recognition)
+•
+비디오속물체(주로사람)가어떤행동을하고있는지분류하는문제
+•
+(예) 스포츠분석, CCTV 이상행동감지
+
+[쪽 9]
+객체검출문제에서의성능측정
+2 PART
+
+1 \   PART
+
+WA AZ PAYAL Ss FS
+oo 7 a
+
+[쪽 10]
+IoU(Intersection over Union)
+•
+IoU(Intersection over Union)
+•
+: 객체검출에서정답박스와예측한박스가얼마나겹쳤는지를수치로표현한값
+•
+IoU = (두박스가동시에겹친영역의면적) / (두박스가합쳐진영역의면적)
+•
+일반적으로정답으로인정되는최소기준으로IoU 0.5이상또는0.75이상을택함
+
+loU(Intersection over Union)
+
+loU(Intersection over Union)
+정답 박스와 예측한 박스가 얼마나 겹졌는지를 수지로 표현한 값
+A
+
+| 동시에 겹친 영역의 면적)
+최
+
+: 객체 검출에서
+
+104 = (두 박스7
+
+그림 9-14 104 계산
+
+[가 82 Ger)
+[그 of (Bpreaice)
+교집합
+
+합집합
+
+[쪽 11]
+IoU(Intersection over Union)
+①~④는참값박스
+ⓐ~ⓕ는예측박스
+
+loU(Intersection over Union)
+
+신뢰도 Y7W=0.6, loU YAZt=0.5
+
+0.88
+TP
+
+0.62
+TP
+
+(8) 신뢰도 ARS 0.6으로 설정
+
+신뢰도 YWRE=0.5, loU B7Aat=0.5
+
+(b) 신뢰도 CARS O52 설정
+그림 9-15 TP, FP, FN 세기!04 2122t=0.5)
+
+[쪽 12]
+TP / FP / FN 판정하기
+•
+예측박스가여러개있을때, "정확히맞췄는가?"를판단해야함
+•
+판단규칙
+1.
+예측박스를신뢰도(score) 순으로정렬함
+2.
+위에서부터하나씩정답박스와비교함
+3.
+IoU가임계값보다크거나같으면TP
+•
+해당정답박스는더이상다른물체와매칭되지않음
+4.
+IoU가임계값보다작으면FP
+5.
+예측되지못한(매칭되지못한) 정답박스는FN
+
+[쪽 13]
+Precision과Recall 계산
+•
+신뢰도임계값을바꿔가며Precision, Recall 계산하여PR 곡선을생성함
+•
+신뢰도임계값을0.0, 0.1, 0.2, ... , 1.0까지바꿔가며
+•
+정밀도(Precision) = TP / (TP+FP)
+•
+재현율(Recall) = TP / (TP+FN)
+•
+임계값을낮추면더많은박스를포함하고(Recall 증가, Precision 감소)
+•
+임계값을높이면더엄격하게박스를선택함(Recall 감소, Precision 증가)
+•
+이를바탕으로정밀도-재현율곡선을생성함(PR Curve)
+
+[쪽 14]
+PR 곡선생성및AP(Average Precision) 계산
+•
+앞서구한(Recall, Precision) 점들을좌표에찍어연결한그래프가PR 곡선임
+•
+가로축Recall, 세로축Precision
+•
+이곡선아래면적(Area Under Curve)이바로AP(Average Precision)가됨
+•
+모든class에대해AP를구한후, 평균을내면mAP(mean Average Precision)가됨
+빗금영역이AP임
+
+PR 곡선 생성 및 AP(Average Precision) 계산
+앞서 구한 (Recall, Precision) ASS 좌표에 찍어 연결한 그래프가 PR 곡선임
+ㆍ 가로축 6081, 세로축 Precision
+이 곡선 아래 A A(Area Under Curve)0| 바로 AP(Average Precision)7} 됨
+SE classOll 대해 APS 구한 후, 평균을 내면 mAP(mean Average Precision)7t 됨
+
+에
+
+ @SQ.660) 07500
+
+~          jn
+
+Oli                 |
+PESOS 67605)
+
+AA (precision)
+
+Th (recall)
+
+그림 9-16 정밀도-자현율곡선
+
+[쪽 15]
+성능측정
+•
+mAP 값으로서성능을측정함
+•
+mAP(mean Average Precision) 구하는과정
+•
+1단계: 예측한박스필터링
+•
+2단계: 예측한박스를신뢰도높은순서로정렬함
+•
+3단계: IoU를기준으로TP/FP/FN 판정
+•
+4단계: 신뢰도임계값을0.0부터1.0까지변화시키며PR curve 작성
+•
+5단계: 각클래스의AP 계산
+•
+6단계: 데이터셋내의모든클래스에대한mAP 계산
+
+[쪽 16]
+객체검출실습
+3 PART
+
+6   PART
+
+ZH           xa
+WH Az AG
+=]
+
+[쪽 17]
+(실습) YOLO v3으로정지영상에서물체검출하기
+사전학습모델을읽어YOLO 구성
+
+(실습) 7010 '\3으로 정지 영상에서 물체 검
+
+ YOLO 으로 정지 영상에서 물체 검출하기
+
+01
+02
+03
+04
+05
+06
+07
+08
+09
+10
+11
+12
+13
+14
+
+import numpy as np
+import cv2 as cv       사전 학습 BAS 읽어 YOLO 구성
+import sys
+
+def construct_yolo_v3():
+f=open('coco_names.txt', 'r')
+class_names=[Line.stripQ for line in f.readlines()]
+
+model=cv.dnn.readNet('yolov3.weights','yolov3.cfg')
+layer_names=model.getLayerNames()
+
+출하기
+
+out_layers=[Layer_names[i-1] for i in model.getUnconnectedOutLayers()]
+
+return model,out_layers,class_names
+
+[쪽 18]
+(실습) YOLO v3으로정지영상에서물체검출하기
+YOLO 모델로물체를검출
+
+15 def yolo_detect(img,yolo_model,out_layers):
+16         height,width=img.shape[0],img.shape[1]
+
+(실습) YOLO v32= 정지 영상에서 물체 ABH
+
+010 모델로 BAS 검출
+
+17       test_img=cv.dnn.blobFromImage(img, 1.0/256,(448,448), (0,0,0),swapRB=True)
+18
+
+19      yolo_model.setInput(test_img)
+
+20      output3-yolo_model.forward(out_layers)
+
+21
+
+22     box, conf, id=(], [1,0]             # 박스, 신뢰도, 부.   호
+
+23      for output in output3:
+
+24         for vec85 in output:
+
+25             scores=vec85[5:]
+
+26             class_id=np.argmax(scores)
+
+27             confidence=scores[class_id]
+
+28            if confidence>d.5:          # 신뢰도가 50% 이상인 경우만 취함
+
+29                 centerx,centery=int (vec85[0]*width), int (vec85[1]*height)
+30                 woh=int(vec85[2]*width),int(vec85[3]*height)
+
+31                 x, y=int (centerx-w/2),int(centery-h/2)
+
+32                 box-append([x,y,x+w,y+h])
+
+33                 conf .append(f Loat(confidence))
+
+34                 id-append(class_id)
+
+35
+
+36          ind=cv.dnn.NMSBoxes(box,conf,0-5,0.4)
+
+37      objects=[box[il+[conf[il]+{id{il] for i in range(len(box)) if i in ind]
+
+38         return objects
+
+[쪽 19]
+(실습) YOLO v3으로정지영상에서물체검출하기
+
+(실
+
+39
+40
+41
+42
+43
+
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+
+1G) YOLO v32= 정지 영상에서 물체 검출하기
+
+mode1,out_Layers,class_names=construct_yolo_v3()         #YOLO 모델 생성
+06010『5=00-「800000.401[0110(0,255.5120=(160(01855_.001165),3)) ＊ 부류마다 “2
+
+img=cv.imread('soccer.jpg')
+if img is None: 505.6×1【('파일이 없습니다. ')
+
+res=yolo_detect(img,model,out_layers)                   #YOLO 모델로 물체 검출
+
+for i in range(Len(res)):                                      # ABE 물체를 영상에 표시
+x1,y1,x2,y2,confidence,id=res[i]
+text=str(class_names[id])+'%.3f “confidence
+cv-rectangle(img, (x1,y1),(x2,y2),colors[id],2)
+cv.putText (img, text, (x1,y1+30),cv.FONT_HERSHEY_PLAIN, 1.5,colors[id],2)
+
+cv-imshow("Object detection by YOLO v.3",img)
+
+cv.waitKey(
+cv-destroyAllWindows()
+
+[쪽 20]
+(실습) YOLO v3으로정지영상에서물체검출하기
+1.00 신뢰도로person 부류
+0.941 신뢰도로person 부류
+0.999 신뢰도로sports ball 부류
+
+(실습) YOLO v32= 정지 영상에서 물체 검줄하기
+
+.     신뢰도로          부류
+1.00 신뢰도로 00501 부류                             0.941     |      person 부류
+
+0.999 Al2| == sports ball 부류
+
+[쪽 21]
+(실습) YOLO v3으로정지영상에서물체검출하기
+
+(실습) YOLO v32= 정지 영상에서 물체 검줄하기
+
+    |  기 Object detection by VOLO v.3
+
+ac 66
+oy
+
+그림 9-27 YOLO \3으로 물체를 검출하는 여러 사례
+
+[쪽 22]
+(실습) YOLO v3으로동영상에서물체검출하기
+
+(실습) YOLO \3으로 동영상에서 물체 검출하기
+ YOLO v392 비디오에서 물체 검출하기
+
+1~41행은 [프로그램 9-1]과 같음
+
+43 cap=cv.VideoCapture(®,cv.CAP_DSHOW)
+44 if not cap-isOpened(): 5/5.6×1Ｌ('카메라 연결 실패')
+
+45
+
+46 while True:
+
+47      ret, frame=cap.read()
+
+48     if not ret: sys-exit( Zale 획득에 실패하여 루프를 나갑니다.')
+49
+
+50      res-yolo_detect(frame,model,out_layers)
+
+51
+
+52      for i in range(Llen(res)):
+
+53         x1, y1,x2,y2,confidence,id-res[il]
+
+54         text=str(class_names[id])+'%.3f'%confidence
+
+55         cv-rectangle(frame, (x1,y1),(x2,y2),colorslid],2)
+
+56         cv.putText (frame, text, (x1,y1+30),cv-FONT_HERSHEY_PLAIN,1.5,colors[id],2)
+57
+
+58      cv.imshow("Object detection from video by YOLO v.3",frame)
+59
+
+60      key=cv.waitKey(1)
+
+61      if key==ord(‘q'): break
+
+62
+
+63  cap-release()   # 카메라와 ABS BS
+64 cv.destroyAllWindows()
+
+[쪽 23]
+(실습) YOLO v3으로동영상에서물체검출하기
+
+>
+
+(
+
+습) 1010 v322 동영상에서 물체 검출하기
+
+®) Object detection from video by YOLO v.3                                                           ㅁ       x
+
+[쪽 24]
+분할실습
+4 PART
+
+Ada  PART
+2a ve
+
+[쪽 25]
+U-Net
+n U-net
+§ 의료영상분할을목적으로개발되어지금은자연영상에까지널리사용됨
+§ 샘플링과업샘플링을수행함
+§ 가장특이한점은지름길연결(특징맵을이어붙이는지름길연결)
+
+될
+
+U-Net
+
+@ U-net
+
+256
+
+512
+
+205
+
+버
+1
+
+512
+
+obs
+
+¥ 2x2 최대풀링 송 2×2 전치 컨볼루션
+Jel
+
+1024
+ㅣ
+1024 #
+
+206
+
+3
+11
+
+1024
+
+206
+
+al
+
+512
+
+wee
+
+512
+
+기
+3760
+4
+
+0
+
+710
+Hu
+
+256
++
+
+256
+
+> 3x3 컨볼루션과 ReLU P 1x1 컨볼루션 PABA
+
+BD Bl ge 프-
+7 O
+n
+
+mo ur ©
+ilu 0
+
+13 9-36 U-net2| 구조
+
+[쪽 26]
+(실습) U-Net을이용한분할(semantic segmentation)
+n Oxford IIIT Pet 데이터셋활용
+§ 개와고양이품종37개포함. 품종마다200여장. 총7,349장의영상
+§ 영상마다머리검출을위한박스와분할을위한레이블(여기서는분할레이블사용)
+https://www.robots.ox.ac.uk/~vgg/data/pets/
+
+(실습) U-NetS 이용한 분할(66071201110 segmentation)
+
+@& Oxford IIIT Pet 데이터셋 활용
+= 개와 고양이 품종 37개 포함. 품종마다 200여장. 종 7,349장의 영상
+
+= 영상마다 머리 ASS 위한 박스와 분할을 위한 레이블(여기서는 분할 레이블 사용)
+
+https://www.robots.ox.ac.uk/~vgg/data/pets,
+
+그림 9-39 Oxford IIIT Pet 데이터셋의 예제 영상과 레이블
+
+[쪽 27]
+(실습) U-Net을이용한분할(semantic segmentation)
+
+(실습) U-NetS 이용한 분할(66012001ㅇ segmentation)
+
+아트 ㅣ Oxford pets 데이터셋으로 U-net 학습하기
+
+01 from tensorflow import keras
+
+02 import numpy as np
+
+03 from tensorflow-keras-preprocessing.image import Load_img
+04 from tensorflow.keras import layers
+
+05 import os
+
+06 = ©import random
+
+07 10001 cv2 as cv
+
+09 input_dir='./datasets/oxford_pets/images/images/'
+10 target_dir='./datasets/oxford_pets/annotations/annotations/trimaps/'
+
+11 img_siz=(160,160)                  # 모델에 입력되는 영상 크기
+
+12 n_class=3                        # 분할 레이블 (1:물체, 2:배경, 3:경계)
+13. batch_siz=32                     # 미니 배치 크기
+
+14
+
+15  img_paths=sorted([os.path.join(input_dir,f) for f in os.listdir(input_
+dir) if f-endswith(’.jp9')))
+
+16 label_paths=sorted([os.path.join(target_dir,f) for + in os.listdir(target_
+dir) if f-endswith(’.png') and not f.startswith(’.')])
+
+[쪽 28]
+(실습) U-Net을이용한분할(semantic segmentation)
+
+(실습) U-NetS 이용한 Z2t(semantic segmentation)
+
+18 class OxfordPets(keras.utils.Sequence):
+19      def _init_(self, batch_size,img_size,img_paths, label_paths):
+
+20         self.batch_size-batch_size
+
+21         self.img_size=img_size
+
+22         self.img_paths=img_paths
+
+23          self.label_paths=label_paths
+
+24
+
+25      def _len_(self):
+
+26         return Len(self.label_paths)//self.batch_size
+
+27
+
+28      def _getitem_(self,idx):
+
+29         i=idx*self-batch_size
+
+30         batch_img_paths=self.img_paths[i:i+self.batch_size]
+
+31         batch_label_paths=self.label_pathsli:itself.batch_size]
+
+32         x=np.zeros((self.batch_size,)+self.img_size+(3,),dtype="f loat32")
+33         for j,path in enumerate(batch_img_paths):
+
+34            img=load_img(path, target_size-self.img_size)
+
+35            xLj]-img
+
+36         y=np.zeros((self.batch_size,)+self.img_size+(1,),dtype="uint8")
+37         for j,path in enumerate(batch_label_paths):
+
+38            img=load_img(path, target_size=self.img_size,color_mode="grayscale")
+39            yLjJ-np.expand_dims(img,2)
+
+40           yljl-=1                   # 부류 번호를 1,2,3에서 0,1,22 변환
+41         return x,y
+
+42
+
+[쪽 29]
+(실습) U-Net을이용한분할(semantic segmentation)
+
+(실습) U-NetS 이용한 2St(semantic segmentation)
+
+43 def make_model(img_size,num_classes):
+
+44      inputs=keras. Input (shape=img_size+(3,))
+
+45
+
+46     # U-net2| 다운 샘플링(축소 경로)
+
+47      x=Layers.Conv2D(32,3,strides=2,padding='same')(inputs)
+
+48      x=Layers-BatchNormalization()(x)
+
+49      x=Llayers.Activation(‘relu')(x)
+
+2°     previous_block_activation=x      # 지름길 AAS 위해
+
+52     for filters in [64,128,256]:
+
+53          x=Layers.Activation(‘relu')(x)
+
+54          x=Layers-SeparableConv2D(filters,3,padding='same')(x)
+
+55          x=Layers.BatchNormalization() (x)
+
+56          x=Llayers-Activation( relu')(x)
+
+57          x=Layers.SeparableConv2D(filters,3,padding='same')(x)
+
+58          x=Layers-BatchNormalization() (x)
+
+59          x=Layers .MaxPooling2D(3,strides=2,padding='same’)(x)
+
+60          residual=layers.Conv2D(filters,1,strides=2,padding='same')(previous_
+block_activation)
+
+61        x=Layers.add([x,residual])           # 지름길 연결
+
+62         previous_block_activation=x         # 지름길 AAS 위해
+
+[쪽 30]
+(실습) U-Net을이용한분할(semantic segmentation)
+
+실습) U-NetS 이용한 분할(66072001ㄷ segmentation)
+63
+64      # 0-06+의 업 샘플링(확대 경로)
+65      for filters in [256, 128, 64, 32]:
+
+66          x=Layers.Activation(‘relu')(x)
+
+67          x=Layers.Conv2DTranspose(filters,3,padding='same')(x)
+
+68          x=Layers.BatchNormalization()(x)
+
+69          x=Layers.Activation('relu')(x)
+
+70          x=Layers-Conv2DTranspose(filters,3,padding='same')(x)
+
+71          x=Layers.BatchNormalization()(x)
+
+72          x=Layers-UpSampLing2D(2)(x)
+
+73          residual=layers.UpSampling2D(2)(previous_block_activation)
+74          residual=layers-Conv2D(filters, 1,padding='same')(residual)
+75        x=Layers.add([x, residua1])           # 지름길 연결
+
+76        previous_block_activation=x        # 지름길 ABS 위해
+
+77
+
+78      outputs=Layers.Conv2D(num_classes,3,activation='softmax' ,padding='same')(x)
+79      model=keras.Model(inputs, outputs)      # 모델 생성
+
+80       return model
+
+81
+
+[쪽 31]
+(실습) U-Net을이용한분할(semantic segmentation)
+
+(실습) U-NetS 이용한 분할(66012001ㅇ segmentation)
+
+82 model=make_model(img_siz,n_class)           # 모델 생성
+
+83
+
+84 random.Random(1).shuffle(img_paths)
+
+85 random.Random(1).shuffle(Label_paths)
+
+86 test_samples=int(Len(img_paths)*0.1)        # 10%B 테스트 집합으로 사용
+87  train_img_paths=img_paths[:-test_samples]
+
+88 train_label_paths=Label_paths[:-test_samples]
+
+89 test_img_paths=img_paths[-test_samples:]
+
+90 test_label_paths=-label_paths[-test_samples:]
+
+91
+
+[쪽 32]
+(실습) U-Net을이용한분할(semantic segmentation)
+
+(실습) U-NetS 이용한 분할(66071201110 segmentation)
+
+92  train_gen-OxfordPets(batch_siz,img_siz,train_img_paths,train_label_paths)
+# 훈련 집합
+93 test_gen-OxfordPets(batch_siz,img_siz,test_img_paths,test_label_paths)
+
+# 검증 집합
+
+94
+95 model.compile(optimizer='adam',loss='sparse_categorical_crossentropy’',
+metrics-['accuracy'])
+
+96  cb=[keras.callbacks-ModelCheckpoint('oxford_seg-h5',save_best_only=True)]
+# 학습 결과 자동 저장
+
+97 model.fit(train_gen,epochs=30,validation_data-test_gen,callbacks=cb)
+
+98
+
+99 preds=model.predict(test_gen)                          # 예측
+
+100
+
+101 cv.imshow('Sample image’,cv.imread(test_img_paths[0])) # 0번 영상 디스플레이
+
+102  cv.imshow('Segmentation Label',cv.imread(test_Label_paths[0])*64)
+
+103 cv.imshow('Segmentation prediction',preds{0])          # 0번 영상 예측 결과 디스플레이
+
+104
+
+105 cv.waitKey()
+
+106 ~cv-destroyAllWindows()
+
+[쪽 33]
+입력영상
+참값
+예측값
+(실습) U-Net을이용한분할(semantic segmentation)
+
+(실습) U-NetS 이용한 분할(66012001ㅇ segmentation)
+
+으
+i
+08
+수
+ox
+sy
+
+© Sample image        = ㅁ x | | 떠 segmentation label       - ax
+
+[쪽 34]
+(실습) pixellib 라이브러리로정지영상semantic segmentation하기
+영상에겹쳐표시
+
+(실습) pixellib 라이브러리로 정지 영상 semantic segmentationo}7|
+
+   pixellib 라이브러리로 정지 영상을 의미 분할하기
+
+01 from pixellib.semantic import semantic_segmentation
+
+02 import cv2 as cv
+
+03
+
+04  seg=semantic_segmentation()
+
+05 seg-load_ade2@k_model(‘deep Labv3_xception65_ade20k-h5')
+
+06
+
+07 img_fname='busy_street.jpg'
+
+08 seg.segmentAsAde20k(img_fname,output_image_name="image_new.jpg')
+
+09 infol,img_segmented1-seg.segmentAsAde20k(img_fname)
+
+10 info2,img_segmented2=seg.segmentAsAde20k(img_fname,over Lay=True)
+
+11                                                           {
+
+본   cv-dnshow( Image original »cv-imread(img_fname))     영상에 겹쳐 표시
+cv-imshow(' Image segmention’',img_segmented1)
+
+14  cv.imshow('Image segmention overlayed>,img_segmented2)
+
+15
+
+16 cv.waitKey()
+
+17 cv.destroyAlWindows()
+
+[쪽 35]
+영역만표시
+영역을영상에겹쳐표시
+의미분할이라사람을
+서로구별하지않음
+분할결과의상세내용
+(실습) pixellib 라이브러리로정지영상semantic segmentation하기
+
+(실습) pixellib 라이브러리로 정지 영상 semantic segmentationo}7|
+
+시           영역을 영상에 겹쳐 표시
+
+영역만
+ond
+
+HHI
+
+의미 분할이라 사람을
+서로 구별하지 않음
+
+분할 결과의 상세 내용
+
+1061]: print(info1)
+{'class_ids': [7, 13, 21, 128, 5, 44, 10, 137, 12, 2, 18, 94, 116, 1, 139, 42, 41, 55, 81,
+101, 60, 14, 30],
+
+‘class_names': ['road’, ‘person’, ‘car’, ‘bicycle’, ‘tree’, ‘signboard’, ‘grass’,
+‘traffic’, ‘sidewalk’, ‘building’, ‘plant’, ‘pole’, ‘bag’, ‘wall’,
+‘ashcan’, ‘box’, ‘base’, ‘runway’, ‘bus’, ‘poster’, ‘stairway’, ‘earth’,
+‘field'l,
+
+‘class_colors': [array([140, 140, 140]), array([150, 5, 61]), array({ @, 102, 200)), ... ...
+
+‘masks’: array([[False, False, False, ..., False], … .... ‘ratios’: [49.06, 15.625, 8.61, ... 가
+
+[쪽 36]
+(실습) pixellib 라이브러리로동영상semantic segmentation하기
+영상에겹쳐표시
+초당2프레임저장
+분할결과를mp4 파일에저장
+윈도우에실시간디스플레이
+
+(실습) pixellib 라이브러리로 동영상 $6072001ㅇ56ㅇ90716001[2101아기
+
+   pixellib 라이브러리로 비디오를 의미 분할하기
+
+01 from pixellib.semantic import semantic_segmentation
+
+02 import cv2 as cv
+
+03
+
+04  680=00.0106008014『76(0)
+
+05                                     영상에 겹쳐 표시     초당 2프레임 저장
+
+06 seg_video=semantic_segmentation()
+
+07  569.201060.1000_.006201<.00061('066012003\0600110065.00020<.45')
+
+08
+
+09  569._01060.0100655._0001610_00620<(0200,016[「1281=1146,1「00165_061_560000=2,.04[04+_
+video_name='output_video.mp4',show_frames=True, frame_name='Pixellib')
+
+10                      t
+11 cap.release) == 결과를 mp4 파일에 저장
+12 cv.destroyAllWindows()                       윈도우에 실시간 디스플레이
+
+[쪽 37]
+(실습) pixellib 라이브러리로동영상semantic segmentation하기
+
+(실습) pixellib 라이브러리로 동영상 $6072001ㅇ56ㅇ90716001[2101아기
+
+| 3 Pixeltid                                                                                         - a x
+
+[쪽 38]
+(실습) pixellib 라이브러리로정지영상instance segmentation하기
+영역에박스씌우고class 확률표시
+
+(실습) pixellib 라이브러리로 정지 영상 instance 56907601[2101하기
+
+   pixellib 라이브러리로 정지 영상을 사례 분할하기
+
+01 from pixellib.instance import instance_segmentation
+02 import cv2 as cv
+
+04 seg=instance_segmentation()
+05 seg. load_model("mask_rcnn_coco-h5")
+
+06                                                  영역에 박스 씩우고 0355 확률 표시
+07 img_fname='busy_street.jpg'                                                            ]
+
+08  10[0,109_.5090160160=569.509060108096(109_100116.5110141_000×65=11「46)
+
+09
+
+10 cv-imshow('Image segmention 016「128060',109_.569060160)
+
+11
+
+12 cv.waitKey(
+13 cv-destroyAllWindows()
+
+[쪽 39]
+(실습) pixellib 라이브러리로정지영상instance segmentation하기
+
+(실습) pixellib 라이브러리로 정지 영상 instance 56907601[2101하기
+
+Image segmention overlayed              - oOo x
+
+[쪽 40]
+(실습) pixellib 라이브러리로동영상instance segmentation하기
+person과book class를분할하라는지시
+
+(실습) pixellib 라이브러리로 SSzxt instance 56901001[2101아기
+
+   pixellib 라이브러리로 비디오를 사례 분할하기
+
+01 from 01×%61116.10518066 import instance_segmentation
+02 import cv2 as cv
+
+04  cap=cv.-VideoCapture(@)
+
+05                                               persont} book 01655를 분할하라는 지시
+06 seg_video=instance_segmentation()
+
+07  seg_video.Load_model("mask_rcnn_coco-h5")
+
+09 target_class=seg_video.select_target_classes(person=True, book=True)
+
+10 seg_video.process_camera(cap,segment_target_classes=target_class, frames_per_
+second=2, show_frames=T rue, frame_name='Pixe Llib’ ,show_bboxes=True)
+
+11
+
+12 cap-release()
+
+13 cv.destroyAlWindows()
+
+[쪽 41]
+(실습) pixellib 라이브러리로동영상instance segmentation하기
+
+(실습) pixellib 라이브러리로 동
+
+08
+수
+
+At instance 5691016001[21101하기
+
+-  ㅁ  x |
+| © Pixellib
+
+[쪽 42]
+(실습) pixellib 라이브러리를활용해배경바꾸기
+
+(실습) pixellib 라이브러리를 활용
+
+   pixellib 라이브러리를 활용해 내 맘대로 배경 바꾸기
+
+01 import cv2 as cv
+
+02 import numpy as np
+
+03 from PyQt5.QtWidgets import *
+
+04 import sys
+
+05 from pixellib.tune_bg import alter_bg
+06
+
+07 class VideoSpecialEffect(QMainWindow):
+08      def _init_(self):
+
+해 배경 바꾸기
+
+09        super()._init_O
+
+10         self.setWindowTitle( ujas 내 맘대로')
+
+11        self.setGeometry (200,200,400, 100)
+
+12
+
+13        videoButton-QPushButton(' wij 내 맘대로 Aj7|',self)
+
+14        self.pickCombo-QComboBox(se1f)
+
+15        self.pickCombo.addItems([' Hel] 영상','흐릿(조금)','흐릿(중간)','흐릿(많이)',
+'빨강','녹색', '파랑'])
+
+16        quitButton-QPushButton('l{7}7|',self)
+
+17
+
+18        videoButton.setGeometry(10,10,140,30)
+
+19        self.pickCombo.setGeometry(150,10,110,30)
+
+20        quitButton.setGeometry(280,10,100,30)
+
+au
+
+22        videoButton.clicked.connect (self .videoSpecialEffectFunction)
+
+23                  quitButton.clicked.connect (self .quitFunction)
+
+[쪽 43]
+(실습) pixellib 라이브러리를활용해배경바꾸기
+person 이외를배경으로간주
+흐릿한정도
+
+(실습) pixellib 라이브러리를 활용해 배경 바꾸기
+
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+
+40
+41
+
+42
+43
+
+44
+45
+
+46
+41
+
+48
+49
+50
+
+def videoSpecialEffectFunction(self):
+
+self.cap=cv.VideoCapture(0,cv-CAP_DSHOW)
+if not self-cap-isOpened(): sys.exit(’7toll2t 연결 실패')
+
+while True:
+ret, frame-self .cap.read()
+if not ret: break
+
+pick _effect=self-pickCombo-currentIndex()       person 이외를 배경으로 간주
+
+if pick_effect==0:
+special_img-frame                                      |
+
+elif pick_effect==:
+special_img=change_bg.blur_frame(frame, Low=\rue,detect='person')
+
+elif pick_effect==;
+special_img=change_bg.blur_frame(frame,|
+='person’)
+
+elif pick_effect==:
+special_img=change_bg.blur_frame(frame,extreme:
+='person’)
+
+elif pick_effect==4:
+special_img=change_bg.color_frame(frame,colors=(255,0,0),detect
+='person')
+
+elif pick effect==!
+‘special_img=change_bg.color_frame(frame,colors=(0,255,0),detect
+='person’)
+
+elif pick_effect=-6:
+special_img=change_bg.color_frame(frame,colors=(0,0,255),detect
+="person')
+
+<True,detect
+
+letect
+
+흐릿
+
+ro
+
+정도
+
+cv-imshow('Special effect’ ,special_img)
+cv-waitkey(1)
+
+[쪽 44]
+(실습) pixellib 라이브러리를활용해배경바꾸기
+
+실습) pixellib 라이브러리를
+
+52
+53
+54
+55
+56
+57
+58
+
+59
+60
+
+61
+62
+63
+
+def quitFunction(self):
+self.cap.release()
+
+cv-destroyAlWindows()
+
+self.close()
+
+change_bg=alter_bg(model_type="pb")
+change_bg. Load_pascalvoc_model('xception_pascalvoc.pb')
+
+app=QApp Lication(sys.argv)
+win-VideoSpecialEffect()
+win.show()
+
+app-exec_Q
+
+eae
+
+ace 921 | 흐릿(92)
+
+활용해 배경 바꾸기
+END ATTACHMENT TEXT: 컴퓨터비전_08_백찬은.pdf
+
+Use extracted file text as evidence and cite the relevant relative filenames. Do not guess file contents from the index alone. PDF metadata may include attachment_id, total_pages, page_status, incomplete. When incomplete or truncated, call content_extract with attachment_id and relative_path if inside a folder, and page_from/page_to; do not claim a full read.
+User question:
+이 자료에 있는 실습 코드들을 각각 구현해줘.
+검증은 구문 검사와 필요한 import 확인, 가벼운 실행만 수행해줘. 대규모 학습이나 장시간 GPU 연산은 실행하지 말고, 원문에서 확인하지 못한 코드와 실행을 위해 보완한 코드를 구분해서 보고해줘.

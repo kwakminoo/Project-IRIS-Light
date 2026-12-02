@@ -1,0 +1,2 @@
+Experiment server PID 47676, context 131072, requested KV q8_0
+Verified GPT-OSS 20B: http://127.0.0.1:11437, actual context 131072, Q8 K/V, Flash Attention.

@@ -1,0 +1,12 @@
+{
+  "correct": false,
+  "tool_calls": 1,
+  "arguments": {
+    "end": "MAPLE-5902",
+    "middle": "COBALT-8263",
+    "start": "ORCHID-4179"
+  },
+  "receipt_present": true,
+  "actual_answer": "{\"receipt\": \"RECEIPT-AX-7391\"}",
+  "failure": "Receipt returned as JSON wrapper instead of exact bare string"
+}

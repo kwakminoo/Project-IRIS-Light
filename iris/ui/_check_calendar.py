@@ -33,13 +33,15 @@ def _assert_remind_compare_safe(start_iso: str) -> None:
     _ = now <= start <= soon_until
 
 
-def main() -> None:
-    assert normalize_start_at("2026-08-04 15:30") == "2026-08-04T15:30:00"
+def check_legacy_text_compat() -> None:
     text = 'ok\n[[CALENDAR_OP]]{"op":"add","title":"회의","start_at":"2026-08-04T15:00:00"}[[/CALENDAR_OP]]'
     ops = parse_calendar_ops(text)
     assert ops and ops[0]["op"] == "add"
     assert "CALENDAR_OP" not in strip_calendar_ops(text)
 
+
+def main() -> None:
+    assert normalize_start_at("2026-08-04 15:30") == "2026-08-04T15:30:00"
     # Repro the 2026-10-27 launcher.log TypeError without MainWindow.
     _assert_remind_compare_safe("2026-11-04T10:30:00+09:00")
     _assert_remind_compare_safe("2026-08-04T10:00:00")
@@ -78,9 +80,23 @@ def main() -> None:
         wiki.sync_schedule_markdown(events_as_dicts(list_events(db)))
         assert (wiki.user_root / "schedule" / "index.md").is_file()
         assert delete_event(db, ev.id)
+        from types import SimpleNamespace
+        from iris.system.control_surface import ActionRegistry
+        from iris.ui.control_actions.workspace import register_workspace_actions
+        registry = ActionRegistry()
+        host = SimpleNamespace(_db=db, _workspace_mode="", _sync_calendar_wiki=lambda: None)
+        register_workspace_actions(host, registry)
+        registry.set_human_confirm(lambda *_: True)
+        added = registry.invoke("calendar.add_event", {"title": "tool event", "start_at": "2026-12-03T09:00:00+09:00"})
+        assert added["ok"], added
+        listed = registry.invoke("calendar.list_events", {})
+        assert any(row["title"] == "tool event" for row in listed["result"]["events"])
+        denied = registry.invoke("calendar.add_event", {"title": "missing time"})
+        assert not denied["ok"]
         db._conn.close()
     print("calendar self-check ok")
 
 
 if __name__ == "__main__":
+    check_legacy_text_compat()
     main()

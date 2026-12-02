@@ -144,7 +144,8 @@ def test_benchmark_execution_record_stays_out_of_wiki_and_preserves_metrics(tmp_
     assert metrics["reasoning_tokens_separable"] is False
     assert metrics["token_limit_exceeded"] is False
     assert store.finish("bench-1", "success", "answer")
-    assert store.list_runs()[0]["training_eligible"] is False
+    assert store.list_runs() == []
+    assert store.list_runs(include_benchmark=True)[0]["training_eligible"] is False
 
 
 def test_benchmark_provider_request_rejects_context_drift_and_extra_call():

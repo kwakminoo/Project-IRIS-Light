@@ -1,0 +1,58 @@
+{
+  "label": "reload-1",
+  "tokenizer_input_with_json_framing": 26,
+  "context": 131072,
+  "reserved_generation": 16384,
+  "input_budget": 110592,
+  "response": {
+    "id": "chatcmpl-190",
+    "object": "chat.completion",
+    "created": 1796193256,
+    "model": "gpt-oss:20b",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "101"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 80,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 40,
+      "total_tokens": 120
+    }
+  },
+  "prompt_tokens": 80,
+  "generated_tokens": 40,
+  "finish_reason": "stop",
+  "status": "PASS",
+  "seconds": 1.2059985999985656,
+  "peak_vram_mib": 15695,
+  "min_commit_free": 10736246784,
+  "min_ram_free": 18392424448,
+  "samples": [
+    {
+      "disk_free": 205390417920,
+      "ram_free": 19881029632,
+      "commit_free": 12797743104,
+      "gpu_used_mib": 15399,
+      "gpu_utilization": 3,
+      "time": 1796193254.9393454
+    },
+    {
+      "disk_free": 205390405632,
+      "ram_free": 18392424448,
+      "commit_free": 10736246784,
+      "gpu_used_mib": 15695,
+      "gpu_utilization": 6,
+      "time": 1796193256.0085478
+    }
+  ]
+}

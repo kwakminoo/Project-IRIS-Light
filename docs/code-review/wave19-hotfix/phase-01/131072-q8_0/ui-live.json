@@ -1,0 +1,9 @@
+{
+  "allocated": 131072,
+  "effective": 131072,
+  "ordinary_generation_reserve": 8192,
+  "ordinary_input_budget": 118784,
+  "benchmark_generation_reserve": 16384,
+  "benchmark_input_budget": 110592,
+  "source": "Real MainWindow gauge, live /api/ps, isolated test-mode Qt window"
+}

@@ -1,0 +1,240 @@
+{
+  "run_id": "wave19-hotfix03-essential-01",
+  "status": "GPU_VALIDATION_PENDING",
+  "formal": false,
+  "totals": {
+    "planned": 120,
+    "attempted": 0,
+    "valid_scored": 0,
+    "verified_success": 0,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 120
+  },
+  "benchmarks": [
+    {
+      "benchmark": "ifeval",
+      "track": "B",
+      "planned": 10,
+      "attempted": 0,
+      "valid_scored": 0,
+      "verified_success": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 10,
+      "scoring_completion_rate": 0.0,
+      "verified_success_per_plan": 0.0,
+      "official_scores": null,
+      "cohorts": {
+        "linked": {
+          "planned": 5,
+          "scored": 0
+        },
+        "independent": {
+          "planned": 5,
+          "scored": 0
+        }
+      }
+    },
+    {
+      "benchmark": "ifeval",
+      "track": "C",
+      "planned": 10,
+      "attempted": 0,
+      "valid_scored": 0,
+      "verified_success": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 10,
+      "scoring_completion_rate": 0.0,
+      "verified_success_per_plan": 0.0,
+      "official_scores": null,
+      "cohorts": {
+        "linked": {
+          "planned": 5,
+          "scored": 0
+        },
+        "independent": {
+          "planned": 5,
+          "scored": 0
+        }
+      }
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "B",
+      "planned": 30,
+      "attempted": 0,
+      "valid_scored": 0,
+      "verified_success": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 30,
+      "scoring_completion_rate": 0.0,
+      "verified_success_per_plan": 0.0,
+      "official_scores": null,
+      "cohorts": {
+        "linked": {
+          "planned": 14,
+          "scored": 0
+        },
+        "independent": {
+          "planned": 16,
+          "scored": 0
+        }
+      }
+    },
+    {
+      "benchmark": "bfcl",
+      "track": "C",
+      "planned": 30,
+      "attempted": 0,
+      "valid_scored": 0,
+      "verified_success": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 30,
+      "scoring_completion_rate": 0.0,
+      "verified_success_per_plan": 0.0,
+      "official_scores": null,
+      "cohorts": {
+        "linked": {
+          "planned": 14,
+          "scored": 0
+        },
+        "independent": {
+          "planned": 16,
+          "scored": 0
+        }
+      }
+    },
+    {
+      "benchmark": "tau2",
+      "track": "B",
+      "planned": 15,
+      "attempted": 0,
+      "valid_scored": 0,
+      "verified_success": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 15,
+      "scoring_completion_rate": 0.0,
+      "verified_success_per_plan": 0.0,
+      "official_scores": null,
+      "cohorts": {
+        "linked": {
+          "planned": 6,
+          "scored": 0
+        },
+        "independent": {
+          "planned": 9,
+          "scored": 0
+        }
+      }
+    },
+    {
+      "benchmark": "tau2",
+      "track": "C",
+      "planned": 15,
+      "attempted": 0,
+      "valid_scored": 0,
+      "verified_success": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 15,
+      "scoring_completion_rate": 0.0,
+      "verified_success_per_plan": 0.0,
+      "official_scores": null,
+      "cohorts": {
+        "linked": {
+          "planned": 6,
+          "scored": 0
+        },
+        "independent": {
+          "planned": 9,
+          "scored": 0
+        }
+      }
+    },
+    {
+      "benchmark": "swebench",
+      "track": "B",
+      "planned": 5,
+      "attempted": 0,
+      "valid_scored": 0,
+      "verified_success": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 5,
+      "scoring_completion_rate": 0.0,
+      "verified_success_per_plan": 0.0,
+      "official_scores": null,
+      "cohorts": {
+        "linked": {
+          "planned": 5,
+          "scored": 0
+        },
+        "independent": {
+          "planned": 0,
+          "scored": 0
+        }
+      }
+    },
+    {
+      "benchmark": "swebench",
+      "track": "C",
+      "planned": 5,
+      "attempted": 0,
+      "valid_scored": 0,
+      "verified_success": 0,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 5,
+      "scoring_completion_rate": 0.0,
+      "verified_success_per_plan": 0.0,
+      "official_scores": null,
+      "cohorts": {
+        "linked": {
+          "planned": 5,
+          "scored": 0
+        },
+        "independent": {
+          "planned": 0,
+          "scored": 0
+        }
+      }
+    }
+  ],
+  "common_scored_comparisons": [
+    {
+      "benchmark": "ifeval",
+      "common_scored_tasks": 0,
+      "scores": null,
+      "delta_C_minus_B": null
+    },
+    {
+      "benchmark": "bfcl",
+      "common_scored_tasks": 0,
+      "scores": null,
+      "delta_C_minus_B": null
+    },
+    {
+      "benchmark": "tau2",
+      "common_scored_tasks": 0,
+      "scores": null,
+      "delta_C_minus_B": null
+    },
+    {
+      "benchmark": "swebench",
+      "common_scored_tasks": 0,
+      "scores": null,
+      "delta_C_minus_B": null
+    }
+  ],
+  "limitations": [
+    "Development subset only",
+    "Seed backend determinism unverified",
+    "Synthetic smoke excluded from official scores",
+    "Do not pool old code/profile runs"
+  ]
+}

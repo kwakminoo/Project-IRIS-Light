@@ -1,0 +1,67 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+____________ test_explicit_plan_rejects_unknown_and_duplicate_ids _____________
+
+    def test_explicit_plan_rejects_unknown_and_duplicate_ids():
+        datasets = {'ifeval': [{'id': 'a'}, {'id': 'b'}]}
+>       assert runner.validate_plan(datasets, {'ifeval': ['b']}) == {'ifeval': ['b']}
+               ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'iris.benchmark.runner' has no attribute 'validate_plan'
+
+tests\test_wave19_hotfix_phase03.py:12: AttributeError
+_________ test_swe_contract_contains_actions_without_private_answers __________
+
+    def test_swe_contract_contains_actions_without_private_answers():
+        row = {'prompt': 'Fix the public issue', 'private': {'patch': 'SECRET', 'test_patch': 'SECRET'}}
+>       prompt = swe_adapter.coding_prompt(row)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'iris.benchmark.swe_adapter' has no attribute 'coding_prompt'
+
+tests\test_wave19_hotfix_phase03.py:20: AttributeError
+__ test_native_artifact_projection_preserves_full_result_and_isolates_tasks ___
+
+tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-723/test_native_artifact_projectio0')
+
+    def test_native_artifact_projection_preserves_full_result_and_isolates_tasks(tmp_path):
+        task = {'prompt': 'task', 'tools': [{'type': 'function', 'function': {'name': 'read_log',
+                'parameters': {'type': 'object'}}}], 'profile': {**profile(), 'result_artifacts': True,
+                'max_tool_calls': 8}, 'base_url': 'http://127.0.0.1:11435'}
+        session = providers.LocalSession(task, tmp_path / 'one')
+        original = {'ok': True, 'stdout': 'x\n' * 3000 + 'ERROR FINAL', 'exit_code': 0}
+        calls = []
+>       value = session.invoke_native('read_log', {}, lambda *a: calls.append(a) or original)
+                ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'LocalSession' object has no attribute 'invoke_native'
+
+tests\test_wave19_hotfix_phase03.py:32: AttributeError
+___________ test_low_commit_guard_refuses_before_any_model_request ____________
+
+tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-723/test_low_commit_guard_refuses_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001187B29F5C0>
+
+    def test_low_commit_guard_refuses_before_any_model_request(tmp_path, monkeypatch):
+        p = {**profile(), 'min_commit_free_bytes': 8 * 1024**3}
+        session = providers.LocalSession({'prompt': 'task', 'tools': [], 'profile': p,
+                                          'base_url': 'http://127.0.0.1:11435'}, tmp_path)
+        monkeypatch.setattr(swe_adapter, 'resources', lambda: {'commit_free': 7 * 1024**3})
+        monkeypatch.setattr(session, 'verify', lambda: pytest.fail('must not contact provider'))
+        with pytest.raises(RuntimeError, match='memory resource gate'):
+>           session.complete([{'role': 'user', 'content': 'task'}], [])
+
+tests\test_wave19_hotfix_phase03.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+iris\benchmark\providers.py:127: in complete
+    self.verify()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+>   monkeypatch.setattr(session, 'verify', lambda: pytest.fail('must not contact provider'))
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: must not contact provider
+
+tests\test_wave19_hotfix_phase03.py:48: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_hotfix_phase03.py::test_explicit_plan_rejects_unknown_and_duplicate_ids
+FAILED tests/test_wave19_hotfix_phase03.py::test_swe_contract_contains_actions_without_private_answers
+FAILED tests/test_wave19_hotfix_phase03.py::test_native_artifact_projection_preserves_full_result_and_isolates_tasks
+FAILED tests/test_wave19_hotfix_phase03.py::test_low_commit_guard_refuses_before_any_model_request
+4 failed in 0.12s

@@ -1,0 +1,5 @@
+{
+  "correct": false,
+  "tool_calls": 0,
+  "failure": "Model returned tool-like JSON as content; no real tool invocation"
+}

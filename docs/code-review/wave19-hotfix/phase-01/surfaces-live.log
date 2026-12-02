@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-hotfix\phase-01\surfaces-live.py", line 45, in <module>
+    assert not failed and finished and finished[-1].strip() == '62', results[surface]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'answer': [], 'errors': ['No LLM provider configured. Run `hermes model` to select a provider, or run `hermes setup` for first-time configuration.'], 'calls': [], 'seconds': 14.455527999998594, 'layers': {'advertised': 131072, 'user_configured': None, 'requested': None, 'effective_loaded': 131072, 'safe_usable_budget': 131072, 'reserved_output': None, 'tool_schema_budget': None, 'loaded_status': 'OBSERVED', 'budget_source': 'loaded'}}
