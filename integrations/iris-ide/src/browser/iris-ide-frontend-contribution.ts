@@ -641,9 +641,15 @@ export class IrisIdeFrontendContribution implements FrontendApplicationContribut
         if (!editor?.uri) {
             return null;
         }
-        const rel = editor.uri.path.toString();
-        const sel = editor.selection;
-        const pos = editor.cursor;
+        let sel;
+        let pos;
+        try {
+            sel = editor.selection;
+            pos = editor.cursor;
+        } catch {
+            // Monaco has no position while its model is being detached; omit this editor until the next sync.
+            return null;
+        }
         const doc = editor.document;
         let version: number | undefined;
         try {

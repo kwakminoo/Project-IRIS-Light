@@ -1,0 +1,10 @@
+{
+  "observed_head": "3855c74c8cfe804450f4e6daeea2dc4d8abd4376",
+  "frozen_code_version": "0f3bb0df9b5c446678bc04ad6338e9a26db326d872d9cc855afb6e64ca8279f6",
+  "code_unchanged_since_freeze": true,
+  "commit_performed_by_this_task": false,
+  "official_attempts": 0,
+  "official_not_run": 120,
+  "status": "GPU_VALIDATION_PENDING",
+  "latest_preflight": "preflight-20261202-183407.json"
+}

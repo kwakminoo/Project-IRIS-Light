@@ -1,0 +1,58 @@
+{
+  "PRODUCT_READY": false,
+  "BASELINE_READY": false,
+  "wave2_status": "BLOCKED",
+  "GPU_VALIDATION_PENDING": true,
+  "baseline_allowed": false,
+  "independent_iris_model_training": "Not blocked by these product gates; separate resource/pre-training-data policy applies.",
+  "source_code_version": "9663ffa12f43f3357eb516553f4ecb20ca1b1e5167fcccfa796738d425f6f4d6",
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "profile": {
+    "context": 131072,
+    "kv_cache": "q8_0",
+    "quantization": "MXFP4",
+    "parallel": 1,
+    "reasoning_effort": "high",
+    "cloud_fallback": false,
+    "product_max_generation_tokens": 16384
+  },
+  "actual_model_profile_this_phase": "NOT_OBSERVED: target model unloaded",
+  "isolated_real_app_ide_probe": "PASS; handwritten smoke only, not PDF acceptance",
+  "scenarios": [
+    {
+      "id": "react",
+      "source": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\프론트앤드 프로그래밍\\13. 리액트2.pdf",
+      "sha256": "a3084dbf4c515470b0fc3a15f5e90cba522c950c57dd8733dc716262da825d78",
+      "original_hash_matches": true,
+      "prior_report_total_pages": 71,
+      "request": "리엑트2실습 이라는 폴더를 만들어주고 이 자료에 있는 실습 코드를 모두 구현해줘.",
+      "status": "NOT_RUN",
+      "attempts_this_phase": 0,
+      "files": [],
+      "document_coverage": null,
+      "syntax": "NOT_RUN",
+      "imports_or_build": "NOT_RUN",
+      "safe_execution": "NOT_RUN",
+      "reason": "GPU_VALIDATION_PENDING; protected cold-load/runtime prerequisites unmet",
+      "prior_phase04_failure_preserved": true
+    },
+    {
+      "id": "computer_vision",
+      "source": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\컴퓨터비전\\컴퓨터비전_08_백찬은.pdf",
+      "sha256": "913bd1b7e1ba25c87458ceaf53e6db61b93b8bf414d2dc84fa2c1af6eb442801",
+      "original_hash_matches": true,
+      "prior_report_total_pages": 45,
+      "request": "이 자료에 있는 실습 코드들을 각각 구현해줘.",
+      "status": "NOT_RUN",
+      "attempts_this_phase": 0,
+      "files": [],
+      "document_coverage": null,
+      "syntax": "NOT_RUN",
+      "imports_or_build": "NOT_RUN",
+      "safe_execution": "NOT_RUN",
+      "reason": "GPU_VALIDATION_PENDING; protected cold-load/runtime prerequisites unmet",
+      "prior_phase04_failure_preserved": true
+    }
+  ]
+}

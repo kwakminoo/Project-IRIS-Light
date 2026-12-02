@@ -235,6 +235,7 @@ class IrisAgentChatWorker(QThread):
         self._reasoning_effort = reasoning_effort
         self._auto_compact = auto_compact
         self._execution_history = execution_history
+        self.completion_status = "unverified"
         self._speak_surface = current_speak_surface()
         self._cancel = False
         self._cancel_token = CancelToken()
@@ -410,6 +411,7 @@ class IrisAgentChatWorker(QThread):
                         if event.text:
                             self.reasoning.emit(event.text)
                     elif isinstance(event, TurnFinished):
+                        self.completion_status = event.completion_status
                         joined = "".join(content_parts)
                         done = event.text or ""
                         text = done if done.strip() else joined
@@ -427,6 +429,9 @@ class IrisAgentChatWorker(QThread):
                         _watch_trace("cancelled")
                         return
                     elif isinstance(event, TurnFailed):
+                        self.completion_status = ("unverified" if event.error.code is EngineErrorCode.COMPLETION_UNVERIFIED
+                                                  else "partial" if event.error.code is EngineErrorCode.MODEL_OUTPUT_LIMIT and tool_started
+                                                  else "failed")
                         last_error = event.error.user_message or event.error.detail
                         if event.error.code in (EngineErrorCode.MODEL_NOT_FOUND, EngineErrorCode.MODEL_CONNECTION):
                             self.failed.emit(last_error)

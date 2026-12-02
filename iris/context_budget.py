@@ -6,7 +6,7 @@ TARGET_AFTER_COMPACT = 0.70
 
 
 def generation_reserve(window: int) -> int:
-    return min(8192, max(64, window // 4))
+    return min(16384 if window >= 131072 else 8192, max(64, window // 4))
 
 
 def safety_margin(window: int) -> int:

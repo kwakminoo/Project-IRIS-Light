@@ -2,8 +2,6 @@
 import csv
 import json
 from collections import Counter
-from datetime import datetime, timezone, timedelta
-from pathlib import Path
 
 from prepare import ROOT, OUT, read, sha
 from iris.benchmark.core import atomic_json

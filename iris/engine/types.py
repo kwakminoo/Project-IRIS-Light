@@ -205,6 +205,7 @@ class ReasoningDelta:
 @dataclass(frozen=True)
 class TurnFinished:
     text: str
+    completion_status: str = "success"
 
 
 @dataclass(frozen=True)

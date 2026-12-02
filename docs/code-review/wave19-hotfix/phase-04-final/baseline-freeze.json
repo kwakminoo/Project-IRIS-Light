@@ -1,0 +1,11 @@
+{
+  "run_id": "wave19-hotfix04-final-essential-01",
+  "previous_run_id": "wave19-hotfix03-essential-01",
+  "previous_code_version": "0f3bb0df9b5c446678bc04ad6338e9a26db326d872d9cc855afb6e64ca8279f6",
+  "code_version": "9663ffa12f43f3357eb516553f4ecb20ca1b1e5167fcccfa796738d425f6f4d6",
+  "selection_unchanged": true,
+  "selection_sha256": "bf75c6acfd05398d1ecb29af1ca5495b8e49c093f3ad68707dc46d6ed573c2ad",
+  "manifest_sha256": "ed3e4068147dc3a7940801b76241662bd0a4e76b970f7e1bf1a7c804382767f6",
+  "profile_sha256": "44bc8279f69d41673b3ca865497cb53bee65aaf27caef5b65777b96309118e62",
+  "canonical_manifest": ".tmp\\iris-benchmark\\runs\\wave19-hotfix04-final-essential-01\\manifest.json"
+}

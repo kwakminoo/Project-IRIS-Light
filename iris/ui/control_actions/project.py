@@ -91,6 +91,7 @@ def project_write_file(window: ProjectHost, args: dict[str, Any]) -> dict[str, A
         if do_open and session_err:
             return err_result("project.write_file", session_err)
     if session is not None and session.ide_id == "iris_ide":
+        write_status = "not_written"
         # Policy A: open/tab fail = err, but on_disk/content_match stay honest so
         # Verify/CHAT_ONLY do not treat disk-ok as "file never created".
         def _open_fail_payload(
@@ -110,6 +111,10 @@ def project_write_file(window: ProjectHost, args: dict[str, Any]) -> dict[str, A
                     "rel_path": norm_rel,
                     "on_disk": on_disk,
                     "content_match": match,
+                    "status": "partial" if match else "failed",
+                    "write_status": write_status if match else "unverified",
+                    "editor_status": "failed",
+                    "retry_action": "ide.open_file" if match else "inspect_file",
                     "opened": False,
                     "visible": False,
                     "via": (open_out or {}).get("via") if isinstance(open_out, dict) else None,
@@ -147,15 +152,21 @@ def project_write_file(window: ProjectHost, args: dict[str, Any]) -> dict[str, A
                 return _logged(written)
             abs_path.parent.mkdir(parents=True, exist_ok=True)
             if abs_path.is_file():
+                unchanged = utf8_content_matches(abs_path, text)
+                if unchanged:
+                    write_status = "unchanged"
                 open_out, open_err = _open_tab(client, norm_rel)
                 if open_err:
                     return _open_fail_payload(path_s, norm_rel, text, open_err, open_out)
-                saved = _bridge_call_pumping(lambda: client.write_file(norm_rel, text))
-                saved_ok, save_err = iris_ide_save_ok(saved)
-                if not saved_ok:
-                    return _open_fail_payload(path_s, norm_rel, text, save_err, open_out)
+                if not unchanged:
+                    saved = _bridge_call_pumping(lambda: client.write_file(norm_rel, text))
+                    saved_ok, save_err = iris_ide_save_ok(saved)
+                    if not saved_ok:
+                        return _open_fail_payload(path_s, norm_rel, text, save_err, open_out)
+                    write_status = "written"
             else:
                 _bridge_call_pumping(lambda: client.create_file(norm_rel, text))
+                write_status = "written"
                 open_out, open_err = _open_tab(client, norm_rel)
                 if open_err:
                     return _open_fail_payload(path_s, norm_rel, text, open_err, open_out)
@@ -166,6 +177,9 @@ def project_write_file(window: ProjectHost, args: dict[str, Any]) -> dict[str, A
                 "bytes": len(text.encode("utf-8")),
                 "on_disk": True,
                 "content_match": match,
+                "status": "complete" if match else "failed",
+                "write_status": write_status if match else "unverified",
+                "editor_status": "opened",
                 "opened": True,
                 "visible": True,
                 "typed": False,

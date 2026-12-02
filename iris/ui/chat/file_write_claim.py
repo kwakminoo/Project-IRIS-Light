@@ -90,7 +90,16 @@ def turn_write_evidence(
 
 
 def file_create_goal(goal: str) -> FileCreateGoal:
-    return FileCreateGoal(bool(_FILE_GOAL_RE.search(goal or "")))
+    return FileCreateGoal(bool(_FILE_GOAL_RE.search(goal or "")) or requires_file_execution(goal))
+
+
+def requires_file_execution(goal: str) -> bool:
+    text = (goal or "").split("IRIS supplied attachment data", 1)[0].strip()
+    if re.search(r"(?i)\b(?:explain|how to)\b|방법.*(?:설명|알려)|예시.*(?:보여|설명)", text):
+        return False
+    return bool(re.search(
+        r"(?is)(?:코드|파일|폴더|프로젝트|실습).*(?:구현해|작성해|생성해|수정해|만들어|고쳐)"
+        r"|\b(?:implement|create|write|modify|fix|build)\b.*\b(?:files?|project|app|code|examples?)\b", text))
 
 
 def named_rel_paths(text: str) -> list[str]:

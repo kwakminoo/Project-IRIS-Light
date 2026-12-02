@@ -26,7 +26,7 @@ def test_native_gpt_oss_preserves_observed_128k_and_bounds_generation():
          patch('iris.infrastructure.ollama_client.urlopen', return_value=Response()) as send:
         list(client.stream_chat('gpt-oss:20b', [{'role':'user','content':'hello'}]))
     payload = json.loads(send.call_args.args[0].data)
-    assert payload['options'] == {'num_ctx':131072, 'num_predict':8192}
+    assert payload['options'] == {'num_ctx':131072, 'num_predict':16384}
     assert payload['think'] == 'high'
 
 
@@ -75,7 +75,7 @@ def test_ordinary_tool_followup_rechecks_gpt_oss_allocation(changed):
                             _iris_ollama_client=SimpleNamespace(loaded_context_length=lambda _: observed[0]))
     with patch.dict(sys.modules, {'agent':ModuleType('agent'),'agent.model_metadata':metadata}):
         _instrument_ollama_context(agent, {'model':'gpt-oss:20b','auto_compact':False}, 131072, True, 'high')
-        assert agent._build_api_kwargs()['max_tokens'] == 8192
+        assert agent._build_api_kwargs()['max_tokens'] == 16384
         observed[0] = changed
         with pytest.raises(RuntimeError, match='allocated_context'):
             agent._build_api_kwargs()

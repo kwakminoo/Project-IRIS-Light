@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.139" timestamp="2026-12-02T19:24:03.417410+09:00" hostname="PC1"><testcase classname="tests.test_wave19_final_recovery" name="test_ide_command_verification_needs_exit_code" time="0.050"><failure message="assert None is not None">def test_ide_command_verification_needs_exit_code():
+        from iris.engine.runtime import _explicit_completion_requirement, _missing_completion_evidence
+        requirement = _explicit_completion_requirement("프로젝트 테스트를 실행해줘", "companion")
+&gt;       assert requirement is not None
+E       assert None is not None
+
+tests\test_wave19_final_recovery.py:203: AssertionError</failure></testcase></testsuite></testsuites>

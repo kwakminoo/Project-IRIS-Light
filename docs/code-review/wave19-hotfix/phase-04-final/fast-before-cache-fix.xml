@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="79" time="4.462" timestamp="2026-12-02T19:28:44.097424+09:00" hostname="PC1"><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.ui._check_pdf_page_range-main]" time="0.316" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.knowledge._check_extraction_cache-main]" time="0.062" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.infrastructure._check_native_tool_hermes_disabled-main]" time="0.010" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.system._check_speaktools_single_authority-main]" time="0.006" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_product_no_gateway_spawn_module]" time="0.016" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_supervisor_default_no_gateway]" time="0.001" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_sidecar_only_engine_source]" time="0.000" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_apply_env_to_hermes_script_retired]" time="0.000" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.system._check_gateway_legacy_isolated-check_sidecar_cleanup_is_owned]" time="0.000" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.ui._check_calendar-main]" time="0.040" /><testcase classname="tests.test_core_self_checks" name="test_existing_self_check[iris.ui._check_calendar-check_legacy_text_compat]" time="0.000" /><testcase classname="tests.test_document_contracts" name="test_code_import_request_does_not_trigger_attachment_wiki_save" time="0.006" /><testcase classname="tests.test_document_contracts" name="test_behavior_gate_rejects_reintroduced_early_exit" time="0.027" /><testcase classname="tests.test_document_contracts" name="test_retired_compatibility_never_executes_or_exposes_parser" time="0.031" /><testcase classname="tests.test_hermes_workers_engine.InternalHealthWorkerTests" name="test_constructs_without_gateway_url" time="0.000" /><testcase classname="tests.test_hermes_workers_engine.InternalHealthWorkerTests" name="test_engine_failed_emits_diagnostic_detail" time="0.001" /><testcase classname="tests.test_hermes_workers_engine.InternalHealthWorkerTests" name="test_engine_ready_finishes_ok_without_starting_8642" time="0.000" /><testcase classname="tests.test_hermes_workers_engine.InternalHealthWorkerTests" name="test_engine_ready_syncs_engine_home_without_reconnecting_gateway" time="0.001" /><testcase classname="tests.test_hermes_workers_engine.InternalChatWorkerTests" name="test_cancel_before_send_does_not_start_a_turn" time="0.001" /><testcase classname="tests.test_hermes_workers_engine.InternalChatWorkerTests" name="test_constructs_without_gateway_url" time="0.000" /><testcase classname="tests.test_hermes_workers_engine.InternalChatWorkerTests" name="test_internal_chat_uses_an_independent_sidecar_fork" time="0.001" /><testcase classname="tests.test_hermes_workers_engine.InternalChatWorkerTests" name="test_maps_delta_and_finished" time="0.001" /><testcase classname="tests.test_hermes_workers_engine.InternalChatWorkerTests" name="test_turn_cancelled_is_silent" time="0.001" /><testcase classname="tests.test_hermes_workers_engine.CloseEventShutdownTests" name="test_close_event_source_calls_shared_engine_shutdown" time="0.001" /><testcase classname="tests.test_hermes_workers_engine.ControlSyncWorkerTests" name="test_control_sync_finishes_from_report_without_gateway" time="0.001" /><testcase classname="tests.test_hermes_workers_engine.InternalModelSyncTests" name="test_model_sync_is_noop_on_sidecar_path" time="0.000" /><testcase classname="tests.test_hermes_workers_engine.InternalModelSyncTests" name="test_sync_iris_agent_model_skips_worker_for_sidecar" time="0.001" /><testcase classname="tests.test_iris_engine_turn_pipe.SidecarTurnPipeTests" name="test_native_tool_request_survives_unavailable_stdout" time="0.008" /><testcase classname="tests.test_iris_engine_turn_pipe.SidecarTurnPipeTests" name="test_stdin_close_exits_0" time="0.112" /><testcase classname="tests.test_iris_engine_turn_pipe.SidecarTurnPipeTests" name="test_turn_fails_unknown_then_stop_exits_0" time="0.165" /><testcase classname="tests.test_iris_engine_turn_pipe.SidecarTurnPipeTests" name="test_unknown_command_is_protocol_and_child_stays_up" time="0.169" /><testcase classname="tests.test_iris_engine_turn_pipe.EngineTurnPipeTests" name="test_terminal_udp_cannot_block_dispatch_behind_streamed_events" time="0.061" /><testcase classname="tests.test_iris_engine_turn_pipe.EngineTurnPipeTests" name="test_two_turns_keep_the_same_child" time="0.351" /><testcase classname="tests.test_iris_engine_types.ChatTranscriptTests" name="test_parse_accepts_system_history_and_trailing_user" time="0.001" /><testcase classname="tests.test_iris_engine_types.ChatTranscriptTests" name="test_parse_rejects_empty_list" time="0.000" /><testcase classname="tests.test_iris_engine_types.ChatTranscriptTests" name="test_parse_rejects_missing_content" time="0.000" /><testcase classname="tests.test_iris_engine_types.ChatTranscriptTests" name="test_parse_rejects_unknown_role" time="0.000" /><testcase classname="tests.test_iris_engine_types.ChatTranscriptTests" name="test_parse_returns_frozen_transcript" time="0.000" /><testcase classname="tests.test_iris_engine_types.ChatTranscriptTests" name="test_parse_uses_display_content_when_model_content_is_empty" time="0.000" /><testcase classname="tests.test_iris_engine_types.ChatTranscriptTests" name="test_split_for_agent_rejects_non_user_tail" time="0.000" /><testcase classname="tests.test_iris_engine_types.EngineTypeExportTests" name="test_chat_transcript_is_public_and_tool_catalog_is_not" time="0.000" /><testcase classname="tests.test_iris_engine_types.EngineTypeExportTests" name="test_private_catalogs_match_the_grafts" time="0.000" /><testcase classname="tests.test_iris_engine_types.EngineTypeExportTests" name="test_stateless_turn_reuses_iris_agent_inference_target" time="0.000" /><testcase classname="tests.test_test_architecture" name="test_default_runner_is_pytest_fast_gate" time="0.001" /><testcase classname="tests.test_test_architecture" name="test_required_regressions_are_in_default_group" time="1.436" /><testcase classname="tests.test_user_turn_dispatcher.UserTurnDispatcherTests" name="test_busy_submit_waits_until_finish" time="0.001" /><testcase classname="tests.test_user_turn_dispatcher.UserTurnDispatcherTests" name="test_clear_pending_for_leaves_other_sessions" time="0.000" /><testcase classname="tests.test_user_turn_dispatcher.UserTurnDispatcherTests" name="test_clear_pending_returns_items" time="0.000" /><testcase classname="tests.test_user_turn_dispatcher.UserTurnDispatcherTests" name="test_default_ten_sessions_run_and_eleventh_waits" time="0.000" /><testcase classname="tests.test_user_turn_dispatcher.UserTurnDispatcherTests" name="test_idle_submit_dispatches_immediately" time="0.000" /><testcase classname="tests.test_user_turn_dispatcher.UserTurnDispatcherTests" name="test_overflow_emits_dropped_signal" time="0.000" /><testcase classname="tests.test_user_turn_dispatcher.UserTurnDispatcherTests" name="test_queue_preserves_fifo_order" time="0.000" /><testcase classname="tests.test_user_turn_dispatcher.UserTurnDispatcherTests" name="test_two_sessions_run_and_third_waits" time="0.000" /><testcase classname="tests.test_wave17_control_surface" name="test_native_registry_survives_disabled_http_or_bind_failure[False]" time="0.001" /><testcase classname="tests.test_wave17_control_surface" name="test_native_registry_survives_disabled_http_or_bind_failure[True]" time="0.001" /><testcase classname="tests.test_wave18_tool_surface_compact" name="test_compact_prompt_keeps_explicit_get_state_token_visible" time="0.001" /><testcase classname="tests.test_wave18_tool_surface_compact" name="test_compact_surface_has_get_state_ambient_visibility" time="0.001" /><testcase classname="tests.test_wave18_tool_surface_compact" name="test_compact_todo_intent_keeps_get_state_ambient" time="0.001" /><testcase classname="tests.test_wave19_document_intelligence" name="test_lab_interceptor_and_parser_are_retired" time="0.004" /><testcase classname="tests.test_wave19_document_intelligence" name="test_old_control_action_returns_retired_without_io" time="0.000" /><testcase classname="tests.test_wave19_document_intelligence" name="test_system_teaching_uses_generic_document_workflow" time="0.001" /><testcase classname="tests.test_wave19_document_intelligence" name="test_old_memory_teaching_is_migrated_without_deleting_user_memory" time="0.021" /><testcase classname="tests.test_wave19_document_intelligence" name="test_folder_cache_distinguishes_same_size_and_mtime_sources" time="0.041" /><testcase classname="tests.test_wave19_document_intelligence" name="test_structure_without_legacy_labels" time="0.015" /><testcase classname="tests.test_wave19_document_intelligence" name="test_delivery_distinguishes_extraction_from_payload" time="0.018" /><testcase classname="tests.test_wave19_document_intelligence" name="test_pypdf_fallback_has_page_ranges_and_explicit_layout_limit" time="0.014" /><testcase classname="tests.test_wave19_document_intelligence" name="test_attachment_cache_reuse_and_page_delivery" time="0.017" /><testcase classname="tests.test_wave19_document_intelligence" name="test_prior_pdf_body_becomes_retrievable_reference" time="0.016" /><testcase classname="tests.test_wave19_document_intelligence" name="test_recoverable_pdf_failure_continues_normal_agent_turn" time="0.002" /><testcase classname="tests.test_wave19_document_intelligence" name="test_followup_preview_uses_reference_and_changed_file_is_reread" time="0.016"><failure message="TypeError: Attachment.__init__() got an unexpected keyword argument 'document_coverage'">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-741/test_followup_preview_uses_ref0')
+
+    def test_followup_preview_uses_reference_and_changed_file_is_reread(tmp_path):
+        from iris.runtime.attachment_context import prepare_attachments
+        from iris.runtime.attachment_store import AttachmentStore
+        store = AttachmentStore()
+        path = text_pdf(tmp_path / "generic.pdf")
+        first = prepare_attachments([str(path)], store=store)
+        assert "console.log" in first.attachments[0].text
+&gt;       second = prepare_attachments([], store=store)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_wave19_document_intelligence.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+iris\runtime\attachment_context.py:522: in prepare_attachments
+    return store.prepare(query, workspace_root=owner_workspace, cancelled=cancelled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;iris.runtime.attachment_store.AttachmentStore object at 0x0000023DE69A6F50&gt;
+query = ''
+
+    def prepare(self, query="", *, workspace_root="", cancelled=lambda: False):
+        items = []
+        roots = [root for root in self.roots.values() if self.in_workspace(root, workspace_root)]
+        remaining = MAX_CONTEXT_CHARS
+        for root in roots:
+            if cancelled():
+                break
+            self._index_root(root, cancelled)
+            if root.directory:
+                listing = "Folder files:\n" + "\n".join(root.files)
+                budget = min(4000, remaining // max(1, len(roots)))
+                items.append(Attachment(root.id, str(root.path), root.path.name, "inode/directory",
+                    text=listing[:budget], error=root.error, truncated=root.truncated or len(listing) &gt; budget,
+                    attachment_id=root.id, folder_root=str(root.path)))
+                remaining -= min(len(listing), budget)
+        candidates = []
+        for root in roots:
+            if not root.directory:
+                candidates.extend((root.id, relative) for relative in root.files)
+                if root.error:
+                    items.append(Attachment(root.id, str(root.path), root.path.name, "application/octet-stream", error=root.error))
+            else:
+                hits = self.search_attached_files(query, attachment_id=root.id, limit=50, cancelled=cancelled)
+                code_query = any(word in query for word in ("코드", "구현", "함수", "호출")) and "readme" not in query.casefold()
+                if code_query:
+                    source_hits = [h for h in hits if root.files[h["relative_path"]]["extension"] in
+                                   {"py", "pyw", "js", "jsx", "ts", "tsx", "java", "cs", "c", "h", "cpp", "go", "rs", "kt", "php", "rb", "swift"}]
+                    if source_hits:
+                        if "구현" in query:
+                            implementation_hits = [h for h in source_hits
+                                if not h["relative_path"].startswith("installer/payload/")
+                                and not Path(h["relative_path"]).name.startswith(("_check_", "test_", "__init__"))]
+                            named_hits = [h for h in implementation_hits if h["score"] &gt;= 100]
+                            source_hits = named_hits or implementation_hits or source_hits
+                        hits = source_hits
+                explicit = [h for h in hits if h["relative_path"].casefold() in query.casefold()]
+                chosen = [h["relative_path"] for h in (explicit or hits)[:6]]
+                if not chosen:
+                    chosen = sorted(root.files, key=lambda p: (not p.lower().startswith("readme"), p))[:3]
+                # ponytail: unknown extensions stay in the index; scoped file tools can still read text.
+                candidates.extend((root.id, p) for p in chosen if
+                    Path(p).suffix.lower().lstrip(".") in TEXT_EXTENSIONS | IMAGE_EXTENSIONS | {"pdf", "docx", "pptx", "xlsx"}
+                    or Path(p).name.lower() in TEXT_FILENAMES)
+        candidates = candidates[:MAX_FILES]
+        per_file = remaining // max(1, len(candidates))
+        page_request = (re.search(r"\bpage_from\s*=\s*\d+\b", query, re.I)
+                        and re.search(r"\bpage_to\s*=\s*\d+\b", query, re.I))
+        for aid, relative in candidates:
+            if cancelled():
+                break
+            try:
+                root = self.roots[aid]
+                meta = root.files[relative]
+                reference = meta.get("pdf_reference")
+                path = self._resolve(aid, relative)
+                stat = path.stat()
+                if reference and (stat.st_size != reference["size"] or stat.st_mtime != reference["modified_time"]):
+                    meta.pop("pdf_reference", None)
+                    reference = None
+                if reference:
+&gt;                   item = Attachment(path=str(path), folder_root=str(root.path) if root.directory else "", **reference)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   TypeError: Attachment.__init__() got an unexpected keyword argument 'document_coverage'
+
+iris\runtime\attachment_store.py:508: TypeError</failure></testcase><testcase classname="tests.test_wave19_document_intelligence" name="test_nonrecoverable_failure_is_not_forwarded[FILE_ACCESS_DENIED]" time="0.000" /><testcase classname="tests.test_wave19_document_intelligence" name="test_nonrecoverable_failure_is_not_forwarded[PDF_CORRUPTED]" time="0.000" /><testcase classname="tests.test_wave19_document_intelligence" name="test_nonrecoverable_failure_is_not_forwarded[EXTRACTION_CANCELLED]" time="0.000" /><testcase classname="tests.test_wave19_document_intelligence" name="test_attachment_worker_routes_lab_request_into_normal_continuation[vision_spec0]" time="0.017" /><testcase classname="tests.test_wave19_document_intelligence" name="test_attachment_worker_routes_lab_request_into_normal_continuation[vision_spec1]" time="0.015" /><testcase classname="tests.test_wave19_document_intelligence" name="test_mixed_image_code_quality_and_targeted_vision" time="0.035" /><testcase classname="tests.test_wave19_document_intelligence" name="test_short_code_is_preserved_without_claiming_ocr_accuracy" time="0.022" /><testcase classname="tests.test_wave19_document_intelligence" name="test_table_geometry_and_columns_are_candidates" time="0.195" /><testcase classname="tests.test_wave19_document_intelligence" name="test_vision_repair_is_bounded_and_no_vision_stays_unverified" time="0.085" /></testsuite></testsuites>

@@ -749,6 +749,29 @@ class _IrisContextOverflow(RuntimeError):
     pass
 
 
+class _IrisGenerationLimit(_IrisContextOverflow):
+    pass
+
+
+def _record_product_generation(agent: object, record: dict) -> None:
+    agent._iris_product_generated = getattr(agent, "_iris_product_generated", 0) + (record.get("generated_tokens") or record.get("max_tokens") or 0)
+    agent._iris_product_last_length = record.get("finish_reason") == "length"
+    if agent._iris_product_last_length:
+        agent._iris_product_length_streak = getattr(agent, "_iris_product_length_streak", 0) + 1
+
+
+def _check_product_generation(agent: object, messages: list[dict]) -> None:
+    progress = sum(row.get("role") == "tool" for row in messages)
+    if progress > getattr(agent, "_iris_product_tool_results", 0):
+        agent._iris_product_length_streak = 0
+    agent._iris_product_tool_results = progress
+    if getattr(agent, "_iris_product_length_streak", 0) >= 2:
+        raise _IrisGenerationLimit("generation limit: no execution progress after one recovery; work remains unverified")
+    agent._iris_product_calls = getattr(agent, "_iris_product_calls", 0) + 1
+    if agent._iris_product_calls > 32 or getattr(agent, "_iris_product_generated", 0) >= 131072:
+        raise _IrisGenerationLimit("product task generation budget exhausted; work remains unverified")
+
+
 def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: bool | None,
                                reasoning_effort: str | None = None,
                                benchmark_profile: dict | None = None) -> int:
@@ -782,6 +805,22 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
             if model_calls > benchmark_profile.get("max_model_calls", 0):
                 raise _IrisContextOverflow("benchmark model call budget exceeded")
         messages = payload.get("messages") or []
+        if benchmark_profile is None:
+            _check_product_generation(agent, messages)
+            if getattr(agent, "_iris_product_last_length", False) and messages:
+                from iris.ui.chat.file_write_claim import requires_file_execution
+                if any(requires_file_execution(str(row.get("content") or "")) for row in raw.get("messages", []) if row.get("role") == "user"):
+                    messages = [dict(row) for row in messages]
+                    if messages[-1].get("role") == "user" and (
+                            messages[-1].get("_length_continuation_nudge")
+                            or str(messages[-1].get("content", "")).startswith("[System: Your previous response was truncated by the output length limit.")):
+                        messages[-1]["content"] = (
+                            "Continue the authorized unfinished task from actual tool results. "
+                            "Read existing files before changing them; use tools for file work and verification. "
+                            "Chat code and completion claims are not execution evidence. "
+                            "Retrieve missing document pages when needed. Do not repeat completed writes. "
+                            "If blocked, report partial or unverified work and the remaining actions.")
+                        payload["messages"] = messages
         tools = payload.get("tools")
         schema_tokens = estimate_request_tokens_rough([], tools=tools)
         request_budget = input_budget(window, schema_tokens, generation_tokens=reserve)
@@ -822,6 +861,8 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
                 raise _IrisContextOverflow("context window exceeded: estimated prompt and schemas exceed the budgeted Ollama window")
             configured_limit = payload.get("max_tokens")
             payload["max_tokens"] = min(configured_limit, reserve) if type(configured_limit) is int and configured_limit > 0 else reserve
+            if benchmark_profile is None:
+                payload["max_tokens"] = min(payload["max_tokens"], 131072 - getattr(agent, "_iris_product_generated", 0))
             if benchmark_profile is not None:
                 payload["max_tokens"] = benchmark_profile["max_generation_tokens"]
                 if benchmark_profile.get("temperature_supported"):
@@ -1415,6 +1456,8 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
                 record["tool_calls"], record["elapsed_seconds"], record["status"],
             )
             agent._iris_last_completed_index = request["call_index"]
+            if raw.get("benchmark") is not True:
+                _record_product_generation(agent, record)
             if raw.get("benchmark") is True:
                 if record["generated_tokens"] is None:
                     agent._iris_benchmark_usage_unknown = True
@@ -1526,6 +1569,9 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
         )
     else:
         exc = outcome.get("exc")
+        if isinstance(exc, _IrisGenerationLimit):
+            _fail("truncated", str(exc))
+            return
         if isinstance(exc, _IrisContextOverflow):
             _fail("context_overflow", str(exc))
             return
@@ -1550,6 +1596,8 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
             )
     if budget.reason:
         fail = ("tool_error_budget", budget.reason)
+    if raw.get("benchmark") is not True and getattr(agent, "_iris_product_last_length", False):
+        fail = ("truncated", "output limit reached; task is partial or unverified")
     if getattr(agent, "_iris_benchmark_budget_exceeded", False):
         fail = ("generation_budget", "benchmark total generation budget exceeded")
     if getattr(agent, "_iris_benchmark_usage_unknown", False):

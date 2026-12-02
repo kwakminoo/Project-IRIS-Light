@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.073" timestamp="2026-12-02T19:05:38.926563+09:00" hostname="PC1"><testcase classname="tests.test_wave19_final_recovery" name="test_generation_defers_embedding_through_tools_and_releases_on_failure" time="0.004"><failure message="ModuleNotFoundError: No module named 'iris.runtime.model_activity'">def test_generation_defers_embedding_through_tools_and_releases_on_failure():
+&gt;       from iris.runtime.model_activity import generation_slot
+E       ModuleNotFoundError: No module named 'iris.runtime.model_activity'
+
+tests\test_wave19_final_recovery.py:36: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_wave19_final_recovery" name="test_generation_waits_for_inflight_embedding_and_cancel_releases" time="0.000"><failure message="ModuleNotFoundError: No module named 'iris.runtime.model_activity'">def test_generation_waits_for_inflight_embedding_and_cancel_releases():
+        import threading
+&gt;       from iris.runtime.model_activity import generation_slot, embedding_slot
+E       ModuleNotFoundError: No module named 'iris.runtime.model_activity'
+
+tests\test_wave19_final_recovery.py:55: ModuleNotFoundError</failure></testcase></testsuite></testsuites>

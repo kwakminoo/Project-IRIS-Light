@@ -22,7 +22,7 @@ Phase 02 manifest의 구현·검증 파일 10개 해시가 모두 동일했다(`
 | 2000자 잘림 / 모델 projection | VERIFIED | 원본 보존 + 짧은 preview. 이번 Track C 평가 경로에도 저장·재조회 연결; CPU 회귀 및 실제 metadata 성공 |
 | 실행 결과 원본 및 부분 조회 | PARTIAL | Phase 02 실제 search/read PASS, 새 평가 경로는 metadata 실제 PASS + search CPU PASS. 새 실제 content search는 모델 옵션 오류 후 Commit 중단 |
 | 대화 압축 / 원본 보존 | PARTIAL | 원본 history 보존 구현 동일. 기준 평가에서는 양 트랙 compression off, 입력 예산 초과는 거부. 장기 제약 유지 품질은 미확정 |
-| Memory / Wiki | VERIFIED | 개인 데이터 평가 유입 방지: 별도 HOME, skip_memory/context_files, 임시 session. 개인 Wiki 전체 로딩하지 않음 |
+| Memory / Wiki | PARTIAL | 평가 격리는 검증: 별도 HOME, skip_memory/context_files, 임시 session. 개인 Memory/Wiki 관리 전체의 새 실사용 검증은 이번 범위 밖 |
 | 구조화된 작업 상태 | PARTIAL | 기존 Todo/증거 보존 CPU 및 reload 확인 재사용. 장시간 실제 작업 성공은 미검증 |
 | 변경 도구 계약 | VERIFIED | Phase 02 132개 이름/인자 유지 및 artifact_read 추가 계약 재사용. 이번 benchmark 전용 연결은 제품 계약을 재설계하지 않음 |
 | 실제 GPT-OSS 통합 | PARTIAL | 이번 장문 합성 12개 실제 응답, source 1회, 저장·metadata 조회. 파일 수정 및 검사 실패/미완료를 그대로 보존 |
@@ -56,6 +56,8 @@ Phase 02 manifest의 구현·검증 파일 10개 해시가 모두 동일했다(`
 
 Windows/Ubuntu/docker-desktop 프로세스를 확인했다. QLoRA/IRIS-Model 학습 후보는 발견되지 않았다. Docker의 celery/uvicorn/multiprocessing 서비스는 학습으로 분류하지 않는다. 최초 보수적 사전 검사에서 이 서비스를 후보로 오인한 기록을 남기고, 검사만 수정하여 CPU 회귀를 추가했다.
 
-마지막 사전 검사(18:19 KST)의 Commit 여유는 8636518400 bytes, 약 8.04GiB였다. 직전 실제 smoke에서 8GiB 보호 기준을 소진했으므로 새 평가 worker를 위한 시작 기준을 10GiB로 두고, 모델 호출 전 최소 8GiB를 유지한다. 현재 GPU에는 선택한 11437 모델만 로드되어 있었고 11434/11436은 비어 있었다. 자원 부족이 현재 차단 원인이며, 학습 중이라고 보고하지 않는다.
+18:19 KST 사전 검사의 Commit 여유는 8636518400 bytes, 약 8.04GiB였다. 종료 확인(18:34 KST)에서도 9510821888 bytes, 약 8.86GiB로 시작 기준에 못 미쳤다. 직전 실제 smoke에서 8GiB 보호 기준을 소진했으므로 새 평가 worker를 위한 시작 기준을 10GiB로 두고, 모델 호출 전 최소 8GiB를 유지한다. 현재 GPU에는 선택한 11437 모델만 로드되어 있었고 11434/11436은 비어 있었다. 자원 부족이 현재 차단 원인이며, 학습 중이라고 보고하지 않는다.
 
 사용자 프로세스 종료, 모델 강제 재로딩, page-file/Windows 설정 변경, IRIS-Model 수정은 하지 않았다. 평가 진행을 위해 이 보호 기준을 낮추지 않는다.
+
+종료 감사 때 작업 중 Git HEAD가 `3855c74c8cfe804450f4e6daeea2dc4d8abd4376`으로 이동한 것을 관측했다. 이 작업에서는 git commit을 실행하지 않았다. frozen code_version은 계속 일치하므로 source snapshot과 평가 manifest의 코드 계약은 유지된다. 다른 작업의 commit이나 기존 변경을 되돌리지 않았다.

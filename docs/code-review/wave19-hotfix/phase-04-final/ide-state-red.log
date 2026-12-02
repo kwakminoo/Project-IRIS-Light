@@ -1,0 +1,17 @@
+C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\integrations\iris-ide\scripts\test-editor-state.cjs:16
+const closing = { editor: { uri, get cursor() { throw new TypeError('getPosition is null'); }, selection: null } };
+                                                ^
+
+TypeError: getPosition is null
+    at get cursor (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\integrations\iris-ide\scripts\test-editor-state.cjs:16:55)
+    at Handlers.infoFromWidget (evalmachine.<anonymous>:9:28)
+    at Object.<anonymous> (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\integrations\iris-ide\scripts\test-editor-state.cjs:19:23)
+    at Module._compile (node:internal/modules/cjs/loader:1706:14)
+    at Object..js (node:internal/modules/cjs/loader:1839:10)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Function._load (node:internal/modules/cjs/loader:1263:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.19.0

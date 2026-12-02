@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="7" time="0.337" timestamp="2026-12-02T19:08:38.663684+09:00" hostname="PC1"><testcase classname="tests.test_wave19_final_recovery" name="test_write_survives_editor_failure_and_retry_does_not_rewrite" time="0.049" /><testcase classname="tests.test_wave19_final_recovery" name="test_generation_defers_embedding_through_tools_and_releases_on_failure" time="0.051" /><testcase classname="tests.test_wave19_final_recovery" name="test_generation_waits_for_inflight_embedding_and_cancel_releases" time="0.102" /><testcase classname="tests.test_wave19_final_recovery" name="test_128k_reserves_reasoning_and_final_answer_space" time="0.001"><failure message="assert 8192 == 16384&#10; +  where 8192 = &lt;function generation_reserve at 0x000001A27E9A2520&gt;(131072)">def test_128k_reserves_reasoning_and_final_answer_space():
+        from iris.context_budget import generation_reserve, input_budget
+&gt;       assert generation_reserve(131072) == 16384
+E       assert 8192 == 16384
+E        +  where 8192 = &lt;function generation_reserve at 0x000001A27E9A2520&gt;(131072)
+
+tests\test_wave19_final_recovery.py:74: AssertionError</failure></testcase><testcase classname="tests.test_wave19_final_recovery" name="test_implementation_requires_file_evidence_on_both_surfaces" time="0.022"><failure message="assert None is not None">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-732/test_implementation_requires_f0')
+
+    def test_implementation_requires_file_evidence_on_both_surfaces(tmp_path):
+        from iris.engine.runtime import _explicit_completion_requirement, _missing_completion_evidence
+        for surface in ("home", "ide"):
+            requirement = _explicit_completion_requirement("이 자료에 있는 실습 코드들을 각각 구현해줘.", surface)
+&gt;           assert requirement is not None
+E           assert None is not None
+
+tests\test_wave19_final_recovery.py:83: AssertionError</failure></testcase><testcase classname="tests.test_wave19_final_recovery" name="test_length_recovery_stops_after_one_retry_without_execution_progress" time="0.006"><failure message="ImportError: cannot import name '_check_product_generation' from 'iris.engine._sidecar_main' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\engine\_sidecar_main.py)">def test_length_recovery_stops_after_one_retry_without_execution_progress():
+&gt;       from iris.engine._sidecar_main import _check_product_generation, _record_product_generation
+E       ImportError: cannot import name '_check_product_generation' from 'iris.engine._sidecar_main' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\engine\_sidecar_main.py)
+
+tests\test_wave19_final_recovery.py:98: ImportError</failure></testcase><testcase classname="tests.test_wave19_final_recovery" name="test_document_payload_distinguishes_extraction_and_delivery" time="0.011"><failure message="KeyError: 'document_coverage'">def test_document_payload_distinguishes_extraction_and_delivery():
+        from iris.runtime.attachment_context import Attachment
+        doc = Attachment("id", "private.pdf", "example.pdf", "application/pdf", total_pages=3,
+                         truncated=True, page_status=[
+                             {"page": 1, "kind": "text", "delivery": "full"},
+                             {"page": 2, "kind": "text", "delivery": "partial"},
+                             {"page": 3, "kind": "text", "delivery": "none"}])
+&gt;       coverage = doc.payload()["document_coverage"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'document_coverage'
+
+tests\test_wave19_final_recovery.py:116: KeyError</failure></testcase></testsuite></testsuites>

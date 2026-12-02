@@ -170,6 +170,9 @@ def test_followup_preview_uses_reference_and_changed_file_is_reread(tmp_path):
     second = prepare_attachments([], store=store)
     assert "console.log" not in second.model_content("continue")
     assert all(r["delivery"] == "none" for r in second.attachments[0].page_status)
+    coverage = second.attachments[0].payload()["document_coverage"]
+    assert not coverage["full_read"] and coverage["provided_full_pages"] == []
+    assert coverage["additional_read_pages"] == list(range(1, second.attachments[0].total_pages + 1))
     path.unlink()
     text_pdf(path, 3)
     assert prepare_attachments([], store=store).attachments[0].total_pages == 3

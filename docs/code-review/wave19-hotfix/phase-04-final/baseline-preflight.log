@@ -1,0 +1,1 @@
+{"status": "PENDING", "run_id": "wave19-hotfix04-final-essential-01", "reasons": ["Dedicated model is unloaded or identity/context differs. Use the guarded Phase 01 launcher when idle.", "Current runner Q8/128K/Parallel/Flash Attention evidence differs.", "Required product GPU scenarios/system validation remain pending."]}

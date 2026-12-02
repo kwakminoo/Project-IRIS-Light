@@ -125,6 +125,19 @@ class Attachment:
         result.pop("folder_root")
         if result.get("page_status"):
             result["page_status"] = _compact_page_status(result.get("page_status"))
+        if self.total_pages:
+            pages = {row["page"]: row for row in result.get("page_status", [])}
+            full = [n for n, row in pages.items() if row.get("delivery") == "full"]
+            failed = [n for n, row in pages.items() if row.get("error_code") or row.get("kind") == "failed"]
+            missing = [n for n in range(1, self.total_pages + 1) if n not in full or n in failed]
+            result["document_coverage"] = {
+                "total_pages": self.total_pages,
+                "extracted_pages": [n for n, row in pages.items() if row.get("kind") not in {"unread", "failed"}],
+                "provided_full_pages": full,
+                "provided_partial_pages": [n for n, row in pages.items() if row.get("delivery") == "partial"],
+                "failed_pages": failed, "additional_read_pages": missing,
+                "full_read": not (missing or self.truncated or self.incomplete),
+            }
         return result
 
 
@@ -547,6 +560,7 @@ def inference_messages(history: list[dict]) -> list[dict]:
 
 def pdf_reference(metadata: dict) -> dict:
     result = dict(metadata)
+    result.pop("document_coverage", None)  # Derived from current delivery when Attachment.payload() runs.
     result.update(text="PDF evidence retained by reference. Use content_extract with attachment_id, "
                        "relative_path and page_from/page_to to inspect required pages.",
                   structure=[], extracted_text=False, truncated=True, incomplete=True)

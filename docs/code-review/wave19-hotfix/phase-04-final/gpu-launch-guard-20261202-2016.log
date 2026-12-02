@@ -1,0 +1,7 @@
+Exception: C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-hotfix\phase-01\start-verified.ps1:41
+Line |
+  41 |  … ytes) -lt 24GB) { throw 'Need 24 GiB commit headroom for cold load' }
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Need 24 GiB commit headroom for cold load
+
+

@@ -635,6 +635,19 @@ class OllamaClient:
         think: bool | str = True,
         request_observer=None,
     ) -> Iterator[dict[str, Any]]:
+        from iris.runtime.model_activity import generation_slot
+
+        with generation_slot(self.base_url):
+            yield from self._stream_chat(model, messages, think=think, request_observer=request_observer)
+
+    def _stream_chat(
+        self,
+        model: str,
+        messages: list[dict[str, str]],
+        *,
+        think: bool | str = True,
+        request_observer=None,
+    ) -> Iterator[dict[str, Any]]:
         """
         /api/chat NDJSON 스트림.
         yield: thinking/content, normalized usage, terminal state, and raw provider data.

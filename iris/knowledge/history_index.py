@@ -72,11 +72,16 @@ class OllamaEmbedder:
         return self.model_name
 
     def embed(self, texts: list[str]) -> list[list[float]]:
-        if self.keep_alive:
-            return list(self.client.embed(  # type: ignore[attr-defined]
-                self.model_name, list(texts), keep_alive=self.keep_alive
-            ))
-        return list(self.client.embed(self.model_name, list(texts)))  # type: ignore[attr-defined]
+        from iris.runtime.model_activity import embedding_slot
+
+        with embedding_slot(getattr(self.client, "base_url", "")) as acquired:
+            if not acquired:
+                return []  # Unembedded rows remain pending; keyword search still works.
+            if self.keep_alive:
+                return list(self.client.embed(  # type: ignore[attr-defined]
+                    self.model_name, list(texts), keep_alive=self.keep_alive
+                ))
+            return list(self.client.embed(self.model_name, list(texts)))  # type: ignore[attr-defined]
 
 
 @dataclass(frozen=True)

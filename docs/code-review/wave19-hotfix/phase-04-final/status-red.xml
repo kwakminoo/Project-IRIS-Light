@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.219" timestamp="2026-12-02T19:13:01.129657+09:00" hostname="PC1"><testcase classname="tests.test_wave19_final_recovery" name="test_host_does_not_promote_chat_code_or_failed_verification" time="0.075" /><testcase classname="tests.test_wave19_final_recovery" name="test_execution_store_preserves_partial_and_unverified" time="0.063"><failure message="AssertionError: assert False&#10; +  where False = finish('partial', 'partial')&#10; +    where finish = &lt;iris.storage.execution_store.ExecutionStore object at 0x000002439FA87E00&gt;.finish">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-735/test_execution_store_preserves0')
+
+    def test_execution_store_preserves_partial_and_unverified(tmp_path):
+        from iris.storage.execution_store import ExecutionStore
+        from tests.test_execution_store_v2 import run
+        store = ExecutionStore(tmp_path)
+        for status in ("partial", "unverified"):
+            assert store.start(run(status))
+&gt;           assert store.finish(status, status)
+E           AssertionError: assert False
+E            +  where False = finish('partial', 'partial')
+E            +    where finish = &lt;iris.storage.execution_store.ExecutionStore object at 0x000002439FA87E00&gt;.finish
+
+tests\test_wave19_final_recovery.py:136: AssertionError</failure></testcase></testsuite></testsuites>

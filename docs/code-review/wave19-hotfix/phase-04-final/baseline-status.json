@@ -1,0 +1,49 @@
+{
+  "status": "PENDING",
+  "BASELINE_READY": false,
+  "GPU_VALIDATION_PENDING": true,
+  "run_id": "wave19-hotfix04-final-essential-01",
+  "previous_run_id": "wave19-hotfix03-essential-01",
+  "source_code_version": "9663ffa12f43f3357eb516553f4ecb20ca1b1e5167fcccfa796738d425f6f4d6",
+  "selection_unchanged": true,
+  "unique_tasks": 60,
+  "track_tasks": 120,
+  "completed": 0,
+  "NOT_RUN": 120,
+  "by_benchmark": {
+    "ifeval": {
+      "NOT_RUN": 20,
+      "score": null
+    },
+    "bfcl": {
+      "NOT_RUN": 60,
+      "score": null
+    },
+    "tau2": {
+      "NOT_RUN": 30,
+      "score": null
+    },
+    "swebench": {
+      "NOT_RUN": 10,
+      "score": null
+    }
+  },
+  "score": null,
+  "cumulative_execution_seconds": 0,
+  "time_budget_seconds": 14400,
+  "commit_guard_gib": {
+    "cold_load": 24,
+    "warm_start": 10,
+    "inference": 8
+  },
+  "preflight": "preflight-20261202-201633.json",
+  "preflight_reasons": [
+    "Dedicated model is unloaded or identity/context differs. Use the guarded Phase 01 launcher when idle.",
+    "Current runner Q8/128K/Parallel/Flash Attention evidence differs.",
+    "Required product GPU scenarios/system validation remain pending."
+  ],
+  "launcher_failure": "Need 24 GiB commit headroom for cold load",
+  "observed_commit_free_gib": 19.808574676513672,
+  "gpu_inference_started": false,
+  "resume_command": ".venv/Scripts/python.exe -X utf8 docs/code-review/wave19-hotfix/phase-04-final/resume.py --execute"
+}

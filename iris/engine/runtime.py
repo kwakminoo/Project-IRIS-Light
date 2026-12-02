@@ -113,10 +113,12 @@ def current_host_turn_tool_handler() -> Callable[[str, dict[str, object]], dict[
 
 def _explicit_completion_requirement(goal: str, surface: object | None) -> tuple[str, str, bool] | None:
     """Recognize only explicit imperative tool work; ambiguous turns keep normal chat semantics."""
-    if surface != "home":
-        return None
     # The UI may append extracted attachment data to this user message.
     text = str(goal or "").split("IRIS supplied attachment data", 1)[0].strip()
+    from iris.ui.chat.file_write_claim import requires_file_execution
+
+    if requires_file_execution(text):
+        return "project.write_file", "", bool(re.search(r"(?i)\b(?:test|build|verify|validate)\b|검증|검사|테스트", text))
     # ponytail: conservative phrases leave paraphrased goals unverified until intent is structured.
     command = re.search(r"`([^`\r\n]+)`", text)
     english_shell = (re.match(r"(?i)^(?:run|execute)\b", text)
@@ -124,6 +126,12 @@ def _explicit_completion_requirement(goal: str, surface: object | None) -> tuple
     korean_shell = "방법" not in text and re.search(r"(?:명령|셸|쉘).{0,80}(?:실행해|돌려)", text)
     if command and (english_shell or korean_shell):
         return "shell.run", command.group(1).strip(), bool(re.search(r"(?i)\b(?:stdout|output)\b|출력", text))
+    if not re.search(r"(?i)\b(?:explain|how to)\b|방법", text) and re.search(
+            r"(?is)^(?:run|execute|verify|validate)\b.*\b(?:tests?|command|project|file)\b"
+            r"|(?:테스트|명령|빌드|구문|import|프로그램).*(?:실행해|검사해|검증해|확인해)", text):
+        return "execution", "", False
+    if surface != "home":
+        return None
     if re.search(r"(?is)^(?:first\s+)?read\b.*?\bthen\s+(?:ask|obtain|get)\b.*?\bconnected\b.*?\bservice\b", text):
         quoted = re.search(r'"([^"]+)"', text)
         return "local.read_file+mcp", quoted.group(1) if quoted else "", bool(re.search(r"(?i)\b(?:exact|unchanged)\s+values\b", text))
@@ -154,6 +162,19 @@ def _missing_completion_evidence(requirement: tuple[str, str, bool] | None, evid
     if requirement is None:
         return ""
     action, expected, needs_stdout = requirement
+    if action == "execution":
+        return "" if any(row.get("ok") is True and row.get("exit_code") == 0
+                         and row.get("action") in {"project.run", "shell.run"} for row in evidence) else "successful command and exit code"
+    if action == "project.write_file":
+        writes = [row for row in evidence if row.get("action") in {"project.write_file", "project.replace_in_file"}
+                  and row.get("content_match") is True and row.get("on_disk") is True
+                  and Path(str(row.get("path") or "")).is_file()]
+        if not writes:
+            return "verified file write/readback (chat code is not a file)"
+        if needs_stdout and not any(row.get("ok") is True and row.get("exit_code") == 0
+                                    and row.get("action") in {"project.run", "shell.run"} for row in evidence):
+            return "successful verification command and exit code"
+        return ""
     if action == "local.read_file+mcp":
         reads = [row for row in evidence if row.get("action") == "local.read_file" and row.get("ok") is True
                  and row.get("truncated") is not True
@@ -924,6 +945,11 @@ class Engine:
                 "exit_code": payload.get("exit_code"),
                 "stdout": payload.get("stdout") if action == "shell.run" else None,
                 "path": payload.get("path"),
+                "on_disk": payload.get("on_disk"),
+                "content_match": payload.get("content_match"),
+                "editor_status": payload.get("editor_status"),
+                "document_coverage": {key: payload.get(key) for key in ("total_pages", "truncated", "incomplete", "page_status")}
+                if action == "content.extract" else None,
                 "content": payload.get("content") if action == "local.read_file" else None,
                 "truncated": payload.get("truncated") if action == "local.read_file" else None,
                 "root": payload.get("root"),
@@ -1218,6 +1244,14 @@ class Engine:
                             EngineErrorCode.COMPLETION_UNVERIFIED,
                             f"required host tool evidence missing: {missing}",
                         ))
+                    elif requirement and requirement[0] == "project.write_file":
+                        event = TurnFinished((event.text or "") + "\n\n"
+                            "[IRIS 실행 상태: 부분 완료 — 파일 작업 증거 확인. 전체 요청·원문 범위의 구현 완전성은 미검증입니다.]", "partial")
+                    if requirement:
+                        self._record_execution("completion", {
+                            "status": "unverified" if isinstance(event, TurnFailed) else event.completion_status,
+                            "required_action": requirement[0], "evidence": host_evidence,
+                        })
                 elif isinstance(event, TurnFailed):
                     _watch_trace(
                         f"recv fail code={event.error.code} "
@@ -1252,6 +1286,18 @@ class Engine:
 
 
     def run_turn(self, turn: StatelessTurn) -> Iterator[TurnEvent]:
+        from contextlib import nullcontext
+        from iris.runtime.model_activity import generation_slot
+
+        guard = (generation_slot(turn.model.base_url, turn.cancel.cancelled)
+                 if turn.model.ollama else nullcontext(True))
+        with guard as acquired:
+            if not acquired:
+                yield TurnCancelled()
+                return
+            yield from self._run_turn(turn)
+
+    def _run_turn(self, turn: StatelessTurn) -> Iterator[TurnEvent]:
         try:
             if turn.cancel.cancelled():
                 yield TurnCancelled()

@@ -1,0 +1,275 @@
+{
+  "reports": [
+    {
+      "file": "cache-focused-final.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "14",
+          "time": "15.060",
+          "timestamp": "2026-12-02T19:29:40.924062+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "document-focused.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "12",
+          "time": "1.325",
+          "timestamp": "2026-12-02T19:23:03.613060+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "execution-red.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.139",
+          "timestamp": "2026-12-02T19:24:03.417410+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "fast\\fast.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "79",
+          "time": "4.131",
+          "timestamp": "2026-12-02T19:30:14.089808+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "fast-before-cache-fix.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "79",
+          "time": "4.462",
+          "timestamp": "2026-12-02T19:28:44.097424+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "final-runtime-focused.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "33",
+          "time": "30.204",
+          "timestamp": "2026-12-02T19:24:16.911079+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "focused-final.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "12",
+          "time": "14.531",
+          "timestamp": "2026-12-02T19:20:12.565724+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "relevant-core-final.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "130",
+          "time": "10.403",
+          "timestamp": "2026-12-02T19:14:09.406588+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "relevant-core-initial.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "3",
+          "skipped": "0",
+          "tests": "80",
+          "time": "25.153",
+          "timestamp": "2026-12-02T19:10:12.912584+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "stage01-green.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "3",
+          "time": "16.201",
+          "timestamp": "2026-12-02T19:03:52.524859+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "stage01-red.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.131",
+          "timestamp": "2026-12-02T19:03:36.840973+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "stage02-green.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "25",
+          "time": "0.909",
+          "timestamp": "2026-12-02T19:06:11.324089+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "stage02-red.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "2",
+          "skipped": "0",
+          "tests": "2",
+          "time": "0.073",
+          "timestamp": "2026-12-02T19:05:38.926563+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "stage03-contract-red.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "4",
+          "skipped": "0",
+          "tests": "7",
+          "time": "0.337",
+          "timestamp": "2026-12-02T19:08:38.663684+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "stage03-green.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "7",
+          "time": "0.351",
+          "timestamp": "2026-12-02T19:09:55.377455+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "stage03-red.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "1",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.226",
+          "timestamp": "2026-12-02T19:08:22.299053+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "status-red.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "2",
+          "time": "0.219",
+          "timestamp": "2026-12-02T19:13:01.129657+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    },
+    {
+      "file": "worker-status-final.xml",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "38",
+          "time": "1.548",
+          "timestamp": "2026-12-02T19:18:11.127280+09:00",
+          "hostname": "PC1"
+        }
+      ]
+    }
+  ],
+  "counts_overlap": true
+}

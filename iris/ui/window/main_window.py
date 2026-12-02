@@ -3351,6 +3351,8 @@ class MainWindow(QMainWindow):
         """밀린 History 임베딩을 백그라운드로 처리한다. 이미 돌고 있으면 건너뛴다."""
         if getattr(self, "_app_closing", False):
             return
+        if self._runs.running_count():
+            return
         worker = self._history_embed_worker
         if worker is not None and worker.isRunning():
             return
@@ -5685,6 +5687,11 @@ class MainWindow(QMainWindow):
             pass  # ponytail: diagnostics cannot fail chat.
 
     def _finish_execution_run(self, turn_id: str, status: str, text: str) -> None:
+        runs = getattr(self, "_runs", None)
+        slot = runs.owning(turn_id) if runs is not None else None
+        observed = getattr(getattr(slot, "worker", None), "completion_status", None)
+        if status in {"success", "failed"} and observed in {"partial", "unverified"}:
+            status = observed
         try:
             self._execution_history.finish(turn_id, status, text)
         except Exception:
@@ -5972,6 +5979,7 @@ class MainWindow(QMainWindow):
                 if getattr(self, "_app_closing", False):
                     return
                 self._turn_dispatcher.finish_active_turn(fid)
+                self._kick_history_embed()
                 if do_sync:
                     self._sync_voice_conversation_state()
 

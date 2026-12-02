@@ -1,0 +1,106 @@
+.....................................................................F.. [ 91%]
+.......                                                                  [100%]
+================================== FAILURES ===================================
+_______ test_followup_preview_uses_reference_and_changed_file_is_reread _______
+
+tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-741/test_followup_preview_uses_ref0')
+
+    def test_followup_preview_uses_reference_and_changed_file_is_reread(tmp_path):
+        from iris.runtime.attachment_context import prepare_attachments
+        from iris.runtime.attachment_store import AttachmentStore
+        store = AttachmentStore()
+        path = text_pdf(tmp_path / "generic.pdf")
+        first = prepare_attachments([str(path)], store=store)
+        assert "console.log" in first.attachments[0].text
+>       second = prepare_attachments([], store=store)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_wave19_document_intelligence.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+iris\runtime\attachment_context.py:522: in prepare_attachments
+    return store.prepare(query, workspace_root=owner_workspace, cancelled=cancelled)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <iris.runtime.attachment_store.AttachmentStore object at 0x0000023DE69A6F50>
+query = ''
+
+    def prepare(self, query="", *, workspace_root="", cancelled=lambda: False):
+        items = []
+        roots = [root for root in self.roots.values() if self.in_workspace(root, workspace_root)]
+        remaining = MAX_CONTEXT_CHARS
+        for root in roots:
+            if cancelled():
+                break
+            self._index_root(root, cancelled)
+            if root.directory:
+                listing = "Folder files:\n" + "\n".join(root.files)
+                budget = min(4000, remaining // max(1, len(roots)))
+                items.append(Attachment(root.id, str(root.path), root.path.name, "inode/directory",
+                    text=listing[:budget], error=root.error, truncated=root.truncated or len(listing) > budget,
+                    attachment_id=root.id, folder_root=str(root.path)))
+                remaining -= min(len(listing), budget)
+        candidates = []
+        for root in roots:
+            if not root.directory:
+                candidates.extend((root.id, relative) for relative in root.files)
+                if root.error:
+                    items.append(Attachment(root.id, str(root.path), root.path.name, "application/octet-stream", error=root.error))
+            else:
+                hits = self.search_attached_files(query, attachment_id=root.id, limit=50, cancelled=cancelled)
+                code_query = any(word in query for word in ("코드", "구현", "함수", "호출")) and "readme" not in query.casefold()
+                if code_query:
+                    source_hits = [h for h in hits if root.files[h["relative_path"]]["extension"] in
+                                   {"py", "pyw", "js", "jsx", "ts", "tsx", "java", "cs", "c", "h", "cpp", "go", "rs", "kt", "php", "rb", "swift"}]
+                    if source_hits:
+                        if "구현" in query:
+                            implementation_hits = [h for h in source_hits
+                                if not h["relative_path"].startswith("installer/payload/")
+                                and not Path(h["relative_path"]).name.startswith(("_check_", "test_", "__init__"))]
+                            named_hits = [h for h in implementation_hits if h["score"] >= 100]
+                            source_hits = named_hits or implementation_hits or source_hits
+                        hits = source_hits
+                explicit = [h for h in hits if h["relative_path"].casefold() in query.casefold()]
+                chosen = [h["relative_path"] for h in (explicit or hits)[:6]]
+                if not chosen:
+                    chosen = sorted(root.files, key=lambda p: (not p.lower().startswith("readme"), p))[:3]
+                # ponytail: unknown extensions stay in the index; scoped file tools can still read text.
+                candidates.extend((root.id, p) for p in chosen if
+                    Path(p).suffix.lower().lstrip(".") in TEXT_EXTENSIONS | IMAGE_EXTENSIONS | {"pdf", "docx", "pptx", "xlsx"}
+                    or Path(p).name.lower() in TEXT_FILENAMES)
+        candidates = candidates[:MAX_FILES]
+        per_file = remaining // max(1, len(candidates))
+        page_request = (re.search(r"\bpage_from\s*=\s*\d+\b", query, re.I)
+                        and re.search(r"\bpage_to\s*=\s*\d+\b", query, re.I))
+        for aid, relative in candidates:
+            if cancelled():
+                break
+            try:
+                root = self.roots[aid]
+                meta = root.files[relative]
+                reference = meta.get("pdf_reference")
+                path = self._resolve(aid, relative)
+                stat = path.stat()
+                if reference and (stat.st_size != reference["size"] or stat.st_mtime != reference["modified_time"]):
+                    meta.pop("pdf_reference", None)
+                    reference = None
+                if reference:
+>                   item = Attachment(path=str(path), folder_root=str(root.path) if root.directory else "", **reference)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   TypeError: Attachment.__init__() got an unexpected keyword argument 'document_coverage'
+
+iris\runtime\attachment_store.py:508: TypeError
+------------------------------ Captured log call ------------------------------
+INFO     iris.attachments:attachment_context.py:36 stage=extract {"id": "63faad34560c43018252dc1f19cc587c", "path": "C:\\Users\\kwakm\\AppData\\Local\\Temp\\pytest-of-kwakm\\pytest-741\\test_followup_preview_uses_ref0\\generic.pdf", "name": "generic.pdf", "mime": "application/pdf", "bytes": 1751, "chars": 160, "sha256": "b201de5175623531e8f02cc307e249c92f31e19daf1ca044ac7d1107f754305e", "truncated": false, "error": ""}
+============================== warnings summary ===============================
+tests/test_core_self_checks.py::test_existing_self_check[iris.ui._check_calendar-main]
+tests/test_core_self_checks.py::test_existing_self_check[iris.ui._check_calendar-main]
+  C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\storage\calendar_events.py:137: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime.utcnow().isoformat(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-hotfix\phase-04-final\fast\fast.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_wave19_document_intelligence.py::test_followup_preview_uses_reference_and_changed_file_is_reread
+1 failed, 78 passed, 1651 deselected, 2 warnings in 4.49s
+JUnit report: docs\code-review\wave19-hotfix\phase-04-final\fast\fast.xml

@@ -1,0 +1,30 @@
+{
+  "source": {
+    "plugins\\vscode.typescript-language-features\\extension\\deps\\typescript\\lib\\tsserver.js": {
+      "exists": true,
+      "sha256": "e3ccfeec65ec5c470b8ffc5611878a31182650c7e8a062c38a719f83b523edcb"
+    },
+    "lib\\frontend\\bundle.js": {
+      "exists": true,
+      "sha256": "64c792e11a858b4eea0d15327255957cfc41410c43bcda7f2ba825fee19ca9f2"
+    },
+    "bridge\\standalone-bridge.js": {
+      "exists": true,
+      "sha256": "b8b69513299c8e6affd0185db7511b528300f16b823f6af3d9ec35d7344b816e"
+    }
+  },
+  "installed": {
+    "plugins\\vscode.typescript-language-features\\extension\\deps\\typescript\\lib\\tsserver.js": {
+      "exists": false,
+      "sha256": null
+    },
+    "lib\\frontend\\bundle.js": {
+      "exists": true,
+      "sha256": "d19a84b935a08be3e6282f1a1dd320546bac25e159cd5aab81bdea2fccca4d1d"
+    },
+    "bridge\\standalone-bridge.js": {
+      "exists": true,
+      "sha256": "b8b69513299c8e6affd0185db7511b528300f16b823f6af3d9ec35d7344b816e"
+    }
+  }
+}
