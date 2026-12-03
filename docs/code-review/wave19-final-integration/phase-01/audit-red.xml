@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="14" time="0.710" timestamp="2026-12-03T00:27:58.594547+09:00" hostname="PC1"><testcase classname="tests.test_runtime_profile_integration" name="test_profile_is_model_specific_and_keeps_custom_endpoints" time="0.000" /><testcase classname="tests.test_runtime_profile_integration" name="test_normal_model_resolution_uses_profile_endpoint" time="0.006" /><testcase classname="tests.test_runtime_profile_integration" name="test_resource_limits_and_training_evidence[cold-24]" time="0.000" /><testcase classname="tests.test_runtime_profile_integration" name="test_resource_limits_and_training_evidence[warm-10]" time="0.000" /><testcase classname="tests.test_runtime_profile_integration" name="test_resource_limits_and_training_evidence[inference-8]" time="0.000" /><testcase classname="tests.test_runtime_profile_integration" name="test_allocation_is_not_invented_and_identity_drift_is_not_verified" time="0.001" /><testcase classname="tests.test_runtime_profile_integration" name="test_gui_refreshes_loaded_context_and_provider_without_stale_fallback" time="0.304" /><testcase classname="tests.test_runtime_profile_integration" name="test_product_turn_serializes_profile_and_default_effort" time="0.001" /><testcase classname="tests.test_runtime_profile_integration" name="test_tooltip_distinguishes_live_allocation_and_previous_usage" time="0.000" /><testcase classname="tests.test_runtime_profile_integration" name="test_profile_generation_reserves_existing_embedding_endpoints" time="0.001" /><testcase classname="tests.test_runtime_profile_integration" name="test_memory_block_prevents_any_provider_load" time="0.005" /><testcase classname="tests.test_runtime_profile_integration" name="test_product_selection_prepares_profile_in_existing_sync_worker" time="0.001" /><testcase classname="tests.test_runtime_profile_integration" name="test_local_profile_side_calls_keep_resource_guard" time="0.001"><failure message="AssertionError: unguarded API">def test_local_profile_side_calls_keep_resource_guard():
+        from iris.ui.workers.backend_call import BackendRoute, collect_reply
+        route = BackendRoute('agent', 'gpt-oss:20b', target=resolve_iris_agent_inference('gpt-oss:20b'))
+        with patch('iris.ui.workers.backend_call._ollama', return_value='title') as local, \
+             patch('iris.ui.workers.backend_call._api', side_effect=AssertionError('unguarded API')):
+&gt;           assert collect_reply(route, [{'role': 'user', 'content': 'title'}]) == 'title'
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_runtime_profile_integration.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+iris\ui\workers\backend_call.py:64: in collect_reply
+    return _api(route, messages, timeout_sec, stop, request_observer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\unittest\mock.py:1169: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\unittest\mock.py:1173: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;MagicMock name='_api' id='1597042519616'&gt;
+args = (BackendRoute(backend='api', model='gpt-oss:20b', base_url='http://127.0.0.1:11437/v1', api_key='', auth_style='bearer..., [{'content': 'title', 'role': 'user'}], 90.0, &lt;function collect_reply.&lt;locals&gt;.&lt;lambda&gt; at 0x00000173B7156840&gt;, None)
+kwargs = {}, effect = AssertionError('unguarded API')
+
+    def _execute_mock_call(self, /, *args, **kwargs):
+        # separate from _increment_mock_call so that awaited functions are
+        # executed separately from their call, also AsyncMock overrides this method
+    
+        effect = self.side_effect
+        if effect is not None:
+            if _is_exception(effect):
+&gt;               raise effect
+E               AssertionError: unguarded API
+
+C:\Program Files\Python313\Lib\unittest\mock.py:1228: AssertionError</failure></testcase><testcase classname="tests.test_runtime_profile_integration" name="test_unloaded_profile_does_not_compact_history_against_temporary_fallback" time="0.001"><failure message="AttributeError: 'types.SimpleNamespace' object has no attribute '_slot_now'">def test_unloaded_profile_does_not_compact_history_against_temporary_fallback():
+        from iris.ui.window.main_window import MainWindow
+        window = SimpleNamespace(_context_layers_for=lambda model: SimpleNamespace(effective_loaded=None))
+&gt;       assert MainWindow._compact_chat_context(window, GPT_OSS.model) is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_runtime_profile_integration.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = namespace(_context_layers_for=&lt;function test_unloaded_profile_does_not_compact_history_against_temporary_fallback.&lt;locals&gt;.&lt;lambda&gt; at 0x00000173D7491B20&gt;)
+model = 'gpt-oss:20b'
+
+    def _compact_chat_context(self, model: str, *, force: bool = False) -&gt; bool:
+        from iris.context_budget import input_budget
+        from iris.runtime.chat_context import active_messages, compact
+    
+&gt;       cid = int(self._slot_now().conversation_id)
+                  ^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_slot_now'
+
+iris\ui\window\main_window.py:3598: AttributeError</failure></testcase></testsuite></testsuites>

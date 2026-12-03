@@ -496,35 +496,42 @@ def read_pdf_pages(
                     kind, body = "text", layer
                 else:
                     png = _page_png(page)
-                    from iris.knowledge.document_structure import ocr_quality
-                    ocr_attempted = True
-                    ocr, error = _ocr_for_document(png, ocr_language, cancelled)
-                    if cancelled():
-                        raise DocumentExtractionError("EXTRACTION_CANCELLED", total_pages=total, page_status=status)
-                    warnings = ocr_quality(ocr)
-                    if ocr.strip() and "no_readable_tokens" not in warnings:
-                        ocr_used = True
-                        kind = "hybrid" if layer else "ocr"
-                        body = layer + "\n\n" + ocr.strip("\r\n") if layer else ocr.strip("\r\n")
+                    from PIL import Image
+                    import io
+                    with Image.open(io.BytesIO(png)) as rendered:
+                        blank = not layer and rendered.convert("RGB").getextrema() == ((255, 255),) * 3
+                    if blank:
+                        kind, body = "blank", "[Blank page: rendered entirely white; no extractable text.]"
                     else:
-                        error = (error if error in _DOCUMENT_ERRORS else "OCR_FAILED") if error else "OCR_NO_TEXT"
-                        kind, body = ("text", layer) if layer else ("failed", "")
-                    if warnings or error:
-                        if vision_reader is not None and (vision_all or vision_calls < VISION_PAGE_CAP):
-                            vision_calls += 1
-                            vision_attempted = True
-                            try:
-                                vision = str(vision_reader([png]) or "").strip("\r\n")
-                            except Exception:
-                                error = "VISION_FAILED"
-                            else:
-                                if vision.strip():
-                                    kind, vision_used, error = "vision", True, ""
-                                    body = layer + "\n\n[이미지]\n" + vision if layer else vision
-                                else:
-                                    error = "VISION_FAILED"
+                        from iris.knowledge.document_structure import ocr_quality
+                        ocr_attempted = True
+                        ocr, error = _ocr_for_document(png, ocr_language, cancelled)
+                        if cancelled():
+                            raise DocumentExtractionError("EXTRACTION_CANCELLED", total_pages=total, page_status=status)
+                        warnings = ocr_quality(ocr)
+                        if ocr.strip() and "no_readable_tokens" not in warnings:
+                            ocr_used = True
+                            kind = "hybrid" if layer else "ocr"
+                            body = layer + "\n\n" + ocr.strip("\r\n") if layer else ocr.strip("\r\n")
                         else:
-                            warnings.append("vision_unavailable" if vision_reader is None else "vision_budget_exhausted")
+                            error = (error if error in _DOCUMENT_ERRORS else "OCR_FAILED") if error else "OCR_NO_TEXT"
+                            kind, body = ("text", layer) if layer else ("failed", "")
+                        if warnings or error:
+                            if vision_reader is not None and (vision_all or vision_calls < VISION_PAGE_CAP):
+                                vision_calls += 1
+                                vision_attempted = True
+                                try:
+                                    vision = str(vision_reader([png]) or "").strip("\r\n")
+                                except Exception:
+                                    error = "VISION_FAILED"
+                                else:
+                                    if vision.strip():
+                                        kind, vision_used, error = "vision", True, ""
+                                        body = layer + "\n\n[이미지]\n" + vision if layer else vision
+                                    else:
+                                        error = "VISION_FAILED"
+                            else:
+                                warnings.append("vision_unavailable" if vision_reader is None else "vision_budget_exhausted")
             except DocumentExtractionError:
                 raise
             except (RuntimeError, ValueError, OSError):

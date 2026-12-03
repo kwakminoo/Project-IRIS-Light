@@ -1,0 +1,102 @@
+{
+  "method": "GUI chars/3 + message overhead estimates; captured schemas serialized and counted with the same estimator. Synthetic long-log replay; component estimates are not exact provider usage.",
+  "scenario": "A saved history at first continuation; final assistant response excluded",
+  "tokens": {
+    "system": {
+      "before": 550,
+      "after": 552,
+      "delta": 2
+    },
+    "protocol": {
+      "before": 419,
+      "after": 419,
+      "delta": 0
+    },
+    "user": {
+      "before": 57,
+      "after": 57,
+      "delta": 0
+    },
+    "history": {
+      "before": 126786,
+      "after": 46,
+      "delta": -126740
+    },
+    "task_state": {
+      "before": 0,
+      "after": 302,
+      "delta": 302
+    },
+    "attachment": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "memory": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "result": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "schema": {
+      "before": 480,
+      "after": 480,
+      "delta": 0
+    },
+    "total": {
+      "before": 128292,
+      "after": 1856,
+      "delta": -126436
+    }
+  },
+  "summary_calls": 0,
+  "before_actual_model_calls": null,
+  "scenario_a_actual": [
+    {
+      "actual_model": "gpt-oss:20b",
+      "cached_tokens": 0,
+      "call_index": 1,
+      "context_estimate": {
+        "margin": 4096,
+        "reserve": 16384,
+        "schema": 262,
+        "sources": {
+          "attachment": 0,
+          "history": 324,
+          "memory": 0,
+          "protocol": 322,
+          "result": 0,
+          "system": 438
+        },
+        "total": 1346,
+        "window": 131072
+      },
+      "context_overflow": false,
+      "elapsed_seconds": 6.816,
+      "endpoint": "[withheld: sensitive text]",
+      "finish_reason": "stop",
+      "generated_tokens": 439,
+      "input_tokens": 1129,
+      "max_tokens": 16384,
+      "model": "gpt-oss:20b",
+      "model_call_index": 1,
+      "provider_error": null,
+      "provider_response_id": "chatcmpl-953",
+      "reasoning_effort": "high",
+      "reasoning_tokens": null,
+      "request_id": "9bf48b2b0699424494de78b05cfef0eb:1",
+      "session_id": "1",
+      "status": "completed",
+      "token_limit_reached": false,
+      "tool_calls": false
+    }
+  ],
+  "scenario_b_model_calls": 7,
+  "scenario_b_tool_attempts": 5,
+  "scenario_b_source_successes": 1,
+  "scenario_b_artifact_reads": 1
+}

@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-01\product_probe.py", line 134, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-01\product_probe.py", line 115, in main
+    assert expected in response, response
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-02\product_probe.py", line 117, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-02\product_probe.py", line 97, in main
+    assert all(word in response for word in required), response
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Read status: Error – requires Iris UI; unable to read the file.
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-02\product_probe.py", line 126, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-02\product_probe.py", line 104, in main
+    assert any(e['type'] == 'tool_result' and e['payload'].get('ok')
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               and e['payload'].get('action') == 'local.read_file' for e in events), 'source read failed'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: source read failed
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-02\product_probe.py", line 128, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-02\product_probe.py", line 108, in main
+    assert all(word in response for word in required), response
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Artifact read: 21 lines present; requested lines 150‑152 beyond file end – no text returned.  
+Terminal output:  
+```
+Write-Output IRIS-B-42
+```

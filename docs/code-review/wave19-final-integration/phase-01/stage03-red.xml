@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="0.171" timestamp="2026-12-03T00:24:48.425978+09:00" hostname="PC1"><testcase classname="tests.test_ide_frontend_sync.IdeFrontendSyncTests" name="test_install_filter_preserves_nested_plugin_lib" time="0.001"><failure message="ImportError: cannot import name '_install_ignore' from 'iris.system.iris_ide_runtime' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\system\iris_ide_runtime.py)">self = &lt;test_ide_frontend_sync.IdeFrontendSyncTests testMethod=test_install_filter_preserves_nested_plugin_lib&gt;
+
+    def test_install_filter_preserves_nested_plugin_lib(self):
+&gt;       from iris.system.iris_ide_runtime import _install_ignore
+E       ImportError: cannot import name '_install_ignore' from 'iris.system.iris_ide_runtime' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\system\iris_ide_runtime.py)
+
+tests\test_ide_frontend_sync.py:37: ImportError</failure></testcase><testcase classname="tests.test_ide_frontend_sync.IdeFrontendSyncTests" name="test_installed_old_bundle_is_replaced_and_stale_build_is_rejected" time="0.033" /><testcase classname="tests.test_ide_frontend_sync.IdeFrontendSyncTests" name="test_missing_typescript_payload_is_restored_without_overwriting_plugins" time="0.006"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\kwakm\\AppData\\Local\\Temp\\tmpsju67wsz\\installed\\plugins\\vscode.typescript-language-features\\extension\\deps\\typescript\\lib\\tsserver.js'">self = &lt;test_ide_frontend_sync.IdeFrontendSyncTests testMethod=test_missing_typescript_payload_is_restored_without_overwriting_plugins&gt;
+
+    def test_missing_typescript_payload_is_restored_without_overwriting_plugins(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, installed = Path(directory) / 'source', Path(directory) / 'installed'
+            relative = Path('plugins/vscode.typescript-language-features/extension')
+            for root in (source, installed):
+                (root / relative / 'deps/typescript').mkdir(parents=True)
+                (root / relative / 'package.json').write_text('{"version":"1"}')
+                (root / relative / 'deps/typescript/package.json').write_text('{"version":"5.9.3"}')
+            library = source / relative / 'deps/typescript/lib'
+            library.mkdir()
+            (library / 'tsserver.js').write_text('validated payload')
+            custom = installed / relative / 'custom-setting.json'
+            custom.write_text('preserve')
+            manager = IrisIdeRuntimeManager()
+            with patch('iris.system.iris_ide_runtime.runtime_source_dir', return_value=source), \
+                 patch('iris.system.iris_ide_runtime.runtime_install_dir', return_value=installed):
+                manager._sync_prebuilt_frontend()
+                target = installed / relative / 'deps/typescript/lib/tsserver.js'
+&gt;               self.assertEqual(target.read_text(), 'validated payload')
+                                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_ide_frontend_sync.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python313\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/tmpsju67wsz/installed/plugins/vscode.typescript-language-features/extension/deps/typescript/lib/tsserver.js')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\kwakm\\AppData\\Local\\Temp\\tmpsju67wsz\\installed\\plugins\\vscode.typescript-language-features\\extension\\deps\\typescript\\lib\\tsserver.js'
+
+C:\Program Files\Python313\Lib\pathlib\_local.py:537: FileNotFoundError</failure></testcase></testsuite></testsuites>

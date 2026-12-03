@@ -1,0 +1,70 @@
+{
+  "scenario": "react-installed",
+  "resources": {
+    "disk_free": 204421115904,
+    "ram_free": 21570961408,
+    "commit_free": 13611905024,
+    "training": [],
+    "observation_errors": [],
+    "other_loaded": [],
+    "gpu": "Thu Dec  3 01:54:48 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5070 Ti   WDDM  |   00000000:01:00.0  On |                  N/A |\n|  0%   44C    P8             22W /  300W |   15419MiB /  16303MiB |      3%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            3400    C+G   ...ed_copilot\\copilotapphost.exe      N/A      |\n|    0   N/A  N/A            5320    C+G   ...c76g0\\app\\ChatGPT Classic.exe      N/A      |\n|    0   N/A  N/A           11884    C+G   ...m Files (x86)\\Steam\\steam.exe      N/A      |\n|    0   N/A  N/A           12872    C+G   ...lpaper_engine\\wallpaper64.exe      N/A      |\n|    0   N/A  N/A           13184    C+G   C:\\Windows\\explorer.exe               N/A      |\n|    0   N/A  N/A           13788    C+G   ...2txyewy\\CrossDeviceResume.exe      N/A      |\n|    0   N/A  N/A           15500    C+G   ...\\Movavi Suite\\MovaviSuite.exe      N/A      |\n|    0   N/A  N/A           15688    C+G   ...5n1h2txyewy\\TextInputHost.exe      N/A      |\n|    0   N/A  N/A           15756    C+G   ...IA App\\CEF\\NVIDIA Overlay.exe      N/A      |\n|    0   N/A  N/A           15780    C+G   ..._cw5n1h2txyewy\\SearchHost.exe      N/A      |\n|    0   N/A  N/A           15804    C+G   ...y\\StartMenuExperienceHost.exe      N/A      |\n|    0   N/A  N/A           15976    C+G   ...cw5n1h2txyewy\\WidgetBoard.exe      N/A      |\n|    0   N/A  N/A           16012    C+G   ...ot\\Application\\copilotapp.exe      N/A      |\n|    0   N/A  N/A           17128    C+G   ...IA App\\CEF\\NVIDIA Overlay.exe      N/A      |\n|    0   N/A  N/A           18192    C+G   ....0.4370.45\\msedgewebview2.exe      N/A      |\n|    0   N/A  N/A           18428    C+G   ... (x86)\\Myth.Cool\\MythCool.exe      N/A      |\n|    0   N/A  N/A           21492    C+G   ...8bbwe\\PhoneExperienceHost.exe      N/A      |\n|    0   N/A  N/A           23172    C+G   ...al\\Programs\\Notion\\Notion.exe      N/A      |\n|    0   N/A  N/A           23848    C+G   ...r\\frontend\\Docker Desktop.exe      N/A      |\n|    0   N/A  N/A           25992    C+G   ....0.4370.45\\msedgewebview2.exe      N/A      |\n|    0   N/A  N/A           26944    C+G   ...\\cef.win64\\steamwebhelper.exe      N/A      |\n|    0   N/A  N/A           29668      C   ...a\\lib\\ollama\\llama-server.exe      N/A      |\n|    0   N/A  N/A           30324    C+G   ...cord\\app-1.0.9270\\Discord.exe      N/A      |\n|    0   N/A  N/A           31800    C+G   ...em32\\ApplicationFrameHost.exe      N/A      |\n|    0   N/A  N/A           31988    C+G   ...2p2nqsd0c76g0\\app\\ChatGPT.exe      N/A      |\n|    0   N/A  N/A           32436    C+G   ...yb3d8bbwe\\Notepad\\Notepad.exe      N/A      |\n|    0   N/A  N/A           32588    C+G   ....0.4370.45\\msedgewebview2.exe      N/A      |\n|    0   N/A  N/A           34436    C+G   ...\\codex-computer-use-swift.exe      N/A      |\n|    0   N/A  N/A           36896    C+G   ...x64__dt26b99r8h8gj\\RtkUWP.exe      N/A      |\n|    0   N/A  N/A           38980    C+G   ...__kzh8wxbdkxb8p\\DCv2\\DCv2.exe      N/A      |\n|    0   N/A  N/A           39224    C+G   ...ntrolPanel\\SystemSettings.exe      N/A      |\n|    0   N/A  N/A           39268    C+G   ...Chrome\\Application\\chrome.exe      N/A      |\n|    0   N/A  N/A           39552    C+G   ...onsoftware\\RadeonSoftware.exe      N/A      |\n|    0   N/A  N/A           40148    C+G   ...al\\Programs\\cursor\\Cursor.exe      N/A      |\n|    0   N/A  N/A           41424    C+G   ...ayRenderer-Win64-Shipping.exe      N/A      |\n|    0   N/A  N/A           43028    C+G   ...2022\\HOffice120\\Bin\\HShow.exe      N/A      |\n|    0   N/A  N/A           49688    C+G   ...Chrome\\Application\\chrome.exe      N/A      |\n|    0   N/A  N/A           50520    C+G   ...indows\\System32\\ShellHost.exe      N/A      |\n|    0   N/A  N/A           50656    C+G   ...iles\\Riot Vanguard\\vgtray.exe      N/A      |\n|    0   N/A  N/A           51024    C+G   ...xyewy\\ShellExperienceHost.exe      N/A      |\n|    0   N/A  N/A           51680    C+G   ...Files\\Unity Hub\\Unity Hub.exe      N/A      |\n|    0   N/A  N/A           55248    C+G   ...aries\\Win64\\EpicWebHelper.exe      N/A      |\n|    0   N/A  N/A           56824    C+G   ...s\\Win64\\EpicGamesLauncher.exe      N/A      |\n|    0   N/A  N/A           56864    C+G   ...r 15 Plus\\VideoEditorPlus.exe      N/A      |\n|    0   N/A  N/A           58300    C+G   ...bs-studio\\bin\\64bit\\obs64.exe      N/A      |\n+-----------------------------------------------------------------------------------------+\n"
+  },
+  "blockers": [],
+  "turns": [],
+  "isolation": "Temporary DB/Wiki/Core home; startup setup omitted; ordinary Qt dispatcher; replayed history explicitly synthetic",
+  "sandbox": "C:\\Users\\kwakm\\AppData\\Local\\Temp\\iris-context-product-k1g6g1z6",
+  "stage": "finished",
+  "selection": {
+    "profile": "gpt-oss-20b-128k-q8",
+    "endpoint": "http://127.0.0.1:11437",
+    "configured_context": 131072,
+    "allocated_context": 131072,
+    "advertised_context": 131072,
+    "status": "VERIFIED",
+    "verification": "VERIFIED",
+    "checked_at": "2026-12-02T16:54:50.399076+00:00",
+    "kv_cache": "q8_0",
+    "flash_attention": true,
+    "parallel": 1,
+    "provider_version": "0.40.15-iris-parser1",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "server": {
+      "verified": true,
+      "pid": 47676,
+      "created": 1796194663.873572,
+      "binary": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe",
+      "environment": {
+        "OLLAMA_CONTEXT_LENGTH": "131072",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_NUM_PARALLEL": "1",
+        "OLLAMA_MAX_LOADED_MODELS": "1",
+        "OLLAMA_NO_CLOUD": "1",
+        "CUDA_MODULE_LOADING": "EAGER"
+      },
+      "runner_verified": true,
+      "native_payloads_verified": true
+    }
+  },
+  "original_scenario": {
+    "id": "react",
+    "source": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\프론트앤드 프로그래밍\\13. 리액트2.pdf",
+    "sha256": "a3084dbf4c515470b0fc3a15f5e90cba522c950c57dd8733dc716262da825d78",
+    "original_hash_matches": true,
+    "prior_report_total_pages": 71,
+    "request": "리엑트2실습 이라는 폴더를 만들어주고 이 자료에 있는 실습 코드를 모두 구현해줘.",
+    "status": "NOT_RUN",
+    "attempts_this_phase": 0,
+    "files": [],
+    "document_coverage": null,
+    "syntax": "NOT_RUN",
+    "imports_or_build": "NOT_RUN",
+    "safe_execution": "NOT_RUN",
+    "reason": "GPU_VALIDATION_PENDING; protected cold-load/runtime prerequisites unmet",
+    "prior_phase04_failure_preserved": true
+  },
+  "error": "TimeoutError('Product condition timed out')",
+  "files": [],
+  "passed": false,
+  "acceptance": "PENDING_CONTENT_REVIEW"
+}

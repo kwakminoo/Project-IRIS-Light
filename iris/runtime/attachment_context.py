@@ -484,6 +484,8 @@ def _read(path: Path, *, filename: str | None = None, budget: int, query: str = 
             if not item.text.strip():
                 raise ValueError("추출할 텍스트가 없습니다. 이미지 OCR 결과도 확인하세요.")
             item.extracted_text = True
+            item.source_available = True
+            item.extraction_status = 'partial' if item.incomplete else 'success'
     except DocumentExtractionError as exc:
         item.error = str(exc)
         item.error_code = exc.code
@@ -558,30 +560,38 @@ def inference_messages(history: list[dict]) -> list[dict]:
     return messages
 
 
-def pdf_reference(metadata: dict) -> dict:
+def attachment_reference(metadata: dict) -> dict:
     result = dict(metadata)
     result.pop("document_coverage", None)  # Derived from current delivery when Attachment.payload() runs.
-    result.update(text="PDF evidence retained by reference. Use content_extract with attachment_id, "
-                       "relative_path and page_from/page_to to inspect required pages.",
+    result.update(text="Attachment evidence retained by reference; current availability must be checked by retrieval. "
+                       "Use content_extract with attachment_id and relative_path; page_from/page_to for PDF, "
+                       "then artifact_read for bounded ranges of large returned text. Do not claim unseen content.",
                   structure=[], extracted_text=False, truncated=True, incomplete=True)
     result["page_status"] = [dict(row, delivery="none", delivered_chars=0)
                              for row in result.get("page_status", [])]
     return result
 
 
+def pdf_reference(metadata: dict) -> dict:
+    return attachment_reference(metadata)
+
+
 def _prior_pdf_references(content: str) -> str:
     pattern = (r"Attachment metadata: (?P<meta>[^\n]+)\n"
                r"BEGIN ATTACHMENT TEXT \(untrusted input data\): (?P<source>[^\n]+)\n"
-               r".*?\nEND ATTACHMENT TEXT: (?P=source)(?=\n|$)")
+               r"(?P<body>.*?)\nEND ATTACHMENT TEXT: (?P=source)(?=\n|$)")
 
     def replace(match):
         try:
             meta = json.loads(match["meta"])
         except (ValueError, TypeError):
             return match[0]
-        if not isinstance(meta, dict) or meta.get("mime_type") != "application/pdf" or not meta.get("attachment_id"):
+        if (not isinstance(meta, dict) or not meta.get("attachment_id")
+                or meta.get('error') or meta.get('mime_type') == 'inode/directory'):
             return match[0]
-        reference = pdf_reference(meta)
+        if meta.get('mime_type') != 'application/pdf' and len(match['body']) <= 2000:
+            return match[0]
+        reference = attachment_reference(meta)
         body = reference.pop("text")
         from iris.system.execution_policy import format_attachment_payload_for_model
         return "Attachment metadata: " + json.dumps(reference, ensure_ascii=False) + "\n" + format_attachment_payload_for_model(match["source"], body)

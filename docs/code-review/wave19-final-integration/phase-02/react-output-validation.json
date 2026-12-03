@@ -1,0 +1,36 @@
+{
+  "syntax": "PASS",
+  "rows": [
+    {
+      "path": "리엑트2실습\\src\\App.tsx",
+      "syntax_errors": [],
+      "imports": [
+        "react",
+        "./TodoList"
+      ],
+      "missing_relative_imports": []
+    },
+    {
+      "path": "리엑트2실습\\src\\main.tsx",
+      "syntax_errors": [],
+      "imports": [
+        "react",
+        "react-dom/client",
+        "./App"
+      ],
+      "missing_relative_imports": []
+    },
+    {
+      "path": "리엑트2실습\\src\\TodoList.tsx",
+      "syntax_errors": [],
+      "imports": [
+        "./App.css",
+        "react"
+      ],
+      "missing_relative_imports": []
+    }
+  ],
+  "typecheck": "NOT_RUN: generated project has no package manifest or TypeScript config",
+  "build": "NOT_RUN: package.json and index.html missing; no dependency installation",
+  "completeness": "PARTIAL: four files do not establish all 71 pages implemented; no additional document retrieval was called"
+}

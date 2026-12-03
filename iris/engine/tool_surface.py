@@ -143,6 +143,7 @@ def assemble_iris_model_tools(
     context_length: int | None = None,
     user_message: str = "",
     available_tokens: int | None = None,
+    has_attachments: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], bool]:
     """Project the immutable tool bindings into a provider-sized prompt."""
     tools = {}
@@ -224,6 +225,8 @@ def assemble_iris_model_tools(
     for matches, selected in domains:
         if matches:
             preferred = (*preferred, *selected)
+    if has_attachments:
+        preferred = ("content_extract", *preferred)
     if "get_state" in tools:
         preferred = ("get_state", *(name for name in preferred if name != "get_state"))
     names = _ordered_unique([

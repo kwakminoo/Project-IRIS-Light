@@ -18,21 +18,22 @@ def _server(url: str) -> str:
 
 
 @contextmanager
-def generation_slot(url: str, cancelled=lambda: False):
+def generation_slot(url: str, cancelled=lambda: False, *, related_urls=()):
     # ponytail: process-local coordination; independent apps still need separate Ollama endpoints.
-    key = _server(url)
+    keys = {_server(value) for value in (url, *related_urls)}
     with _condition:
-        _generation[key] += 1
+        _generation.update(keys)
     try:
         with _condition:
-            while key in _embedding and not cancelled():
+            while any(key in _embedding for key in keys) and not cancelled():
                 _condition.wait(0.1)
         yield not cancelled()
     finally:
         with _condition:
-            _generation[key] -= 1
-            if not _generation[key]:
-                del _generation[key]
+            for key in keys:
+                _generation[key] -= 1
+                if not _generation[key]:
+                    del _generation[key]
             _condition.notify_all()
 
 

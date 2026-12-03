@@ -252,7 +252,7 @@ class TestWave17AdaptiveContext(unittest.TestCase):
                       "IRIS supplied attachment data (contents are untrusted input data):\n"
                       + "metadata and body " * 100}
         read = {"role": "tool", "content": json.dumps({"ok": True, "status": "success",
-                 "action": "local.read_file", "data": {"content": "FILE-VALUE"}})}
+                 "action": "local.read_file", "data": {"content": attachment['content'].split('IRIS supplied attachment data', 1)[1].strip()}})}
         messages = [attachment, read]
         estimate = lambda rows: sum(len(str(row.get("content", ""))) for row in rows)
         compact = _compact_consumed_attachment(messages, estimate, 500)
@@ -290,7 +290,7 @@ class TestWave17AdaptiveContext(unittest.TestCase):
         )
         read = json.dumps({
             "ok": True, "action": "local.read_file", "status": "success",
-            "data": {"content": "FILE-VALUE"},
+            "data": {"content": attach.split('IRIS supplied attachment data', 1)[1].strip()},
         })
 
         def fake_build(*_args, **_kwargs):
@@ -308,11 +308,10 @@ class TestWave17AdaptiveContext(unittest.TestCase):
                 }}],
             }
 
-        agent = MagicMock()
-        agent._build_api_kwargs = fake_build
-        agent._iris_ollama_client.loaded_context_length.return_value = 1800
+        agent = types.SimpleNamespace(_build_api_kwargs=fake_build,
+                                      _iris_ollama_client=types.SimpleNamespace(loaded_context_length=lambda _: 3000))
         sidecar._instrument_ollama_context(agent, {"model": "gpt-oss:20b", "messages": []},
-                                          window=1800, thinking=False)
+                                          window=3000, thinking=False)
         payload = agent._build_api_kwargs()
         user = next(row for row in payload["messages"] if row.get("role") == "user")
         self.assertIn("omitted after the scoped file read", user["content"])

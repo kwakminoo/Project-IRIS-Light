@@ -32,6 +32,7 @@ class ContextWindowLayers:
     tool_schema_budget: int | None
     loaded_status: Literal["OBSERVED", "UNKNOWN"]
     budget_source: str
+    runtime: dict | None = None
 
     @property
     def allocation_status(self) -> Literal["MATCH", "MISMATCH", "UNKNOWN", "UNREQUESTED"]:
@@ -432,6 +433,12 @@ class OllamaClient:
             budget_source = "loaded"
         if advertised is not None:
             budget = min(budget, advertised)
+        from iris.infrastructure.runtime_profile import profile_for, runtime_snapshot
+        profile = profile_for(model)
+        runtime = runtime_snapshot(self, profile) if profile else {
+            'endpoint': self.base_url, 'profile': 'UNSUPPORTED',
+            'status': getattr(self, '_allocation_status', 'UNKNOWN'),
+        }
         return ContextWindowLayers(
             advertised=advertised,
             user_configured=user_configured,
@@ -442,6 +449,7 @@ class OllamaClient:
             tool_schema_budget=None,
             loaded_status="OBSERVED" if loaded is not None else "UNKNOWN",
             budget_source=budget_source,
+            runtime=runtime,
         )
 
     def openai_context_budget(
@@ -461,6 +469,7 @@ class OllamaClient:
         return layers.advertised, layers.effective_loaded, layers.safe_usable_budget, tools
 
     def loaded_context_length(self, model: str) -> int | None:
+        self._allocation_status = 'MODEL_UNLOADED'
         try:
             rows = self._get_json("/api/ps", include_cloud_key=False).get("models") or []
             aliases = {model, f"{model}:latest"}
@@ -468,16 +477,23 @@ class OllamaClient:
                 if isinstance(row, dict) and row.get("name") in aliases:
                     value = row.get("context_length")
                     if type(value) is int and value > 0:
+                        self._allocation_status = 'OBSERVED'
                         return value
+                    self._allocation_status = 'ALLOCATION_UNSUPPORTED'
         except (RuntimeError, OSError, ValueError, AttributeError):
-            pass
+            self._allocation_status = 'PROVIDER_UNREACHABLE'
         return None
 
-    def ensure_loaded_context(self, model: str) -> int:
+    def ensure_loaded_context(self, model: str, *, requested: int | None = None) -> int:
         """Load using the daemon's validated default, then observe the real allocation."""
         loaded = self.loaded_context_length(model)
-        if loaded is None:
-            self._post_json("/api/generate", {"model": model, "stream": False}, timeout_sec=180)
+        if requested is not None and (type(requested) is not int or requested <= 0):
+            raise ValueError('requested context must be positive')
+        if loaded is None or (requested is not None and loaded != requested):
+            payload = {"model": model, "stream": False}
+            if requested is not None:
+                payload['options'] = {'num_ctx': requested}
+            self._post_json("/api/generate", payload, timeout_sec=180)
             loaded = self.loaded_context_length(model)
         if loaded is None:
             raise RuntimeError("Ollama context allocation could not be verified after loading")
@@ -636,9 +652,15 @@ class OllamaClient:
         request_observer=None,
     ) -> Iterator[dict[str, Any]]:
         from iris.runtime.model_activity import generation_slot
-
-        with generation_slot(self.base_url):
-            yield from self._stream_chat(model, messages, think=think, request_observer=request_observer)
+        from iris.infrastructure.runtime_profile import profile_for, profile_endpoint, prepare_runtime
+        endpoint = _native_base(profile_endpoint(model, self.base_url))
+        client = self if endpoint == self.base_url else OllamaClient(endpoint, self.timeout_sec)
+        profile = profile_for(model, client.base_url)
+        related = ('http://127.0.0.1:11434', 'http://127.0.0.1:11436') if profile else ()
+        with generation_slot(client.base_url, related_urls=related):
+            if profile and urlparse(client.base_url).hostname in {'127.0.0.1', 'localhost', '::1'}:
+                prepare_runtime(client, profile)
+            yield from client._stream_chat(model, messages, think=think, request_observer=request_observer)
 
     def _stream_chat(
         self,

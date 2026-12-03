@@ -30,6 +30,21 @@ ARTIFACT_SCHEMA = {
 }
 
 
+def _text_fields(value, path='', depth=0):
+    if isinstance(value, str):
+        return [{'field': path, 'chars': len(value), 'lines': len(value.splitlines())}]
+    fields = []
+    if depth < 5 and isinstance(value, (dict, list)):
+        for key, child in (value.items() if isinstance(value, dict) else enumerate(value)):
+            if isinstance(child, str) and len(child) <= PREVIEW_CHARS:
+                continue
+            pointer = path + '/' + str(key).replace('~', '~0').replace('/', '~1')
+            fields.extend(_text_fields(child, pointer, depth+1))
+            if len(fields) >= 8:
+                break
+    return fields[:8]
+
+
 class ResultArtifacts:
     def __init__(self, root: Path):
         self.store = ExecutionStore(root)
@@ -69,7 +84,7 @@ class ResultArtifacts:
         return {'artifact_id':identity, 'sha256':hashlib.sha256(data).hexdigest(),
                 'original_bytes':len(original), 'stored_bytes':len(data),
                 'exit_code':metadata['exit_code'],
-                'storage_status':privacy['storage_status'], 'training_eligible':False}
+                'storage_status':privacy['storage_status'], 'text_fields':_text_fields(safe), 'training_eligible':False}
 
     def query(self, artifact_id, *, session, workspace, principal, allowed,
               operation='metadata', field='', start_line=1, line_count=100, column=0, query=''):
@@ -94,6 +109,7 @@ class ResultArtifacts:
                 or not isinstance(field,str) or len(field)>256):
             raise ValueError('invalid artifact query')
         value = event['payload']
+        text_fields = _text_fields(value)
         if field:
             if not field.startswith('/'):
                 raise ValueError('field must be a JSON pointer')
@@ -109,10 +125,11 @@ class ResultArtifacts:
                   'storage_status','source_execution_id','source_tool_call_id','source_action','created_at',
                   'execution_status','exit_code')}
         result.update(artifact_id=artifact_id,total_lines=len(lines),total_chars=len(text),field=field,
-                      training_eligible=False,untrusted=True,truncated=False)
+                      text_fields=text_fields, training_eligible=False,untrusted=True,truncated=False)
         if operation == 'read':
             selected = '\n'.join(lines[start_line-1:start_line-1+line_count])
             result.update(text=selected[column:column+READ_CHARS],start_line=start_line,
+                          range_status='out_of_range' if start_line > len(lines) or column > len(selected) else 'available',
                           truncated=len(selected)>column+READ_CHARS or start_line-1+line_count<len(lines),
                           next_column=column+READ_CHARS if len(selected)>column+READ_CHARS else None,
                           next_line=start_line+line_count if start_line-1+line_count<len(lines) else None)
@@ -135,6 +152,31 @@ class ResultArtifacts:
                 used+=len(excerpt)
             result['matches']=matches
         return result
+
+    def context_references(self, *, session, workspace, principal, allowed):
+        """Last execution's available results, bounded metadata only; reuse query's ACL/integrity."""
+        scope = self._scope(session, workspace, principal)
+        references, execution, used = [], None, 0
+        for run in self.store.runs(limit=10000):
+            if run['session_id'] != scope or run['status'] != 'success':
+                continue
+            try:
+                metadata = self.query(run['execution_id'], session=session, workspace=workspace,
+                                      principal=principal, allowed=allowed)
+            except (PermissionError, ValueError, OSError):
+                continue
+            if execution is None:
+                execution = metadata['source_execution_id']
+            if metadata['source_execution_id'] != execution:
+                continue
+            reference = {key: metadata[key] for key in ('artifact_id', 'source_action', 'source_execution_id',
+                'source_tool_call_id', 'execution_status', 'exit_code', 'storage_status', 'sha256', 'original_bytes', 'text_fields')}
+            size = len(json.dumps(reference))
+            if used + size > 4000:
+                break
+            references.append(reference)
+            used += size
+        return references
 
 
 def project_result(result, reference):

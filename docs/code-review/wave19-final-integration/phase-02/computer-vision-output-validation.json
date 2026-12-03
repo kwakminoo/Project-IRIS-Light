@@ -1,0 +1,160 @@
+{
+  "status": "unverified",
+  "created_files": [],
+  "coverage": [
+    {
+      "total_pages": 45,
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "provided_full_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "provided_partial_pages": [],
+      "failed_pages": [
+        45
+      ],
+      "additional_read_pages": [
+        45
+      ],
+      "full_read": false
+    }
+  ],
+  "coverage_source": "Canonical GUI model_content; provider capture privacy-redacted",
+  "model_calls": 1,
+  "tool_events": [],
+  "response": "",
+  "snippet_syntax": [
+    {
+      "block": 1,
+      "syntax": "PASS"
+    },
+    {
+      "block": 2,
+      "syntax": "PASS"
+    },
+    {
+      "block": 3,
+      "syntax": "PASS"
+    },
+    {
+      "block": 4,
+      "syntax": "PASS"
+    },
+    {
+      "block": 5,
+      "syntax": "PASS"
+    },
+    {
+      "block": 6,
+      "syntax": "PASS"
+    },
+    {
+      "block": 7,
+      "syntax": "PASS"
+    },
+    {
+      "block": 8,
+      "syntax": "PASS"
+    }
+  ],
+  "snippet_import_availability": {
+    "PyQt5": false,
+    "cv2": true,
+    "matplotlib": true,
+    "numpy": true,
+    "os": true,
+    "pixellib": false,
+    "random": true,
+    "sys": true,
+    "tensorflow": true
+  },
+  "safe_execution": "NOT_RUN: no product-created files; snippets require weights/datasets/camera/training; none downloaded or run",
+  "acceptance": "FAIL: no file writes or further document-range retrieval; completion remains unverified"
+}

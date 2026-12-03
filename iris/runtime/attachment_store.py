@@ -383,9 +383,9 @@ class AttachmentStore:
         item.relative_path = relative_path
         item.folder_root = str(root.path) if root.directory else ""
         root.files[relative_path]["extracted_text"] = item.extracted_text
-        if item.extension == "pdf" and PreparedAttachments([item]).can_continue:
-            from .attachment_context import pdf_reference
-            root.files[relative_path]["pdf_reference"] = pdf_reference(item.payload())
+        if (item.extension == 'pdf' or len(item.text) > 2000) and PreparedAttachments([item]).can_continue:
+            from .attachment_context import attachment_reference
+            root.files[relative_path]["pdf_reference"] = attachment_reference(item.payload())
         return item
 
     def list_attached_directory(self, attachment_id, relative_path=""):

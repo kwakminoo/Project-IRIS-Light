@@ -1,0 +1,62 @@
+{
+  "source": {
+    "root": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\integrations\\iris-ide",
+    "files": {
+      "plugins/vscode.typescript-language-features/extension/package.json": {
+        "exists": true,
+        "sha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c",
+        "mtime": 1774409728.0
+      },
+      "plugins/vscode.typescript-language-features/extension/deps/typescript/lib/tsserver.js": {
+        "exists": true,
+        "sha256": "e3ccfeec65ec5c470b8ffc5611878a31182650c7e8a062c38a719f83b523edcb",
+        "mtime": 1774409682.0
+      },
+      "lib/frontend/bundle.js": {
+        "exists": true,
+        "sha256": "64c792e11a858b4eea0d15327255957cfc41410c43bcda7f2ba825fee19ca9f2",
+        "mtime": 1796220868.3873596
+      },
+      "lib/browser/iris-ide-frontend-contribution.js": {
+        "exists": true,
+        "sha256": "8070077e44cb687e64e2bd08401b62827ceb0ecaccbf87ca8f258fba974bd6ec",
+        "mtime": 1796220860.8906221
+      },
+      "src/browser/iris-ide-frontend-contribution.ts": {
+        "exists": true,
+        "sha256": "3132b5fa23c672969762991d374eeafe48c812d19d2e782034b86a7f9c722972",
+        "mtime": 1796206644.533613
+      }
+    }
+  },
+  "installed": {
+    "root": "C:\\Users\\kwakm\\.iris-light\\runtimes\\iris-ide",
+    "files": {
+      "plugins/vscode.typescript-language-features/extension/package.json": {
+        "exists": true,
+        "sha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c",
+        "mtime": 1774409728.0
+      },
+      "plugins/vscode.typescript-language-features/extension/deps/typescript/lib/tsserver.js": {
+        "exists": false,
+        "sha256": null,
+        "mtime": null
+      },
+      "lib/frontend/bundle.js": {
+        "exists": true,
+        "sha256": "64c792e11a858b4eea0d15327255957cfc41410c43bcda7f2ba825fee19ca9f2",
+        "mtime": 1796220868.3873596
+      },
+      "lib/browser/iris-ide-frontend-contribution.js": {
+        "exists": true,
+        "sha256": "8070077e44cb687e64e2bd08401b62827ceb0ecaccbf87ca8f258fba974bd6ec",
+        "mtime": 1796220860.8906221
+      },
+      "src/browser/iris-ide-frontend-contribution.ts": {
+        "exists": true,
+        "sha256": "3132b5fa23c672969762991d374eeafe48c812d19d2e782034b86a7f9c722972",
+        "mtime": 1796206644.533613
+      }
+    }
+  }
+}

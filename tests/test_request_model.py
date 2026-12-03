@@ -177,7 +177,7 @@ class SideCallHermesTests(TestCase):
         )
         seen: list[tuple[str, str, str]] = []
 
-        def _fake_api(api_route, messages, timeout_sec, stop):
+        def _fake_api(api_route, messages, timeout_sec, stop, request_observer=None):
             seen.append((api_route.model, api_route.base_url, api_route.api_key))
             return "ok"
 

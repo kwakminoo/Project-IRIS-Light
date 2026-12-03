@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.112" timestamp="2026-12-03T01:49:32.741038+09:00" hostname="PC1"><testcase classname="tests.test_context_optimization" name="test_context_components_partition_current_request_and_state_once" time="0.000"><failure message="ImportError: cannot import name 'context_breakdown' from 'iris.context_budget' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\context_budget.py)">def test_context_components_partition_current_request_and_state_once():
+&gt;       from iris.context_budget import context_breakdown
+E       ImportError: cannot import name 'context_breakdown' from 'iris.context_budget' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\context_budget.py)
+
+tests\test_context_optimization.py:170: ImportError</failure></testcase><testcase classname="tests.test_context_optimization" name="test_tooltip_reports_optimization_without_mixing_actual_usage" time="0.008"><failure message="TypeError: context_tooltip() got an unexpected keyword argument 'components'">def test_tooltip_reports_optimization_without_mixing_actual_usage():
+        from iris.ui.widgets.context_ring import context_tooltip
+&gt;       tip = context_tooltip(model='test', effort='high', used=100, window=1000,
+            advertised=1000, requested=None, allocated=1000, reserve=200, summary=20, memory=None,
+            auto_compact=True, compact_count=1, components={'user': 10, 'history': 30, 'task_state': 20,
+                'system': 40, 'protocol': None, 'attachment': 0, 'result': 0, 'memory': 0},
+            optimization={'before_tokens': 900, 'after_tokens': 100, 'references': 2, 'status': 'COMPACTED', 'summary_calls': 0})
+E       TypeError: context_tooltip() got an unexpected keyword argument 'components'
+
+tests\test_context_optimization.py:182: TypeError</failure></testcase></testsuite></testsuites>

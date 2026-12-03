@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.292" timestamp="2026-12-03T10:17:26.922056+09:00" hostname="PC1"><testcase classname="tests.test_wave19_document_intelligence" name="test_original_document_blank_page_is_not_an_extraction_failure" time="0.182"><failure message="Failed: white page needs no OCR">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002EED82383E0&gt;
+
+    def test_original_document_blank_page_is_not_an_extraction_failure(monkeypatch):
+        import json
+        from iris.knowledge import content_extract as extract
+        report = ROOT / 'docs/code-review/wave19-hotfix/phase-04-final/product-acceptance.json'
+        source = next(row for row in json.loads(report.read_text(encoding='utf-8'))['scenarios']
+                      if row['id'] == 'computer_vision')
+        path = Path(source['source'])
+        if not path.is_file():
+            pytest.skip('Original acceptance document is not installed')
+        import hashlib
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == source['sha256']
+        monkeypatch.setattr(extract, '_ocr_for_document', lambda *_: pytest.fail('white page needs no OCR'))
+&gt;       data = extract.read_pdf_pages(path, page_from=45, page_to=45)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_wave19_document_intelligence.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+iris\knowledge\content_extract.py:501: in read_pdf_pages
+    ocr, error = _ocr_for_document(png, ocr_language, cancelled)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+_ = (b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x05\xef\x00\x00\x043\x08\x02\x00\x00\x00u\xf6@\xeb\x00\x00\x00\tpHYs\x0...0\x00\xc0I&gt;\xfetA\x02\xd6\xfb\xe0\x00\x00\x00\x00IEND\xaeB`\x82", 'kor+eng', &lt;function &lt;lambda&gt; at 0x000002EED81427A0&gt;)
+
+&gt;   monkeypatch.setattr(extract, '_ocr_for_document', lambda *_: pytest.fail('white page needs no OCR'))
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: white page needs no OCR
+
+tests\test_wave19_document_intelligence.py:22: Failed</failure></testcase></testsuite></testsuites>

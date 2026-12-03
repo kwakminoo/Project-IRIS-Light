@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="53" time="8.482" timestamp="2026-12-03T01:39:02.741085+09:00" hostname="PC1"><testcase classname="tests.test_context_optimization" name="test_retirement_preserves_requirements_decisions_and_retrievable_source" time="0.084" /><testcase classname="tests.test_context_optimization" name="test_archive_query_stays_in_current_chat_and_is_bounded" time="0.039" /><testcase classname="tests.test_context_optimization" name="test_no_safe_reduction_keeps_every_requirement_and_reports_block" time="0.052" /><testcase classname="tests.test_context_optimization" name="test_followup_attachment_reuses_reference_but_new_question_and_ranges_survive" time="0.055" /><testcase classname="tests.test_context_optimization" name="test_unrelated_file_read_cannot_discard_attachment_evidence" time="0.025" /><testcase classname="tests.test_context_optimization" name="test_artifact_followup_index_checks_scope_integrity_and_status" time="0.101" /><testcase classname="tests.test_context_optimization" name="test_task_state_keeps_unfinished_and_host_status_separate" time="0.002" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_greeting_does_not_expand_with_context" time="0.024" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[Find recent email messages-expected0]" time="0.010" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[\ub0b4\uc77c \uc77c\uc815 \ud655\uc778-expected1]" time="0.008" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[Read a local file-expected2]" time="0.008" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[Analyze a PDF document-expected3]" time="0.009" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[Edit code and run tests in the project-expected4]" time="0.008" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[Run a terminal command-expected5]" time="0.008" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[Search the web-expected6]" time="0.009" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[\uae30\uc5b5\uacfc \uc704\ud0a4 \uac80\uc0c9-expected7]" time="0.009" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[Find email then check calendar and write a file-expected8]" time="0.007" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_request_domains_are_eager[Read a PDF then run a terminal command-expected9]" time="0.008" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_missed_selection_can_recover_without_catalog_in_prompt" time="0.008" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_long_result_roundtrip_range_search_and_integrity" time="0.115" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_artifact_access_fails_closed[change0]" time="0.067" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_artifact_access_fails_closed[change1]" time="0.068" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_artifact_access_fails_closed[change2]" time="0.068" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_artifact_access_fails_closed[change3]" time="0.066" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_long_json_and_private_fields_are_not_silently_lost" time="0.076" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_context_compaction_retains_artifact_and_never_invites_reexecution" time="0.000" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_host_preserves_then_reads_result_without_reexecution" time="0.095" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_scripted_provider_reads_archived_output_after_tool_error" time="6.990" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_provider_cached_tokens_are_observed_not_inferred" time="0.000" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_overflow_does_not_delete_prior_user_constraints" time="0.000" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_continuation_uses_recent_user_task_for_tool_selection" time="0.009" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_existing_todo_state_and_evidence_survive_resume" time="0.011" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_artifact_expiry_quota_and_long_line_cursor" time="0.096" /><testcase classname="tests.test_wave19_hotfix_phase02" name="test_gpt_oss_uses_lossless_product_compaction" time="0.009" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_attached_file_read_beats_discovery_under_small_context" time="0.008" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_attachment_guidance_does_not_override_the_requested_tool" time="0.009" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_context_budget_compacts_prior_tool_output_but_keeps_latest_evidence" time="0.000" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_context_budget_drops_attachment_copy_after_successful_scoped_read" time="0.000" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_context_overflow_preserves_history_before_the_current_tool_loop" time="0.000" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_missing_ollama_metadata_is_reported_before_core_initialization" time="0.001" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_mixed_local_file_and_mcp_prefer_their_own_bindings" time="0.000" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_model_without_tools_cannot_dispatch_native_bindings" time="0.009" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_ollama_budget_applies_attachment_compact_when_message_count_unchanged" time="0.001"><failure message="TypeError: '&gt;' not supported between instances of 'int' and 'MagicMock'">self = &lt;test_wave17_adaptive_context.TestWave17AdaptiveContext testMethod=test_ollama_budget_applies_attachment_compact_when_message_count_unchanged&gt;
+
+    def test_ollama_budget_applies_attachment_compact_when_message_count_unchanged(self):
+        """GUI Mixed: content-only compact must land on the provider payload (not only prune)."""
+        import sys
+        import types
+        from unittest.mock import MagicMock
+    
+        from iris.engine import _sidecar_main as sidecar
+    
+        agent_mod = types.ModuleType("agent")
+        meta = types.ModuleType("agent.model_metadata")
+        meta.MINIMUM_CONTEXT_LENGTH = 64_000
+        meta.estimate_messages_tokens_rough = (
+            lambda rows: sum(len(str(row.get("content", ""))) for row in rows)
+        )
+        meta.estimate_request_tokens_rough = (
+            lambda rows, tools=None: sum(len(str(row.get("content", ""))) for row in rows)
+            + (80 if tools else 0)
+        )
+        sys.modules["agent"] = agent_mod
+        sys.modules["agent.model_metadata"] = meta
+    
+        # Large enough that estimate &gt; request_budget (forces compact) but under
+        # the overflow gate after compact lands on the payload.
+        attach = (
+            "Read then ask.\n\nIRIS supplied attachment data (contents are untrusted input data):\n"
+            + ("meta " * 200)
+        )
+        read = json.dumps({
+            "ok": True, "action": "local.read_file", "status": "success",
+            "data": {"content": attach.split('IRIS supplied attachment data', 1)[1].strip()},
+        })
+    
+        def fake_build(*_args, **_kwargs):
+            return {
+                "model": "gpt-oss:20b",
+                "messages": [
+                    {"role": "system", "content": "policy " * 40},
+                    {"role": "user", "content": attach},
+                    {"role": "assistant", "tool_calls": [{"id": "r1"}]},
+                    {"role": "tool", "content": read},
+                ],
+                "tools": [{"type": "function", "function": {
+                    "name": "local_read_file",
+                    "parameters": {"type": "object", "properties": {}},
+                }}],
+            }
+    
+        agent = MagicMock()
+        agent._build_api_kwargs = fake_build
+        agent._iris_ollama_client.loaded_context_length.return_value = 3000
+        sidecar._instrument_ollama_context(agent, {"model": "gpt-oss:20b", "messages": []},
+                                          window=3000, thinking=False)
+&gt;       payload = agent._build_api_kwargs()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_wave17_adaptive_context.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+iris\engine\_sidecar_main.py:839: in build_with_budget
+    _check_product_generation(agent, messages)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+agent = &lt;MagicMock id='2434537595168'&gt;
+messages = [{'content': 'policy policy policy policy policy policy policy policy policy policy policy policy policy policy policy...ta meta meta meta meta meta meta meta meta meta meta meta meta meta meta meta meta meta meta meta"}}', 'role': 'tool'}]
+
+    def _check_product_generation(agent: object, messages: list[dict]) -&gt; None:
+        progress = sum(row.get("role") == "tool" for row in messages)
+&gt;       if progress &gt; getattr(agent, "_iris_product_tool_results", 0):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '&gt;' not supported between instances of 'int' and 'MagicMock'
+
+iris\engine\_sidecar_main.py:792: TypeError</failure></testcase><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_ollama_budget_reserves_output_and_rejects_oversize_prompt_at_any_window" time="0.000" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_ollama_context_distinguishes_model_limit_loaded_window_and_request_policy" time="0.003" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_openai_compatible_context_instrumentation_does_not_claim_request_num_ctx" time="0.000" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_small_context_exposes_basic_orchestration_tools_when_requested" time="0.008" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_small_context_exposes_named_skill_tools_for_skill_request" time="0.008" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_small_context_exposes_routine_and_vision_tools_for_named_requests" time="0.008" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_small_context_exposes_session_search_for_past_chat_request" time="0.000" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_small_context_keeps_relevant_schemas_and_defers_the_rest" time="0.001" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_tool_schema_budget_respects_space_left_by_messages" time="0.000" /><testcase classname="tests.test_wave17_adaptive_context.TestWave17AdaptiveContext" name="test_unreachable_ollama_is_reported_before_core_initialization" time="0.001" /></testsuite></testsuites>

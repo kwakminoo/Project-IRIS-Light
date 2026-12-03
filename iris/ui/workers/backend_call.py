@@ -52,14 +52,18 @@ def collect_reply(
         target = route.target
         if target is None or target.provider != "custom" or not target.base_url.strip():
             raise RuntimeError("The selected model provider is not configured.")
+        from iris.infrastructure.runtime_profile import profile_for
+        local_profile = profile_for(target.model, target.base_url)
         route = BackendRoute(
-            backend=BACKEND_API,
+            backend=BACKEND_OLLAMA if local_profile else BACKEND_API,
             model=target.model,
             base_url=target.base_url,
             api_key=target.api_key,
             auth_style=route.auth_style,
         )
         backend = route.backend
+        if local_profile:
+            think = local_profile.reasoning_effort
     if backend == BACKEND_API:
         return _api(route, messages, timeout_sec, stop, request_observer)
     return _ollama(route, messages, timeout_sec, stop, think, request_observer)

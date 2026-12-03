@@ -1,0 +1,35 @@
+{
+  "11434": {
+    "models": []
+  },
+  "11435": {
+    "error": "<urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>"
+  },
+  "11436": {
+    "models": []
+  },
+  "11437": {
+    "models": [
+      {
+        "name": "nomic-embed-text:latest",
+        "model": "nomic-embed-text:latest",
+        "size": 335743549,
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "nomic-bert",
+          "families": [
+            "nomic-bert"
+          ],
+          "parameter_size": "137M",
+          "quantization_level": "F16"
+        },
+        "expires_at": "2026-12-03T02:35:29.1026257+09:00",
+        "size_vram": 335743549,
+        "context_length": 2048,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

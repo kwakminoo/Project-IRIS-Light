@@ -12,7 +12,7 @@ const { FileUri } = require('@theia/core/lib/common/file-uri');
 const source = ts.createSourceFile('contribution.ts', fs.readFileSync(path.join(
     __dirname, '../src/browser/iris-ide-frontend-contribution.ts'), 'utf8'), ts.ScriptTarget.Latest, true);
 const names = new Set(['patchDataTransferForCompanionDrag', 'onTheiaExplorerDragMime',
-    'urisFromDragDataTransfer', 'beginCompanionDrag', 'finishCompanionDrag', 'toComposerRef']);
+    'urisFromDragDataTransfer', 'beginCompanionDrag', 'seedCompanionDragSync', 'finishCompanionDrag', 'toComposerRef']);
 const methods = source.statements.find(ts.isClassDeclaration).members
     .filter(node => names.has(node.name?.getText(source))).map(node => node.getText(source)).join('\n');
 class DataTransfer {
@@ -30,6 +30,8 @@ const Handlers = vm.runInNewContext(ts.transpile(`class Handlers { ${methods} };
 } });
 const handlers = new Handlers();
 handlers.companionDragPaths = [];
+handlers.resolveControl = () => {};
+handlers.setCompanionCopyCursor = on => { handlers.copyCursor = on; };
 handlers.workspaceService = { tryGetRoots: () => [{ resource: FileUri.create('C:/workspace') }] };
 handlers.editorManager = { currentEditor: { editor: { uri: FileUri.create('C:/wrong.py') } } };
 const calls = [];
@@ -46,6 +48,7 @@ async function drag(paths) {
     dt.setData('theia-editor-dnd', uris.map(u => u.toString()).join('\n'));
     const expected = uris.map(FileUri.fsPath);
     assert.deepEqual(Array.from(handlers.companionDragPaths), expected);
+    assert.equal(handlers.copyCursor, true);
     assert.deepEqual(calls.at(-1), { action: 'chat.drag_start', paths: expected });
     assert.equal(dt.getData('text/uri-list'), uris.map(u => u.toString()).join('\n'));
     const root = FileUri.fsPath(FileUri.create('C:/workspace')).replace(/\\/g, '/');
@@ -57,6 +60,7 @@ async function drag(paths) {
     await handlers.finishCompanionDrag();
     assert.deepEqual(calls.at(-1), { action: 'chat.drag_end', paths: expected });
     assert.equal(handlers.companionDragPaths.length, 0);
+    assert.equal(handlers.copyCursor, false);
 }
 (async () => {
     await drag(['C:/workspace/src/app.py']);

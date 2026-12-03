@@ -189,7 +189,28 @@ class IrisAgentModelSyncWorker(QThread):
         self._target = target
 
     def run(self) -> None:
-        self.finished_ok.emit()
+        from iris.infrastructure.runtime_profile import profile_for, prepare_runtime, record_observation
+        from iris.infrastructure.ollama_client import OllamaClient
+        from iris.runtime.model_activity import generation_slot
+        target = self._target
+        profile = profile_for(self._model, target.base_url) if target and target.is_local_ollama else None
+        if profile is None:
+            self.finished_ok.emit()
+            return
+        state = {'t': 'context_state', 'model': self._model, 'endpoint': target.base_url,
+                 'session_id': getattr(self, 'session_id', ''), 'status': 'MODEL_LOADING'}
+        record_observation(state)
+        try:
+            with generation_slot(target.base_url, self.isInterruptionRequested,
+                                 related_urls=('http://127.0.0.1:11434', 'http://127.0.0.1:11436')) as acquired:
+                if not acquired:
+                    return
+                snapshot = prepare_runtime(OllamaClient(target.base_url, timeout_sec=180), profile)
+            record_observation({**state, **snapshot})
+            self.finished_ok.emit()
+        except Exception as exc:
+            record_observation({**state, 'status': 'MEMORY_BLOCKED' if 'MEMORY_BLOCKED' in str(exc) else 'RUNTIME_BLOCKED', 'detail': str(exc)})
+            self.failed.emit(str(exc))
 
 
 class IrisAgentChatWorker(QThread):
@@ -249,6 +270,12 @@ class IrisAgentChatWorker(QThread):
                 )
             ]
         self._attempts = normalize_attempts(attempts, model=model, messages=messages)
+        from iris.infrastructure.runtime_profile import profile_for
+        profile = profile_for(model)
+        if profile and (target is None or not target.is_local_ollama):
+            profile = None
+        if profile and not profile.cloud_fallback:
+            self._attempts = self._attempts[:1]
         self._final_model = self._attempts[0].model
 
     @property

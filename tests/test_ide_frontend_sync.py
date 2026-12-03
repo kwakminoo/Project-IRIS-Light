@@ -9,6 +9,36 @@ from iris.system.iris_ide_runtime import IrisIdeRuntimeManager
 
 
 class IdeFrontendSyncTests(unittest.TestCase):
+    def test_missing_typescript_payload_is_restored_without_overwriting_plugins(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, installed = Path(directory) / 'source', Path(directory) / 'installed'
+            relative = Path('plugins/vscode.typescript-language-features/extension')
+            for root in (source, installed):
+                (root / relative / 'deps/typescript').mkdir(parents=True)
+                (root / relative / 'package.json').write_text('{"version":"1"}')
+                (root / relative / 'deps/typescript/package.json').write_text('{"version":"5.9.3"}')
+            library = source / relative / 'deps/typescript/lib'
+            library.mkdir()
+            (library / 'tsserver.js').write_text('validated payload')
+            custom = installed / relative / 'custom-setting.json'
+            custom.write_text('preserve')
+            manager = IrisIdeRuntimeManager()
+            with patch('iris.system.iris_ide_runtime.runtime_source_dir', return_value=source), \
+                 patch('iris.system.iris_ide_runtime.runtime_install_dir', return_value=installed):
+                manager._sync_prebuilt_frontend()
+                target = installed / relative / 'deps/typescript/lib/tsserver.js'
+                self.assertEqual(target.read_text(), 'validated payload')
+                target.write_text('user payload')
+                manager._sync_prebuilt_frontend()
+                self.assertEqual(target.read_text(), 'user payload')
+                self.assertEqual(custom.read_text(), 'preserve')
+
+    def test_install_filter_preserves_nested_plugin_lib(self):
+        from iris.system.iris_ide_runtime import _install_ignore
+        root = Path('source')
+        self.assertIn('lib', _install_ignore(root, root, ['lib', 'plugins']))
+        self.assertNotIn('lib', _install_ignore(root, root / 'plugins/typescript', ['lib']))
+
     def test_installed_old_bundle_is_replaced_and_stale_build_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "workspace"

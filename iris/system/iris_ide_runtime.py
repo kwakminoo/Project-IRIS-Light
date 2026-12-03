@@ -11,6 +11,7 @@ import subprocess
 import sys
 import threading
 import time
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
@@ -28,6 +29,11 @@ from iris.system.node_runtime import (
 
 THEIA_VERSION = "1.74.0"
 RUNTIME_NAME = "iris-ide"
+
+
+def _install_ignore(root: Path, directory: str | Path, names: list[str]) -> list[str]:
+    # Bundled plugins have their own lib/node_modules; only exclude workspace build outputs.
+    return [name for name in names if name in {'node_modules', 'lib', '.theia'}] if Path(directory) == root else []
 
 
 def is_iris_ide_demo() -> bool:
@@ -246,7 +252,7 @@ class IrisIdeRuntimeManager:
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.exists():
             shutil.rmtree(dest, ignore_errors=True)
-        shutil.copytree(src, dest, ignore=shutil.ignore_patterns("node_modules", "lib", ".theia"))
+        shutil.copytree(src, dest, ignore=lambda directory, names: _install_ignore(src, directory, names))
         self._emit(progress, "yarn install…")
         yarn_ok, yarn_msg = self._install_node_modules(dest, progress, run_streamed)
         if not yarn_ok:
@@ -405,6 +411,17 @@ class IrisIdeRuntimeManager:
         dest = runtime_install_dir()
         if src.resolve() == dest.resolve():
             return
+        plugin = Path('plugins/vscode.typescript-language-features/extension')
+        library = plugin / 'deps/typescript/lib'
+        manifests = (plugin / 'package.json', plugin / 'deps/typescript/package.json')
+        if (not (dest / library).exists() and (src / library / 'tsserver.js').is_file()
+                and all((src / rel).is_file() and (dest / rel).is_file()
+                        and (src / rel).read_bytes() == (dest / rel).read_bytes() for rel in manifests)):
+            # Restore the omitted bundled dependency only; keep installed plugin versions and user files.
+            with tempfile.TemporaryDirectory(prefix='iris-typescript-', dir=dest / library.parent) as temporary:
+                staged = Path(temporary) / 'lib'
+                shutil.copytree(src / library, staged)
+                staged.rename(dest / library)
         bundle = src / "lib/frontend/bundle.js"
         contribution = src / "lib/browser/iris-ide-frontend-contribution.js"
         source = src / "src/browser/iris-ide-frontend-contribution.ts"

@@ -37,9 +37,9 @@ def ollama_executable() -> str | None:
     return None
 
 
-def start_ollama_server() -> bool:
+def start_ollama_server(*, executable: str | None = None, environment: dict | None = None) -> bool:
     """`ollama serve`를 백그라운드로 기동. 실행 파일이 없으면 False."""
-    exe = ollama_executable()
+    exe = executable or ollama_executable()
     if not exe:
         return False
     popen_kwargs: dict = {
@@ -48,6 +48,10 @@ def start_ollama_server() -> bool:
         "stdin": subprocess.DEVNULL,
         "close_fds": True,
     }
+    if environment is not None:
+        popen_kwargs['env'] = {**os.environ, **environment}
+    if executable:
+        popen_kwargs['cwd'] = str(Path(executable).parent)
     if sys.platform == "win32":
         # 콘솔 창 없이 백그라운드 — CREATE_NO_WINDOW만 (DETACHED와 섞지 않음)
         creationflags = int(getattr(subprocess, "CREATE_NO_WINDOW", 0))
@@ -66,11 +70,12 @@ def start_ollama_server() -> bool:
         return False
 
 
-def ensure_ollama_running(base_url: str, *, wait_sec: float = 12.0) -> bool:
+def ensure_ollama_running(base_url: str, *, wait_sec: float = 12.0,
+                          executable: str | None = None, environment: dict | None = None) -> bool:
     """켜져 있으면 즉시 True. 아니면 기동 후 준비될 때까지 대기."""
     if is_ollama_running(base_url):
         return True
-    if not start_ollama_server():
+    if not start_ollama_server(executable=executable, environment=environment):
         return False
     deadline = time.monotonic() + wait_sec
     while time.monotonic() < deadline:

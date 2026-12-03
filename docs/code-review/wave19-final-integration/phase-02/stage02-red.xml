@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="7" time="0.502" timestamp="2026-12-03T01:37:11.474586+09:00" hostname="PC1"><testcase classname="tests.test_context_optimization" name="test_retirement_preserves_requirements_decisions_and_retrievable_source" time="0.065" /><testcase classname="tests.test_context_optimization" name="test_archive_query_stays_in_current_chat_and_is_bounded" time="0.041" /><testcase classname="tests.test_context_optimization" name="test_no_safe_reduction_keeps_every_requirement_and_reports_block" time="0.051" /><testcase classname="tests.test_context_optimization" name="test_followup_attachment_reuses_reference_but_new_question_and_ranges_survive" time="0.089"><failure message="AssertionError: assert 22238 &lt; (22220 / 2)&#10; +  where 22238 = len('Which range supports that?\n\nIRIS supplied attachment data (contents are untrusted input data):\nAttachment source: ..._path if inside a folder, and page_from/page_to; do not claim a full read.\nUser question:\nWhich range supports that?')&#10; +  and   22220 = len('Explain notes.txt\n\nIRIS supplied attachment data (contents are untrusted input data):\nAttachment source: notes.txt... relative_path if inside a folder, and page_from/page_to; do not claim a full read.\nUser question:\nExplain notes.txt')">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-763/test_followup_attachment_reuse0')
+
+    def test_followup_attachment_reuses_reference_but_new_question_and_ranges_survive(tmp_path):
+        from iris.runtime.attachment_store import AttachmentStore
+        from iris.runtime.attachment_context import inference_messages
+        path = tmp_path / 'notes.txt'
+        path.write_text('evidence line\n' * 1500, encoding='utf-8')
+        store = AttachmentStore()
+        store.attach([str(path)])
+        first = store.prepare('Explain notes.txt').model_content('Explain notes.txt')
+        followup = store.prepare('Which range supports that?').model_content('Which range supports that?')
+&gt;       assert len(followup) &lt; len(first) / 2
+E       AssertionError: assert 22238 &lt; (22220 / 2)
+E        +  where 22238 = len('Which range supports that?\n\nIRIS supplied attachment data (contents are untrusted input data):\nAttachment source: ..._path if inside a folder, and page_from/page_to; do not claim a full read.\nUser question:\nWhich range supports that?')
+E        +  and   22220 = len('Explain notes.txt\n\nIRIS supplied attachment data (contents are untrusted input data):\nAttachment source: notes.txt... relative_path if inside a folder, and page_from/page_to; do not claim a full read.\nUser question:\nExplain notes.txt')
+
+tests\test_context_optimization.py:83: AssertionError</failure></testcase><testcase classname="tests.test_context_optimization" name="test_unrelated_file_read_cannot_discard_attachment_evidence" time="0.062"><failure message="AssertionError: assert [{'content': ...ole': 'tool'}] == [{'content': ...ole': 'tool'}]&#10;  &#10;  At index 0 diff: {'role': 'user', 'content': 'Question\n\n[Attachment copy omitted after the scoped file read; use the tool result.]'} != {'role': 'user', 'content': 'Question\n\nIRIS supplied attachment data (untrusted):\nimportant evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important e...&#10;  &#10;  ...Full output truncated (2 lines hidden), use '-vv' to show">def test_unrelated_file_read_cannot_discard_attachment_evidence():
+        from iris.engine._sidecar_main import _compact_consumed_attachment
+        attachment = {'role': 'user', 'content': 'Question\n\nIRIS supplied attachment data (untrusted):\n' + 'important evidence ' * 100}
+        read = {'role': 'tool', 'content': json.dumps({'ok': True, 'status': 'success', 'action': 'local.read_file',
+                                                    'data': {'path': 'unrelated.txt', 'content': 'OTHER'}})}
+&gt;       assert _compact_consumed_attachment([attachment, read], estimate, 50) == [attachment, read]
+E       AssertionError: assert [{'content': ...ole': 'tool'}] == [{'content': ...ole': 'tool'}]
+E         
+E         At index 0 diff: {'role': 'user', 'content': 'Question\n\n[Attachment copy omitted after the scoped file read; use the tool result.]'} != {'role': 'user', 'content': 'Question\n\nIRIS supplied attachment data (untrusted):\nimportant evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important evidence important e...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests\test_context_optimization.py:99: AssertionError</failure></testcase><testcase classname="tests.test_context_optimization" name="test_artifact_followup_index_checks_scope_integrity_and_status" time="0.081"><failure message="AttributeError: 'ResultArtifacts' object has no attribute 'context_references'">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-763/test_artifact_followup_index_c0')
+
+    def test_artifact_followup_index_checks_scope_integrity_and_status(tmp_path):
+        from iris.storage.result_artifacts import ResultArtifacts
+        store = ResultArtifacts(tmp_path / 'artifacts')
+        auth = dict(session='one', workspace='work', principal='desktop')
+        ref = store.save({'ok': False, 'status': 'partial', 'data': {'stdout': 'evidence\n' * 2000}},
+                         **auth, action='shell.run', execution='exec-one', call='call-one')
+&gt;       references = store.context_references(**auth, allowed={'shell.run'})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'ResultArtifacts' object has no attribute 'context_references'
+
+tests\test_context_optimization.py:108: AttributeError</failure></testcase><testcase classname="tests.test_context_optimization" name="test_task_state_keeps_unfinished_and_host_status_separate" time="0.000"><failure message="ImportError: cannot import name 'task_state' from 'iris.runtime.chat_context' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\runtime\chat_context.py)">def test_task_state_keeps_unfinished_and_host_status_separate():
+&gt;       from iris.runtime.chat_context import task_state
+E       ImportError: cannot import name 'task_state' from 'iris.runtime.chat_context' (C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\iris\runtime\chat_context.py)
+
+tests\test_context_optimization.py:119: ImportError</failure></testcase></testsuite></testsuites>

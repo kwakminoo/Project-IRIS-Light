@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.182" timestamp="2026-12-03T01:46:16.448549+09:00" hostname="PC1"><testcase classname="tests.test_context_optimization" name="test_artifact_followup_index_checks_scope_integrity_and_status" time="0.084"><failure message="KeyError: 'text_fields'">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-770/test_artifact_followup_index_c0')
+
+    def test_artifact_followup_index_checks_scope_integrity_and_status(tmp_path):
+        from iris.storage.result_artifacts import ResultArtifacts
+        store = ResultArtifacts(tmp_path / 'artifacts')
+        auth = dict(session='one', workspace='work', principal='desktop')
+        ref = store.save({'ok': False, 'status': 'partial', 'data': {'stdout': 'evidence\n' * 2000}},
+                         **auth, action='shell.run', execution='exec-one', call='call-one')
+        references = store.context_references(**auth, allowed={'shell.run'})
+        assert references[0]['artifact_id'] == ref['artifact_id']
+        assert references[0]['execution_status'] == 'partial'
+        assert references[0]['source_execution_id'] == 'exec-one'
+&gt;       assert references[0]['text_fields'] == [{'field': '/data/stdout', 'chars': 18000, 'lines': 2000}]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'text_fields'
+
+tests\test_context_optimization.py:112: KeyError</failure></testcase></testsuite></testsuites>

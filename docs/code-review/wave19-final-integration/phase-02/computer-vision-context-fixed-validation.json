@@ -1,0 +1,164 @@
+{
+  "scenario": "computer_vision",
+  "source_sha256": "913bd1b7e1ba25c87458ceaf53e6db61b93b8bf414d2dc84fa2c1af6eb442801",
+  "original_request": "이 자료에 있는 실습 코드들을 각각 구현해줘.",
+  "model_calls": 1,
+  "tools": [],
+  "files": [],
+  "coverage": [
+    {
+      "total_pages": 45,
+      "extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "provided_full_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "provided_partial_pages": [],
+      "failed_pages": [],
+      "additional_read_pages": [],
+      "full_read": true
+    }
+  ],
+  "completion": [
+    {
+      "evidence": [],
+      "required_action": "project.write_file",
+      "status": "unverified"
+    }
+  ],
+  "code_block_syntax": [
+    {
+      "block": 1,
+      "status": "PASS"
+    },
+    {
+      "block": 2,
+      "status": "PASS"
+    },
+    {
+      "block": 3,
+      "status": "PASS"
+    },
+    {
+      "block": 4,
+      "status": "PASS"
+    },
+    {
+      "block": 5,
+      "status": "PASS"
+    },
+    {
+      "block": 6,
+      "status": "PASS"
+    },
+    {
+      "block": 7,
+      "status": "PASS"
+    },
+    {
+      "block": 8,
+      "status": "PASS"
+    }
+  ],
+  "safe_execution": "NOT_RUN: no generated files; chat code is not execution evidence",
+  "acceptance": "FAIL: no host file writes",
+  "first_request_tools": [
+    "get_state",
+    "content_extract",
+    "read_file",
+    "apply_patch",
+    "write_file",
+    "tool_search",
+    "tool_describe",
+    "tool_call"
+  ]
+}

@@ -446,6 +446,21 @@ def _local_ollama_probe(raw: dict):
     from iris.infrastructure.ollama_client import OllamaClient
 
     client = OllamaClient(endpoint, timeout_sec=2)
+    if raw.get('runtime_profile') and not raw.get('benchmark') and raw.get('ollama') is True:
+        from iris.infrastructure.runtime_profile import profile_for, prepare_runtime
+        profile = profile_for(model)
+        if profile is None or profile.name != raw['runtime_profile']:
+            raise RuntimeError('Unknown runtime profile')
+        state = {'t': 'context_state', 'model': model, 'endpoint': endpoint,
+                 'session_id': raw.get('session_id', ''), 'status': 'MODEL_LOADING'}
+        _emit(state)
+        try:
+            snapshot = prepare_runtime(OllamaClient(endpoint, timeout_sec=180), profile)
+        except Exception as exc:
+            _emit({**state, 'status': 'MEMORY_BLOCKED' if 'MEMORY_BLOCKED' in str(exc) else 'RUNTIME_BLOCKED',
+                   'detail': str(exc)})
+            raise
+        _emit({**state, **snapshot})
     metadata = client.show_model(model, timeout_sec=2, strict=raw.get("ollama") is True)
     if metadata and model.lower() == "gpt-oss:20b" and raw.get("ollama") is True and not raw.get("benchmark"):
         OllamaClient(endpoint, timeout_sec=180).ensure_loaded_context(model)
@@ -617,6 +632,9 @@ def _install_iris_engine_tools(
         context_length=tool_window,
         user_message=user_message if isinstance(user_message, str) else "",
         available_tokens=available_tokens,
+        has_attachments=any(row.get("role") == "user" and
+                            "\n\nIRIS supplied attachment data" in str(row.get("content") or "")
+                            for row in messages),
     )
     visible_names = {row["function"]["name"] for row in model_visible}
     snapshot = MappingProxyType({
@@ -712,8 +730,10 @@ def _compact_prior_tool_results(messages: list[dict], estimate, budget: int) -> 
             continue
         if not isinstance(result, dict) or not result.get("artifact_id"):
             continue
-        retained = {key:result[key] for key in ("ok", "status", "error_code", "artifact_id", "storage_status") if key in result}
-        retained["retrieval"] = "Use artifact_read for saved output. Do not repeat the original action to recover output."
+        retained = {key:result[key] for key in ("ok", "action", "status", "error", "error_code", "artifact_id",
+                    "storage_status", "sha256", "original_bytes", "stored_bytes", "exit_code", "todo_evidence", "text_fields") if key in result}
+        retained["retrieval"] = ("Use artifact_read to check availability and read saved output; redacted/truncated data may be incomplete. "
+                                 "Do not repeat the original action to recover output.")
         compact[i] = {**row, "content": json.dumps(retained, ensure_ascii=False)}
         if estimate(compact) <= budget:
             break
@@ -734,11 +754,21 @@ def _successful_scoped_read(row: dict) -> bool:
 def _compact_consumed_attachment(messages: list[dict], estimate, budget: int) -> list[dict]:
     if estimate(messages) <= budget or not any(_successful_scoped_read(row) for row in messages):
         return messages
+    read_bodies = []
+    for tool in messages:
+        if _successful_scoped_read(tool):
+            data = json.loads(tool['content']).get('data')
+            if isinstance(data, dict) and isinstance(data.get('content'), str):
+                read_bodies.append(data['content'])
     for i, row in enumerate(messages):
         content = row.get("content")
         if row.get("role") == "user" and isinstance(content, str) and "IRIS supplied attachment data" in content:
             compact = list(messages)
-            question = content.split("IRIS supplied attachment data", 1)[0].strip()
+            question, marker, material = content.partition("IRIS supplied attachment data")
+            # Only byte-identical evidence is a duplicate; an unrelated/partial read proves nothing.
+            if material.strip() not in read_bodies:
+                continue
+            question = question.strip()
             compact[i] = {**row, "content": question + "\n\n"
                           "[Attachment copy omitted after the scoped file read; use the tool result.]"}
             return compact
@@ -776,7 +806,7 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
                                reasoning_effort: str | None = None,
                                benchmark_profile: dict | None = None) -> int:
     from agent.model_metadata import estimate_messages_tokens_rough, estimate_request_tokens_rough
-    from iris.context_budget import PRUNE_AT, generation_reserve, input_budget, safety_margin
+    from iris.context_budget import PRUNE_AT, generation_reserve, input_budget, safety_margin, context_breakdown
 
     logger = logging.getLogger(__name__)
     reserve = (benchmark_profile["max_generation_tokens"] if benchmark_profile is not None
@@ -791,6 +821,9 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         model_calls += 1
         client = getattr(agent, "_iris_ollama_client", None)
         if benchmark_profile is None and raw.get("model", "").lower() == "gpt-oss:20b" and client is not None:
+            if raw.get('runtime_profile'):
+                from iris.infrastructure.runtime_profile import check_resources
+                check_resources(client.base_url, 'inference')
             if client.loaded_context_length(raw.get("model")) != window:
                 raise _IrisContextOverflow("allocated_context changed or could not be verified; retry the turn")
         if benchmark_profile is not None:
@@ -838,21 +871,7 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         removed = len(before) - len(compact)
         if compact is not before:
             payload["messages"] = messages = compact
-        groups: dict[str, list[dict]] = {}
-        for row in messages:
-            content = row.get("content")
-            role = row.get("role")
-            if role == "tool":
-                category = "result"
-            elif role != "system" and isinstance(content, str) and "IRIS supplied attachment data (" in content:
-                category = "attachment"
-            elif isinstance(content, str) and content.startswith("IRIS retrieved memory"):
-                category = "memory"
-            else:
-                category = "system" if role == "system" else "history"
-            groups.setdefault(category, []).append(row)
-        breakdown = {key: estimate_messages_tokens_rough(groups.get(key, []))
-                     for key in ("system", "history", "attachment", "memory", "result")}
+        breakdown = context_breakdown(messages, estimate_messages_tokens_rough, protocol=_TOOL_RESULT_POLICY)
         estimates = estimate_request_tokens_rough(messages, tools=tools)
         extra = dict(payload.get("extra_body") or {})
         options = dict(extra.get("options") or {})
@@ -889,6 +908,12 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
             "call_index": model_calls, "model": payload.get("model"),
             "reasoning_effort": payload.get("reasoning_effort") or "unknown",
             "max_tokens": payload.get("max_tokens"),
+            "endpoint": raw.get('base_url', ''),
+            "context_estimate": {'window': window, 'schema': schema_tokens,
+                                 'sources': breakdown, 'total': estimates,
+                                 'input_budget': request_budget + schema_tokens,
+                                 'pressure': 'NEAR_LIMIT' if estimates >= (request_budget + schema_tokens) * .95 else 'NORMAL',
+                                 'reserve': reserve, 'margin': margin},
         }
         logger.info(
             "PROVIDER_REQUEST model=%s request_num_ctx=unsupported budget=%d provider_max_tokens=%s estimate=%d "
@@ -1383,6 +1408,20 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
     }
     if raw.get("benchmark") is True:
         wanted["save_trajectories"] = False
+    else:
+        from iris.ui.chat.file_write_claim import requires_file_execution
+        if requires_file_execution(user):
+            wanted["ephemeral_system_prompt"] += (
+                "\nThe user requested file implementation. Use the available project tools to create or edit "
+                "the requested files in the bound workspace. Chat code is not a file or execution evidence. "
+                "For work based on attached material, check document_coverage and additional_read_pages; "
+                "retrieve missing relevant ranges with content_extract using attachment_id and page_from/page_to "
+                "before claiming complete coverage. Keep track of unfinished items across tool calls. "
+                "Include the files needed to run the requested project and perform safe checks with available tools. "
+                "Do not run training, downloads, or hardware-dependent examples merely to verify syntax. "
+                "Respect tool permissions and approval results. If blocked, report the exact missing evidence "
+                "and remaining work; do not substitute a chat-only example for the authorized task."
+            )
     external = raw.get("mcp_bindings") or []
     if external:
         services = sorted({row["source_name"] for row in external})

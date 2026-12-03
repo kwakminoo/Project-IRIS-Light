@@ -261,6 +261,23 @@ def register_chat_actions(window: ChatHost, reg: ActionRegistry) -> None:
         )
 
     def chat_search_past(args: dict[str, Any]) -> dict[str, Any]:
+        scope = args.get('scope', 'past')
+        if scope == 'current':
+            from iris.runtime.chat_context import query_current
+            from iris.system.execution_context import host_execution_context
+            context = host_execution_context()
+            try:
+                if context is None or not context.effective_session_id():
+                    raise ValueError('current chat retrieval requires a trusted host session')
+                cid = int(context.effective_session_id())
+                data = query_current(window._db, cid, query=args.get('query', ''),
+                                     **{key: args[key] for key in ('message_id', 'start_line', 'line_count', 'column', 'limit')
+                                        if key in args})
+                return ok_result('chat.search_past', data)
+            except (TypeError, ValueError) as exc:
+                return err_result('chat.search_past', str(exc))
+        if scope != 'past' or any(key in args for key in ('message_id', 'start_line', 'line_count', 'column')):
+            return err_result('chat.search_past', 'message ranges require scope=current')
         from iris.runtime.past_chats import (
             MAX_PAST_HITS,
             SEMANTIC_UNAVAILABLE_MSG,

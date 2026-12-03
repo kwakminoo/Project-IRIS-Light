@@ -1669,15 +1669,31 @@ class MainWindow(QMainWindow):
         if not model:
             return
         # Unit 2: sidecar-only product path; HTTP :8642 model sync is retired.
+        from iris.infrastructure.runtime_profile import profile_for
+        if profile_for(model) is None or getattr(self, '_test_mode', False):
+            return
+        worker = self._hermes_model_worker
+        if worker is not None and worker.isRunning():
+            return
+        from iris.infrastructure.iris_agent_client import resolve_iris_agent_inference
+        target = resolve_iris_agent_inference(model, db=self._db, ollama_base_url=self._settings.ollama_base_url)
+        worker = IrisAgentModelSyncWorker('', model, target=target, parent=self)
+        worker.session_id = str(self._conversation_id)
+        worker.finished_ok.connect(self._on_hermes_model_synced)
+        worker.failed.connect(self._on_hermes_model_sync_failed)
+        self._hermes_model_worker = worker
+        worker.start()
 
     def _on_hermes_model_synced(self) -> None:
         model = self._chat.current_model() or self._settings.ollama_model
         self._live_activity.append_instant_line(f"Iris Agent model synced: {model}")
         self._hermes_model_worker = None
+        self._refresh_context_gauge()
 
     def _on_hermes_model_sync_failed(self, err: str) -> None:
         self._live_activity.append_instant_line(f"Iris Agent model sync failed: {err[:160]}")
         self._hermes_model_worker = None
+        self._refresh_context_gauge()
 
     def _refresh_models(self, *, probe_cloud: bool = True) -> None:
         if self._model_worker is not None and self._model_worker.isRunning():
@@ -2130,24 +2146,16 @@ class MainWindow(QMainWindow):
         self._maybe_refresh_ollama_quota(force=True)
 
     def _context_layers_for(self, model: str):
-        """Ollama ContextWindowLayers (모델당 캐시). 조회 실패 시 None."""
-        cache = getattr(self, "_context_layers_cache", None)
-        if cache is None:
-            self._context_layers_cache = {}
-            cache = self._context_layers_cache
-        cached = cache.get(model)
-        if isinstance(cached, tuple) and time.monotonic() - cached[0] < 5:
-            return cached[1]
-        layers = None
+        """Read the current allocation; unloaded/restarted servers cannot reuse an old limit."""
+        if is_api_runtime_model(model):
+            return None
         try:
             from iris.infrastructure.ollama_client import OllamaClient
-
-            client = OllamaClient(self._settings.ollama_base_url)
-            layers = client.context_window_layers(model)
+            from iris.infrastructure.runtime_profile import profile_endpoint
+            client = OllamaClient(profile_endpoint(model, self._settings.ollama_base_url), timeout_sec=2)
+            return client.context_window_layers(model)
         except Exception:
-            layers = None
-        cache[model] = (time.monotonic(), layers)
-        return layers
+            return None
 
     def _context_limit_for(self, model: str) -> int:
         """모델 컨텍스트 한도(토큰). Ollama는 safe_usable_budget, 그 외는 광고값/폴백."""
@@ -2185,7 +2193,7 @@ class MainWindow(QMainWindow):
                                          details="모델을 선택하면 컨텍스트 정보를 표시합니다.")
             return
         layers = self._context_layers_for(model)
-        limit = self._context_limit_for(model)
+        limit = int(layers.safe_usable_budget) if layers is not None else self._context_limit_for(model)
         advertised = layers.advertised if layers is not None else None
         status = ("Context allocation unverified" if layers is None or layers.loaded_status == "UNKNOWN"
                   else "")
@@ -2196,17 +2204,22 @@ class MainWindow(QMainWindow):
         except Exception:
             payload = list(self._history)
         used = estimate_messages_tokens(payload)
-        from iris.context_budget import generation_reserve
-        from iris.runtime.chat_context import active_messages, context_settings, context_summary
-
-        active = active_messages(self._db, cid)
-        summary = context_summary(self._db, cid)
+        from iris.context_budget import generation_reserve, context_breakdown
+        from iris.runtime.chat_context import context_settings, optimization_state
         automatic, count = context_settings(self._db, cid)
-        system = estimate_messages_tokens([m for m in payload if m.get("role") == "system"])
-        summary_used = estimate_messages_tokens(active[:1]) if summary else 0
-        conversation = estimate_messages_tokens(active) - summary_used
+        components = context_breakdown(payload, estimate_messages_tokens)
         effort = self._reasoning_effort_for(model)
         applied = f"{effort} (Provider 적용 확인 불가)" if effort else "지원/적용 확인 불가"
+        from iris.infrastructure.runtime_profile import profile_endpoint, observed_runtime, profile_for, runtime_snapshot
+        endpoint = profile_endpoint(model, self._settings.ollama_base_url)
+        observation = observed_runtime(endpoint, model, str(cid))
+        runtime = dict(getattr(layers, 'runtime', None) or {'endpoint': endpoint, 'status': 'UNKNOWN'})
+        if layers is None and profile_for(model):
+            from iris.infrastructure.ollama_client import OllamaClient
+            runtime = runtime_snapshot(OllamaClient(endpoint, timeout_sec=2), profile_for(model))
+        pending = observation.get('runtime', {})
+        if pending.get('status') in {'MODEL_LOADING', 'MEMORY_BLOCKED', 'RUNTIME_BLOCKED'} and runtime.get('status') != 'VERIFIED':
+            runtime.update(status=pending['status'], detail=pending.get('detail', ''))
         details = context_tooltip(
             model=model, effort=f"선택 {effort or '없음'} / 요청 {applied}", used=used,
             window=limit, advertised=advertised,
@@ -2215,9 +2228,12 @@ class MainWindow(QMainWindow):
                             else "직접 요청 시 결정") if layers is not None else "확인 불가",
             allocated=layers.effective_loaded if layers is not None else None,
             reserve=generation_reserve(limit),
-            summary=summary_used,
+            summary=components['task_state'],
             memory=None, auto_compact=automatic, compact_count=count,
-            system=system, protocol=None, conversation=max(0, conversation),
+            system=components['system'], protocol=None, conversation=components['history'] + components['user'],
+            runtime=runtime, last_request=observation.get('last_request'),
+            current_user=components['user'],
+            components=components, optimization=optimization_state(self._db, cid),
         )
         self._chat.set_context_usage(used, limit, advertised=advertised, status=status,
                                      details=details)
@@ -2226,7 +2242,7 @@ class MainWindow(QMainWindow):
         if (not model.lower().startswith("gpt-oss:") or is_api_runtime_model(model)
                 or self._is_cloud_model(model)):
             return None
-        value = self._db.get_preference(f"reasoning_effort_v1:{model}", "medium")
+        value = self._db.get_preference(f"reasoning_effort_v1:{model}", "high" if model.lower() == 'gpt-oss:20b' else "medium")
         return value if value in {"low", "medium", "high"} else "medium"
 
     def _open_context_menu(self, pos: QPoint) -> None:
@@ -3129,6 +3145,9 @@ class MainWindow(QMainWindow):
 
     def _fallback_targets(self, primary_model: str) -> list[RouteTarget]:
         """설정된 전환 후보들(첫 칸=현재 모델 제외)."""
+        from iris.infrastructure.runtime_profile import profile_for
+        if profile_for(primary_model):
+            return []
         try:
             plan = self._model_switch.plan_for(self._route_target_for(primary_model))
         except Exception:  # noqa: BLE001
@@ -3357,10 +3376,11 @@ class MainWindow(QMainWindow):
         if worker is not None and worker.isRunning():
             return
         try:
+            from iris.infrastructure.runtime_profile import profile_endpoint
             worker = HistoryEmbedWorker(
                 self._db,
                 self._iris_wiki,
-                self._settings.ollama_base_url,
+                profile_endpoint(self._chat.current_model(), self._settings.ollama_base_url),
                 parent=self,
             )
         except Exception:  # noqa: BLE001
@@ -3574,15 +3594,23 @@ class MainWindow(QMainWindow):
     def _compact_chat_context(self, model: str, *, force: bool = False) -> bool:
         from iris.context_budget import input_budget
         from iris.runtime.chat_context import active_messages, compact
+        from iris.infrastructure.runtime_profile import profile_for
+
+        if profile_for(model):
+            layers = self._context_layers_for(model)
+            if layers is None or layers.effective_loaded is None:
+                return False
 
         cid = int(self._slot_now().conversation_id)
         if force and (self._runs.slot(cid).gate.busy or self._turn_dispatcher.is_session_busy(cid)):
             raise RuntimeError("cannot compact context during an active turn")
         active = active_messages(self._db, cid)
         payload = self._chat_messages_with_project_context()
-        overhead = max(0, estimate_messages_tokens(payload) - estimate_messages_tokens(active))
+        from iris.runtime.attachment_context import inference_messages
+        estimate = lambda rows: estimate_messages_tokens(inference_messages(rows))
+        overhead = max(0, estimate_messages_tokens(payload) - estimate(active))
         budget = input_budget(self._context_limit_for(model)) - overhead
-        changed = compact(self._db, cid, budget, estimate_messages_tokens, force=force)
+        changed = compact(self._db, cid, budget, estimate, force=force)
         if changed:
             self._refresh_context_gauge()
         return changed
@@ -9489,6 +9517,15 @@ class MainWindow(QMainWindow):
         else:
             history = active_messages(self._db, session.conversation_id) if session is not None else self._history
         messages = inference_messages(history)
+        if session is not None:
+            from iris.runtime.chat_context import task_state
+            from iris.runtime.todo_host import session_todo_store
+            cid = context_conversation_id if context_conversation_id is not None else (slot.conversation_id if slot else session.conversation_id)
+            execution_history = getattr(self, '_execution_history', None)
+            state = task_state(str(cid), session_todo_store(str(cid), persist=True).read(),
+                               execution_history.list_runs() if execution_history is not None else [])
+            if state:
+                messages.insert(0, {'role': 'user', 'content': state})
         try:
             root = self._current_project_root()
         except Exception:
@@ -11861,7 +11898,7 @@ class MainWindow(QMainWindow):
         # Cancelled title workers can already be absent from the conversation map.
         return [
             child
-            for worker_type in (AttachmentWorker, ChatTitleWorker, WikiSessionWorker, PdfExportWorker, RoutineRunWorker, HistoryEmbedWorker, OllamaModelsVerifyWorker)
+            for worker_type in (AttachmentWorker, ChatTitleWorker, WikiSessionWorker, PdfExportWorker, RoutineRunWorker, HistoryEmbedWorker, OllamaModelsVerifyWorker, IrisAgentModelSyncWorker)
             for child in self.findChildren(worker_type)
             if child.isRunning()
         ]
@@ -11890,7 +11927,7 @@ class MainWindow(QMainWindow):
                     cancel = getattr(worker, "request_cancel", None)
                     if cancel is not None:
                         cancel()
-                    elif isinstance(worker, OllamaModelsVerifyWorker):
+                    elif isinstance(worker, (OllamaModelsVerifyWorker, IrisAgentModelSyncWorker)):
                         worker.requestInterruption()
                 self._close_after_background_workers()
             return

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-02\product_probe.py", line 166, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-02\product_probe.py", line 124, in main
+    p.until(lambda: len(win._execution_history.list_runs()) > previous, 30)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kwakm\Desktop\Cusor-Project\Project-IRIS-Light-main\docs\code-review\wave19-final-integration\phase-01\product_probe.py", line 48, in until
+    raise TimeoutError('Product condition timed out')
+TimeoutError: Product condition timed out
+Windows fatal exception: access violation
+
+Current thread 0x0000e41c (most recent call first):
+  <no Python frame>

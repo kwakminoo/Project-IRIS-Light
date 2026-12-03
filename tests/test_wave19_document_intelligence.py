@@ -8,6 +8,43 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.parametrize('visible_mark', [False, True])
+def test_original_document_blank_page_is_not_an_extraction_failure(monkeypatch, visible_mark):
+    import json
+    from iris.knowledge import content_extract as extract
+    report = ROOT / 'docs/code-review/wave19-hotfix/phase-04-final/product-acceptance.json'
+    source = next(row for row in json.loads(report.read_text(encoding='utf-8'))['scenarios']
+                  if row['id'] == 'computer_vision')
+    path = Path(source['source'])
+    if not path.is_file():
+        pytest.skip('Original acceptance document is not installed')
+    import hashlib
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == source['sha256']
+    if visible_mark:
+        import io
+        from PIL import Image
+        render = extract._page_png
+        def marked(page):
+            with Image.open(io.BytesIO(render(page))) as image:
+                image.putpixel((10, 10), (254, 254, 254))
+                output = io.BytesIO()
+                image.save(output, format='PNG')
+                return output.getvalue()
+        monkeypatch.setattr(extract, '_page_png', marked)
+        monkeypatch.setattr(extract, '_ocr_for_document', lambda *_: ('', 'OCR_NO_TEXT'))
+        with pytest.raises(extract.DocumentExtractionError, match='.') as error:
+            extract.read_pdf_pages(path, page_from=45, page_to=45)
+        assert error.value.code == 'OCR_NO_TEXT'
+        return
+    monkeypatch.setattr(extract, '_ocr_for_document', lambda *_: pytest.fail('white page needs no OCR'))
+    data = extract.read_pdf_pages(path, page_from=45, page_to=45)
+    page = data['page_status'][44]
+    assert page['kind'] == 'blank' and page['delivery'] == 'full'
+    assert not page.get('error_code') and not page['ocr_attempted']
+    assert 'rendered entirely white' in data['text']
+    assert data['incomplete']  # Other pages were not read by this range request.
+
+
 def test_lab_interceptor_and_parser_are_retired():
     source = (ROOT / "iris/ui/window/main_window.py").read_text(encoding="utf-8")
     for name in ("_try_local_lab_dump", "_on_lab_dump_ok", "_on_lab_dump_err", "_lab_dump_worker"):

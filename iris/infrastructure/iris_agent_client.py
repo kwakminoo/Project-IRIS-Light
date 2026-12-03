@@ -189,6 +189,8 @@ def resolve_iris_agent_inference(
         )
 
     ollama = (ollama_base_url or "http://127.0.0.1:11434/v1").strip().rstrip("/")
+    from iris.infrastructure.runtime_profile import profile_endpoint
+    ollama = profile_endpoint(raw, ollama)
     if not ollama.endswith("/v1"):
         ollama = ollama + "/v1"
     return IrisAgentInferenceTarget(

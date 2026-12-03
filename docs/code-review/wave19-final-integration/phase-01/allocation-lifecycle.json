@@ -1,0 +1,67 @@
+{
+  "before": {
+    "profile": "gpt-oss-20b-128k-q8",
+    "endpoint": "http://127.0.0.1:11437",
+    "configured_context": 131072,
+    "allocated_context": 131072,
+    "advertised_context": 131072,
+    "status": "VERIFIED",
+    "verification": "VERIFIED",
+    "checked_at": "2026-12-02T15:42:26.689761+00:00",
+    "kv_cache": "q8_0",
+    "flash_attention": true,
+    "parallel": 1,
+    "provider_version": "0.40.15-iris-parser1",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "server": {
+      "verified": true,
+      "pid": 47676,
+      "created": 1796194663.873572,
+      "binary": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe",
+      "environment": {
+        "OLLAMA_CONTEXT_LENGTH": "131072",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_NUM_PARALLEL": "1",
+        "OLLAMA_MAX_LOADED_MODELS": "1",
+        "OLLAMA_NO_CLOUD": "1",
+        "CUDA_MODULE_LOADING": "EAGER"
+      },
+      "runner_verified": true,
+      "native_payloads_verified": true
+    }
+  },
+  "after": {
+    "profile": "gpt-oss-20b-128k-q8",
+    "endpoint": "http://127.0.0.1:11437",
+    "configured_context": 131072,
+    "allocated_context": null,
+    "advertised_context": 131072,
+    "status": "MODEL_UNLOADED",
+    "verification": "UNKNOWN",
+    "checked_at": "2026-12-02T15:42:26.836642+00:00",
+    "kv_cache": "q8_0",
+    "flash_attention": true,
+    "parallel": 1,
+    "provider_version": "0.40.15-iris-parser1",
+    "model_digest": null,
+    "server": {
+      "verified": true,
+      "pid": 47676,
+      "created": 1796194663.873572,
+      "binary": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe",
+      "environment": {
+        "OLLAMA_CONTEXT_LENGTH": "131072",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_NUM_PARALLEL": "1",
+        "OLLAMA_MAX_LOADED_MODELS": "1",
+        "OLLAMA_NO_CLOUD": "1",
+        "CUDA_MODULE_LOADING": "EAGER"
+      },
+      "runner_verified": false,
+      "native_payloads_verified": true
+    }
+  },
+  "scope": "release model loaded by this acceptance run; no server stopped"
+}

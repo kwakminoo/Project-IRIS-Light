@@ -22,6 +22,7 @@ class Response:
 def test_native_gpt_oss_preserves_observed_128k_and_bounds_generation():
     client = OllamaClient('http://127.0.0.1:11437')
     with patch.object(client, 'model_context_length', return_value=131072), \
+         patch('iris.infrastructure.runtime_profile.prepare_runtime'), \
          patch.object(client, 'loaded_context_length', return_value=131072), \
          patch('iris.infrastructure.ollama_client.urlopen', return_value=Response()) as send:
         list(client.stream_chat('gpt-oss:20b', [{'role':'user','content':'hello'}]))

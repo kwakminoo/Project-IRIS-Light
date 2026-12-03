@@ -1,0 +1,8 @@
+{
+  "restored_files": 120,
+  "all_hashes_match": true,
+  "source": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\integrations\\iris-ide",
+  "installed": "C:\\Users\\kwakm\\.iris-light\\runtimes\\iris-ide",
+  "scope": "missing TypeScript lib directory; same plugin and dependency manifests",
+  "frontend_equal": true
+}

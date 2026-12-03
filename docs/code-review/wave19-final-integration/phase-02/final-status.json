@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-03 KST",
+  "statuses": {
+    "RUNTIME_PROFILE_READY": true,
+    "CONTEXT_MANAGER_READY": true,
+    "PRODUCT_READY": false,
+    "BASELINE_READY": false,
+    "GPU_VALIDATION_PENDING": false,
+    "INDEPENDENT_MODEL_TRAINING_READY": "CONDITIONAL: independent MK0 experiment not blocked by baseline; training preflight NOT_RUN",
+    "WAVE2_INTEGRATION_READY": false
+  },
+  "scope": "Current installation and requested Phase 02 scenarios; not fresh-machine packaging or all product tasks",
+  "checks": {
+    "stage03-focused.xml": {
+      "tests": "71",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "stage03-core/fast.xml": {
+      "tests": "79",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  },
+  "live_scenarios": {
+    "A": "PASS",
+    "B": "PASS",
+    "react": "UNVERIFIED / latest acceptance FAIL; original run PARTIAL",
+    "computer_vision": "UNVERIFIED / acceptance FAIL"
+  },
+  "baseline": "NOT_RUN: excluded scope",
+  "recheck": {
+    "date": "2026-12-03 KST",
+    "runtime_code_changed": false,
+    "focused": "71 passed: recheck-focused.xml",
+    "core": "79 passed, 10 deselected: recheck-core.xml",
+    "saved_token_costs": "REPRODUCED: exact JSON equality",
+    "diff_check": "PASS",
+    "new_model_calls": 0,
+    "live_evidence": "Existing saved A/B and PDF events inspected; readiness unchanged"
+  },
+  "training": "NOT_RUN",
+  "reports": [
+    "03_CONTEXT_ARCHITECTURE_REPORT.md",
+    "04_CONTEXT_OPTIMIZATION_REPORT.md",
+    "05_FINAL_VALIDATION_AND_HANDOFF.md",
+    "06_PDF_FAILURE_ANALYSIS_AND_REVALIDATION.md"
+  ],
+  "pdf_revalidation": {
+    "date": "2026-12-03 KST",
+    "report": "06_PDF_FAILURE_ANALYSIS_AND_REVALIDATION.md",
+    "system_fixes": [
+      "Attachment-aware tool selection",
+      "Initial file execution protocol",
+      "Exact-white rendered page classification"
+    ],
+    "focused": "94 passed, 2 skipped: pdf-contract-fixed.xml",
+    "core": "81 passed, 10 deselected: pdf-core-fixed.xml",
+    "actual_model_calls": 2,
+    "react": "UNVERIFIED / acceptance FAIL: zero tools and files",
+    "computer_vision": "UNVERIFIED / acceptance FAIL: blank-page defect fixed, zero tools and files",
+    "gpu_validation_pending": false
+  }
+}

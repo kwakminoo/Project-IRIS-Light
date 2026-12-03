@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.227" timestamp="2026-12-03T01:32:03.822466+09:00" hostname="PC1"><testcase classname="tests.test_context_optimization" name="test_retirement_preserves_requirements_decisions_and_retrievable_source" time="0.060"><failure message="assert False&#10; +  where False = &lt;function compact at 0x00000238E8AD7D80&gt;(&lt;iris.storage.database.Database object at 0x00000238E89B5400&gt;, 1, 5500, estimate)&#10; +    where &lt;function compact at 0x00000238E8AD7D80&gt; = chat_context.compact">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-760/test_retirement_preserves_requ0')
+
+    def test_retirement_preserves_requirements_decisions_and_retrievable_source(tmp_path):
+        db = Database(tmp_path / 'iris.db')
+        chat = ChatSession(db)
+        cid = chat.conversation_id
+        chat.record('user', 'Build a local report. Never upload records; keep billing.csv unchanged.')
+        chat.record('assistant', 'Decision: report.md. Verification is partial; tests failed.\n```text\n' + 'log line\n' * 1800 + '```')
+        source = list_messages(db, cid)[-1]
+        chat.record('user', 'Correction: use summary.md instead. Keep the other constraints.')
+        chat.record('assistant', 'Pending: fix the tests before claiming completion.')
+        chat.record('user', 'Continue the same task.')
+        original = history_dicts(db, cid)
+        before = estimate(original)
+&gt;       assert chat_context.compact(db, cid, 5500, estimate)
+E       assert False
+E        +  where False = &lt;function compact at 0x00000238E8AD7D80&gt;(&lt;iris.storage.database.Database object at 0x00000238E89B5400&gt;, 1, 5500, estimate)
+E        +    where &lt;function compact at 0x00000238E8AD7D80&gt; = chat_context.compact
+
+tests\test_context_optimization.py:28: AssertionError</failure></testcase><testcase classname="tests.test_context_optimization" name="test_archive_query_stays_in_current_chat_and_is_bounded" time="0.038"><failure message="AttributeError: module 'iris.runtime.chat_context' has no attribute 'query_current'">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-760/test_archive_query_stays_in_cu0')
+
+    def test_archive_query_stays_in_current_chat_and_is_bounded(tmp_path):
+        db = Database(tmp_path / 'iris.db')
+        chat = ChatSession(db)
+        first = chat.conversation_id
+        chat.record('user', 'secret-other-chat')
+        other_id = list_messages(db, first)[0].id
+        cid = chat.start_new(force=True)
+        chat.activate(cid)
+        chat.record('user', 'needle ' + 'x' * 10000)
+&gt;       assert chat_context.query_current(db, cid, query='secret')['hits'] == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'iris.runtime.chat_context' has no attribute 'query_current'
+
+tests\test_context_optimization.py:53: AttributeError</failure></testcase><testcase classname="tests.test_context_optimization" name="test_no_safe_reduction_keeps_every_requirement_and_reports_block" time="0.047"><failure message="AttributeError: module 'iris.runtime.chat_context' has no attribute 'optimization_state'">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-760/test_no_safe_reduction_keeps_e0')
+
+    def test_no_safe_reduction_keeps_every_requirement_and_reports_block(tmp_path):
+        db = Database(tmp_path / 'iris.db')
+        chat = ChatSession(db)
+        for i in range(3):
+            chat.record('user', f'Requirement {i}: ' + 'condition ' * 600)
+            chat.record('assistant', 'Understood')
+        original = history_dicts(db, chat.conversation_id)
+        assert not chat_context.compact(db, chat.conversation_id, 1000, estimate)
+        assert chat_context.active_messages(db, chat.conversation_id) == original
+&gt;       assert chat_context.optimization_state(db, chat.conversation_id)['status'] == 'CONTEXT_BUDGET_BLOCKED'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'iris.runtime.chat_context' has no attribute 'optimization_state'
+
+tests\test_context_optimization.py:71: AttributeError</failure></testcase></testsuite></testsuites>

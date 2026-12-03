@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="9" time="0.672" timestamp="2026-12-03T01:43:08.171409+09:00" hostname="PC1"><testcase classname="tests.test_context_optimization" name="test_retirement_preserves_requirements_decisions_and_retrievable_source" time="0.075" /><testcase classname="tests.test_context_optimization" name="test_archive_query_stays_in_current_chat_and_is_bounded" time="0.038" /><testcase classname="tests.test_context_optimization" name="test_no_safe_reduction_keeps_every_requirement_and_reports_block" time="0.049" /><testcase classname="tests.test_context_optimization" name="test_followup_attachment_reuses_reference_but_new_question_and_ranges_survive" time="0.088" /><testcase classname="tests.test_context_optimization" name="test_unrelated_file_read_cannot_discard_attachment_evidence" time="0.068" /><testcase classname="tests.test_context_optimization" name="test_artifact_followup_index_checks_scope_integrity_and_status" time="0.102" /><testcase classname="tests.test_context_optimization" name="test_task_state_keeps_unfinished_and_host_status_separate" time="0.002" /><testcase classname="tests.test_context_optimization" name="test_current_chat_tool_uses_host_identity_not_displayed_chat" time="0.062"><failure message="KeyError: 'data'">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-766/test_current_chat_tool_uses_ho0')
+
+    def test_current_chat_tool_uses_host_identity_not_displayed_chat(tmp_path):
+        from iris.ui.control_actions.chat import register_chat_actions
+        from iris.system.execution_context import ExecutionContext, bind_host_tool_call_meta
+        db = Database(tmp_path / 'iris.db')
+        chat = ChatSession(db)
+        cid = chat.conversation_id
+        chat.record('user', 'current secret')
+        message_id = list_messages(db, cid)[0].id
+        handlers = {}
+        registry = SimpleNamespace(register=lambda name, handler, **kw: handlers.update({name: handler}))
+        register_chat_actions(SimpleNamespace(_db=db, _conversation_id=cid + 1), registry)
+        args = dict(scope='current', query='', message_id=message_id, conversation_id=cid + 1)
+        assert not handlers['chat.search_past'](args)['ok']
+        with bind_host_tool_call_meta(execution_context=ExecutionContext(session_id=str(cid))):
+            result = handlers['chat.search_past'](args)
+&gt;       assert result['ok'] and result['data']['hits'][0]['text'] == 'current secret'
+                                ^^^^^^^^^^^^^^
+E       KeyError: 'data'
+
+tests\test_context_optimization.py:146: KeyError</failure></testcase><testcase classname="tests.test_context_optimization" name="test_artifact_references_reach_next_turn_without_execution_recording" time="0.071"><failure message="TypeError: IrisAgentInferenceTarget.__init__() missing 1 required positional argument: 'provider'">tmp_path = WindowsPath('C:/Users/kwakm/AppData/Local/Temp/pytest-of-kwakm/pytest-766/test_artifact_references_reach0')
+
+    def test_artifact_references_reach_next_turn_without_execution_recording(tmp_path):
+        import io
+        from iris.storage.result_artifacts import ResultArtifacts
+        from iris.engine import Engine, EngineHome, InternalSidecar
+        from iris.engine.types import ChatTranscript, StatelessTurn, CancelToken, IrisAgentInferenceTarget
+        from iris.system.execution_context import ExecutionContext
+        engine = Engine(InternalSidecar(home=EngineHome(tmp_path)))
+        ref = ResultArtifacts(tmp_path / 'result-store/user').save({'status': 'partial', 'data': {'stdout': 'log'}},
+                session='s', workspace='w', principal='p', action='shell.run', execution='run', call='call')
+        turn = StatelessTurn(ChatTranscript.parse([{'role': 'user', 'content': 'Read the previous result'}]),
+&gt;           IrisAgentInferenceTarget(model='test'), CancelToken(), execution_context=ExecutionContext(principal='p'))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: IrisAgentInferenceTarget.__init__() missing 1 required positional argument: 'provider'
+
+tests\test_context_optimization.py:159: TypeError</failure></testcase></testsuite></testsuites>

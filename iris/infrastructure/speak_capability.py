@@ -793,11 +793,16 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
         SpeakGrant(
             "chat.search_past",
             ExecKind.SURFACE,
-            "Search prior chat conversations (not wiki notes)",
+            "Search past chats; scope=current reads this chat's archived messages by ID/range (not wiki notes)",
             _params(
                 {
                     "query": {"type": "string"},
                     "limit": {"type": "integer", "minimum": 1, "maximum": 3},
+                    "scope": {"type": "string", "enum": ["past", "current"]},
+                    "message_id": {"type": "integer", "minimum": 1},
+                    "start_line": {"type": "integer", "minimum": 1},
+                    "line_count": {"type": "integer", "minimum": 1, "maximum": 100},
+                    "column": {"type": "integer", "minimum": 0},
                 },
                 required=["query"],
             ),
