@@ -1,6 +1,6 @@
 """Contract tests for the Hermes-driven QWebEngine agent.
 
-News is browse, not SerpAPI today. Hermes reads packed PAGE TEXT with
+Hermes reads packed PAGE TEXT with
 generation-stamped refs. Click is ByRef. Extract body stays inside the wrap.
 """
 
@@ -26,25 +26,6 @@ from iris.browser.types import (
     empty_snapshot,
     make_page_ref,
 )
-from iris.knowledge.answer_grounding import TurnKind, classify_turn
-
-
-class ClassifyBrowseTests(unittest.TestCase):
-    def test_news_is_browse_not_today(self) -> None:
-        self.assertEqual(classify_turn("최신 뉴스 보여줘"), TurnKind.BROWSE)
-        self.assertEqual(classify_turn("최신 뉴스 네이버에서 켜줘"), TurnKind.BROWSE)
-        self.assertEqual(classify_turn("오늘 뉴스 3개"), TurnKind.BROWSE)
-        self.assertEqual(classify_turn("이 논문 열어줘 arxiv"), TurnKind.BROWSE)
-
-    def test_weather_stays_today(self) -> None:
-        self.assertEqual(classify_turn("오늘 날씨 알려줘"), TurnKind.TODAY)
-        self.assertEqual(classify_turn("주가 알려줘"), TurnKind.TODAY)
-
-    def test_browse_does_not_set_search_today(self) -> None:
-        self.assertFalse(classify_turn("최신 뉴스 보여줘") == TurnKind.TODAY)
-        self.assertTrue(classify_turn("오늘 날씨 알려줘") == TurnKind.TODAY)
-
-
 class PackHermesResultTests(unittest.TestCase):
     def setUp(self) -> None:
         reset_browser_session_for_tests()

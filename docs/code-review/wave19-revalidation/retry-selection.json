@@ -1,0 +1,13 @@
+{
+  "benchmarks": {
+    "tau2": [
+      "retail:20"
+    ]
+  },
+  "tracks": [
+    "C"
+  ],
+  "retry_reason": "First attempt stopped before official scoring by the 8 GiB Commit guard. User closed unused apps; warm guard passed again without any model/token/sampling/code change.",
+  "previous_run_id": "wave19-revalidation-phase01-01",
+  "training_eligible": false
+}

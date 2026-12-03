@@ -1,5 +1,5 @@
 """Tool-call validation for the conversation turn loop: unknown tool names (with
-auto-repair and the 3-strike partial exit) and malformed JSON arguments (retry, then
+structured errors and the 3-strike partial exit) and malformed JSON arguments (retry, then
 recovery tool results).
 
 Role alternation is preserved on every path: an invalid batch is answered with tool-role
@@ -74,7 +74,7 @@ def validate_tool_calls(
     conversation_history: Any, api_call_count: int, effective_task_id: Any,
 ) -> ToolValidationVerdict:
     """Validate ``assistant_message.tool_calls`` in place (ids uniquified, names
-    repaired, dict/empty args normalized to JSON strings). Strikes for invalid names
+    checked exactly, dict/empty args normalized to JSON strings). Strikes for invalid names
     advance only when a turn has NO valid call, so a degenerate model still halts at
     3; args cut off mid-stream (routers rewrite ``length`` → ``tool_calls``) are refused
     outright rather than retried."""
@@ -98,16 +98,7 @@ def validate_tool_calls(
     agent._uniquify_tool_call_ids(tool_calls, taken=taken)
     normalize_provider_tool_call_ids(tool_calls)
 
-    # Repair mismatched tool names before validating (model hallucinations).
     repaired_ids = set()
-    for tc in tool_calls:
-        if tc.function.name not in valid_names:
-            repaired = agent._repair_tool_call(tc.function.name)
-            if repaired:
-                agent._vprint(f"{agent.log_prefix}🔧 Auto-repaired tool name: '{tc.function.name}' -> '{repaired}'",
-                              force=True, diagnostic=True)
-                tc.function.name = repaired
-                repaired_ids.add(id(tc))
     # Counted here, before any exit or normalization, so every emitted call is seen once as the model sent it.
     from hermes_cli.observability.shared_metrics_model import record_tool_call_quality
     record_tool_call_quality(agent, tool_calls, repaired_ids)

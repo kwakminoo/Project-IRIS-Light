@@ -5,7 +5,6 @@ from __future__ import annotations
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock
 
 from iris.knowledge.iris_wiki import IrisWiki
 from iris.knowledge.wiki_original import (
@@ -15,8 +14,7 @@ from iris.knowledge.wiki_original import (
     store_original,
     viewer_local_path,
 )
-from iris.knowledge.wiki_save_intent import parse_wiki_save_request
-from iris.ui.wiki_turn import local_document_wiki_save_enabled
+from iris.knowledge.wiki_save_intent import extract_source_candidates
 
 
 def _tiny_pdf(path: Path) -> None:
@@ -42,11 +40,9 @@ def _tiny_pdf(path: Path) -> None:
 
 
 class WikiOriginalForcedTests(unittest.TestCase):
-    def test_document_saves_bypass_hermes(self):
-        self.assertTrue(local_document_wiki_save_enabled())
-        main = Path(__file__).resolve().parents[1] / "iris" / "ui" / "window" / "main_window.py"
-        src = main.read_text(encoding="utf-8")
-        self.assertIn("documents_only=True", src)
+    def test_document_saves_do_not_bypass_model(self):
+        from iris.ui.window.main_window import MainWindow
+        self.assertFalse(hasattr(MainWindow, "_try_local_wiki_save"))
 
     def test_require_original_copies_pdf(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -86,10 +82,8 @@ class WikiOriginalForcedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "a.pdf"
             _tiny_pdf(pdf)
-            req = parse_wiki_save_request("이거 위키에 저장해줘", [str(pdf)])
-            self.assertIsNotNone(req)
-            self.assertTrue(bool(req.source))
-            self.assertTrue(req.from_attachment)
+            sources = extract_source_candidates("", [str(pdf)])
+            self.assertEqual(sources, [str(pdf.resolve())])
 
     def test_viewer_stages_non_ascii_pdf(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -122,34 +116,6 @@ class WikiOriginalForcedTests(unittest.TestCase):
             self.assertTrue(png and png[:4] == b"\x89PNG")
             self.assertIsNone(first_page_png(Path(tmp) / "missing.pdf"))
 
-    def test_local_wiki_save_documents_only_skips_answer(self):
-        from iris.ui.window.main_window import MainWindow
-
-        turn = MagicMock()
-        turn.text = "방금 찾은 내용 위키에 저장해줘"
-        turn.attachments = []
-        turn.id = "t1"
-        window = MagicMock(spec=MainWindow)
-        window._history = [
-            {"role": "assistant", "content": "# 조사\n\n본문"},
-        ]
-        window._try_local_wiki_save = MainWindow._try_local_wiki_save.__get__(window, MainWindow)
-        window._format_user_turn_content = MagicMock(return_value="x")
-        window._active_workspace_iris_panel = MagicMock(return_value=None)
-        window._chat = MagicMock()
-        window._record_history = MagicMock()
-        window._settings = MagicMock(ollama_model="", ollama_base_url="")
-        window._saved_model = ""
-        window._db = None
-        window._model_switch = MagicMock(history_settings=None)
-        window._current_project_root = MagicMock(return_value="")
-        window._iris_wiki = MagicMock()
-        window._finish_current_turn = MagicMock()
-        window._present_wiki_import_success = MagicMock()
-        window._start_wiki_import_async = MagicMock()
-
-        # documents_only must not intercept answer-only saves
-        self.assertFalse(MainWindow._try_local_wiki_save(window, turn, documents_only=True))
 
 
 if __name__ == "__main__":

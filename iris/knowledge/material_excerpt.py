@@ -11,7 +11,6 @@ from iris.knowledge.content_extract import (
     extract_from_source,
     readable_suffix,
 )
-from iris.knowledge.pdf_export import is_pdf_save_intent
 from iris.ui.chat.at_path_refs import extract_at_path_refs, normalize_at_path
 
 MAX_SOURCES = 6
@@ -135,25 +134,6 @@ def collect_sources(
         seen_hit.add(token)
         hits.append(hit)
     return hits
-
-
-def turn_should_read_materials(
-    text: str,
-    attachments: list[str] | tuple[str, ...],
-    *,
-    bases: list[str] | tuple[str, ...] = (),
-    skip_image_files: bool = False,
-) -> bool:
-    if is_pdf_save_intent(text or ""):
-        return False
-    return bool(
-        collect_sources(
-            text,
-            attachments,
-            bases=bases,
-            skip_image_files=skip_image_files,
-        )
-    )
 
 
 def _section_file(path: str, *, vision_reader) -> str:

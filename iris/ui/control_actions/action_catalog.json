@@ -6,6 +6,12 @@
     "confirm_required": false
   },
   {
+    "name": "alert.control",
+    "summary": "Read, repeat or silence an alert",
+    "risk": "low",
+    "confirm_required": false
+  },
+  {
     "name": "app.demo_ping",
     "summary": "Open the App Host demo (app_host_ping.html)",
     "risk": "low",
@@ -156,6 +162,12 @@
     "confirm_required": false
   },
   {
+    "name": "call.control",
+    "summary": "Answer, reject or hang up a call",
+    "risk": "high",
+    "confirm_required": true
+  },
+  {
     "name": "chat.attach",
     "summary": "Attach a file path to the IRIS chat composer as an @reference chip",
     "risk": "low",
@@ -229,7 +241,7 @@
   },
   {
     "name": "clarify.manage",
-    "summary": "Clarify await/resume (open|resume|cancel|expire). GUI input auto-consumes a one-use host ticket; model-supplied answers cannot resume.",
+    "summary": "Clarify await/resume (open|resume|cancel|expire). Open asks a question. GUI input auto-resumes with a one-use host ticket.",
     "risk": "low",
     "confirm_required": false
   },
@@ -259,7 +271,7 @@
   },
   {
     "name": "diagram.render",
-    "summary": "Render a typed JSON IR into an interactive diagram and show it (kind = architecture|workflow|sequence|dataflow|lifecycle). Read integrations/archify/schemas/<kind>.schema.json for the IR shape (architecture needs explicit placement: layout {mode:\"grid\",cols:n} with 0-based row/col per component, or pos/size per component); on failure the error data carries archify diagnostics[] — fix the IR and retry. Call only when the user asks for structure, flow, sequence, or architecture, or when explaining or summarizing a multi-module structural change. One call per turn. Not for a single-file edit, bugfix, or run result. Opens in the Iris chat column, not a separate window. Do not use the architecture-diagram skill or write a standalone HTML diagram",
+    "summary": "Render a typed JSON IR into an interactive diagram and show it (kind = architecture|workflow|sequence|dataflow|lifecycle). Read integrations/archify/schemas/<kind>.schema.json for the IR shape (architecture needs explicit placement: layout {mode:\"grid\",cols:n} with 0-based row/col per component, or pos/size per component); on failure the error data carries archify diagnostics[] — fix the IR and retry. Opens in the Iris chat column.",
     "risk": "low",
     "confirm_required": false
   },
@@ -672,8 +684,20 @@
     "confirm_required": true
   },
   {
+    "name": "monitor.refresh",
+    "summary": "Request pinned window analysis",
+    "risk": "low",
+    "confirm_required": false
+  },
+  {
+    "name": "monitor.status",
+    "summary": "Read cached pinned window status",
+    "risk": "low",
+    "confirm_required": false
+  },
+  {
     "name": "note.export_pdf",
-    "summary": "Make a PDF from content and/or source files. Required: content or sources. Optional path (open project, else Documents/IRIS/iris-note.pdf). Do not run PyMuPDF, reportlab, or pdf_create.py. Do not claim saved without ok and a real file.",
+    "summary": "Make a PDF from content and/or source files. Required: content or sources. Optional path (open project, else Documents/IRIS/iris-note.pdf). Do not claim saved without ok and a real file.",
     "risk": "medium",
     "confirm_required": false
   },
@@ -690,6 +714,12 @@
     "confirm_required": false
   },
   {
+    "name": "process.manage",
+    "summary": "Manage Iris Execution Runtime Local Subprocess runs (start|list|status|read_output|wait|cancel). Not a sandbox. start requires exactly one of argv:list XOR shell:str (command alias ok) and returns run_id; write_stdin unsupported. start requires human confirm (shell.run risk class, no HUD); cwd under trusted workspace root or home. Required: action. run_id required except list|start. ACL from Control ExecutionContext.",
+    "risk": "high",
+    "confirm_required": false
+  },
+  {
     "name": "profile.get",
     "summary": "Get user profile (no secrets)",
     "risk": "low",
@@ -699,12 +729,6 @@
     "name": "profile.set",
     "summary": "Set user profile fields: name preferred_ide project_root project_parents ide paths",
     "risk": "medium",
-    "confirm_required": false
-  },
-  {
-    "name": "process.manage",
-    "summary": "Manage Iris Execution Runtime Local Subprocess runs (start|list|status|read_output|wait|cancel). Not a sandbox. start requires exactly one of argv:list XOR shell:str (command alias ok) and returns run_id; write_stdin unsupported. start requires human confirm (shell.run risk class, no HUD); cwd under trusted workspace root or home. Required: action. run_id required except list|start. ACL from Control ExecutionContext.",
-    "risk": "high",
     "confirm_required": false
   },
   {
@@ -852,6 +876,30 @@
     "confirm_required": true
   },
   {
+    "name": "skill.list",
+    "summary": "List installed IRIS skills",
+    "risk": "low",
+    "confirm_required": false
+  },
+  {
+    "name": "skill.manage",
+    "summary": "Change a registered skill as requested (use operation and name)",
+    "risk": "high",
+    "confirm_required": true
+  },
+  {
+    "name": "skill.view",
+    "summary": "Read a registered skill and its text resources",
+    "risk": "low",
+    "confirm_required": false
+  },
+  {
+    "name": "todo.manage",
+    "summary": "Session todo list (list|upsert|cancel|fail|complete|report). complete requires a host token. Runtime report separates model task status from Host execution validation; normal conversation needs no report.",
+    "risk": "low",
+    "confirm_required": false
+  },
+  {
     "name": "ui.open_mcp",
     "summary": "Open Iris Agent MCP manager dialog",
     "risk": "low",
@@ -872,30 +920,6 @@
   {
     "name": "ui.open_user_profile",
     "summary": "Open user profile dialog",
-    "risk": "low",
-    "confirm_required": false
-  },
-  {
-    "name": "skill.list",
-    "summary": "List installed IRIS skills",
-    "risk": "low",
-    "confirm_required": false
-  },
-  {
-    "name": "skill.manage",
-    "summary": "Change a registered skill as requested (use operation and name)",
-    "risk": "high",
-    "confirm_required": true
-  },
-  {
-    "name": "skill.view",
-    "summary": "Read a registered skill and its text resources",
-    "risk": "low",
-    "confirm_required": false
-  },
-  {
-    "name": "todo.manage",
-    "summary": "Session todo list (list|upsert|cancel|fail|complete). complete requires host-minted evidence_token; model cannot forge completion.",
     "risk": "low",
     "confirm_required": false
   },
@@ -924,6 +948,18 @@
     "confirm_required": false
   },
   {
+    "name": "voice.play",
+    "summary": "Queue text for playback through the configured Desktop Voice after user approval. Returns queued status, not playback completion.",
+    "risk": "medium",
+    "confirm_required": true
+  },
+  {
+    "name": "voice.synthesize",
+    "summary": "Synthesize text with the configured local Desktop Voice and return a real WAV artifact path after user approval. Required: text. Optional: save_path (absolute .wav under user home, no overwrite). Does not play audio.",
+    "risk": "medium",
+    "confirm_required": true
+  },
+  {
     "name": "voice.toggle_mic",
     "summary": "Toggle mic listen (same as titlebar mic icon)",
     "risk": "medium",
@@ -934,18 +970,6 @@
     "summary": "Probe Desktop Voice TTS availability and approval requirements. Never returns audio bytes.",
     "risk": "low",
     "confirm_required": false
-  },
-  {
-    "name": "voice.synthesize",
-    "summary": "Synthesize text with the configured local Desktop Voice and return a real WAV artifact path after user approval. Required: text. Optional: save_path (absolute .wav under user home, no overwrite). Does not play audio.",
-    "risk": "medium",
-    "confirm_required": true
-  },
-  {
-    "name": "voice.play",
-    "summary": "Queue text for playback through the configured Desktop Voice after user approval. Returns queued status, not playback completion.",
-    "risk": "medium",
-    "confirm_required": true
   },
   {
     "name": "web.run_extract",
@@ -973,7 +997,7 @@
   },
   {
     "name": "wiki.import_pages",
-    "summary": "Save many pages into classified Iris Wiki folders in one call (sources or source, discover=true, limit<=80). Do not loop import_content per page.",
+    "summary": "Import multiple pages into Iris Wiki (sources or source, discover=true, limit<=80). Unspecified destinations use inbox.",
     "risk": "medium",
     "confirm_required": false
   },

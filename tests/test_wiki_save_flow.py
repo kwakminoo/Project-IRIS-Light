@@ -5,35 +5,17 @@ import unittest
 
 from iris.knowledge.iris_wiki import IrisWiki
 from iris.knowledge.wiki_import_ops import import_to_wiki, save_answer_to_wiki
-from iris.knowledge.wiki_save_intent import parse_wiki_save_request
 
 
 def check_save_answer_with_sources(tmp_path, prompt):
     body = "# 조사 결과\n\n찾은 정보\n\n[출처](https://example.com/article)"
-    request = parse_wiki_save_request(prompt, history=[
-        {"role": "assistant", "content": body},
-    ])
-    assert request and request.content == body
     wiki = IrisWiki(docs_root=tmp_path / "docs", user_root=tmp_path / "wiki")
     paths = []
     for _ in range(3):
-        result = save_answer_to_wiki(wiki, title=request.title, content=request.content)
+        result = save_answer_to_wiki(wiki, title="Research", content=body)
         paths.append(result["path"])
         assert body in Path(result["path"]).read_text(encoding="utf-8")
     assert len(set(paths)) == 3
-
-
-def check_new_research_still_reaches_agent(prompt):
-    assert parse_wiki_save_request(prompt, history=[
-        {"role": "assistant", "content": "unrelated previous answer"},
-    ]) is None
-
-
-def check_no_answer_does_not_invent_content():
-    assert parse_wiki_save_request("이 내용 위키에 저장해줘") is None
-    assert parse_wiki_save_request("이 내용 위키에 저장해줘", history=[
-        {"role": "assistant", "content": "위키에 저장했습니다. 성공"},
-    ]) is None
 
 
 def check_pdf_attachment_import(tmp_path):
@@ -55,10 +37,8 @@ def check_pdf_attachment_import(tmp_path):
     stream.set_data(b"BT /F1 12 Tf 10 100 Td (Research evidence) Tj ET")
     page[NameObject("/Contents")] = stream
     writer.write(pdf)
-    request = parse_wiki_save_request("이 PDF 위키에 저장해줘", [str(pdf)])
-    assert request and request.from_attachment
     wiki = IrisWiki(docs_root=tmp_path / "docs", user_root=tmp_path / "wiki")
-    result = import_to_wiki(wiki, source=request.source)
+    result = import_to_wiki(wiki, source=str(pdf))
     saved_path = Path(result["path"])
     saved = saved_path.read_text(encoding="utf-8")
     assert "Research evidence" in saved
@@ -83,17 +63,6 @@ class WikiSaveFlowTests(unittest.TestCase):
         ):
             with self.subTest(prompt=prompt), tempfile.TemporaryDirectory() as tmp:
                 check_save_answer_with_sources(Path(tmp), prompt)
-
-    def test_research_routing(self):
-        for prompt in (
-            "양자 컴퓨터 검색해서 위키에 저장해줘", "위키에 저장하는 방법 알려줘",
-            "새 정보를 위키에 저장해줘",
-        ):
-            with self.subTest(prompt=prompt):
-                check_new_research_still_reaches_agent(prompt)
-
-    def test_missing_content(self):
-        check_no_answer_does_not_invent_content()
 
     def test_pdf(self):
         with tempfile.TemporaryDirectory() as tmp:

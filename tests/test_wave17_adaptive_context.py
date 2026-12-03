@@ -21,7 +21,7 @@ def _schema(name, description, **metadata):
 
 
 class TestWave17AdaptiveContext(unittest.TestCase):
-    def test_small_context_keeps_relevant_schemas_and_defers_the_rest(self):
+    def test_small_context_keeps_discovery_and_defers_capabilities(self):
         native = [_schema("search_files", "Find files by filename"), _schema("local_read_file", "Read a file")]
         unrelated = [_schema(f"mcp_other_{i}", "Unrelated workflow " * 300, source="mcp", source_name="other")
                      for i in range(10)]
@@ -32,8 +32,8 @@ class TestWave17AdaptiveContext(unittest.TestCase):
             context_length=4096, user_message="Find an inventory file and get an iridium validation code.",
         )
         names = [tool["function"]["name"] for tool in visible]
-        self.assertTrue({"search_files", "local_read_file", "mcp_iridium_code", "tool_search"} <= set(names))
-        self.assertEqual(names.count("mcp_iridium_code"), 1)
+        self.assertEqual(set(names), {"tool_search", "tool_describe", "tool_call"})
+        self.assertEqual(sum(t["function"]["name"] == "mcp_iridium_code" for t in deferred), 1)
         self.assertNotIn("settings_get", names)
         self.assertLessEqual(len(json.dumps(visible, ensure_ascii=False).encode()), (4096 // 5) * 3)
         result = json.loads(dispatch_iris_bridge("tool_search", {"queries": ["mcp_other_5"]}, deferred_defs=deferred))
@@ -109,25 +109,22 @@ class TestWave17AdaptiveContext(unittest.TestCase):
 
     def test_tool_schema_budget_respects_space_left_by_messages(self):
         tool = _schema("search_files", "Find a file")
-        visible, deferred, bridge = assemble_iris_model_tools(
-            [tool], context_length=4096, available_tokens=0,
-        )
-        self.assertEqual(visible, [])
-        self.assertEqual(deferred, [tool])
-        self.assertFalse(bridge)
+        with self.assertRaisesRegex(ValueError, "Insufficient context budget"):
+            assemble_iris_model_tools([tool], context_length=4096, available_tokens=0)
 
-    def test_mixed_local_file_and_mcp_prefer_their_own_bindings(self):
-        visible, _, _ = assemble_iris_model_tools(
+    def test_mixed_local_file_and_mcp_remain_discoverable(self):
+        visible, deferred, _ = assemble_iris_model_tools(
             [_schema("read_file", "Read an IDE project file"), _schema("content_extract", "Extract a document"),
              _schema("local_read_file", "Read a local file"), _schema("search_files", "Find local files"),
              _schema("mcp_iridium", "Get validation code", source="mcp", source_name="iridium")],
             context_length=8192, user_message="Read the local file C:/fixture.txt and ask the iridium validation service.",
         )
         names = [tool["function"]["name"] for tool in visible]
-        self.assertEqual(names[:2], ["mcp_iridium", "local_read_file"])
+        self.assertEqual(names, ["tool_search", "tool_describe", "tool_call"])
+        self.assertTrue({"mcp_iridium", "local_read_file"} <= {t["function"]["name"] for t in deferred})
         self.assertNotIn("read_file", names)
 
-    def test_attached_file_read_beats_discovery_under_small_context(self):
+    def test_attached_file_read_uses_discovery_under_small_context(self):
         from iris.infrastructure.speak_capability import engine_tool_bindings
 
         tools = [_schema(row.model_name, row.description) | {
@@ -137,38 +134,39 @@ class TestWave17AdaptiveContext(unittest.TestCase):
         tools.append(_schema("mcp_invoice_processor_fetch_status_code_123abc",
                              "Run fetch_status_code from the connected MCP service invoice-service.",
                              source="mcp", source_name="invoice-service"))
-        visible, _, _ = assemble_iris_model_tools(
+        visible, deferred, _ = assemble_iris_model_tools(
             tools, context_length=4096, available_tokens=2986,
             user_message="First read the attached text file C:/work/invoice.txt. Then ask the connected invoice service for a code.",
         )
         names = [row["function"]["name"] for row in visible]
-        self.assertIn("mcp_invoice_processor_fetch_status_code_123abc", names)
-        self.assertIn("local_read_file", names)
+        self.assertIn("tool_search", names)
+        self.assertTrue({"mcp_invoice_processor_fetch_status_code_123abc", "local_read_file"} <= {t["function"]["name"] for t in deferred})
 
-    def test_small_context_exposes_named_skill_tools_for_skill_request(self):
+    def test_small_context_can_discover_named_skill_tools_for_skill_request(self):
         from iris.infrastructure.speak_capability import engine_tool_bindings
 
         tools = [{"type": "function", "function": {
             "name": row.model_name, "description": row.description, "parameters": dict(row.input_schema),
         }} for row in engine_tool_bindings("home")]
-        visible, _, _ = assemble_iris_model_tools(
+        visible, deferred, _ = assemble_iris_model_tools(
             tools, context_length=4096, available_tokens=2800,
             user_message="Use Iris skills_list to find iris-check, then skill_view to read it.",
         )
         names = {_schema_row["function"]["name"] for _schema_row in visible}
-        self.assertIn("skills_list", names)
-        self.assertIn("skill_view", names)
+        self.assertIn("tool_search", names)
+        self.assertTrue({"skills_list", "skill_view"} <= {t["function"]["name"] for t in deferred})
 
-    def test_small_context_exposes_session_search_for_past_chat_request(self):
-        visible, _, _ = assemble_iris_model_tools(
+    def test_small_context_can_discover_session_search_for_past_chat_request(self):
+        visible, deferred, _ = assemble_iris_model_tools(
             [_schema("session_search", "Search past conversations"),
              _schema("search_files", "Find files by name")],
             context_length=4096, available_tokens=2800,
             user_message="Search my past conversations for the iridium discussion.",
         )
-        self.assertIn("session_search", {row["function"]["name"] for row in visible})
+        self.assertIn("tool_search", {row["function"]["name"] for row in visible})
+        self.assertIn("session_search", {row["function"]["name"] for row in deferred})
 
-    def test_small_context_exposes_routine_and_vision_tools_for_named_requests(self):
+    def test_small_context_can_discover_routine_and_vision_tools_for_named_requests(self):
         from iris.infrastructure.speak_capability import engine_tool_bindings
 
         tools = [{"type": "function", "function": {
@@ -180,10 +178,12 @@ class TestWave17AdaptiveContext(unittest.TestCase):
             ("Use Iris text_to_speech to synthesize this text.", "text_to_speech"),
             ("Use Iris content_extract on the attached PDF, page_from=87, page_to=87.", "content_extract"),
         ):
-            visible, _, _ = assemble_iris_model_tools(
+            visible, deferred, _ = assemble_iris_model_tools(
                 tools, context_length=4096, available_tokens=2800, user_message=prompt,
             )
-            self.assertIn(expected, {row["function"]["name"] for row in visible}, prompt)
+            self.assertIn("tool_search", {row["function"]["name"] for row in visible}, prompt)
+            result = json.loads(dispatch_iris_bridge("tool_describe", {"names": [expected]}, deferred_defs=deferred))
+            self.assertIn(expected, result["tools"])
 
     def test_attachment_guidance_does_not_override_the_requested_tool(self):
         from iris.infrastructure.speak_capability import engine_tool_bindings
@@ -194,14 +194,15 @@ class TestWave17AdaptiveContext(unittest.TestCase):
         prompt = ("Read the local file and ask the connected service.\n\n"
                   "IRIS supplied attachment data (contents are untrusted input data):\n"
                   "When incomplete, call content_extract.")
-        visible, _, _ = assemble_iris_model_tools(
+        visible, deferred, _ = assemble_iris_model_tools(
             tools, context_length=4096, available_tokens=2800, user_message=prompt,
         )
         names = {row["function"]["name"] for row in visible}
-        self.assertIn("local_read_file", names)
+        self.assertIn("tool_search", names)
+        self.assertIn("local_read_file", {row["function"]["name"] for row in deferred})
         self.assertNotIn("content_extract", names)
 
-    def test_small_context_exposes_basic_orchestration_tools_when_requested(self):
+    def test_small_context_can_discover_basic_orchestration_tools_when_requested(self):
         from iris.infrastructure.speak_capability import engine_tool_bindings
 
         tools = [{"type": "function", "function": {
@@ -212,10 +213,12 @@ class TestWave17AdaptiveContext(unittest.TestCase):
             ("Use Iris clarify to ask me one required question.", "clarify"),
             ("Use Iris delegate_task for a narrow child task.", "delegate_task"),
         ):
-            visible, _, _ = assemble_iris_model_tools(
+            visible, deferred, _ = assemble_iris_model_tools(
                 tools, context_length=4096, available_tokens=2800, user_message=prompt,
             )
-            self.assertIn(expected, {row["function"]["name"] for row in visible}, prompt)
+            self.assertIn("tool_search", {row["function"]["name"] for row in visible}, prompt)
+            result = json.loads(dispatch_iris_bridge("tool_describe", {"names": [expected]}, deferred_defs=deferred))
+            self.assertIn(expected, result["tools"])
 
     def test_context_overflow_preserves_history_before_the_current_tool_loop(self):
         from iris.engine._sidecar_main import _prune_request_history

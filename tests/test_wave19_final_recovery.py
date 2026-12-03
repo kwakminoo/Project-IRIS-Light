@@ -17,7 +17,6 @@ def test_first_provider_request_has_execution_and_attachment_contract(tmp_path, 
     from iris.engine.types import CancelToken, ChatTranscript, StatelessTurn, TurnFailed
     from iris.infrastructure.agent_runtime import iris_agent_repo_dir
     from iris.infrastructure.iris_agent_client import IrisAgentInferenceTarget
-    from iris.ui.chat.file_write_claim import requires_file_execution
     from iris.system.execution_context import ExecutionContext
 
     message = goal
@@ -42,14 +41,13 @@ def test_first_provider_request_has_execution_and_attachment_contract(tmp_path, 
     assert len(requests) == 1  # No automatic replay of an unverified answer.
     wire = requests[0]
     names = {row['function']['name'] for row in wire['tools']}
-    assert ('content_extract' in names) == (attached and allowed is None)
+    assert {'tool_search', 'tool_describe', 'tool_call'} <= names
+    assert 'content_extract' not in names
     assert 'memory_delete' not in names
     system = '\n'.join(row['content'] for row in wire['messages'] if row['role'] == 'system')
-    executing = requires_file_execution(goal)
-    assert ('Chat code is not a file' in system) == executing
-    if executing:
-        assert 'additional_read_pages' in system and 'safe checks' in system
-        assert isinstance(events[-1], TurnFailed)
+    assert 'Chat code is not a file' not in system
+    assert events[-1].host_validation["verification_status"] == "unreported"
+    assert not events[-1].host_validation["verified_completed"]
 
 
 def test_write_survives_editor_failure_and_retry_does_not_rewrite(tmp_path, monkeypatch):
@@ -127,21 +125,16 @@ def test_128k_reserves_reasoning_and_final_answer_space():
 
 
 def test_implementation_requires_file_evidence_on_both_surfaces(tmp_path):
-    from iris.engine.runtime import _explicit_completion_requirement, _missing_completion_evidence
-    for surface in ("home", "ide"):
-        requirement = _explicit_completion_requirement("이 자료에 있는 실습 코드들을 각각 구현해줘.", surface)
-        assert requirement is not None
-        assert _missing_completion_evidence(requirement, [], "모든 파일 구현과 검증을 완료했습니다.")
-        assert _missing_completion_evidence(requirement, [{"action": "content.extract", "ok": True}], "완료")
-        file = tmp_path / "a.py"
-        file.write_text("pass\n")
-        evidence = [{"action": "project.write_file", "ok": True, "path": str(file),
-                     "on_disk": True, "content_match": True}]
-        assert not _missing_completion_evidence(requirement, evidence, "파일을 작성했습니다.")
-        file.unlink()
-        assert _missing_completion_evidence(requirement, evidence, "완료")
-    for question in ("React 구현 방법을 설명해줘", "Python 코드 예시를 보여줘", "Explain how to create a file"):
-        assert _explicit_completion_requirement(question, "ide") is None
+    from iris.engine.completion_validation import execution_result_error
+    from iris.system.control_surface import ok_result
+    file = tmp_path / "a.py"
+    file.write_text("pass\n", encoding="utf-8")
+    result = ok_result("project.write_file", {"path": str(file), "on_disk": True, "content_match": True})
+    assert not execution_result_error("project.write_file", {"content": "pass\n"}, result)
+    file.write_text("changed", encoding="utf-8")
+    assert execution_result_error("project.write_file", {"content": "pass\n"}, result) == "file_content_mismatch"
+    file.unlink()
+    assert execution_result_error("project.write_file", {"content": "pass\n"}, result) == "file_missing"
 
 
 def test_length_recovery_stops_after_one_retry_without_execution_progress():
@@ -174,7 +167,8 @@ def test_host_does_not_promote_chat_code_or_failed_verification(tmp_path):
     from tests.test_wave18_host_evidence import _events
     from iris.engine.types import TurnFailed
     events, _ = _events(tmp_path, "Implement all example code in project files", answer="Implemented and tested all files.\n```python\npass\n```")
-    assert isinstance(events[-1], TurnFailed)
+    assert not events[-1].host_validation["verified_completed"]
+    assert events[-1].completion_status == "unverified"
 
 
 def test_execution_store_preserves_partial_and_unverified(tmp_path):
@@ -209,7 +203,7 @@ def test_owned_core_stops_repeated_length_with_no_third_provider_request(tmp_pat
     assert len(requests) == 2
     assert isinstance(events[-1], TurnFailed)
     assert events[-1].error.code is EngineErrorCode.MODEL_OUTPUT_LIMIT
-    assert "actual tool results" in requests[1]["messages"][-1]["content"]
+    assert requests[1]["messages"][-1]["content"]  # Bounded protocol continuation, not task-specific recovery.
 
 
 def test_history_backlog_remains_pending_then_drains(tmp_path, monkeypatch):
@@ -248,9 +242,8 @@ def test_partial_worker_status_reaches_execution_history(monkeypatch):
 
 
 def test_ide_command_verification_needs_exit_code():
-    from iris.engine.runtime import _explicit_completion_requirement, _missing_completion_evidence
-    requirement = _explicit_completion_requirement("프로젝트 테스트를 실행해줘", "companion")
-    assert requirement is not None
-    assert _missing_completion_evidence(requirement, [], "테스트 통과했습니다")
-    assert _missing_completion_evidence(requirement, [{"action": "project.run", "ok": True, "exit_code": None}], "실행 완료")
-    assert not _missing_completion_evidence(requirement, [{"action": "project.run", "ok": True, "exit_code": 0}], "통과")
+    from iris.engine.completion_validation import execution_result_error
+    from iris.system.control_surface import ok_result
+    assert execution_result_error("project.run", {}, ok_result("project.run", {"exit_code": None}))
+    assert execution_result_error("project.run", {}, ok_result("project.run", {"exit_code": 1}))
+    assert not execution_result_error("project.run", {}, ok_result("project.run", {"exit_code": 0}))

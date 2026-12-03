@@ -26,6 +26,31 @@ from iris.infrastructure.absorbed_tool_aliases import (
     resolve_action,
 )
 
+STATES = ["completed", "partial", "failed", "blocked", "cancelled", "needs_user_input"]
+REFERENCE_SCHEMA = {"type": "object", "additionalProperties": False,
+    "properties": {key: {"type": "string", "minLength": 1}
+                   for key in ("execution_id", "tool_call_id", "request_id")},
+    "required": ["execution_id", "tool_call_id", "request_id"]}
+REPORT_SCHEMA = {"type": "object", "additionalProperties": False,
+    "properties": {
+        "scope": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "enum": STATES},
+        "remaining": {"type": "array", "items": {"type": "string"}},
+        "needs_user_input": {"type": "boolean"},
+        "tasks": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": False,
+            "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "description": {"type": "string", "minLength": 1},
+                "status": {"type": "string", "enum": STATES},
+                "external": {"type": "boolean"},
+                "action": {"type": "string"},
+                "evidence": {"type": "array", "items": REFERENCE_SCHEMA},
+                "detail": {"type": "string"}},
+            "required": ["id", "description", "status", "external", "action", "evidence"]}},
+    }, "required": ["scope", "status", "remaining", "needs_user_input", "tasks"]}
+
+
 # Model-facing default when SpeakGrant.parameters is unset (no free-form open object).
 EMPTY_OBJECT_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -77,6 +102,8 @@ EMPTY_SCHEMA_ACTIONS: frozenset[str] = frozenset(
         "voice.mic_on",
         "voice.toggle_mic",
         "voice.mic_status",
+        "monitor.status",
+        "monitor.refresh",
         "workspace.open_assistant",
         "workspace.open_calendar",
         "workspace.open_email",
@@ -642,9 +669,16 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
             ),
         ),
         SpeakGrant(
+            "project.find_similar", ExecKind.SURFACE,
+            "Search configured project parents and return candidate paths without opening them",
+            _params({"query": {"type": "string"}, "name": {"type": "string"},
+                     "limit": {"type": "integer", "minimum": 1, "maximum": 20}},
+                    any_of=[{"required": ["query"]}, {"required": ["name"]}]),
+        ),
+        SpeakGrant(
             "project.open_similar",
             ExecKind.SURFACE,
-            "Find and open a similar project folder",
+            "Return candidate projects; open a chosen path with ide.open_folder",
             _params(
                 {
                     "query": {"type": "string"},
@@ -843,8 +877,7 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
             "diagram.render",
             ExecKind.SURFACE,
             "Render typed JSON IR to an interactive diagram in the Iris chat column "
-            "(kind=architecture|workflow|sequence|dataflow|lifecycle). "
-            "Do not write standalone HTML diagram files.",
+            "(kind=architecture|workflow|sequence|dataflow|lifecycle).",
             _params(
                 {
                     "kind": {
@@ -1470,15 +1503,16 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
         SpeakGrant(
             "todo.manage",
             ExecKind.SURFACE,
-            "Session todo list. Operations: list, upsert, cancel, fail, complete. "
+            "Session todo list. Operations: list, upsert, cancel, fail, complete, report. "
             "For upsert, set expected_action to the canonical tool action before executing it. "
-            "Complete only with the host evidence_token returned by that successful tool result.",
+            "Complete a todo only with its host evidence_token. Use report for task outcomes, including partial/failed/blocked/cancelled/needs_user_input. Report every external action with host_evidence references from actual tool results; distinguish remaining work. Submit after the final tool call; further calls invalidate the report. Ordinary conversation and explanations need no report. Host validation does not perform or retry work; choose further tools yourself.",
             _params(
                 {
                     "operation": {
                         "type": "string",
-                        "enum": ["list", "upsert", "cancel", "fail", "complete"],
+                        "enum": ["list", "upsert", "cancel", "fail", "complete", "report"],
                     },
+                    "report": REPORT_SCHEMA,
                     "id": {"type": "string", "description": "Todo id for upsert"},
                     "item_id": {
                         "type": "string",
@@ -1815,6 +1849,12 @@ PHASE4_ALLOWLIST = SpeakAllowlist(
                 },
             ),
         ),
+        SpeakGrant("call.control", ExecKind.SURFACE, "Answer, reject or hang up a call",
+                   _params({"operation": {"type": "string", "enum": ["answer", "reject", "hang_up"]}}, required=["operation"])),
+        SpeakGrant("alert.control", ExecKind.SURFACE, "Read, repeat or silence an alert",
+                   _params({"operation": {"type": "string", "enum": ["read", "repeat", "silence"]}}, required=["operation"])),
+        SpeakGrant("monitor.status", ExecKind.SURFACE, "Read cached pinned window status"),
+        SpeakGrant("monitor.refresh", ExecKind.SURFACE, "Request pinned window analysis"),
         SpeakGrant("voice.mic_status", ExecKind.SURFACE, "Read microphone listening status"),
     )
 )

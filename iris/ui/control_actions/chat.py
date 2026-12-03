@@ -131,6 +131,52 @@ def register_chat_actions(window: ChatHost, reg: ActionRegistry) -> None:
             },
         )
 
+    def call_control(args: dict[str, Any]) -> dict[str, Any]:
+        from iris.runtime.voice_intents import VoiceIntent
+
+        operation = args.get("operation")
+        monitor = getattr(window, "_call_monitor", None)
+        intents = {"answer": VoiceIntent.ANSWER_CALL, "reject": VoiceIntent.REJECT_CALL,
+                   "hang_up": VoiceIntent.HANG_UP}
+        if operation not in intents or monitor is None:
+            return err_result("call.control", "Invalid operation or call monitor unavailable")
+        ready = monitor.is_in_call() if operation == "hang_up" else monitor.is_ringing()
+        if not ready:
+            return err_result("call.control", "Operation unavailable in current call state")
+        if not window._run_voice_intent(intents[operation], source="tool"):
+            return err_result("call.control", "Call operation failed")
+        return ok_result("call.control", {"operation": operation})
+
+    def alert_control(args: dict[str, Any]) -> dict[str, Any]:
+        from iris.runtime.voice_intents import VoiceIntent
+
+        intents = {"read": VoiceIntent.READ_ALERT, "repeat": VoiceIntent.REPEAT_ALERT,
+                   "silence": VoiceIntent.SILENCE_ALERT}
+        operation = args.get("operation")
+        if operation not in intents:
+            return err_result("alert.control", "Invalid operation")
+        if not window._run_voice_intent(intents[operation], source="tool"):
+            return err_result("alert.control", "Alert operation unavailable")
+        return ok_result("alert.control", {"operation": operation})
+
+    def monitor_status(_args: dict[str, Any]) -> dict[str, Any]:
+        monitor = getattr(window, "_pinned_monitor", None)
+        return ok_result("monitor.status", {"available": monitor is not None,
+                         "lines": monitor.status_lines() if monitor is not None else []})
+
+    def monitor_refresh(_args: dict[str, Any]) -> dict[str, Any]:
+        monitor = getattr(window, "_pinned_monitor", None)
+        if monitor is None:
+            return err_result("monitor.refresh", "Pinned monitor unavailable")
+        monitor.analyze_soon()
+        return ok_result("monitor.refresh", {"queued": True})
+
+    reg.register("call.control", call_control, summary="Answer, reject or hang up a call",
+                 risk="high", confirm_required=True)
+    reg.register("alert.control", alert_control, summary="Read, repeat or silence an alert")
+    reg.register("monitor.status", monitor_status, summary="Read cached pinned window status")
+    reg.register("monitor.refresh", monitor_refresh, summary="Request pinned window analysis")
+
     def activity_log(args: dict[str, Any]) -> dict[str, Any]:
         text = str(args.get("text") or args.get("message") or "").strip()
         if not text:

@@ -1492,7 +1492,6 @@ class ChatPanel(QWidget):
         self._scroll_follow_tail = True
         self._scroll_hold_value: int | None = None
         self._scroll_programmatic = 0
-        self._applying_held_scroll = False
         # ponytail: speech_sync=True인데도 TTS 재생 시작 타이밍까지 타이핑이 자동으로 시작되면
         # "TTS 완성 후 텍스트 표시" 요구사항이 깨진다.
         self._typing_wait_for_tts_completion = False
@@ -1554,11 +1553,6 @@ class ChatPanel(QWidget):
         )
         self._log.ollama_login_clicked.connect(self.ollama_login_clicked.emit)
         self._log.files_attached.connect(self._on_composer_drop_paths)
-        # Legacy `_log` scroll wiring kept harmless (widget hidden); H1 owns hold/follow.
-        self._log.scrolled_by_user.connect(self._note_user_log_scroll)
-        self._log.verticalScrollBar().actionTriggered.connect(self._on_log_scroll_action)
-        self._log.verticalScrollBar().sliderMoved.connect(self._on_log_slider_moved)
-        self._log.verticalScrollBar().rangeChanged.connect(self._reapply_held_log_scroll)
 
         # T9: H1 is the primary expanding transcript. Legacy `_log` stays hidden
         # for reopen-note helpers; TTS click/status bridge on H1 (T10).
@@ -2590,9 +2584,8 @@ class ChatPanel(QWidget):
             host = self._transcript_h1
             self._scroll_programmatic += 1
             try:
-                if self._scroll_user_hold and self._scroll_hold_value is not None:
-                    host.set_scroll_y(max(0, int(self._scroll_hold_value)))
-                elif self._scroll_follow_tail:
+                # DOM patches preserve the current position; a cached hold may lag a user gesture.
+                if not self._scroll_user_hold and self._scroll_follow_tail:
                     host.scroll_to_bottom()
             finally:
                 self._scroll_programmatic -= 1
@@ -2602,52 +2595,21 @@ class ChatPanel(QWidget):
         else:
             _do_scroll()
 
-    def _on_log_scroll_action(self, _action: int) -> None:
-        # Dead path while `_log` is hidden; kept for leftover helpers.
-        self._note_user_log_scroll(self._log.verticalScrollBar().sliderPosition())
-
-    def _on_log_slider_moved(self, value: int) -> None:
-        self._note_user_log_scroll(value)
-
     def _note_user_log_scroll(self, value: int | None = None) -> None:
         if self._scroll_programmatic:
             return
         host = self._transcript_h1
         if value is None:
-            # Prefer iris-scroll:// cache from the same user gesture.
+            # Prefer the bridge cache from the same user gesture.
             value = int(host._scroll_y_cache)
             max_y = int(host._scroll_max_cache)
-            if max_y <= 0 and host._view is not None:
-                value = host.scroll_y()
-                follow = host.at_bottom(threshold=2)
-            else:
-                follow = value >= max(0, max_y - 2)
+            follow = value >= max(0, max_y - 2)
         else:
             value = int(value)
             follow = host.at_bottom(threshold=2)
         self._scroll_follow_tail = bool(follow)
         self._scroll_user_hold = not self._scroll_follow_tail
         self._scroll_hold_value = value if self._scroll_user_hold else None
-
-    def _reapply_held_log_scroll(self, _minimum: int = 0, maximum: int = 0) -> None:
-        """Restore H1 hold / chase tail after content height changes."""
-        if self._scroll_programmatic or self._applying_held_scroll:
-            return
-        host = self._transcript_h1
-        self._applying_held_scroll = True
-        self._scroll_programmatic += 1
-        try:
-            if self._scroll_user_hold and self._scroll_hold_value is not None:
-                cap = int(maximum) if maximum > 0 else None
-                y = int(self._scroll_hold_value)
-                if cap is not None:
-                    y = min(y, cap)
-                host.set_scroll_y(max(0, y))
-            elif self._scroll_follow_tail:
-                host.scroll_to_bottom()
-        finally:
-            self._scroll_programmatic -= 1
-            self._applying_held_scroll = False
 
     def set_mic_level(self, level: float) -> None:
         """상시 듣기 마이크 레벨 — 하단 주파수 바에 반영."""

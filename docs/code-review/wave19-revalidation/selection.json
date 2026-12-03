@@ -1,0 +1,19 @@
+{
+  "benchmarks": {
+    "tau2": [
+      "airline:12",
+      "retail:20",
+      "telecom:[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]"
+    ],
+    "swebench": [
+      "astropy__astropy-13236",
+      "django__django-15629",
+      "pallets__flask-5014"
+    ]
+  },
+  "tracks": [
+    "C"
+  ],
+  "selection_rule": "Previously attempted cases: airline/retail context failures, telecom native dispatch failure; SWE context/no-patch failures. One per domain; SWE IDs fixed before inference.",
+  "training_eligible": false
+}

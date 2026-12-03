@@ -96,21 +96,10 @@ def test_wiki_summary_keeps_runtime_id():
 
 
 def test_classifier_uses_selected_model():
-    settings = _settings()
-    db = _nvidia_db()
-    with patch(
-        "iris.runtime.backend_route.ask_selected_model", return_value='{"place":"study"}',
-    ) as ask:
-        _embedder, namer = open_classifier(
-            "http://127.0.0.1:11434/v1",
-            None,
-            "api:nid:nvidia/nemotron-3-nano",
-            db=db,
-            settings=settings,
-        )
-        assert namer is not None
-        namer("분류해")
-    assert ask.call_args.args[2] == "api:nid:nvidia/nemotron-3-nano"
+    with patch("iris.runtime.backend_route.ask_selected_model") as ask:
+        _, namer = open_classifier("http://127.0.0.1:1", None, "unused")
+        assert namer is None
+        ask.assert_not_called()
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Iris selects named work tools while keeping unrelated tools discoverable."""
+"""Iris exposes discovery independently of the request."""
 
 from __future__ import annotations
 
@@ -45,8 +45,8 @@ def main() -> None:
         if isinstance(row, dict)
     }
     assert activated is True, (activated, names)
-    assert "terminal" in names
-    assert "write_file" in names
+    assert "terminal" in deferred_names
+    assert "write_file" in deferred_names
     assert "search_files" not in names
     assert "search_files" in deferred_names
     assert "browser_navigate" in deferred_names

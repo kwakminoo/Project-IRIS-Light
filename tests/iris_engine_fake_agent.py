@@ -49,6 +49,9 @@ class AIAgent:
         _CTORS.append(recorded)
         _flush()
 
+    def _build_api_kwargs(self, *args, **kwargs):
+        return {"model": self.kwargs.get("model")}
+
     def run_conversation(self, user_message=None, conversation_history=None, **kwargs):
         _RUNS.append(
             {

@@ -8,7 +8,7 @@ from typing import Any
 
 from iris.knowledge.history_index import Embedder
 from iris.knowledge.iris_wiki import IrisWiki, slugify_note_name
-from iris.knowledge.wiki_classify import CLASSIFY_SYSTEM, Namer, classify_note
+from iris.knowledge.wiki_classify import Namer
 from iris.knowledge.wiki_note_index import index_rel
 from iris.knowledge.wiki_places import project_slug as slug_from_root
 from iris.storage.database import Database
@@ -36,13 +36,11 @@ def unique_rel(wiki: IrisWiki, folder: str, title: str) -> str:
 
 
 def _explicit_rel(rel_path: str | None, *, classify: bool) -> str:
-    """분류 중에는 inbox 경로를 예전 기본값으로 보고 다시 정한다."""
+    """Preserve the explicit model/UI destination, including inbox."""
     rel = (rel_path or "").strip().lstrip("/").replace("\\", "/")
     if rel.startswith("user/"):
         rel = rel[len("user/") :]
     if not rel:
-        return ""
-    if classify and (rel.startswith("inbox/") or rel == "inbox"):
         return ""
     return rel
 
@@ -71,18 +69,6 @@ def file_user_note(
     if explicit:
         rel = explicit if explicit.endswith(".md") else f"{explicit}.md"
         place = rel.rsplit("/", 1)[0] if "/" in rel else ""
-    elif classify:
-        decision = classify_note(
-            title,
-            text,
-            db=db,
-            embedder=embedder,
-            namer=namer,
-            project_slug=opened_slug,
-        )
-        ask = decision.ask_folder
-        place = decision.folder or "inbox"
-        rel = unique_rel(wiki, decision.folder or "inbox", title)
     else:
         rel = unique_rel(wiki, "inbox", title)
         place = "inbox"
@@ -116,19 +102,7 @@ def open_classifier(base_url: str, history_settings, model: str, *, db=None, set
         embedder = resolve_embedder(history_settings, probe)
     except Exception:
         embedder = None
-    model_name = (model or "").strip()
-    if not model_name:
-        return embedder, None
-    from iris.runtime.backend_route import ask_selected_model, settings_for_model
-
-    bound = settings_for_model(settings, base)
-
-    def namer(prompt: str, _model=model_name, _settings=bound, _db=db) -> str:
-        return ask_selected_model(
-            _settings, _db, _model, prompt, system=CLASSIFY_SYSTEM, timeout_sec=45.0,
-        )
-
-    return embedder, namer
+    return embedder, None
 
 
 def filing_kwargs(
@@ -142,5 +116,5 @@ def filing_kwargs(
         "embedder": embedder,
         "namer": namer,
         "opened_slug": slug_from_root(project_root),
-        "classify": True,
+        "classify": False,
     }

@@ -18,7 +18,6 @@ ensure_qt_webengine_ready()
 from PyQt6.QtWidgets import QApplication
 
 from iris.runtime.chat_run_slot import ChatRunMap
-from iris.runtime.turn_followthrough import CAP
 from iris.storage.conversations import history_dicts
 
 _APP = QApplication.instance() or QApplication(sys.argv)
@@ -141,7 +140,6 @@ def main() -> None:
     win = MainWindow(test_mode=True)
     assert isinstance(win._runs, ChatRunMap)
     assert win._runs.slot(win._conversation_id).conversation_id == win._conversation_id
-    assert CAP == 8
     win.show()
     app.processEvents()
 

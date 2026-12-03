@@ -930,57 +930,13 @@ def register_project_actions(window: ProjectHost, reg: ActionRegistry) -> None:
         )
 
     def project_open_similar(args: dict[str, Any]) -> dict[str, Any]:
-        from iris.system.project_ops import pick_similar_project
-
-        query = str(args.get("query") or args.get("name") or "").strip()
-        if not query:
-            return err_result(
-                "project.open_similar",
-                "query required — name a project, or use query like 'iris light'",
-            )
-        parents = _profile_parents(window)
-        force = bool(args.get("force", False))
-        best, hits, reason = pick_similar_project(
-            query, parents=parents, force=force
-        )
-        if reason != "ok" or not best:
-            hint = {
-                "none": "no match — check project_parents in settings or give absolute path",
-                "low_score": "weak match — ask user to pick, or force=true",
-                "ambiguous": "multiple close matches — ask user, then ide.open_folder",
-            }.get(reason, "could not pick")
-            return err_result(
-                "project.open_similar",
-                f"{hint} (reason={reason})",
-                {
-                    "query": query,
-                    "reason": reason,
-                    "matches": hits,
-                    "parents": [str(p) for p in parents],
-                    "hint": "Call project.find_similar, ask user, then ide.open_folder with path",
-                },
-            )
-        new_window = bool(args.get("new_window", True))
-        err = window._open_ide_folder(best["path"], new_window=new_window, source="chat")
-        ok = not err and window._ui_mode == "ide_companion"
-        _log(window, "project.open_similar", ok)
-        if not ok:
-            return err_result(
-                "project.open_similar",
-                err or "open failed",
-                {"match": best, "matches": hits, "ui_mode": window._ui_mode},
-            )
-        return ok_result(
-            "project.open_similar",
-            {
-                "query": query,
-                "match": best,
-                "matches": hits,
-                "reason": reason,
-                "ui_mode": window._ui_mode,
-                "ide_hwnd": getattr(window._ide_session, "hwnd", None),
-            },
-        )
+        found = project_find_similar(args)
+        if not found.get("ok"):
+            return err_result("project.open_similar", found.get("error") or "Search failed")
+        return ok_result("project.open_similar", {
+            **found["result"], "opened": False,
+            "hint": "Choose a candidate and call ide.open_folder with its exact path.",
+        })
 
     def project_create_scaffold(args: dict[str, Any]) -> dict[str, Any]:
         from iris.system.project_ops import create_scaffold
@@ -1261,11 +1217,7 @@ def register_project_actions(window: ProjectHost, reg: ActionRegistry) -> None:
             "(architecture needs explicit placement: layout {mode:\"grid\",cols:n} with 0-based "
             "row/col per component, or pos/size per component); "
             "on failure the error data carries archify diagnostics[] — fix the IR and retry. "
-            "Call only when the user asks for structure, flow, sequence, or architecture, "
-            "or when explaining or summarizing a multi-module structural change. "
-            "One call per turn. Not for a single-file edit, bugfix, or run result. "
-            "Opens in the Iris chat column, not a separate window. "
-            "Do not use the architecture-diagram skill or write a standalone HTML diagram"
+            "Opens in the Iris chat column."
         ),
     )
 

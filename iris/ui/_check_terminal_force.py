@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from iris.runtime.turn_followthrough import counts_as_tool_ok
+from iris.runtime.tool_force import tool_activity
 from iris.system.project_ops import is_static_web_file
 
 
 def check_hermes_terminal_not_tool_ok() -> None:
-    assert not counts_as_tool_ok("terminal ok")
-    assert not counts_as_tool_ok("shell: python main.py ok")
-    assert not counts_as_tool_ok("bash ok")
-    assert counts_as_tool_ok("project.run ok")
+    assert not tool_activity("terminal ok").count_ok
+    assert not tool_activity("shell: python main.py ok").count_ok
+    assert not tool_activity("bash ok").count_ok
+    assert not tool_activity("project.run ok").count_ok
 
 
 def check_browser_preview_only_static() -> None:

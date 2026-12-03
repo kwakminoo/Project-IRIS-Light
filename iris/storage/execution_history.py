@@ -168,7 +168,7 @@ class ExecutionHistory:
             self._submit(execution_id, lambda: self._store(source).finish(execution_id, "interrupted"), terminal=True)
             return False
         self._active[execution_id] = source
-        self.event(execution_id, "request", {"text": request})
+        self.event(execution_id, "request", {"actor": "user", "text": request, "source": source})
         return True
 
     def event(self, execution_id, kind, payload, *, event_id=None):
@@ -206,7 +206,7 @@ class ExecutionHistory:
             return False
         if not self.recording_enabled(execution_id):
             self._lost[execution_id] = "recording_disabled"
-        self.event(execution_id, "final_response", {"text": final, "status": status})
+        self.event(execution_id, "final_response", {"actor": "host", "representation": "display", "text": final, "status": status})
         source = self._active.pop(execution_id)
         def finish():
             if execution_id in self._deleted:

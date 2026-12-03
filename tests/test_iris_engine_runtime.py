@@ -159,7 +159,9 @@ class EngineReadyStubTests(TestCase):
         )
         with patch.object(engine, "_stdout_lines", return_value=lines):
             events = list(engine._read_turn_events(object(), CancelToken(), udp_sock=udp))
-        self.assertEqual(events, [ContentDelta("hello"), TurnFinished("hello")])
+        self.assertEqual(events[0], ContentDelta("hello"))
+        self.assertEqual(events[-1].text, "hello")
+        self.assertEqual(events[-1].host_validation["verification_status"], "unreported")
 
     def test_mid_turn_cancel_kills_child_and_yields_cancelled(self) -> None:
         from unittest.mock import MagicMock

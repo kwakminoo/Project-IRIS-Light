@@ -111,7 +111,10 @@ class NativeStepDriver:
 
             self.thread = threading.Thread(target=execute, daemon=True)
             self.thread.start()
-        response = self.responses.get(timeout=self.session.budget.remaining_seconds())
+        try:
+            response = self.responses.get(timeout=self.session.budget.remaining_seconds())
+        except queue.Empty:
+            raise TimeoutError('IRIS task time budget exceeded while waiting for native response') from None
         if isinstance(response, BaseException):
             raise response
         self.pending = len(response["choices"][0]["message"].get("tool_calls") or [])

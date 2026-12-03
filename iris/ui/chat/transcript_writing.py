@@ -1,8 +1,7 @@
 """H1 transcript WritingPart card: editable title/body + Save → Python queue.
 
 Bridge choice (T4): page JS queue + host ``take_writing_updates`` via
-``runJavaScript`` drain. No QWebChannel on the H1 setHtml page (qwebchannel.js
-would be needed); App Host keeps QWebChannel for iframe apps.
+``runJavaScript`` drain. Writing updates remain separate from the scroll channel.
 No App/Run (T5/T7).
 """
 

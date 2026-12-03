@@ -167,7 +167,7 @@ def runtime_snapshot(client, profile: RuntimeProfile) -> dict:
 def observe_resources(endpoint: str) -> dict:
     import psutil
     from iris.benchmark.swe_adapter import resources
-    from iris.infrastructure.ollama_client import OllamaClient
+    from iris.infrastructure.ollama_client import OllamaClient, is_embedding_model_name
     from iris.system.ollama_server import is_ollama_running
     state = dict(resources(), training=[], observation_errors=[], other_loaded=[])
     terms = ('train.py', 'train_', 'qlora', 'accelerate launch', 'unsloth')
@@ -200,7 +200,8 @@ def observe_resources(endpoint: str) -> dict:
         base = f'http://127.0.0.1:{port}'
         if is_ollama_running(base):
             try:
-                if OllamaClient(base, timeout_sec=2)._get_json('/api/ps').get('models'):
+                rows = OllamaClient(base, timeout_sec=2)._get_json('/api/ps').get('models', [])
+                if any(not is_embedding_model_name(str(row.get('name', ''))) for row in rows):
                     state['other_loaded'].append(base)
             except (RuntimeError, OSError, ValueError) as exc:
                 state['observation_errors'].append(str(exc))

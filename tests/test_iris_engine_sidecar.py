@@ -134,12 +134,11 @@ class SidecarExportTests(TestCase):
         source = (_ROOT / "iris" / "ui" / "window" / "main_window.py").read_text(
             encoding="utf-8"
         )
-        prompt = source.split('"Iris Light UI control:', 1)[1].split(
+        prompt = source.split('"Iris tools execute explicit calls', 1)[1].split(
             "from iris.browser.observation", 1
         )[0]
         self.assertNotIn("iris_invoke", prompt)
-        self.assertIn("workspace_open_email", prompt)
-        self.assertIn("project_run", prompt)
+        self.assertIn("Discover tools", prompt)
 
     def test_chat_prompt_actions_are_exposed_as_engine_tools(self) -> None:
         from iris.infrastructure.speak_capability import (
@@ -151,7 +150,7 @@ class SidecarExportTests(TestCase):
         source = (_ROOT / "iris" / "ui" / "window" / "main_window.py").read_text(
             encoding="utf-8"
         )
-        prompt = source.split('"Iris Light UI control:', 1)[1].split(
+        prompt = source.split('"Iris tools execute explicit calls', 1)[1].split(
             "from iris.browser.observation", 1
         )[0]
         catalog = {
@@ -210,7 +209,7 @@ class SidecarExportTests(TestCase):
         # artifact.read is dispatched by Engine with session authorization, never the UI catalog.
         self.assertEqual(sorted(exposed - catalog), ["artifact.read"])
         self.assertNotIn("iris_shell", _BLOCK)
-        self.assertIn(engine_tool_name("workspace.open_email"), _BLOCK)
+        self.assertIn("tool_search", _BLOCK)
 
     def test_email_workspace_tool_reaches_control_surface(self) -> None:
         from iris.infrastructure.speak_capability import PHASE4_ALLOWLIST, SpeakTools

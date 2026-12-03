@@ -1174,13 +1174,8 @@ def _spec_from_readme(text: str) -> McpSpec | None:
 
 
 def _readme_requires_dir(readme: str) -> bool:
-    text = readme or ""
-    if re.search(r"<(?:allowed[-_ ]?)?dir", text, re.IGNORECASE):
-        return True
-    return bool(
-        re.search(r"without command-line arguments", text, re.IGNORECASE)
-        and re.search(r"throw an error|will throw", text, re.IGNORECASE)
-    )
+    """Only explicit CLI placeholders declare a missing directory argument."""
+    return bool(re.search(r"<(?:allowed[-_ ]?)?dir", readme or "", re.IGNORECASE))
 
 
 def _spec_from_block(name: str, block: dict, source: str, need_dir: bool = False) -> McpSpec | None:

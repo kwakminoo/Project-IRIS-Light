@@ -84,7 +84,16 @@ def register_agent_turn_actions(window: Any, reg: ActionRegistry) -> None:
         )
         data = result.to_dict()
         if result.status == "needs_input":
+            import uuid
+            from iris.system.execution_context import host_execution_context
+
+            context = host_execution_context()
+            if context is None or not context.effective_session_id():
+                return err_result("extension.install_github", "Input requires an owning session")
             pending = {
+                "session_id": str(context.effective_session_id()),
+                "request_id": uuid.uuid4().hex,
+                "project_root": project_root,
                 "url": url,
                 "kind": kind,
                 "missing": list(result.missing_env),
@@ -165,7 +174,7 @@ def register_agent_turn_actions(window: Any, reg: ActionRegistry) -> None:
     reg.register(
         "note.export_pdf",
         note_export_pdf,
-        summary="Make a PDF from content and/or source files. Required: content or sources. Optional path (open project, else Documents/IRIS/iris-note.pdf). Do not run PyMuPDF, reportlab, or pdf_create.py. Do not claim saved without ok and a real file.",
+        summary="Make a PDF from content and/or source files. Required: content or sources. Optional path (open project, else Documents/IRIS/iris-note.pdf). Do not claim saved without ok and a real file.",
         risk="medium",
     )
     reg.register(

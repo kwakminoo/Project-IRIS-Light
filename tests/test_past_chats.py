@@ -476,6 +476,26 @@ class MainWindowPastChatsTests(_Base):
         self.assertEqual(self.launched, [""])
         self.assertIsNone(_FakeTimer.last)
 
+    def test_past_context_is_kept_without_a_chat_notice(self) -> None:
+        from iris.ui.chat.chat_panel import ChatPanel
+
+        hits = find_past_chats(self.svc, "설치 프로그램 권한 오류", 2)
+        self.assertTrue(hits)
+        panel = ChatPanel()
+        self.win._chat = panel
+        warning = "계속하려면 사용자 확인이 필요합니다."
+        try:
+            panel.append_message_instant("Iris", "진짜 답변입니다")
+            panel.append_note(warning)
+            self.win._apply_past_chats(hits)
+            self.assertEqual(self.win._pending_past_chats, format_past_chats_for_prompt(hits))
+            plain = _transcript_snapshot(panel)["text"]
+            self.assertNotIn(sources_note(hits), plain)
+            self.assertIn("진짜 답변입니다", plain)
+            self.assertIn(warning, plain)
+        finally:
+            panel.close()
+
     def test_past_block_sits_right_before_the_users_message(self) -> None:
         win = SimpleNamespace(
             _history=[

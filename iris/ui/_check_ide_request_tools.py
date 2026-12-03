@@ -17,7 +17,7 @@ from iris.knowledge.pdf_job import compose_pdf_text, resolve_pdf_dest
 from iris.system.extension_scope import choose_extension_scope
 from iris.system.github_extension_install import _write_server
 from iris.system.project_marketplace import install_extension, pin_extension, search_extensions
-from iris.ui.chat.file_write_claim import settle_completion_claim
+from iris.runtime.turn_verify import TurnEvidence, verify_turn
 
 
 def check_pdf() -> None:
@@ -36,15 +36,7 @@ def check_pdf() -> None:
         assert resolve_pdf_dest("", "") == Path.home() / "Documents" / "IRIS" / "iris-note.pdf"
 
     said = "PDF로 저장했습니다."
-    missing = settle_completion_claim(said, verified_path="")
-    assert missing.display == said
-    with tempfile.TemporaryDirectory(prefix="iris-pdf-gate-") as td:
-        path = Path(td) / "out.pdf"
-        path.write_bytes(b"%PDF-1.4")
-        kept = "저장했습니다"
-        gate = settle_completion_claim(kept, verified_path=str(path))
-        assert gate.display == kept
-        assert "PDF로 저장했습니다" not in gate.display
+    assert verify_turn(TurnEvidence(said)).display == said
 
 
 def check_scope() -> None:

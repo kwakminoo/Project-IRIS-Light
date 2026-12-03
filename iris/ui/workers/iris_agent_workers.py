@@ -237,8 +237,6 @@ class IrisAgentChatWorker(QThread):
         session_id: str = "",
         workspace_id: str = "",
         execution_context: ExecutionContext | None = None,
-        memory_db=None,
-        memory_query: str = "",
         reasoning_effort: str | None = None,
         auto_compact: bool = True,
         execution_history=None,
@@ -251,12 +249,12 @@ class IrisAgentChatWorker(QThread):
         self._session_id = str(session_id or "").strip()
         self._workspace_id = str(workspace_id or "").strip()
         self._execution_context = execution_context
-        self._memory_db = memory_db
-        self._memory_query = memory_query
         self._reasoning_effort = reasoning_effort
         self._auto_compact = auto_compact
         self._execution_history = execution_history
         self.completion_status = "unverified"
+        self.model_report = None
+        self.host_validation = None
         self._speak_surface = current_speak_surface()
         self._cancel = False
         self._cancel_token = CancelToken()
@@ -396,12 +394,6 @@ class IrisAgentChatWorker(QThread):
                     messages = attempt.messages
                     if ctx is not None and target.is_local_ollama:
                         ctx = replace(ctx, inference_scope="local_ollama")
-                        if self._memory_db is not None and ctx.principal == "iris.desktop" and self._memory_query:
-                            from iris.storage.memory import MemoryStore
-
-                            memory = MemoryStore(self._memory_db).recall_context(ctx, self._memory_query)
-                            if memory and messages:
-                                messages = [*messages[:-1], {"role": "user", "content": memory}, messages[-1]]
                     turn = StatelessTurn(
                         transcript=ChatTranscript.parse(messages),
                         model=target,
@@ -439,12 +431,15 @@ class IrisAgentChatWorker(QThread):
                             self.reasoning.emit(event.text)
                     elif isinstance(event, TurnFinished):
                         self.completion_status = event.completion_status
+                        self.model_report = event.model_report
+                        self.host_validation = event.host_validation
                         joined = "".join(content_parts)
                         done = event.text or ""
                         text = done if done.strip() else joined
                         if self._execution_history is not None and run_id:
                             try:
-                                self._execution_history.event(run_id, "model_response", {"text": text})
+                                self._execution_history.event(run_id, "model_response", {"actor": "model", "text": text,
+                                    "model_report": event.model_report, "host_validation": event.host_validation})
                             except Exception:
                                 pass
                         _watch_trace(f"finished_ok text_len={len(text or '')}")

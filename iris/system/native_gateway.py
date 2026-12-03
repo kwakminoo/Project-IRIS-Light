@@ -412,7 +412,8 @@ class NativeGateway:
                         if run.status == "running":
                             self._publish(run, {"type": "delta", "text": event.text})
                 elif isinstance(event, TurnFinished):
-                    terminal = {"type": "finished", "text": event.text}
+                    terminal = {"type": "finished", "text": event.text, "completion_status": event.completion_status,
+                                "model_report": event.model_report, "host_validation": event.host_validation}
                 elif isinstance(event, TurnCancelled):
                     terminal = {"type": "cancelled"}
                 elif isinstance(event, TurnFailed):
@@ -435,7 +436,7 @@ class NativeGateway:
                 if self._execution_history is not None:
                     try:
                         self._execution_history.finish(run.run_id,
-                                                       {"finished": "success", "cancelled": "cancelled"}.get(terminal["type"], "failed"),
+                                                       terminal.get("completion_status") or {"finished": "success", "cancelled": "cancelled"}.get(terminal["type"], "failed"),
                                                        terminal.get("text") or terminal.get("error") or "")
                     except Exception:
                         pass

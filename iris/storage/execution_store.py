@@ -21,7 +21,7 @@ EVENT_BYTES = 4 * 1024 * 1024
 RUN_BYTES = 64 * 1024 * 1024
 DEFAULT_BYTES = 2_000_000_000
 RESERVE_BYTES = 256 * 1024
-TERMINAL = {"success", "partial", "unverified", "failed", "cancelled", "interrupted"}
+TERMINAL = {"success", "completed", "blocked", "needs_user_input", "partial", "unverified", "failed", "cancelled", "interrupted"}
 _ID = re.compile(r"[A-Za-z0-9_-]{1,80}\Z")
 
 

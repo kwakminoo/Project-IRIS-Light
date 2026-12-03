@@ -27,6 +27,8 @@
     "run_agent.py": "05b9bf47d71dd54b67d905fca20c329260b0447a21ab12227afe37653bfac4ff",
     "setup.py": "23b2453c734661af9b4d9998171dc794e555c22f554d44cd4a625ea74d348d5d",
     "tools/registry.py": "0dd8939f3e102679a8236ab688653a906f3914ce9921000df13ef7a9b240d36c",
-    "uv.lock": "c24742f64c04eb32cb340af3ae39258b7ab81a73fc1cbeb761f4cc3f413e2abd"
+    "uv.lock": "c24742f64c04eb32cb340af3ae39258b7ab81a73fc1cbeb761f4cc3f413e2abd",
+    "agent/turn_final_response.py": "32eb1c5c34543bace4a2f1a7fe675ab2084fefcd2064ec68be05b2eae518aa88",
+    "agent/turn_tool_validation.py": "d35d4836b39ecdf792b419b419cf119921d9d467f080480bfc1b80d47d0fe0f0"
   }
 }

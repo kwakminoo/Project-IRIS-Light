@@ -66,11 +66,12 @@ def test_old_control_action_returns_retired_without_io():
     assert result["result"]["replacement"] == "content.extract"
 
 
-def test_system_teaching_uses_generic_document_workflow():
+def test_system_teaching_preserves_coverage_without_fixed_workflow():
     from iris.system.iris_agent_memory_nudge import _nudge_block
     block = _nudge_block()
     assert "content.dump_lab_scripts" not in block
-    assert "document-workflow-v1" in block
+    assert "Incomplete or truncated document previews do not establish full coverage" in block
+    assert "tool_search" in block
 
 
 def test_old_memory_teaching_is_migrated_without_deleting_user_memory(tmp_path):
@@ -233,9 +234,7 @@ def test_attachment_worker_routes_lab_request_into_normal_continuation(tmp_path,
     host._sending_followthrough = False
     host._hermes_online = True
     host._use_hermes_backend.return_value = True
-    host._try_local_wiki_save.return_value = False
-    host._try_local_pinned_status.return_value = False
-    host._try_local_extension_install.return_value = False
+    host._consume_extension_reply.return_value = False
     host._material_vision_spec.return_value = vision_spec
     host._current_project_root.return_value = str(tmp_path)
     host._chat_session = SimpleNamespace(attachments=AttachmentStore())

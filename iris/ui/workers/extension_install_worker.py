@@ -15,6 +15,7 @@ class ExtensionInstallWorker(QThread):
         self,
         request: ExtensionRequest,
         *,
+        project_root: str | None = None,
         secrets: dict[str, str] | None = None,
         directory: str | None = None,
         reload_gateway: bool = False,
@@ -25,6 +26,7 @@ class ExtensionInstallWorker(QThread):
     ) -> None:
         super().__init__(parent)
         self._request = request
+        self._project_root = project_root
         self._secrets = dict(secrets or {})
         self._directory = directory
         self._reload = reload_gateway
@@ -37,6 +39,7 @@ class ExtensionInstallWorker(QThread):
         try:
             result = install_from_request(
                 self._request,
+                project_root=self._project_root,
                 secrets=self._secrets,
                 directory=self._directory,
             )

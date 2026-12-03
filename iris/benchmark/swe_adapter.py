@@ -10,7 +10,7 @@ import hashlib
 from pathlib import Path
 
 from .providers import LocalSession
-from .core import bounded_process
+from .core import bounded_process, classify_failure
 
 
 CODING_CONTRACT = ('Work in the provided repository. Find the cause of the issue and actually modify the necessary '
@@ -35,6 +35,8 @@ def grade_in_linux(spec, prediction, request, work, image_id, timeout):
                'run_id': request['run_id'] + '-' + request['track'], 'timeout': timeout}
     try:
         result = bounded_process(command, input=json.dumps(payload), timeout=timeout + 30)
+        (Path(work) / 'swe-evaluator.stdout.log').write_text(result.stdout, encoding='utf-8')
+        (Path(work) / 'swe-evaluator.stderr.log').write_text(result.stderr, encoding='utf-8')
         if result.returncode:
             raise RuntimeError('official evaluator failed: ' + result.stderr[-6000:])
         return json.loads(result.stdout)
@@ -127,8 +129,14 @@ def run(request):
                 result['partial_patch_error'] = str(exc)
         container.remove(force=True)
         result.update(calls=session.calls, tools=session.tool_calls, internal_tool_calls=session.internal_tool_calls)
-    if result.get("error"):
-        return result
+    if 'error' in result:
+        if (classify_failure(result['error']) not in {'BUDGET_EXCEEDED', 'TIMEOUT', 'TOOL'}
+                or result.get('partial_patch_exit_code') != 0):
+            return result
+        result['generation_error'] = result.pop('error')
+        prediction = {'instance_id': row['id'], 'model_name_or_path': 'iris-' + request['track'],
+                      'model_patch': (work / 'model.patch').read_text(encoding='utf-8')}
+        atomic_json(work / 'prediction.json', prediction)
     # The official harness sees gold test patches only after model execution has ended.
     remaining = int(deadline - time.monotonic())
     if remaining < 1:

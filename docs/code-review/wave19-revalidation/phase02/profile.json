@@ -1,0 +1,138 @@
+{
+  "advertised_context": 131072,
+  "allocated_context": 131072,
+  "base_url": "http://127.0.0.1:11437",
+  "cloud_fallback": false,
+  "compression_policy": "off",
+  "concurrency": 1,
+  "concurrency_source": "operator_verified",
+  "cuda_module_loading": "EAGER",
+  "flash_attention": true,
+  "formal_ready": false,
+  "frequency_penalty": null,
+  "input_budget": 110592,
+  "iris_code_version": "63a06b5272082b501cb2aea06799c0c4ee51174cfc5de9958428e9b5ea306e95",
+  "iris_effective_context": 131072,
+  "kv_cache": "q8_0",
+  "kv_cache_source": "operator_verified",
+  "max_generation_tokens": 16384,
+  "max_loaded_models": 1,
+  "max_model_calls": 8,
+  "max_seconds": 600,
+  "max_tool_calls": 16,
+  "max_total_generation_tokens": 131072,
+  "min_p": null,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "model_tag": "20b",
+  "ollama_version": "0.40.15-iris-parser1",
+  "other_sampling_status": "unverified",
+  "presence_penalty": null,
+  "profile_version": 2,
+  "provider_binary_sha256": "5fb90c866378d3e6e22cfb75ed342be06142161356224335c10b7d5568a79987",
+  "quality_scope": "Phase 01 six-task execution readiness; existing local GPT-OSS simulator protocol, not leaderboard results",
+  "quantization": "MXFP4",
+  "reasoning_effort": "high",
+  "requested_context": null,
+  "requested_context_status": "Ollama /v1 has no per-request num_ctx",
+  "run_budget_source": "pilot_runner",
+  "safety_margin": 4096,
+  "sampling_evidence": null,
+  "seed": 123,
+  "seed_backend_verified": false,
+  "seed_supported": true,
+  "server_configured_context": 131072,
+  "temperature": 1.0,
+  "temperature_supported": true,
+  "top_k": null,
+  "top_k_status": "unsupported_v1",
+  "top_p": 1.0,
+  "top_p_status": "verified",
+  "result_artifacts": true,
+  "min_commit_free_bytes": 8589934592,
+  "keep_alive_default": "30m",
+  "swe_specs": {
+    "astropy__astropy-13033": {
+      "task_id": "astropy__astropy-13033",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13033:latest",
+      "platform": "linux/x86_64",
+      "spec_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\swe-prepared-specs\\astropy__astropy-13033.json",
+      "spec_sha256": "340eacff683715bd75d2a2b872126fc38ed991931983635c117ad4e39be00b3e",
+      "image_id": "sha256:22f4f193fbf69d61c59e285494be18041934f8b528190dfe8c6c0d8051d8d6de",
+      "repo_digests": [
+        "swebench/sweb.eval.x86_64.astropy_1776_astropy-13033@sha256:22f4f193fbf69d61c59e285494be18041934f8b528190dfe8c6c0d8051d8d6de"
+      ],
+      "size": 4160974244,
+      "pull_seconds": 36.062403700000004
+    },
+    "astropy__astropy-13236": {
+      "task_id": "astropy__astropy-13236",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13236:latest",
+      "platform": "linux/x86_64",
+      "spec_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\swe-prepared-specs\\astropy__astropy-13236.json",
+      "spec_sha256": "b333265cc5143251afb2fe6edd7d624770094bb0f588e51214562c19c4d2dd26",
+      "image_id": "sha256:dede759cb182b28dc949fe9ee05d6fd09d032df5a802af190121a8f9cec36b9e",
+      "repo_digests": [
+        "swebench/sweb.eval.x86_64.astropy_1776_astropy-13236@sha256:dede759cb182b28dc949fe9ee05d6fd09d032df5a802af190121a8f9cec36b9e"
+      ],
+      "size": 4162201781,
+      "pull_seconds": 8.436070499999914
+    },
+    "django__django-15629": {
+      "task_id": "django__django-15629",
+      "image": "swebench/sweb.eval.x86_64.django_1776_django-15629:latest",
+      "platform": "linux/x86_64",
+      "spec_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\swe-prepared-specs\\django__django-15629.json",
+      "spec_sha256": "4c58e001bae19c0338639c46eabc1180c4ca04ca2ad9cf1bb5959bc96f5d8519",
+      "image_id": "sha256:59f1f89efe666569df30dd7dee656f4a4368cec715857e7e845010ed5dc29ed7",
+      "repo_digests": [
+        "swebench/sweb.eval.x86_64.django_1776_django-15629@sha256:59f1f89efe666569df30dd7dee656f4a4368cec715857e7e845010ed5dc29ed7"
+      ],
+      "size": 4394659425,
+      "pull_seconds": 40.97322340000005
+    },
+    "matplotlib__matplotlib-25332": {
+      "task_id": "matplotlib__matplotlib-25332",
+      "image": "swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25332:latest",
+      "platform": "linux/x86_64",
+      "spec_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\swe-prepared-specs\\matplotlib__matplotlib-25332.json",
+      "spec_sha256": "60f249ce0c3b261ca32b2d1009a1f1285532d5abf5a1c8345c770cb2df42062e",
+      "image_id": "sha256:e730789910800c84441072e81399d623440a0b03838867d203e54a5f65058cb3",
+      "repo_digests": [
+        "swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25332@sha256:e730789910800c84441072e81399d623440a0b03838867d203e54a5f65058cb3"
+      ],
+      "size": 10809006297,
+      "pull_seconds": 120.04337850000002
+    },
+    "mwaskom__seaborn-3069": {
+      "task_id": "mwaskom__seaborn-3069",
+      "image": "swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3069:latest",
+      "platform": "linux/x86_64",
+      "spec_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\swe-prepared-specs\\mwaskom__seaborn-3069.json",
+      "spec_sha256": "02c32e11ef61c284f7adfd28927a14bdd1e8df2f5c477055af8b98704f9e0e16",
+      "image_id": "sha256:10f78850ebb5de5a4bdb70099159131fa819601dc885955d7be6f1009b23b4ea",
+      "repo_digests": [
+        "swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3069@sha256:10f78850ebb5de5a4bdb70099159131fa819601dc885955d7be6f1009b23b4ea"
+      ],
+      "size": 4673598395,
+      "pull_seconds": 49.83299430000011
+    },
+    "pallets__flask-5014": {
+      "task_id": "pallets__flask-5014",
+      "image": "swebench/sweb.eval.x86_64.pallets_1776_flask-5014:latest",
+      "platform": "linux/x86_64",
+      "spec_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\swe-prepared-specs\\pallets__flask-5014.json",
+      "spec_sha256": "76d268c9f563c7d296563b57aaa1600075880405670196866d16ed62ef7d4603",
+      "image_id": "sha256:bde4fbdafa36141d4396944da88ec37aabdef612ed36920090675bccd0ca5d72",
+      "repo_digests": [
+        "swebench/sweb.eval.x86_64.pallets_1776_flask-5014@sha256:bde4fbdafa36141d4396944da88ec37aabdef612ed36920090675bccd0ca5d72"
+      ],
+      "size": 4229812244,
+      "pull_seconds": 41.92814620000013
+    }
+  },
+  "swe_evaluator_image": "sha256:51e1115629bdd035bdf617855bee9e28b5124325131aad68db775f317e1abf46",
+  "coding_contract": "Work in the provided repository. Find the cause of the issue and actually modify the necessary source files. Run relevant tests where possible. Inspect the actual changes and patch. Finish with the changes and verification results supported by execution evidence.\n\n",
+  "training_eligible": false,
+  "seed_determinism": "UNVERIFIED"
+}

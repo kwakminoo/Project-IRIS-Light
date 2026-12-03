@@ -70,7 +70,7 @@ def main() -> None:
     assert not chat_only.count_ok
     plain = tool_activity("project.run ok")
     assert plain is not None
-    assert plain.count_ok
+    assert not plain.count_ok
     assert plain.record == "project.run ok"
     print("tool use line ok")
 

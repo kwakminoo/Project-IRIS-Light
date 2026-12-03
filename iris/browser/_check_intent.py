@@ -143,10 +143,6 @@ def main() -> int:
     assert "browser.search" in teach and "play" in teach and "browser.media" in teach
     assert "browser.extract" in teach
     assert "by=text" not in teach
-    from iris.knowledge.answer_grounding import classify_turn
-
-    assert classify_turn("최신 뉴스 보여줘") == "browse"
-    assert classify_turn("오늘 날씨 알려줘") == "today"
     for chat in VETO_CHATS:
         assert chat in teach
     assert "not a browser action" in teach

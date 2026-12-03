@@ -11,12 +11,14 @@ from PyQt6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
 _APP = QApplication.instance() or QApplication(sys.argv)
 
-from iris.ui.chat._check_h1_wheel_hit import _check_host_wheel_moves_scroll
+from iris.ui.chat._check_h1_wheel_hit import _check_host_wheel_moves_scroll, _wheel_on
 from iris.ui.chat._check_transcript_scroll import (
     _check_dom_patch_preserves_hold,
     _check_scroll_hold_follow,
+    _settle, _wait_load, _run_js, _scroll_state, _TALL,
 )
-from iris.ui.chat.chat_panel import ChatLogTextEdit
+from iris.ui.chat.chat_panel import ChatLogTextEdit, ChatPanel
+from iris.core.message_parts import TextPart
 from iris.ui.chat.transcript_h1 import _SCROLL_BRIDGE_JS, _page_css
 from iris.ui.workspaces.workspace_iris_chat import WorkspaceIrisPanel
 
@@ -36,6 +38,75 @@ class ChatScrollTests(unittest.TestCase):
         self.assertNotIn("is-scrolled", _SCROLL_BRIDGE_JS)
         log = ChatLogTextEdit()
         self.assertIsNone(log.viewport().graphicsEffect())
+
+    def test_dom_scroll_updates_hold_and_downward_wheel_never_jumps_up(self):
+        panel = ChatPanel()
+        panel.resize(640, 420)
+        panel.show()
+        _settle(50)
+        host = panel.transcript()
+        view = host.view()
+        try:
+            host.append_turn('assistant', [TextPart(markdown=_TALL * 3)], msg_id='scroll-regression')
+            _wait_load(view)
+            _settle(200)
+            _run_js(view, 'document.body.scrollTop=1234;')
+            _settle(150)
+            self.assertEqual(_scroll_state(view)['y'], 1234)
+            self.assertEqual(host._scroll_y_cache, 1234)
+            self.assertEqual(panel._scroll_hold_value, 1234)
+            self.assertFalse(panel._scroll_follow_tail)
+
+            # Exercise the real bridge, without injecting cached positions or hold flags.
+            _wheel_on(host, angle_y=-120)
+            _wheel_on(view, angle_y=-120)
+            _settle(150)
+            self.assertEqual(_scroll_state(view)['y'], 1474)
+            self.assertEqual(panel._scroll_hold_value, 1474)
+            panel.begin_transcript_stream()
+            panel.push_transcript_chunk('A new streamed answer.\n\n')
+            _settle(150)
+            self.assertEqual(_scroll_state(view)['y'], 1474)
+            view.page().runJavaScript('document.body.scrollTop=1600;')
+            panel.push_transcript_chunk('More text while scrolling.\n\n')
+            _settle(150)
+            self.assertEqual(_scroll_state(view)['y'], 1600)
+            panel.finish_transcript_stream()
+            _settle(150)
+            self.assertEqual(_scroll_state(view)['y'], 1600)
+            panel._log.verticalScrollBar().setRange(0, 50)
+            _settle(100)
+            self.assertEqual(_scroll_state(view)['y'], 1600)
+
+            _run_js(view, 'document.body.scrollTop=document.body.scrollHeight;')
+            _settle(150)
+            self.assertTrue(panel._scroll_follow_tail)
+            panel.append_message_instant('Iris', _TALL)
+            _settle(200)
+            state = _scroll_state(view)
+            self.assertLessEqual(abs(state['max'] - state['y']), 2)
+        finally:
+            panel.close()
+            _KEEPALIVE.append(panel)
+
+    def test_wrapper_wheel_uses_current_dom_before_scroll_notification(self):
+        panel = ChatPanel()
+        panel.resize(640, 420)
+        panel.show()
+        _settle(50)
+        host = panel.transcript()
+        view = host.view()
+        try:
+            host.append_turn('assistant', [TextPart(markdown=_TALL * 3)], msg_id='wheel-regression')
+            _wait_load(view)
+            _settle(200)
+            view.page().runJavaScript('document.body.scrollTop=1234;')
+            _wheel_on(host, angle_y=-120)
+            _settle(150)
+            self.assertEqual(_scroll_state(view)['y'], 1354)
+        finally:
+            panel.close()
+            _KEEPALIVE.append(panel)
 
     def test_main_and_companion(self):
         _check_scroll_hold_follow(self.app)

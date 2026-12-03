@@ -13,7 +13,6 @@ from pathlib import Path
 from iris.knowledge.content_extract import read_pdf_pages
 from iris.knowledge.material_excerpt import (
     build_material_block,
-    turn_should_read_materials,
 )
 from iris.ui.chat.at_path_refs import extract_at_path_refs
 
@@ -58,7 +57,6 @@ def _docx(path: Path, text: str) -> None:
 
 
 def main() -> None:
-    assert turn_should_read_materials("이 대화를 PDF로 저장해 줘", []) is False
 
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

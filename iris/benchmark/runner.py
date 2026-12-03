@@ -47,6 +47,10 @@ def official(python, request, timeout=120):
     env.update(PYTHONUTF8="1", PYTHON_DOTENV_DISABLED="1", HF_HUB_DISABLE_TELEMETRY="1")
     result = bounded_process([str(python), "-m", "iris.benchmark.official"], input=json.dumps(request),
                              cwd=ROOT, env=env, timeout=timeout)
+    if request.get('workspace'):
+        work = Path(request['workspace'])
+        (work / 'official.stdout.log').write_text(result.stdout, encoding='utf-8')
+        (work / 'official.stderr.log').write_text(result.stderr, encoding='utf-8')
     if result.returncode:
         raise RuntimeError("official evaluator failed: " + result.stderr[-6000:])
     return json.loads(result.stdout)
@@ -120,8 +124,8 @@ def run_item(args, benchmark, row, track, profile, work):
                 "engine_python": str(args.engine_python), "run_id": args.run_id}, timeout=profile["max_seconds"] + 90)
             calls, tools = value.pop("calls", []), value.pop("tools", [])
             result.update(value)
-            if value.get("error"):
-                raise RuntimeError(value["error"])
+            if 'error' in value:
+                raise RuntimeError(value['error'] or 'benchmark adapter failed without an error message')
         else:
             task = {**model_input(row), "profile": profile, "base_url": profile["base_url"],
                     "single_call": benchmark == "bfcl"}

@@ -46,6 +46,7 @@ class EngineErrorCode(Enum):
     MODEL_OUTPUT_LIMIT = "truncated"
     MODEL_NOT_FOUND = "model_not_found"
     MODEL_CONNECTION = "model_connection"
+    RESOURCE_BUSY = "resource_busy"
     MODEL_CONTEXT_OVERFLOW = "context_overflow"
     BILLING = "billing"
     UNKNOWN = "unknown"
@@ -69,6 +70,7 @@ _USER_MESSAGES = {
     ),
     EngineErrorCode.MODEL_NOT_FOUND: "선택한 모델을 서버에서 찾지 못했습니다. 모델 피커에서 사용 가능한 모델을 선택하세요.",
     EngineErrorCode.MODEL_CONNECTION: "Ollama에 연결할 수 없습니다. Ollama를 실행한 뒤 같은 모델로 다시 요청하세요.",
+    EngineErrorCode.RESOURCE_BUSY: "다른 로컬 모델이 메모리를 사용 중입니다. 해당 모델 사용을 종료한 뒤 다시 요청하세요.",
     EngineErrorCode.MODEL_CONTEXT_OVERFLOW: (
         "모델이 이 대화의 길이를 처리할 수 없습니다. 새 대화에서 다시 시도하세요."
     ),
@@ -206,6 +208,8 @@ class ReasoningDelta:
 class TurnFinished:
     text: str
     completion_status: str = "success"
+    model_report: dict | None = None
+    host_validation: dict | None = None
 
 
 @dataclass(frozen=True)

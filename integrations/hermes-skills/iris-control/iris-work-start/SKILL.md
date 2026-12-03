@@ -1,53 +1,20 @@
 ---
 name: iris-work-start
-description: >
-  Start an Iris Light coding / vibe-coding session with IDE Companion and a project folder.
-  Use when: 아이리스 라이트 작업 시작, 코딩 시작, IDE에서 프로젝트 열어, AI guitar tab 작업 시작,
-  Companion 켜고 폴더 열기, start Iris work, open project in Cursor via Iris.
-  Prefer project.open_similar or ide.open_folder — NOT terminal cursor alone, NOT ide.enter_companion
-  alone (enter_companion opens welcome window without switching folder).
-  Also use when: ide 켜줘, IDE 열어, Companion 켜줘 (then ide.enter_companion).
+description: Inspect and open Iris project folders and IDE Companion, or create a project scaffold.
 ---
 
-# Iris work start
+# Iris project tools
 
-## Prefer native seed tools
+Choose the necessary actions from the user's request and current state.
 
-- `get_state`
-- `project_open_similar`
-- `ide_open_folder`
+- `get_state` reports the bound workspace, configured project parents and UI mode.
+- `project.find_similar` searches configured parents and returns candidate paths. The legacy
+  `project.open_similar` also returns candidates; it no longer opens the top match.
+- `ide.open_folder` opens an explicit `path`. The agent process cwd is not the bound workspace.
+- `ide.enter_companion` opens the IDE welcome window without selecting a project folder.
+- `project.list_parents` lists available project parents.
+- `project.create_scaffold` creates a real folder with `name`, `parent`, `template` and `open`.
 
-These run on the Iris speak/native path (no MCP Control HTTP). They need the Iris UI
-process. If a tool returns `requires_iris_ui`, ask the user to speak in Iris chat or
-click the sidebar — do not open `:8765` yourself.
-Action IDs below use dots; callable Iris function names replace dots with underscores.
-
-## Steps
-
-1. `get_state` — note `project_root`, `project_parents`, `ui_mode`. Do **not** treat the agent process cwd as the Iris work path.
-2. If user named a project vaguely (e.g. "AI guitar tab" / "자료구조"):
-   `project_open_similar` args=`{query}`
-3. Else if user said only "아이리스 라이트 작업 시작" / start Iris work (no other project name):
-   `project_open_similar` args=`{query: iris light}`
-   (prefer **Project-IRIS-Light-main** under configured parents — not the old `IRIS` / Project---IRIS repo)
-4. Else if user gave an absolute path:
-   `ide_open_folder` args=`{path}`
-5. Else if user only asked to open IDE / Companion (no folder):
-   Call `ide_enter_companion` (SpeakTools product path)
-   (Iris opens IDE first, then tiles IDE 70% + Iris 30% companion — do not use terminal `cursor`)
-6. Else if creating new work / a folder on Desktop / 바탕화면에 폴더 만들어 / 새 프로젝트 폴더:
-   Control action `project.create_scaffold` with `name`, `parent` (Desktop / 바탕화면 when the user said so; else first `project.list_parents` entry), `template` (`empty`|`gugudan`|`python-hello`), `open=true`
-   (creates a real disk folder, opens it in Companion via ide.open_folder, reveals the first source file). Do not refuse as "physical folders unavailable".
-7. If `project.open_similar` fails with `reason=ambiguous` or `low_score`:
-   show `matches` to the user → then `ide_open_folder` with the chosen `path`
-   (or retry `project_open_similar` with `force=true` only if user confirms the top match)
-8. Confirm with `get_state` (`ui_mode=ide_companion`, `project_root`)
-9. After the project is open, coding / run requests → follow skill **iris-vibe-code**
-   (`project.write_file` with `open=true`, `project.run` for execution).
-
-## Do not
-
-- Do not use terminal `cursor`/`code` alone (skips Iris Companion tiling).
-- Do not rely on `ide.enter_companion` to switch folders — use `ide_open_folder` / `project_open_similar`.
-- Do not invent a fixed project path when Iris control tools fail — say tools are unavailable and ask the user to open Iris + sync tools in Settings.
-- Do not claim 147 MCP tools were deleted; only seed product tools are native.
+Native action dots become underscores in model tool names. Inspect current schemas through
+tool discovery. These UI actions require the Iris UI; `requires_iris_ui` means unavailable.
+Do not invent paths, claim changes without successful results, or bypass workspace permissions.

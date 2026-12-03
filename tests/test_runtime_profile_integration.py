@@ -238,3 +238,38 @@ def test_sidecar_preparation_failure_clears_loading_state(error, status):
             _local_ollama_probe(dict(model=GPT_OSS.model, base_url=GPT_OSS.endpoint,
                                     ollama=True, runtime_profile=GPT_OSS.name))
     assert [call.args[0]['status'] for call in emit.call_args_list] == ['MODEL_LOADING', status]
+
+
+@pytest.mark.parametrize('names,blocked', [
+    (['nomic-embed-text:latest'], False),
+    (['gpt-oss:20b'], True),
+    (['nomic-embed-text:latest', 'gpt-oss:20b'], True),
+])
+def test_other_provider_embeddings_do_not_block_local_chat(names, blocked):
+    from iris.infrastructure.runtime_profile import observe_resources
+    with patch('iris.benchmark.swe_adapter.resources', return_value={
+             'commit_free': 32 * 1024**3, 'ram_free': 20 * 1024**3}), \
+         patch('psutil.process_iter', return_value=[]), \
+         patch('iris.infrastructure.runtime_profile.subprocess.check_output',
+               side_effect=lambda args, **kw: 'GPU observed' if args[0] == 'nvidia-smi' else b''), \
+         patch('iris.system.ollama_server.is_ollama_running',
+               side_effect=lambda url: url.endswith(':11434')), \
+         patch('iris.infrastructure.ollama_client.OllamaClient._get_json',
+               return_value={'models': [{'name': name} for name in names]}):
+        state = observe_resources(GPT_OSS.endpoint)
+    assert bool(state['other_loaded']) is blocked
+    assert bool(resource_blockers(state, 'cold')) is blocked
+    assert resource_blockers(dict(state, commit_free=0), 'cold')
+
+
+def test_resource_busy_preflight_reaches_user_as_actionable_error():
+    from iris.engine._sidecar_main import _run_agent_turn
+    from iris.engine._sidecar import parse_turn_event
+    detail = 'RESOURCE_BUSY: another Ollama server has loaded models'
+    with patch('iris.engine._sidecar_main._local_ollama_probe', side_effect=RuntimeError(detail)), \
+         patch('iris.engine._sidecar_main._fail') as fail:
+        _run_agent_turn(object, [], 'hello', {})
+    fail.assert_called_once_with('resource_busy', detail)
+    event = parse_turn_event({'t': 'fail', 'code': 'resource_busy', 'detail': detail})
+    assert '다른 로컬 모델' in event.error.user_message
+    assert '알 수 없는' not in event.error.user_message

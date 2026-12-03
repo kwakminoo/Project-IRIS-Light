@@ -24,7 +24,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Sequence
 from urllib.parse import quote
 
-from PyQt6.QtCore import QCoreApplication, QEvent, QEventLoop, Qt, QTimer, QUrl, pyqtSignal
+from PyQt6.QtCore import QCoreApplication, QEvent, QEventLoop, QObject, Qt, QTimer, QUrl, pyqtSignal, pyqtSlot
 from PyQt6.QtGui import QColor, QWheelEvent
 from PyQt6.QtWidgets import QSizePolicy, QVBoxLayout, QWidget
 
@@ -253,7 +253,7 @@ body {{
     return base + CODE_CARD_CSS + WRITING_CARD_CSS + APP_CARD_CSS + EXEC_CARD_CSS
 
 
-# Scroll notify (iris-scroll://y/max) when body scrolls.
+# Report body scroll through Qt's channel; automatic custom-URL clicks are blocked.
 # Mute flag suppresses notify during set_scroll_y / scroll_to_bottom / DOM patch.
 _SCROLL_BRIDGE_JS = """
 (function() {
@@ -266,18 +266,20 @@ _SCROLL_BRIDGE_JS = """
   var b = document.body;
   if (!b || b.__irisScrollBound) return;
   b.__irisScrollBound = true;
+  var bridge = null;
+  new QWebChannel(qt.webChannelTransport, function(channel) {
+    bridge = channel.objects.scroll;
+  });
   var pending = null;
   function notify() {
     if (b.__irisScrollMute) return;
     if (pending != null) return;
     pending = requestAnimationFrame(function() {
       pending = null;
-      if (b.__irisScrollMute) return;
+      if (b.__irisScrollMute || !bridge) return;
       var y = Math.round(b.scrollTop || 0);
       var max = Math.max(0, (b.scrollHeight || 0) - (b.clientHeight || 0));
-      var a = document.createElement('a');
-      a.href = 'iris-scroll://' + y + '/' + max;
-      a.click();
+      bridge.report(y, max);
     });
   }
   b.addEventListener('scroll', notify, { passive: true });
@@ -401,6 +403,14 @@ def render_diagram_part_html(part: DiagramPart) -> str:
         f'<a class="diagram-open" href="{html.escape(href, quote=True)}">다시 보기</a>'
         f"</section>"
     )
+
+
+class _ScrollBridge(QObject):
+    scrolled = pyqtSignal(int, int)
+
+    @pyqtSlot(int, int)
+    def report(self, y: int, maximum: int) -> None:
+        self.scrolled.emit(max(0, min(y, maximum)), max(0, maximum))
 
 
 class H1TranscriptHost(QWidget):
@@ -752,10 +762,11 @@ class H1TranscriptHost(QWidget):
         """Scroll H1 body when wheel hits host/view wrappers (Chromium child already scrolls)."""
         pixel = event.pixelDelta()
         dy = int(pixel.y()) if not pixel.isNull() else int(event.angleDelta().y())
-        if dy == 0:
+        if dy == 0 or self._view is None:
             return False
-        self.set_scroll_y(int(self._scroll_y_cache) - dy)
-        self.scrolled_by_user.emit()
+        self._view.page().runJavaScript(
+            f"document.body.scrollTop -= {dy};"
+        )
         return True
 
     def wheelEvent(self, event: QWheelEvent) -> None:  # noqa: N802
@@ -812,7 +823,7 @@ class H1TranscriptHost(QWidget):
         )
 
     def _on_body_scroll_notify(self, y: int, max_y: int) -> None:
-        """JS iris-scroll:// bridge → cache + scrolled_by_user."""
+        """JS scroll bridge → cache + scrolled_by_user."""
         self._scroll_y_cache = max(0, int(y))
         self._scroll_max_cache = max(0, int(max_y))
         self.scrolled_by_user.emit()
@@ -1041,6 +1052,7 @@ class H1TranscriptHost(QWidget):
             )
         # WebEngine import must follow ensure_qt_webengine_ready + QApplication.
         from PyQt6.QtWebEngineCore import QWebEnginePage
+        from PyQt6.QtWebChannel import QWebChannel
         from PyQt6.QtWebEngineWidgets import QWebEngineView
 
         host = self
@@ -1048,30 +1060,6 @@ class H1TranscriptHost(QWidget):
         class _TranscriptPage(QWebEnginePage):
             def acceptNavigationRequest(self, url, nav_type, is_main_frame):  # noqa: N802
                 text = url.toString() if url is not None else ""
-                scheme = ((url.scheme() or "") if url is not None else "").lower()
-                if scheme == "iris-scroll" or text.startswith("iris-scroll:"):
-                    # iris-scroll://y/max — body scroll bridge (not a chat anchor).
-                    y, max_y = 0, 0
-                    try:
-                        host_part = ""
-                        if url is not None:
-                            host_part = (url.authority() or url.host() or "").strip()
-                            path = (url.path() or "").strip("/")
-                            if host_part and path:
-                                host_part = f"{host_part}/{path}"
-                            elif path and not host_part:
-                                host_part = path
-                        if not host_part and "://" in text:
-                            host_part = text.split("://", 1)[1]
-                        bits = [p for p in host_part.replace("\\", "/").split("/") if p]
-                        if bits:
-                            y = int(float(bits[0]))
-                        if len(bits) >= 2:
-                            max_y = int(float(bits[1]))
-                    except (TypeError, ValueError):
-                        y, max_y = 0, 0
-                    host._on_body_scroll_notify(y, max_y)
-                    return False
                 if text.startswith("iris-diagram://"):
                     from iris.ui.chat.diagram_card import parse_diagram_href
 
@@ -1110,6 +1098,13 @@ class H1TranscriptHost(QWidget):
         page = _TranscriptPage(view)
         page.setBackgroundColor(QColor(0, 0, 0, 0))
         view.setPage(page)
+        channel = QWebChannel(page)
+        bridge = _ScrollBridge(channel)
+        bridge.scrolled.connect(self._on_body_scroll_notify)
+        channel.registerObject("scroll", bridge)
+        page.setWebChannel(channel)
+        self._scroll_channel = channel
+        self._scroll_bridge = bridge
         layout = self.layout()
         assert layout is not None
         layout.replaceWidget(self._slot, view)
@@ -1128,8 +1123,8 @@ class H1TranscriptHost(QWidget):
     def _on_page_load_finished(self, ok: bool) -> None:
         """First successful setHtml paint; later lands patch #transcript via JS.
 
-        Ignore failed loadFinished — iris-scroll:// clicks (and other aborted
-        navigations) must not clear _page_ready or the next land uses setHtml
+        Ignore failed loadFinished — aborted navigations must not clear
+        _page_ready or the next land uses setHtml
         and yanks scroll.
         """
         self._page_loading = False
@@ -1148,7 +1143,7 @@ class H1TranscriptHost(QWidget):
     def _patch_transcript_dom(self, view) -> None:
         """Replace #transcript only — keeps page scripts (__irisPartStream, cards).
 
-        Mute iris-scroll notify and restore body.scrollTop so a full innerHTML
+        Mute scroll notify and restore body.scrollTop so a full innerHTML
         land does not yank the viewport or look like a user scroll to hold/follow.
         """
         inner = self._transcript_inner_html()
@@ -1213,6 +1208,7 @@ class H1TranscriptHost(QWidget):
             f"<script>{CODE_CARD_JS}</script>"
             f"<script>{WRITING_CARD_JS}</script>"
             f"<script>{_PART_STREAM_JS}</script>"
+            '<script src="qrc:///qtwebchannel/qwebchannel.js"></script>'
             f"<script>{_SCROLL_BRIDGE_JS}</script>"
             "</body></html>"
         )

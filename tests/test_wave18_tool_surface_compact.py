@@ -56,4 +56,4 @@ def test_compact_todo_intent_keeps_get_state_ambient():
     )
     names = {row["function"]["name"] for row in visible}
     assert "get_state" in names
-    assert "todo_list" in names
+    assert "tool_search" in names

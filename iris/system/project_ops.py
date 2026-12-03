@@ -107,20 +107,6 @@ def find_similar_projects(
                 score = max(score, 0.4 + 0.5 * overlap)
             if score >= min_score:
                 scored.append((score, child))
-    # Iris Light: Project-IRIS-Light-main 을 짧은 "iris light" 쿼리에서 최우선
-    if "iris" in q and "light" in q:
-        boosted: list[tuple[float, Path]] = []
-        for score, child in scored:
-            nn = _norm_name(child.name)
-            if nn.endswith("-main") and "iris" in nn and "light" in nn:
-                score = max(score, 0.98)
-            elif nn in {"iris", "project-iris"} or (
-                "iris" in nn and "light" not in nn and "hud" not in nn
-            ):
-                # 구 Project---IRIS / IRIS 폴더는 Light와 혼동 금지
-                score = min(score, 0.34)
-            boosted.append((score, child))
-        scored = boosted
     scored.sort(key=lambda x: (-x[0], x[1].name.lower()))
     # path 중복 제거
     seen: set[str] = set()

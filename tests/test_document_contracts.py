@@ -145,17 +145,6 @@ def test_real_ocr_matches_synthetic_image_tokens(tmp_path, text, korean, expecte
     assert result["page_status"][0]["quality"] == "unverified"
 
 
-@pytest.mark.fast
-def test_code_import_request_does_not_trigger_attachment_wiki_save(tmp_path):
-    from iris.knowledge.wiki_save_intent import parse_wiki_save_request
-
-    path = _pdf_with_image(tmp_path / "code.pdf", text_layer="import numpy as np")
-    attached = [str(path)]
-    for request in ("실습 코드를 구현하고 필요한 import 확인도 해줘.",
-                    "Explain the import statements in this PDF."):
-        assert parse_wiki_save_request(request, attached) is None
-    assert parse_wiki_save_request("Import this PDF into the wiki", attached)
-    assert parse_wiki_save_request("저장안된것들은 저장해줘", attached)
 
 
 def test_behavior_gate_rejects_reintroduced_early_exit(tmp_path, monkeypatch):

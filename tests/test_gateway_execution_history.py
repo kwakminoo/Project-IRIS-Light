@@ -1,3 +1,4 @@
+import pytest
 from unittest.mock import patch
 
 from iris.engine import TurnFinished
@@ -8,7 +9,8 @@ from iris.storage.execution_history import ExecutionHistory, ExecutionHistorySet
 from iris.system.native_gateway import NativeGateway
 
 
-def test_gateway_turn_records_actual_engine_event_and_terminal(tmp_path):
+@pytest.mark.parametrize("completion", ["success", "completed", "partial", "failed", "blocked", "cancelled", "needs_user_input", "unverified"])
+def test_gateway_turn_records_actual_engine_event_and_terminal(tmp_path, completion):
     db = Database(tmp_path / "iris.db")
     wiki = IrisWiki(docs_root=tmp_path / "docs", user_root=tmp_path / "wiki")
     save_execution_settings(db, ExecutionHistorySettings(enabled=True))
@@ -37,7 +39,7 @@ def test_gateway_turn_records_actual_engine_event_and_terminal(tmp_path):
 
         def run_turn(self, turn):
             recorder_results.append(self.recorder("tool_call", {"action": "ping", "tool_call_id": "tool-1"}))
-            yield TurnFinished("done")
+            yield TurnFinished("done", completion_status=completion)
 
         def shutdown(self):
             pass
@@ -53,7 +55,7 @@ def test_gateway_turn_records_actual_engine_event_and_terminal(tmp_path):
             assert not gateway._runs[run["run_id"]].thread.is_alive()
             row = history.list_runs()[0]
             assert row["execution_id"] == run["run_id"]
-            assert row["status"] == "success"
+            assert row["status"] == completion
             assert row["source"] == "gateway"
             assert recorder_results == [True]
             assert [event["type"] for event in history.events(run["run_id"])] == ["request", "tool_call", "final_response"]
