@@ -2233,9 +2233,13 @@ class MainWindow(QMainWindow):
                                      details=details)
 
     def _reasoning_effort_for(self, model: str) -> str | None:
-        if (not model.lower().startswith("gpt-oss:") or is_api_runtime_model(model)
-                or self._is_cloud_model(model)):
+        if is_api_runtime_model(model) or self._is_cloud_model(model):
             return None
+        if not model.lower().startswith("gpt-oss:"):
+            from iris.infrastructure.ollama_client import OllamaClient
+            metadata = OllamaClient(self._settings.ollama_base_url, timeout_sec=2).show_model(model, timeout_sec=2)
+            if metadata.get("details", {}).get("family") != "gpt-oss":
+                return None
         value = self._db.get_preference(f"reasoning_effort_v1:{model}", "high" if model.lower() == 'gpt-oss:20b' else "medium")
         return value if value in {"low", "medium", "high"} else "medium"
 

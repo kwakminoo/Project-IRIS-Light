@@ -278,7 +278,8 @@ class LocalSession:
                         raise ValueError("endpoint denied")
                 except Exception as exc:
                     session.error = str(exc)
-                    self.reply({"error": {"message": str(exc), "type": "benchmark_boundary"}}, 500)
+                    self.reply({"error": {"message": str(exc), "type": "benchmark_boundary"}},
+                               400 if isinstance(exc, BudgetExceeded) else 500)
 
             def reply(self, value, code=200):
                 data = json.dumps(value).encode()

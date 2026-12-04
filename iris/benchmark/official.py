@@ -90,15 +90,18 @@ def main():
             with local_network_only():
                 result = run(request)
         elif request["action"] == "bfcl":
+            from bfcl_eval.utils import make_json_serializable
             from .bfcl_adapter import run
             from .providers import local_network_only
             with local_network_only():
-                result = run(request)
+                result = make_json_serializable(run(request))
         elif request["action"] == "swebench":
             from .swe_adapter import run
             result = run(request)
         else:
             raise ValueError("unknown evaluator operation")
+    if request.get("workspace"):
+        atomic_json(Path(request["workspace"]) / "official-result.json", result)
     print(json.dumps(result, ensure_ascii=False))
 
 

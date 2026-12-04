@@ -1,0 +1,237 @@
+{
+  "records": [
+    {
+      "label": "01-rag_inventory-A",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "01-rag_inventory-B",
+      "model_records": 3,
+      "core_log_model_calls": 3,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "02-notebook_diagnosis-B",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "02-notebook_diagnosis-A",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "03-recent_projects-A",
+      "model_records": 8,
+      "core_log_model_calls": 8,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "03-recent_projects-B",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "04-email_draft-B",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "04-email_draft-A",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "05-process_monitor-A",
+      "model_records": 12,
+      "core_log_model_calls": 12,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "05-process_monitor-B",
+      "model_records": 3,
+      "core_log_model_calls": 3,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "06-notebook_kernel-B",
+      "model_records": 3,
+      "core_log_model_calls": 3,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "06-notebook_kernel-A",
+      "model_records": 6,
+      "core_log_model_calls": 6,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "07-react_original-A",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "07-react_original-B",
+      "model_records": 8,
+      "core_log_model_calls": 8,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "08-generative_scripts-B",
+      "model_records": 3,
+      "core_log_model_calls": 3,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "08-generative_scripts-A",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "09-react_second-A",
+      "model_records": 9,
+      "core_log_model_calls": 9,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "09-react_second-B",
+      "model_records": 10,
+      "core_log_model_calls": 10,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "10-react_followup-B",
+      "model_records": 15,
+      "core_log_model_calls": 15,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "10-react_followup-A",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "04-email_draft-A-env02",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    },
+    {
+      "label": "04-email_draft-B-env02",
+      "model_records": 1,
+      "core_log_model_calls": 1,
+      "native_call_result_ids_match": true,
+      "artifact_hashes_match": true,
+      "source_unchanged": true,
+      "runtime_before_single_64k": true,
+      "runtime_after_unloaded_or_same": true
+    }
+  ],
+  "product_source_unchanged": true,
+  "installed_core_changed_files": [],
+  "installed_core_files_verified": 2423,
+  "original_model_digests_preserved": {
+    "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "iris-mk0:phase01": "5f21dd9869ed5670ed5454a6a852c4947d4669ed74e41c2ecb04bd89cf0d483e"
+  },
+  "evaluation_model_digests": {
+    "iris-mk0:phase02-64k": "83e0a9d8f08fe9d4e191a9ffb7374d1906fe33dc2cb29c72a23abd4e8197def0",
+    "gpt-oss:phase02-64k": "62156c1165560bd15c8aaf907fca30a6519aef2384b64dd94531246f62e38ddd"
+  },
+  "runtime_unloaded": true,
+  "privacy_note": "ExecutionHistory incomplete/redacted status retained. Usage totals match independent Core logs; native call/result pairing and all listed artifact hashes verified. Full raw prompt equality is not claimed from sanitized captures."
+}

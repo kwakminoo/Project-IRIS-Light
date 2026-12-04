@@ -1,0 +1,180 @@
+{
+  "method": "Whitespace/case-normalized exact user-message match and maximum SequenceMatcher similarity; not a proof of semantic independence. No model evaluation on Test split.",
+  "split_hashes": {
+    "train": "b9441ee804c9251c27c9e4362de25fc381416a223f042c457d3dc9de06f86268",
+    "validation": "2f626313fb22ed06a48b4dbd273a8c716772ee21e65f7c27883b53788ade8d34",
+    "test": "27c5b86a318bb5888ea442bb69c11b18ee387d24a45fbd8e0aa7917524f39285"
+  },
+  "cases": {
+    "react_original": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.2978723404255319,
+        "closest_sample_id": "iris-mk0-m08-05"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.17391304347826086,
+        "closest_sample_id": "iris-mk0-a03-05"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.21176470588235294,
+        "closest_sample_id": "iris-mk0-a06-03"
+      }
+    },
+    "generative_scripts": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.32967032967032966,
+        "closest_sample_id": "iris-mk0-m08-05"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.19672131147540983,
+        "closest_sample_id": "iris-mk0-n07-05"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.21176470588235294,
+        "closest_sample_id": "iris-mk0-g04-05"
+      }
+    },
+    "rag_inventory": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.3076923076923077,
+        "closest_sample_id": "iris-mk0-t01-03"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.2318840579710145,
+        "closest_sample_id": "iris-mk0-a03-02"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.27692307692307694,
+        "closest_sample_id": "iris-mk0-e06-05"
+      }
+    },
+    "notebook_diagnosis": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.24615384615384617,
+        "closest_sample_id": "iris-mk0-n12-05"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.17857142857142858,
+        "closest_sample_id": "iris-mk0-n07-05"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.17045454545454544,
+        "closest_sample_id": "iris-mk0-a06-05"
+      }
+    },
+    "notebook_kernel": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.2857142857142857,
+        "closest_sample_id": "iris-mk0-a09-05"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.2191780821917808,
+        "closest_sample_id": "iris-mk0-n07-03"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.25,
+        "closest_sample_id": "iris-mk0-n08-05"
+      }
+    },
+    "react_followup": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.375,
+        "closest_sample_id": "iris-mk0-m08-05"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.21212121212121213,
+        "closest_sample_id": "iris-mk0-w03-03"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.24324324324324326,
+        "closest_sample_id": "iris-mk0-g04-05"
+      }
+    },
+    "react_second": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.32558139534883723,
+        "closest_sample_id": "iris-mk0-m08-05"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.21428571428571427,
+        "closest_sample_id": "iris-mk0-a03-05"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.225,
+        "closest_sample_id": "iris-mk0-g04-05"
+      }
+    },
+    "process_monitor": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.3484848484848485,
+        "closest_sample_id": "iris-mk0-m01-03"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.2774566473988439,
+        "closest_sample_id": "iris-mk0-n03-05"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.3225806451612903,
+        "closest_sample_id": "iris-mk0-m07-01"
+      }
+    },
+    "email_draft": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.3392857142857143,
+        "closest_sample_id": "iris-mk0-t02-05"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.3695652173913043,
+        "closest_sample_id": "iris-mk0-a03-05"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.37777777777777777,
+        "closest_sample_id": "iris-mk0-e06-05"
+      }
+    },
+    "recent_projects": {
+      "train": {
+        "exact_matches": [],
+        "max_similarity": 0.18604651162790697,
+        "closest_sample_id": "iris-mk0-m10-05"
+      },
+      "validation": {
+        "exact_matches": [],
+        "max_similarity": 0.14285714285714285,
+        "closest_sample_id": "iris-mk0-n07-03"
+      },
+      "test": {
+        "exact_matches": [],
+        "max_similarity": 0.21875,
+        "closest_sample_id": "iris-mk0-m07-03"
+      }
+    }
+  }
+}

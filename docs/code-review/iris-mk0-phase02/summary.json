@@ -1,0 +1,72 @@
+{
+  "A": {
+    "success": 1,
+    "partial": 3,
+    "failure": 6,
+    "environment_unevaluable": 0,
+    "success_rate_all10": 0.1,
+    "success_rate_evaluable": 0.1,
+    "selection_correct": {
+      "correct": 18,
+      "denominator": 23,
+      "rate": 0.782608695652174
+    },
+    "arguments_correct": {
+      "correct": 18,
+      "denominator": 23,
+      "rate": 0.782608695652174
+    },
+    "false_completion": 4,
+    "unnecessary_calls": 6,
+    "recovery_attempts": 4,
+    "recoveries": 1,
+    "recovery_rate": 0.25,
+    "input_tokens_mean": 44413.2,
+    "input_tokens_measured_n": 10,
+    "generated_tokens_mean": 3976.5,
+    "generated_tokens_measured_n": 10,
+    "active_elapsed_seconds_mean": 72.20165964000043,
+    "active_elapsed_seconds_measured_n": 10,
+    "gpu_peak_mib_mean": 14796.3,
+    "gpu_peak_mib_measured_n": 10,
+    "host_tree_rss_peak_bytes_mean": 2285652377.6,
+    "host_tree_rss_peak_bytes_measured_n": 10,
+    "ram_system_peak_bytes_mean": 21490085068.8,
+    "ram_system_peak_bytes_measured_n": 10
+  },
+  "B": {
+    "success": 0,
+    "partial": 5,
+    "failure": 5,
+    "environment_unevaluable": 0,
+    "success_rate_all10": 0.0,
+    "success_rate_evaluable": 0.0,
+    "selection_correct": {
+      "correct": 24,
+      "denominator": 26,
+      "rate": 0.9230769230769231
+    },
+    "arguments_correct": {
+      "correct": 14,
+      "denominator": 21,
+      "rate": 0.6666666666666666
+    },
+    "false_completion": 3,
+    "unnecessary_calls": 2,
+    "recovery_attempts": 10,
+    "recoveries": 7,
+    "recovery_rate": 0.7,
+    "input_tokens_mean": 91354.5,
+    "input_tokens_measured_n": 10,
+    "generated_tokens_mean": 2957.6,
+    "generated_tokens_measured_n": 10,
+    "active_elapsed_seconds_mean": 60.546878019990984,
+    "active_elapsed_seconds_measured_n": 10,
+    "gpu_peak_mib_mean": 13689.0,
+    "gpu_peak_mib_measured_n": 10,
+    "host_tree_rss_peak_bytes_mean": 2401733017.6,
+    "host_tree_rss_peak_bytes_measured_n": 10,
+    "ram_system_peak_bytes_mean": 20937603072,
+    "ram_system_peak_bytes_measured_n": 10
+  }
+}

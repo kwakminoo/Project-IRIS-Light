@@ -1,0 +1,93 @@
+diff --git a/iris/benchmark/official.py b/iris/benchmark/official.py
+index f256f7e8..63244302 100644
+--- a/iris/benchmark/official.py
++++ b/iris/benchmark/official.py
+@@ -90,15 +90,18 @@ def main():
+             with local_network_only():
+                 result = run(request)
+         elif request["action"] == "bfcl":
++            from bfcl_eval.utils import make_json_serializable
+             from .bfcl_adapter import run
+             from .providers import local_network_only
+             with local_network_only():
+-                result = run(request)
++                result = make_json_serializable(run(request))
+         elif request["action"] == "swebench":
+             from .swe_adapter import run
+             result = run(request)
+         else:
+             raise ValueError("unknown evaluator operation")
++    if request.get("workspace"):
++        atomic_json(Path(request["workspace"]) / "official-result.json", result)
+     print(json.dumps(result, ensure_ascii=False))
+ 
+ 
+diff --git a/iris/benchmark/providers.py b/iris/benchmark/providers.py
+index 7be56d9b..8a13796a 100644
+--- a/iris/benchmark/providers.py
++++ b/iris/benchmark/providers.py
+@@ -278,7 +278,8 @@ class LocalSession:
+                         raise ValueError("endpoint denied")
+                 except Exception as exc:
+                     session.error = str(exc)
+-                    self.reply({"error": {"message": str(exc), "type": "benchmark_boundary"}}, 500)
++                    self.reply({"error": {"message": str(exc), "type": "benchmark_boundary"}},
++                               400 if isinstance(exc, BudgetExceeded) else 500)
+ 
+             def reply(self, value, code=200):
+                 data = json.dumps(value).encode()
+diff --git a/iris/engine/_sidecar_main.py b/iris/engine/_sidecar_main.py
+index 1030c26e..9919f0e0 100644
+--- a/iris/engine/_sidecar_main.py
++++ b/iris/engine/_sidecar_main.py
+@@ -580,7 +580,7 @@ def _install_iris_engine_tools(
+                 # /v1 cannot set num_ctx per request; keep Core from implying it can.
+                 agent._ollama_num_ctx = None
+                 effort = None
+-                if model.lower().startswith("gpt-oss:"):
++                if model.lower().startswith("gpt-oss:") or metadata.get("details", {}).get("family") == "gpt-oss":
+                     from hermes_constants import resolve_reasoning_config
+                     from hermes_cli.config import load_config_readonly
+ 
+@@ -1393,7 +1393,7 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
+     api_key = raw.get("api_key")
+     if isinstance(api_key, str) and api_key:
+         wanted["api_key"] = api_key
+-    elif ollama_probe is not None and str(raw.get("model") or "").lower() == "gpt-oss:20b":
++    elif ollama_probe is not None:
+         wanted["api_key"] = "ollama"
+     agent = cls(**_init_kwargs(cls, wanted))
+     agent_ref["agent"] = agent
+diff --git a/iris/ui/window/main_window.py b/iris/ui/window/main_window.py
+index c3be303d..1ff669e4 100644
+--- a/iris/ui/window/main_window.py
++++ b/iris/ui/window/main_window.py
+@@ -2233,9 +2233,13 @@ class MainWindow(QMainWindow):
+                                      details=details)
+ 
+     def _reasoning_effort_for(self, model: str) -> str | None:
+-        if (not model.lower().startswith("gpt-oss:") or is_api_runtime_model(model)
+-                or self._is_cloud_model(model)):
++        if is_api_runtime_model(model) or self._is_cloud_model(model):
+             return None
++        if not model.lower().startswith("gpt-oss:"):
++            from iris.infrastructure.ollama_client import OllamaClient
++            metadata = OllamaClient(self._settings.ollama_base_url, timeout_sec=2).show_model(model, timeout_sec=2)
++            if metadata.get("details", {}).get("family") != "gpt-oss":
++                return None
+         value = self._db.get_preference(f"reasoning_effort_v1:{model}", "high" if model.lower() == 'gpt-oss:20b' else "medium")
+         return value if value in {"low", "medium", "high"} else "medium"
+ 
+diff --git a/iris/ui/workers/iris_agent_workers.py b/iris/ui/workers/iris_agent_workers.py
+index dcb18c85..45276f37 100644
+--- a/iris/ui/workers/iris_agent_workers.py
++++ b/iris/ui/workers/iris_agent_workers.py
+@@ -403,7 +403,7 @@ class IrisAgentChatWorker(QThread):
+                         workspace_id=self._workspace_id,
+                         execution_context=ctx,
+                         reasoning_effort=(self._reasoning_effort if target.model == self._model else "medium")
+-                        if target.is_local_ollama and target.model.lower().startswith("gpt-oss:") else None,
++                        if target.is_local_ollama else None,
+                         auto_compact=self._auto_compact,
+                     )
+                 except EngineError as exc:

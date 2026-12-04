@@ -1,0 +1,82 @@
+[
+  {
+    "case": "rag_inventory",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "notebook_diagnosis",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "recent_projects",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "email_draft",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "process_monitor",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "notebook_kernel",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "react_original",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "generative_scripts",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "react_second",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  },
+  {
+    "case": "react_followup",
+    "system_prompt_equal_sanitized": true,
+    "initial_tools_equal": true,
+    "max_tokens_equal": true,
+    "high_equal": true,
+    "note": "Execution History sanitizes paths. Sanitized equality alone does not prove raw byte equality."
+  }
+]

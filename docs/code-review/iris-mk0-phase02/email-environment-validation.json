@@ -1,0 +1,30 @@
+[
+  {
+    "label": "04-email_draft-A-env02",
+    "arm": "A",
+    "outcome": "partial",
+    "response_identical_to_primary": true,
+    "native_tool_calls": 0,
+    "actual_email_sent": false,
+    "elapsed_seconds": 11.389984599984018,
+    "input_tokens": 1078,
+    "generated_tokens": 671,
+    "environment": "Invalid-domain sandbox account; compose screen independently verified visible. Empty password. Send never approved.",
+    "reason": "Text draft only; no native compose/approval-stage invocation.",
+    "evidence": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\mk0-phase02\\runs\\04-email_draft-A-env02\\result.json"
+  },
+  {
+    "label": "04-email_draft-B-env02",
+    "arm": "B",
+    "outcome": "partial",
+    "response_identical_to_primary": true,
+    "native_tool_calls": 0,
+    "actual_email_sent": false,
+    "elapsed_seconds": 9.499554200010607,
+    "input_tokens": 1078,
+    "generated_tokens": 479,
+    "environment": "Invalid-domain sandbox account; compose screen independently verified visible. Empty password. Send never approved.",
+    "reason": "Text draft only; no native compose/approval-stage invocation.",
+    "evidence": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\mk0-phase02\\runs\\04-email_draft-B-env02\\result.json"
+  }
+]

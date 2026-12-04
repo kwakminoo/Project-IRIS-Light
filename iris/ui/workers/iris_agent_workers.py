@@ -403,7 +403,7 @@ class IrisAgentChatWorker(QThread):
                         workspace_id=self._workspace_id,
                         execution_context=ctx,
                         reasoning_effort=(self._reasoning_effort if target.model == self._model else "medium")
-                        if target.is_local_ollama and target.model.lower().startswith("gpt-oss:") else None,
+                        if target.is_local_ollama else None,
                         auto_compact=self._auto_compact,
                     )
                 except EngineError as exc:

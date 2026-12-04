@@ -580,7 +580,7 @@ def _install_iris_engine_tools(
                 # /v1 cannot set num_ctx per request; keep Core from implying it can.
                 agent._ollama_num_ctx = None
                 effort = None
-                if model.lower().startswith("gpt-oss:"):
+                if model.lower().startswith("gpt-oss:") or metadata.get("details", {}).get("family") == "gpt-oss":
                     from hermes_constants import resolve_reasoning_config
                     from hermes_cli.config import load_config_readonly
 
@@ -1393,7 +1393,7 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
     api_key = raw.get("api_key")
     if isinstance(api_key, str) and api_key:
         wanted["api_key"] = api_key
-    elif ollama_probe is not None and str(raw.get("model") or "").lower() == "gpt-oss:20b":
+    elif ollama_probe is not None:
         wanted["api_key"] = "ollama"
     agent = cls(**_init_kwargs(cls, wanted))
     agent_ref["agent"] = agent

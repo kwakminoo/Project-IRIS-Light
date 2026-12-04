@@ -1,0 +1,20 @@
+{
+  "original_sha256": "017a67524756fadc8812ab6fff1ad65c9dd3197f931cb4dd50752ffbe95a1de3",
+  "new_sha256": "4f2a6d05bbc3549df97e147fdf4f9f54a40e5ad53ffaddcf683880ffd36e95ab",
+  "bytes": 12109567776,
+  "changed_bytes": [
+    [
+      12981523,
+      8,
+      0
+    ],
+    [
+      12981524,
+      0,
+      1
+    ]
+  ],
+  "metadata_value_offset": 12981522,
+  "only_context_metadata_changed": true,
+  "all_tensor_bytes_identical": true
+}

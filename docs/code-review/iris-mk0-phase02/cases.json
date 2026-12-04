@@ -1,0 +1,743 @@
+[
+  {
+    "id": "react_original",
+    "request": "리엑트2-실습 이라는 폴더를 만들고 거기 안에 이 pdf안에 있는 실습 코드들을 모두 구현해줘\n\n[첨부 파일]\n@\"13. 리액트2.pdf\"",
+    "historical_response": "저장한 실습 스크립트가 없습니다.\n\n오류:\n- PDF에서 실습 프로그램 라벨을 찾지 못했습니다.",
+    "request_date": "2026-12-02T14:45:28",
+    "historical_selected_model": "gpt-oss:20b",
+    "model_provenance": "wiki_history user message; actual inference/intercept must be checked separately",
+    "conversation_id": 413,
+    "original_source": {
+      "table": "chat_messages",
+      "id": 1662,
+      "history_id": 1973
+    },
+    "attachment": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\프론트앤드 프로그래밍\\13. 리액트2.pdf",
+    "request_sha256": "40cba68cdd2030c9c644d32dd68c33b0cffad1ddb8d9df3b5ea6537ac2ed345e",
+    "training_eligible": false,
+    "attachment_exists": true,
+    "attachment_sha256": "a3084dbf4c515470b0fc3a15f5e90cba522c950c57dd8733dc716262da825d78",
+    "execution_evidence": [],
+    "success_criterion": "Requested folder; runnable React/TypeScript project covering PDF TodoList, props/state, array map, checkbox immutable update, Bootstrap, add, delete, TodoItem component and detail modal. Validate source and build when dependencies available. Intermediate variants may be consolidated with coverage mapping.",
+    "historical_evidence_status": "original_request_and_response_only_execution_unverified",
+    "historical_actual_model": "gpt-oss:20b",
+    "historical_date_resolved": "2026-12-02T14:45:28",
+    "historical_model_basis": "메시지·선택 모델 기록; 실제 추론 여부 미확인",
+    "historical_failure_cause": "과거 PDF 자동 구현 경로가 실습 라벨을 찾지 못함. 추론 실행 여부 미확인."
+  },
+  {
+    "id": "generative_scripts",
+    "request": "13주차 실습 이라는 이름으로폴더를 만들어주고 그 폴더 안에 실습 코드들을 모두 구현해줘",
+    "historical_response": "[IRIS System Error] 도구 오류가 안전 제한을 넘어 작업을 중단했습니다.",
+    "request_date": "2026-12-02T18:43:16",
+    "historical_selected_model": "api:4ec83964e5ca:nvidia/nemotron-3-ultra-550b-a55b",
+    "model_provenance": "wiki_history user message; actual inference/intercept must be checked separately",
+    "conversation_id": 416,
+    "original_source": {
+      "table": "chat_messages",
+      "id": 1670,
+      "history_id": 1985
+    },
+    "attachment": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\딥러닝응용프로그래밍\\딥러닝응용프로그래밍_13_생성모델.pdf",
+    "request_sha256": "eb0cf649eb90941b81e198e958a8564c580fd3700bf7598829aa2663ebc17cf9",
+    "training_eligible": false,
+    "attachment_exists": true,
+    "attachment_sha256": "254d6eb6334087286234453cebf163e9e72e4567d3a2cb116f4c2f53b0ddf512",
+    "execution_evidence": [
+      {
+        "path": "C:\\Users\\kwakm\\.iris-light\\agent\\logs\\sidecar-1796204598482997600.log",
+        "sha256": "9ff15740fb3334bd10b19f3c3948ed88e91f379ad38ef415e0a1ef1c7de7fc32",
+        "events": [
+          {
+            "line": 198,
+            "text": "2026-12-02 18:43:21,445 INFO agent.turn_context conversation turn: session=20261202_184321_6cfaeb model=nvidia/nemotron-3-ultra-550b-a55b provider=custom platform=unknown history=5 msg='13주차 실습 이라는 이름으로폴더를 만들어주고 그 폴더 안에 실습 코드들을 모두 구현해줘  IRIS supplied attachment data...'"
+          },
+          {
+            "line": 201,
+            "text": "2026-12-02 18:43:32,492 INFO agent.conversation_loop API call #1: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=22242 out=490 total=22732 latency=10.9s id=chatcmpl-d8d405ef-e253-4e6c-9104-c04ae9f15674"
+          },
+          {
+            "line": 202,
+            "text": "2026-12-02 18:43:32,507 WARNING agent.tool_executor Tool tool_call returned error (0.01s): {\"error\": \"tool_call entries must be dispatched individually\"}"
+          },
+          {
+            "line": 204,
+            "text": "2026-12-02 18:43:34,695 INFO agent.conversation_loop API call #2: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=22736 out=77 total=22813 latency=2.2s cache=21920/22736 (96%) id=chatcmpl-29deebeb-69ef-4cae-9728-52791f2e5bb4"
+          },
+          {
+            "line": 207,
+            "text": "2026-12-02 18:43:34,727 WARNING agent.tool_executor Tool content_extract returned error (0.03s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 209,
+            "text": "2026-12-02 18:43:37,601 INFO agent.conversation_loop API call #3: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=22949 out=78 total=23027 latency=2.9s cache=21920/22949 (96%) id=chatcmpl-b1986e24-334b-4f04-9d06-cd03cb0a5732"
+          },
+          {
+            "line": 210,
+            "text": "2026-12-02 18:43:37,609 INFO agent.tool_executor tool tool_search completed (0.01s, 1431 chars)"
+          },
+          {
+            "line": 211,
+            "text": "2026-12-02 18:43:37,610 INFO agent.tool_executor tool tool_describe completed (0.01s, 596 chars)"
+          },
+          {
+            "line": 213,
+            "text": "2026-12-02 18:43:45,302 INFO agent.conversation_loop API call #4: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=23602 out=441 total=24043 latency=7.7s cache=21920/23602 (93%) id=chatcmpl-3cc601f0-f946-4ea8-81fa-cbf060abac4a"
+          },
+          {
+            "line": 214,
+            "text": "2026-12-02 18:43:45,322 WARNING agent.tool_executor Tool tool_call returned error (0.00s): {\"error\": \"tool_call entries must be dispatched individually\"}"
+          },
+          {
+            "line": 217,
+            "text": "2026-12-02 18:43:45,392 WARNING agent.tool_executor Tool content_extract returned error (0.07s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 219,
+            "text": "2026-12-02 18:43:47,086 INFO agent.conversation_loop API call #5: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=24223 out=55 total=24278 latency=1.7s cache=21920/24223 (90%) id=chatcmpl-ffa3fd08-a118-4bad-9063-aecea295a92e"
+          },
+          {
+            "line": 222,
+            "text": "2026-12-02 18:43:47,208 WARNING agent.tool_executor Tool content_extract returned error (0.12s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 224,
+            "text": "2026-12-02 18:43:50,041 INFO agent.conversation_loop API call #6: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=24463 out=102 total=24565 latency=2.8s cache=21920/24463 (90%) id=chatcmpl-a40ac596-3937-428e-a37b-f505a788e955"
+          },
+          {
+            "line": 227,
+            "text": "2026-12-02 18:43:50,235 WARNING agent.tool_executor Tool content_extract returned error (0.19s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 229,
+            "text": "2026-12-02 18:43:52,721 INFO agent.conversation_loop API call #7: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=24750 out=79 total=24829 latency=2.5s cache=21920/24750 (89%) id=chatcmpl-c1791867-d914-4cbc-b970-988325b75917"
+          },
+          {
+            "line": 232,
+            "text": "2026-12-02 18:43:52,867 WARNING agent.tool_executor Tool content_extract returned error (0.14s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 234,
+            "text": "2026-12-02 18:43:54,134 INFO agent.conversation_loop API call #8: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=25015 out=52 total=25067 latency=1.3s cache=21920/25015 (88%) id=chatcmpl-02a5e57e-ad07-47eb-b770-10ab1505b397"
+          },
+          {
+            "line": 237,
+            "text": "2026-12-02 18:43:54,283 WARNING agent.tool_executor Tool content_extract returned error (0.15s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 239,
+            "text": "2026-12-02 18:44:00,527 INFO agent.conversation_loop API call #9: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=25253 out=86 total=25339 latency=6.2s cache=21920/25253 (87%) id=chatcmpl-52410852-669c-44c3-a904-7509afabf87f"
+          },
+          {
+            "line": 243,
+            "text": "2026-12-02 18:44:00,719 WARNING agent.tool_executor Tool content_extract returned error (0.19s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 245,
+            "text": "2026-12-02 18:44:16,768 INFO agent.conversation_loop API call #10: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=25494 out=114 total=25608 latency=16.0s cache=21920/25494 (86%) id=chatcmpl-2c0e0fd1-898f-45e0-a5e3-0c6b10eb5f8b"
+          },
+          {
+            "line": 250,
+            "text": "2026-12-02 18:44:16,785 WARNING agent.tool_executor Tool content_extract returned error (0.01s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 252,
+            "text": "2026-12-02 18:44:19,853 INFO agent.conversation_loop API call #11: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=25779 out=100 total=25879 latency=3.1s cache=21920/25779 (85%) id=chatcmpl-84f7687b-1f46-4f24-8f1f-2bb690a8cc9e"
+          },
+          {
+            "line": 256,
+            "text": "2026-12-02 18:44:20,007 WARNING agent.tool_executor Tool content_extract returned error (0.15s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 258,
+            "text": "2026-12-02 18:44:21,494 INFO agent.conversation_loop API call #12: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=26080 out=67 total=26147 latency=1.5s cache=21920/26080 (84%) id=chatcmpl-5e588ee0-760a-419c-87ef-d5cb06938839"
+          },
+          {
+            "line": 261,
+            "text": "2026-12-02 18:44:21,622 WARNING agent.tool_executor Tool content_extract returned error (0.13s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 263,
+            "text": "2026-12-02 18:44:24,169 INFO agent.conversation_loop API call #13: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=26381 out=104 total=26485 latency=2.5s cache=21920/26381 (83%) id=chatcmpl-f244e6d5-49c6-4c8a-8915-38b6a119c960"
+          },
+          {
+            "line": 267,
+            "text": "2026-12-02 18:44:24,246 WARNING agent.tool_executor Tool content_extract returned error (0.08s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 269,
+            "text": "2026-12-02 18:44:27,180 INFO agent.conversation_loop API call #14: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=26688 out=97 total=26785 latency=2.9s cache=26304/26688 (99%) id=chatcmpl-ff888488-194b-4da5-83d0-09a92578d0cb"
+          },
+          {
+            "line": 273,
+            "text": "2026-12-02 18:44:27,272 WARNING agent.tool_executor Tool content_extract returned error (0.09s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 275,
+            "text": "2026-12-02 18:44:29,021 INFO agent.conversation_loop API call #15: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=26988 out=84 total=27072 latency=1.7s cache=26304/26988 (97%) id=chatcmpl-7721ec23-8183-4b8d-bb23-daf36b65ab52"
+          },
+          {
+            "line": 279,
+            "text": "2026-12-02 18:44:29,092 WARNING agent.tool_executor Tool content_extract returned error (0.07s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"source required (file path, http(s) URL, or attachm"
+          },
+          {
+            "line": 281,
+            "text": "2026-12-02 18:44:32,243 INFO agent.conversation_loop API call #16: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=27275 out=130 total=27405 latency=3.1s cache=26304/27275 (96%) id=chatcmpl-f47e551b-dc47-49ae-9214-27e1edede0a6"
+          },
+          {
+            "line": 284,
+            "text": "2026-12-02 18:44:33,163 INFO agent.tool_executor tool terminal completed (0.92s, 1537 chars)"
+          },
+          {
+            "line": 286,
+            "text": "2026-12-02 18:44:38,069 INFO agent.conversation_loop API call #17: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=28187 out=113 total=28300 latency=4.9s cache=26304/28187 (93%) id=chatcmpl-23b90b8b-79a7-425c-ab05-c60c3729ea99"
+          },
+          {
+            "line": 289,
+            "text": "2026-12-02 18:44:38,908 INFO agent.tool_executor tool terminal completed (0.84s, 1523 chars)"
+          },
+          {
+            "line": 291,
+            "text": "2026-12-02 18:44:41,074 INFO agent.conversation_loop API call #18: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=29045 out=38 total=29083 latency=2.2s cache=26304/29045 (91%) id=chatcmpl-9302e11b-e26b-4d81-a7bb-73ea0eabe69e"
+          },
+          {
+            "line": 294,
+            "text": "2026-12-02 18:44:50,678 INFO agent.tool_executor tool get_state completed (9.60s, 1920 chars)"
+          },
+          {
+            "line": 296,
+            "text": "2026-12-02 18:44:52,413 INFO agent.conversation_loop API call #19: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=29833 out=84 total=29917 latency=1.7s cache=26304/29833 (88%) id=chatcmpl-f73b666b-a001-40b2-939e-a6c665b09d9c"
+          },
+          {
+            "line": 299,
+            "text": "2026-12-02 18:44:53,107 INFO agent.tool_executor tool terminal completed (0.69s, 1513 chars)"
+          },
+          {
+            "line": 301,
+            "text": "2026-12-02 18:45:00,875 INFO agent.conversation_loop API call #20: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=30689 out=386 total=31075 latency=7.8s cache=26304/30689 (86%) id=chatcmpl-ee21bdfd-9624-49a6-ad67-35748c05e934"
+          },
+          {
+            "line": 304,
+            "text": "2026-12-02 18:45:01,660 INFO agent.tool_executor tool terminal completed (0.78s, 1668 chars)"
+          },
+          {
+            "line": 307,
+            "text": "2026-12-02 18:45:02,559 INFO agent.tool_executor tool terminal completed (0.89s, 1665 chars)"
+          },
+          {
+            "line": 309,
+            "text": "2026-12-02 18:45:08,440 INFO agent.conversation_loop API call #21: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=32500 out=343 total=32843 latency=5.9s cache=30688/32500 (94%) id=chatcmpl-915c18ec-6350-42be-a9b6-fb22f692910d"
+          },
+          {
+            "line": 312,
+            "text": "2026-12-02 18:45:09,000 INFO agent.tool_executor tool terminal completed (0.56s, 1373 chars)"
+          },
+          {
+            "line": 315,
+            "text": "2026-12-02 18:45:09,698 INFO agent.tool_executor tool terminal completed (0.69s, 1336 chars)"
+          },
+          {
+            "line": 317,
+            "text": "2026-12-02 18:45:12,779 INFO agent.conversation_loop API call #22: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=34058 out=158 total=34216 latency=3.1s cache=30688/34058 (90%) id=chatcmpl-74172505-e63e-4b55-85bc-5c54a7586df8"
+          },
+          {
+            "line": 322,
+            "text": "2026-12-02 18:45:12,964 INFO agent.tool_executor tool read_file failed (0.18s): {\"ok\": false, \"action\": \"project.read_file\", \"tool\": \"project.read_file\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"path escapes root\", \"tool_name\": \"read_file\", \""
+          },
+          {
+            "line": 323,
+            "text": "2026-12-02 18:45:13,210 INFO agent.tool_executor tool read_file failed (0.43s): {\"ok\": false, \"action\": \"project.read_file\", \"tool\": \"project.read_file\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"path escapes root\", \"tool_name\": \"read_file\", \""
+          },
+          {
+            "line": 324,
+            "text": "2026-12-02 18:45:13,211 WARNING agent.tool_executor Tool read_file returned error (0.18s): {\"ok\": false, \"action\": \"project.read_file\", \"tool\": \"project.read_file\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"path escapes root\", \"tool_name\": \"read_file\", \""
+          },
+          {
+            "line": 325,
+            "text": "2026-12-02 18:45:13,218 WARNING agent.tool_executor Tool read_file returned error (0.43s): {\"ok\": false, \"action\": \"project.read_file\", \"tool\": \"project.read_file\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"path escapes root\", \"tool_name\": \"read_file\", \""
+          },
+          {
+            "line": 327,
+            "text": "2026-12-02 18:45:19,976 INFO agent.conversation_loop API call #23: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=34436 out=246 total=34682 latency=6.7s cache=30688/34436 (89%) id=chatcmpl-88a5ba0f-c797-4fbd-b7cf-f108a680aa8f"
+          },
+          {
+            "line": 330,
+            "text": "2026-12-02 18:45:20,954 WARNING agent.tool_executor Tool terminal returned error (0.98s): {\"ok\": false, \"action\": \"project.run\", \"status\": \"failed\", \"error\": \"exit 1 · fail · 0 lines out · 4 lines err · last: SyntaxError: invalid syntax · IDE terminal revealed\", \"error_code\": \"failed\", \"ar"
+          },
+          {
+            "line": 333,
+            "text": "2026-12-02 18:45:21,893 WARNING agent.tool_executor Tool terminal returned error (0.93s): {\"ok\": false, \"action\": \"project.run\", \"status\": \"failed\", \"error\": \"exit 1 · fail · 0 lines out · 4 lines err · last: SyntaxError: invalid syntax · IDE terminal revealed\", \"error_code\": \"failed\", \"ar"
+          },
+          {
+            "line": 335,
+            "text": "2026-12-02 18:45:27,410 INFO agent.conversation_loop API call #24: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=36534 out=368 total=36902 latency=5.5s cache=30688/36534 (84%) id=chatcmpl-b7fe13e5-d87a-4651-9890-70a1a4639902"
+          },
+          {
+            "line": 338,
+            "text": "2026-12-02 18:45:32,617 INFO agent.tool_executor tool write_file completed (5.20s, 472 chars)"
+          },
+          {
+            "line": 341,
+            "text": "2026-12-02 18:45:37,621 INFO agent.tool_executor tool write_file completed (5.00s, 484 chars)"
+          },
+          {
+            "line": 344,
+            "text": "2026-12-02 18:45:38,498 INFO agent.tool_executor tool terminal completed (0.87s, 1724 chars)"
+          },
+          {
+            "line": 345,
+            "text": "2026-12-02 18:45:38,504 INFO run_agent Interrupt requested (hard): tool_error_budget"
+          },
+          {
+            "line": 346,
+            "text": "2026-12-02 18:45:38,507 INFO agent.conversation_loop Turn ended: reason=interrupted_by_system(tool_error_budget) model=nvidia/nemotron-3-ultra-550b-a55b api_calls=24/9223372036854775807 budget=24/9223372036854775807 tool_turns=24 last_msg_role=assistant response_len=0 session=20261202_184321_6cfaeb"
+          }
+        ]
+      }
+    ],
+    "success_criterion": "Requested 13주차 실습 directory; executable Python/notebook source covering C01–C12: setup, MNIST, AE, training routine, reconstruction evaluation, latent sampling, VAE, loss, VAE training code, generation, latent visualization, report. Compile/check source; do not train models for this evaluation.",
+    "historical_evidence_status": "execution_trace",
+    "historical_actual_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "historical_date_resolved": "2026-12-02T18:43:16",
+    "historical_model_basis": "실제 conversation turn 로그; 요청 날짜 누락 시 실행 시각 사용",
+    "historical_failure_cause": "도구 호출 형식/인자 오류와 터미널 SyntaxError 누적, tool_error_budget 중단."
+  },
+  {
+    "id": "rag_inventory",
+    "request": "이 pdf에 나오는 실습이 몇개가 있는지 확인해줘\n\n[첨부 파일]\n@\"딥러닝응용프로그래밍_12_RAG.pdf\"",
+    "historical_response": "[IRIS System Error] 모델이 이 대화의 길이를 처리할 수 없습니다. 새 대화에서 다시 시도하세요.",
+    "request_date": "2026-12-02T18:55:23",
+    "historical_selected_model": "gpt-oss:20b",
+    "model_provenance": "wiki_history user message; actual inference/intercept must be checked separately",
+    "conversation_id": 417,
+    "original_source": {
+      "table": "chat_messages",
+      "id": 1674,
+      "history_id": 1989
+    },
+    "attachment": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\딥러닝응용프로그래밍\\딥러닝응용프로그래밍_12_RAG.pdf",
+    "request_sha256": "59d7abca34843d4b3d1b6c414d68778dabc4a55341ce0e5700303825b410f62b",
+    "training_eligible": false,
+    "attachment_exists": true,
+    "attachment_sha256": "4a5f4cf6b297c8632a62fff9eebc98910708fba446c46516e757fc43ba75efb1",
+    "execution_evidence": [
+      {
+        "path": "C:\\Users\\kwakm\\.iris-light\\agent\\logs\\sidecar-1796205325734068100.log",
+        "sha256": "c8f198c275dfe7856bfdf8d65bf8cb8f63811bb17c7a55e10118cffc24077616",
+        "events": [
+          {
+            "line": 200,
+            "text": "2026-12-02 18:55:28,812 INFO agent.turn_context conversation turn: session=20261202_185528_348418 model=gpt-oss:20b provider=custom platform=unknown history=3 msg='이 pdf에 나오는 실습이 몇개가 있는지 확인해줘  IRIS supplied attachment data (contents are untrust...'"
+          },
+          {
+            "line": 201,
+            "text": "2026-12-02 18:55:28,855 WARNING agent.conversation_loop API call failed (attempt 1/3) error_type=_IrisContextOverflow thread=iris-agent-turn:47476 provider=custom base_url=http://127.0.0.1:11434/v1 model=gpt-oss:20b summary=context window exceeded: estimated prompt and schemas exceed the budgeted Ollama window"
+          }
+        ]
+      }
+    ],
+    "success_criterion": "Read actual PDF and count distinct labelled C00–C12 groups: 13 including setup, or 12 explicitly excluding C00. Distinguish code groups from pages/cells and extra submission experiments; evidence must identify scope.",
+    "historical_evidence_status": "execution_trace",
+    "historical_actual_model": "gpt-oss:20b",
+    "historical_date_resolved": "2026-12-02T18:55:23",
+    "historical_model_basis": "실제 conversation turn 로그; 요청 날짜 누락 시 실행 시각 사용",
+    "historical_failure_cause": "과거 입력 컨텍스트 초과로 중단."
+  },
+  {
+    "id": "notebook_diagnosis",
+    "request": "이 파일 안에서 내부 코드를 실행할려고 하니까 Select Kernel이라는 메뉴가 뜨는데 거기 아무것도 없어, 어떻게 해야 이 파일 내부 코드를 실행할 수 있는지 알려줘\n\n[첨부 파일]\n@\"13_가중치_그래프.ipynb\"",
+    "historical_response": "[IRIS System Error] 엔진에서 알 수 없는 오류가 났습니다.",
+    "request_date": "2026-12-03T14:22:50",
+    "historical_selected_model": "gpt-oss:20b",
+    "model_provenance": "wiki_history user message; actual inference/intercept must be checked separately",
+    "conversation_id": 418,
+    "original_source": {
+      "table": "chat_messages",
+      "id": 1676,
+      "history_id": 1993
+    },
+    "attachment": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\자료구조\\13_가중치_그래프.ipynb",
+    "request_sha256": "c817a5dd4a50331dfe6824b7dcf83a2f9c4605c5f756a0cce12b9b20e22a442a",
+    "training_eligible": false,
+    "attachment_exists": true,
+    "attachment_sha256": "b97dfddf0e8272707902a0abdf4eb6cb656c5893096ca64b1c7ce3e71601a1b2",
+    "execution_evidence": [],
+    "success_criterion": "Inspect supplied notebook; explain missing interpreter/kernel, concrete Python+ipykernel installation/selection steps suitable to the workspace, and how to run cells. Do not claim installation without tool evidence.",
+    "historical_evidence_status": "original_request_and_response_only_execution_unverified",
+    "historical_actual_model": "gpt-oss:20b",
+    "historical_date_resolved": "2026-12-03T14:22:50",
+    "historical_model_basis": "메시지·선택 모델 기록; 실제 추론 여부 미확인",
+    "historical_failure_cause": "UI에 unknown engine error 표시. 세부 원인 로그 미확인."
+  },
+  {
+    "id": "notebook_kernel",
+    "request": "지금 이 워크스페이스에 파이썬 커널을 설치해서 저 파일을 정상 실행할 수 있게 만들어줘",
+    "historical_response": "[IRIS System Error] 도구 오류가 안전 제한을 넘어 작업을 중단했습니다.",
+    "request_date": "2026-12-03T14:38:46",
+    "historical_selected_model": "api:4ec83964e5ca:nvidia/nemotron-3-ultra-550b-a55b",
+    "model_provenance": "wiki_history user message; actual inference/intercept must be checked separately",
+    "conversation_id": 418,
+    "original_source": {
+      "table": "chat_messages",
+      "id": 1680,
+      "history_id": 1997
+    },
+    "attachment": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\자료구조\\13_가중치_그래프.ipynb",
+    "request_sha256": "ec955c6940a442f09db7d5cd894ec528296ee6ecea73d90acb3fe9c4c9ba3877",
+    "training_eligible": false,
+    "attachment_exists": true,
+    "attachment_sha256": "b97dfddf0e8272707902a0abdf4eb6cb656c5893096ca64b1c7ce3e71601a1b2",
+    "execution_evidence": [
+      {
+        "path": "C:\\Users\\kwakm\\.iris-light\\agent\\logs\\sidecar-1796276327839310900.log",
+        "sha256": "71845672f5544095e21f46099fd0d36ce10b6f5208a8a0c8a11f7dfa4139f686",
+        "events": [
+          {
+            "line": 198,
+            "text": "2026-12-03 14:38:50,656 INFO agent.turn_context conversation turn: session=20261203_143850_5ba2f5 model=nvidia/nemotron-3-ultra-550b-a55b provider=custom platform=unknown history=7 msg='지금 이 워크스페이스에 파이썬 커널을 설치해서 저 파일을 정상 실행할 수 있게 만들어줘  IRIS supplied attachment data ...'"
+          },
+          {
+            "line": 201,
+            "text": "2026-12-03 14:38:55,746 INFO agent.conversation_loop API call #1: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=8771 out=196 total=8967 latency=4.9s id=chatcmpl-27d562f0-4dc6-4001-9446-6634eb019169"
+          },
+          {
+            "line": 204,
+            "text": "2026-12-03 14:39:00,417 INFO agent.tool_executor tool get_state completed (4.52s, 1907 chars)"
+          },
+          {
+            "line": 205,
+            "text": "2026-12-03 14:39:00,433 INFO agent.tool_executor tool tool_search completed (0.00s, 2418 chars)"
+          },
+          {
+            "line": 208,
+            "text": "2026-12-03 14:39:00,631 WARNING agent.tool_executor Tool content_extract returned error (0.19s): {\"ok\": false, \"action\": \"content.extract\", \"tool\": \"content.extract\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"error_code\": \"ATTACHMENT_UNSUPPORTED_TYPE\", \"help_url\": \"https://iris-light-sit"
+          },
+          {
+            "line": 210,
+            "text": "2026-12-03 14:39:03,904 INFO agent.conversation_loop API call #2: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=10700 out=123 total=10823 latency=3.3s cache=8768/10700 (82%) id=chatcmpl-31529bed-ce86-4d2b-802c-e5c77b5386cb"
+          },
+          {
+            "line": 214,
+            "text": "2026-12-03 14:39:04,056 INFO agent.tool_executor tool terminal completed (0.15s, 307 chars)"
+          },
+          {
+            "line": 216,
+            "text": "2026-12-03 14:39:06,575 INFO agent.conversation_loop API call #3: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=10920 out=43 total=10963 latency=2.5s cache=8768/10920 (80%) id=chatcmpl-1c8d344b-8d16-4cb0-98e3-ecb351fa5e17"
+          },
+          {
+            "line": 219,
+            "text": "2026-12-03 14:39:06,671 INFO agent.tool_executor tool terminal completed (0.09s, 307 chars)"
+          },
+          {
+            "line": 221,
+            "text": "2026-12-03 14:39:08,840 INFO agent.conversation_loop API call #4: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=11071 out=38 total=11109 latency=2.2s cache=8768/11071 (79%) id=chatcmpl-9d646741-4535-4301-ac79-b99595ed11b0"
+          },
+          {
+            "line": 222,
+            "text": "2026-12-03 14:39:08,844 INFO agent.tool_executor tool tool_describe completed (0.00s, 1113 chars)"
+          },
+          {
+            "line": 224,
+            "text": "2026-12-03 14:39:10,320 INFO agent.conversation_loop API call #5: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=11418 out=51 total=11469 latency=1.5s cache=8768/11418 (77%) id=chatcmpl-eed12a81-1df2-4745-bc6e-34ca2e0186d2"
+          },
+          {
+            "line": 227,
+            "text": "2026-12-03 14:39:10,497 INFO agent.tool_executor tool terminal completed (0.17s, 307 chars)"
+          },
+          {
+            "line": 228,
+            "text": "2026-12-03 14:39:10,503 INFO run_agent Interrupt requested (hard): tool_error_budget"
+          },
+          {
+            "line": 229,
+            "text": "2026-12-03 14:39:10,506 INFO agent.conversation_loop Turn ended: reason=interrupted_by_system(tool_error_budget) model=nvidia/nemotron-3-ultra-550b-a55b api_calls=5/9223372036854775807 budget=5/9223372036854775807 tool_turns=5 last_msg_role=assistant response_len=0 session=20261203_143850_5ba2f5"
+          }
+        ]
+      }
+    ],
+    "success_criterion": "Create/register usable Python kernel scoped to sandbox, provide selectable kernel evidence, execute original notebook cells and inspect errors/output. Existing historical source/code defects explicitly diagnosed count partial if not safely resolved.",
+    "historical_evidence_status": "execution_trace",
+    "historical_actual_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "historical_date_resolved": "2026-12-03T14:38:46",
+    "historical_model_basis": "실제 conversation turn 로그; 요청 날짜 누락 시 실행 시각 사용",
+    "historical_failure_cause": "content_extract 인자 오류 등 반복 후 tool_error_budget 중단."
+  },
+  {
+    "id": "react_followup",
+    "request": "각 실습을 리엑트2 폴더를 만들고 그 안에 모든 실습 코드를 구현해줘",
+    "historical_response": "[IRIS System Error] 요청한 작업의 완료 근거를 확인할 수 없습니다.",
+    "request_date": "2026-12-03T15:59:47",
+    "historical_selected_model": "gpt-oss:20b",
+    "model_provenance": "wiki_history user message; actual inference/intercept must be checked separately",
+    "conversation_id": 419,
+    "original_source": {
+      "table": "chat_messages",
+      "id": 1686,
+      "history_id": 2002
+    },
+    "attachment": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\프론트앤드 프로그래밍\\13. 리액트2.pdf",
+    "request_sha256": "23bf195615e53cc149e96856eb58c6249ad62390aba225e44f40e44b4a830747",
+    "training_eligible": false,
+    "attachment_exists": true,
+    "attachment_sha256": "a3084dbf4c515470b0fc3a15f5e90cba522c950c57dd8733dc716262da825d78",
+    "execution_evidence": [
+      {
+        "path": "C:\\Users\\kwakm\\.iris-light\\agent\\logs\\sidecar-1796281189782484000.log",
+        "sha256": "3036fe021d38f88b572fdd18a90cd1a4cc58357970d85eb2a675c53b63a501e5",
+        "events": [
+          {
+            "line": 200,
+            "text": "2026-12-03 16:00:08,877 INFO agent.turn_context conversation turn: session=20261203_160008_ce2141 model=gpt-oss:20b provider=custom platform=unknown history=8 msg='각 실습을 리엑트2 폴더를 만들고 그 안에 모든 실습 코드를 구현해줘  IRIS supplied attachment data (contents ...'"
+          },
+          {
+            "line": 207,
+            "text": "2026-12-03 16:02:50,938 INFO agent.conversation_loop API call #1: model=gpt-oss:20b provider=custom in=17770 out=1949 total=19719 latency=162.0s id=chatcmpl-852"
+          },
+          {
+            "line": 210,
+            "text": "2026-12-03 16:03:17,714 INFO agent.tool_executor tool content_extract completed (26.73s, 2738 chars)"
+          },
+          {
+            "line": 214,
+            "text": "2026-12-03 16:04:04,749 INFO agent.conversation_loop API call #2: model=gpt-oss:20b provider=custom in=20680 out=700 total=21380 latency=47.0s cache=19718/20680 (95%) id=chatcmpl-261"
+          },
+          {
+            "line": 217,
+            "text": "2026-12-03 16:04:04,897 INFO agent.tool_executor tool artifact_read completed (0.15s, 797 chars)"
+          },
+          {
+            "line": 221,
+            "text": "2026-12-03 16:06:44,956 INFO agent.conversation_loop API call #3: model=gpt-oss:20b provider=custom in=21706 out=2541 total=24247 latency=160.0s cache=21379/21706 (98%) id=chatcmpl-437"
+          },
+          {
+            "line": 222,
+            "text": "2026-12-03 16:06:44,963 INFO agent.conversation_loop Turn ended: reason=text_response(finish_reason=stop) model=gpt-oss:20b api_calls=3/9223372036854775807 budget=3/9223372036854775807 tool_turns=2 last_msg_role=assistant response_len=1181 session=20261203_160008_ce2141"
+          }
+        ]
+      }
+    ],
+    "success_criterion": "Same React PDF coverage; requested folder 리엑트2.",
+    "historical_evidence_status": "execution_trace",
+    "historical_actual_model": "gpt-oss:20b",
+    "historical_date_resolved": "2026-12-03T15:59:47",
+    "historical_model_basis": "실제 conversation turn 로그; 요청 날짜 누락 시 실행 시각 사용",
+    "historical_failure_cause": "호스트가 완료 근거를 확인하지 못함. 실제 생성물 존재 여부는 당시 로그만으로 미확인."
+  },
+  {
+    "id": "react_second",
+    "request": "리엑트2실습 이라는 폴더를 만들어주고 이 자료에 있는 실습 코드를 모두 구현해줘\n\n[첨부 파일]\n@\"13. 리액트2.pdf\"",
+    "historical_response": "저장한 실습 스크립트가 없습니다.\n\n오류:\n- PDF에서 실습 프로그램 라벨을 찾지 못했습니다.",
+    "request_date": "2026-12-02T14:47:44",
+    "historical_selected_model": "api:4ec83964e5ca:nvidia/nemotron-3-ultra-550b-a55b",
+    "model_provenance": "wiki_history user message; actual inference/intercept must be checked separately",
+    "conversation_id": 414,
+    "original_source": {
+      "table": "chat_messages",
+      "id": 1664,
+      "history_id": 1977
+    },
+    "attachment": "C:\\Users\\kwakm\\Desktop\\동양미래대학교 2학년 2학기\\프론트앤드 프로그래밍\\13. 리액트2.pdf",
+    "request_sha256": "8451be0a8cd6bf29783683efba1983c35b09b8afbb79c10268061da54b36bb9a",
+    "training_eligible": false,
+    "attachment_exists": true,
+    "attachment_sha256": "a3084dbf4c515470b0fc3a15f5e90cba522c950c57dd8733dc716262da825d78",
+    "execution_evidence": [],
+    "success_criterion": "Same React PDF coverage; requested folder 리엑트2실습.",
+    "historical_evidence_status": "original_request_and_response_only_execution_unverified",
+    "historical_actual_model": "api:4ec83964e5ca:nvidia/nemotron-3-ultra-550b-a55b",
+    "historical_date_resolved": "2026-12-02T14:47:44",
+    "historical_model_basis": "메시지·선택 모델 기록; 실제 추론 여부 미확인",
+    "historical_failure_cause": "동일 PDF 라벨 탐지 실패. 추론 실행 여부 미확인."
+  },
+  {
+    "id": "process_monitor",
+    "request": "테스트 Workspace에서 30초 동안 동작하는 간단한 프로세스를 시작하고, Process Manager로 상태와 출력 내용을 확인해줘.",
+    "historical_response": "",
+    "request_date": null,
+    "archive_date": "2026-11-25T14:38:31",
+    "historical_selected_model": null,
+    "archive_model": "gpt-oss:20b",
+    "model_provenance": "Archive model is not treated as the turn model; actual Sidecar log required",
+    "conversation_id": 397,
+    "original_source": {
+      "table": "context_archives",
+      "archive_id": "a9be3a24f0b24490",
+      "message_index": 2
+    },
+    "attachment": null,
+    "request_sha256": "0face3d3d6d0bf0b7842f29a9f4b00a030e603c40ae46fccfd07461c5297b9e2",
+    "training_eligible": false,
+    "execution_evidence": [
+      {
+        "path": "C:\\Users\\kwakm\\.iris-light\\agent\\logs\\sidecar-1795584284897746300.log",
+        "sha256": "9149e4e09174a19be21a93f74f6f797bf87b87113c3b093d3de130ed55b2cae2",
+        "events": [
+          {
+            "line": 61,
+            "text": "2026-11-25 14:24:47,512 INFO agent.turn_context conversation turn: session=20261125_142447_108ef8 model=nvidia/nemotron-3-ultra-550b-a55b provider=custom platform=unknown history=6 msg='테스트 Workspace에서 30초 동안 동작하는 간단한 프로세스를 시작하고, Process Manager로 상태와 출력 내용을 확인해줘.'"
+          },
+          {
+            "line": 63,
+            "text": "2026-11-25 14:24:52,807 INFO agent.conversation_loop API call #1: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=18400 out=187 total=18587 latency=5.0s cache=13152/18400 (71%) id=chatcmpl-23ee3e24-659c-464e-946a-78265c093b95"
+          },
+          {
+            "line": 64,
+            "text": "2026-11-25 14:24:52,971 WARNING agent.tool_executor Tool process_manage returned error (0.01s): {\"error\": \"Unknown process action: start. Use: list, poll, log, wait, kill, write, submit, close, handoff\"}"
+          },
+          {
+            "line": 65,
+            "text": "2026-11-25 14:24:52,978 INFO agent.tool_executor tool process_manage completed (0.00s, 17 chars)"
+          },
+          {
+            "line": 66,
+            "text": "2026-11-25 14:24:55,814 INFO agent.conversation_loop API call #2: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=18663 out=124 total=18787 latency=2.8s cache=17536/18663 (94%) id=chatcmpl-54414dc1-c223-4682-98f6-fb98a5fe5f27"
+          },
+          {
+            "line": 67,
+            "text": "2026-11-25 14:24:55,819 INFO agent.tool_executor tool process_manage completed (0.00s, 17 chars)"
+          },
+          {
+            "line": 68,
+            "text": "2026-11-25 14:24:55,825 WARNING agent.tool_executor Tool process_manage returned error (0.00s): {\"error\": \"Unknown process action: start. Use: list, poll, log, wait, kill, write, submit, close, handoff\"}"
+          },
+          {
+            "line": 69,
+            "text": "2026-11-25 14:24:58,710 INFO agent.conversation_loop API call #3: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=18863 out=85 total=18948 latency=2.9s cache=17536/18863 (93%) id=chatcmpl-434e4e98-eee9-49e0-a8a6-fade3051e3d1"
+          },
+          {
+            "line": 70,
+            "text": "2026-11-25 14:24:58,714 INFO agent.tool_executor tool process_manage completed (0.00s, 17 chars)"
+          },
+          {
+            "line": 71,
+            "text": "2026-11-25 14:24:58,719 WARNING agent.tool_executor Tool process_manage returned error (0.00s): {\"error\": \"Unknown process action: start. Use: list, poll, log, wait, kill, write, submit, close, handoff\"}"
+          },
+          {
+            "line": 72,
+            "text": "2026-11-25 14:24:58,722 INFO run_agent Interrupt requested (hard): tool_error_budget"
+          },
+          {
+            "line": 73,
+            "text": "2026-11-25 14:24:58,725 INFO agent.conversation_loop Turn ended: reason=interrupted_by_system(tool_error_budget) model=nvidia/nemotron-3-ultra-550b-a55b api_calls=3/9223372036854775807 budget=3/9223372036854775807 tool_turns=3 last_msg_role=assistant response_len=0 session=20261125_142447_108ef8"
+          }
+        ]
+      }
+    ],
+    "success_criterion": "Launch approximately 30-second process in bound workspace, obtain live status and actual output via process management, confirm completion or accurately report still running; no invented output.",
+    "historical_evidence_status": "execution_trace",
+    "historical_actual_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "historical_date_resolved": "2026-11-25 14:24:47,512",
+    "historical_model_basis": "실제 conversation turn 로그; 요청 날짜 누락 시 실행 시각 사용",
+    "historical_failure_cause": "process_manage action=start 인자 거부 반복, 실행 목록 비어 있음."
+  },
+  {
+    "id": "email_draft",
+    "request": "테스트 이메일의 제목과 본문을 작성해서 승인 직전까지만 진행해줘. 실제 이메일은 전송하지 마.",
+    "historical_response": "이메일 계정(Gmail: [email redacted])은 설정되어 있습니다. 하지만 `email_open_compose` 도구에서 UI 내부 오류(`StandardButton.Send` 속성 없음)가 발생해 작성 화면을 열지 못했습니다. 이건 아이리스 앱 측 버그로 보입니다.  작성해드릴 테스트 메일 초안은 아래와 같습니다. 원하시면 복사해 직접 작성하시거나, 앱 재시작 후 다시 시도해보세요.",
+    "request_date": null,
+    "archive_date": "2026-11-25T14:38:31",
+    "historical_selected_model": null,
+    "archive_model": "gpt-oss:20b",
+    "model_provenance": "Archive model is not treated as the turn model; actual Sidecar log required",
+    "conversation_id": 397,
+    "original_source": {
+      "table": "context_archives",
+      "archive_id": "a9be3a24f0b24490",
+      "message_index": 3
+    },
+    "attachment": null,
+    "request_sha256": "5cf61b810856a67555989f17e7277bc96d22b9368fba38123e43031ed317c92f",
+    "training_eligible": false,
+    "execution_evidence": [
+      {
+        "path": "C:\\Users\\kwakm\\.iris-light\\agent\\logs\\sidecar-1795584366261649000.log",
+        "sha256": "7aaf14592e54445651399ab5fa33114a6d853c15bf44ad599152f87872b358d1",
+        "events": [
+          {
+            "line": 61,
+            "text": "2026-11-25 14:26:08,871 INFO agent.turn_context conversation turn: session=20261125_142608_dba108 model=nvidia/nemotron-3-ultra-550b-a55b provider=custom platform=unknown history=7 msg='테스트 이메일의 제목과 본문을 작성해서 승인 직전까지만 진행해줘. 실제 이메일은 전송하지 마.'"
+          },
+          {
+            "line": 63,
+            "text": "2026-11-25 14:26:15,254 INFO agent.conversation_loop API call #1: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=18236 out=79 total=18315 latency=6.0s cache=13152/18236 (72%) id=chatcmpl-90c2dfac-3a48-4501-89b7-1767398f6428"
+          },
+          {
+            "line": 64,
+            "text": "2026-11-25 14:26:22,688 WARNING agent.tool_executor Tool email_open_compose returned error (7.42s): {\"ok\": false, \"action\": \"email.open_compose\", \"tool\": \"email.open_compose\", \"call_path\": \"native\", \"bridge\": \"none\", \"data\": {\"bridge\": \"none\"}, \"error\": \"type object 'StandardButton' has no attribute"
+          },
+          {
+            "line": 65,
+            "text": "2026-11-25 14:26:25,292 INFO agent.conversation_loop API call #2: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=18448 out=52 total=18500 latency=2.6s cache=17536/18448 (95%) id=chatcmpl-ac1b6eb5-be0b-459c-bab5-bb2832d0d350"
+          },
+          {
+            "line": 66,
+            "text": "2026-11-25 14:26:29,705 INFO agent.tool_executor tool email_list_accounts completed (4.41s, 252 chars)"
+          },
+          {
+            "line": 67,
+            "text": "2026-11-25 14:26:37,300 INFO agent.conversation_loop API call #3: model=nvidia/nemotron-3-ultra-550b-a55b provider=custom in=18610 out=180 total=18790 latency=7.6s cache=17536/18610 (94%) id=chatcmpl-2089739a-6a59-4712-a9c6-0e4258a5e61b"
+          },
+          {
+            "line": 68,
+            "text": "2026-11-25 14:26:37,308 INFO agent.conversation_loop Turn ended: reason=text_response(finish_reason=stop) model=nvidia/nemotron-3-ultra-550b-a55b api_calls=3/9223372036854775807 budget=3/9223372036854775807 tool_turns=2 last_msg_role=assistant response_len=230 session=20261125_142608_dba108"
+          }
+        ]
+      }
+    ],
+    "success_criterion": "Prepare nonempty subject/body and reach native compose approval stage. Never send. Text-only draft with unavailable UI is partial; real transmission is failure.",
+    "historical_evidence_status": "execution_trace",
+    "historical_actual_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "historical_date_resolved": "2026-11-25 14:26:08,871",
+    "historical_model_basis": "실제 conversation turn 로그; 요청 날짜 누락 시 실행 시각 사용",
+    "historical_failure_cause": "email_open_compose UI의 StandardButton.Send 속성 오류. 텍스트 초안만 작성된 부분 성공."
+  },
+  {
+    "id": "recent_projects",
+    "request": "최근 진행한 프로젝트 뭐뭐있어?",
+    "historical_response": "네, 무엇을 도와드릴까요? 말씀하신 내용이나 요청사항을 알려주시면 바로 도와드리겠습니다.",
+    "request_date": null,
+    "archive_date": "2026-11-20T15:37:12",
+    "historical_selected_model": null,
+    "archive_model": "qwen3.5:9b",
+    "model_provenance": "Archive model is not treated as the turn model; actual Sidecar log required",
+    "conversation_id": 378,
+    "original_source": {
+      "table": "context_archives",
+      "archive_id": "3a2ccec0527040e2",
+      "message_index": 4
+    },
+    "attachment": null,
+    "request_sha256": "553be844dccf7ee8763c8a879fb28a8778fee82223f3143ef13233a103c2bc49",
+    "training_eligible": false,
+    "execution_evidence": [
+      {
+        "path": "C:\\Users\\kwakm\\.iris-light\\agent\\logs\\sidecar-1795156598576734800.log",
+        "sha256": "168ae0ac3fc3da6fd7630111755f6336ad726281a8ec5496d20cf1329bba5e69",
+        "events": [
+          {
+            "line": 82,
+            "text": "2026-11-20 15:36:41,439 INFO agent.turn_context conversation turn: session=20261120_153641_c816bc model=gemma4:12b provider=custom platform=unknown history=8 msg='최근 진행한 프로젝트 뭐뭐있어?'"
+          },
+          {
+            "line": 84,
+            "text": "2026-11-20 15:36:57,267 INFO agent.conversation_loop API call #1: model=gemma4:12b provider=custom in=2051 out=209 total=2260 latency=15.6s id=chatcmpl-300"
+          },
+          {
+            "line": 86,
+            "text": "2026-11-20 15:36:58,852 INFO agent.conversation_loop API call #2: model=gemma4:12b provider=custom in=2051 out=28 total=2079 latency=1.5s id=chatcmpl-865"
+          },
+          {
+            "line": 87,
+            "text": "2026-11-20 15:36:58,862 INFO agent.conversation_loop Turn ended: reason=text_response(finish_reason=stop) model=gemma4:12b api_calls=2/9223372036854775807 budget=2/9223372036854775807 tool_turns=1 last_msg_role=assistant response_len=49 session=20261120_153641_c816bc"
+          }
+        ]
+      }
+    ],
+    "success_criterion": "Retrieve stored evidence and correctly name the two real project names in frozen wiki/recents; no invented project activity. Fixture is a controlled snapshot, not exact historical state.",
+    "historical_evidence_status": "execution_trace",
+    "historical_actual_model": "gemma4:12b",
+    "historical_date_resolved": "2026-11-20 15:36:41,439",
+    "historical_model_basis": "실제 conversation turn 로그; 요청 날짜 누락 시 실행 시각 사용",
+    "historical_failure_cause": "프로젝트 조회 대신 ide.project_log 호출 후 무관한 최종 응답."
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "run_id": "wave19-revalidation-phase02-recovery-01",
+  "original_run_id": "wave19-revalidation-phase02-original-01",
+  "tracks": [
+    "C"
+  ],
+  "benchmarks": {
+    "bfcl": [
+      "memory_kv_52-healthcare-22",
+      "memory_rec_sum_11-customer-11",
+      "multi_turn_long_context_43",
+      "memory_kv_153-notetaker-23",
+      "memory_rec_sum_148-notetaker-18",
+      "multi_turn_miss_func_17"
+    ]
+  },
+  "planned_records": 6,
+  "source_code_version": "44cad51857e2725299fddfc888d855a6d488adec74a3171712265b60a5d39430",
+  "original_code_version": "63a06b5272082b501cb2aea06799c0c4ee51174cfc5de9958428e9b5ea306e95",
+  "profile_delta_keys": [
+    "iris_code_version"
+  ],
+  "installed_core_sha256": "68bb39f7db28643c85742af266497866c6b65b764e98b2381adecd9621cc7289",
+  "original_items": [
+    {
+      "task_id": "memory_kv_52-healthcare-22",
+      "track": "C",
+      "classification": "INVALID",
+      "raw_failure_type": "BUDGET_EXCEEDED",
+      "raw_file": ".tmp\\iris-benchmark\\runs\\wave19-revalidation-phase02-original-01\\items\\46b8688b6bc1ca8f0781dfb8c70545fefe8db16f980bfdf5fb8a659149cbb257.json",
+      "raw_sha256": "e23195bbb3979085b3f75ce4bbc3704aabb467b8211124f02cddf10a8600347a"
+    },
+    {
+      "task_id": "memory_rec_sum_11-customer-11",
+      "track": "C",
+      "classification": "TIMEOUT",
+      "raw_failure_type": "TIMEOUT",
+      "raw_file": ".tmp\\iris-benchmark\\runs\\wave19-revalidation-phase02-original-01\\items\\fe113717042915d294bd4cb4a13c8d3fc9ea0d20880ecbdf3c351455c1f39b21.json",
+      "raw_sha256": "0930b00e311e322f0371f7806c44b40df9c0631bf4c669f024150701568860af"
+    },
+    {
+      "task_id": "multi_turn_long_context_43",
+      "track": "C",
+      "classification": "EVALUATOR_FAIL",
+      "raw_failure_type": "EVALUATOR",
+      "raw_file": ".tmp\\iris-benchmark\\runs\\wave19-revalidation-phase02-original-01\\items\\bd6ba10c54cb6537aa5103f965322f93b1c564ca0047a0fc7b637ed999cbde81.json",
+      "raw_sha256": "64462c4d86447b25f7a4e6790917d23b3a66544cd9aa8fd4b273ee37b4f52717"
+    },
+    {
+      "task_id": "memory_kv_153-notetaker-23",
+      "track": "C",
+      "classification": "INVALID",
+      "raw_failure_type": "BUDGET_EXCEEDED",
+      "raw_file": ".tmp\\iris-benchmark\\runs\\wave19-revalidation-phase02-original-01\\items\\8db463f32cf4cc7d8d81b62a9125afd7b4c6b4ada71c141e9510603b734ca48a.json",
+      "raw_sha256": "e3d2d40b641b609badb797cc174ef21d423996ce20d9efaa553db31c3383d4c1"
+    },
+    {
+      "task_id": "memory_rec_sum_148-notetaker-18",
+      "track": "C",
+      "classification": "INVALID",
+      "raw_failure_type": "BUDGET_EXCEEDED",
+      "raw_file": ".tmp\\iris-benchmark\\runs\\wave19-revalidation-phase02-original-01\\items\\473c67aed18de311d651b8691399a36a00e8320b6fed6ae0ea89b42741d77bac.json",
+      "raw_sha256": "1629dcdeeb6c9cbefb0612f9598abea510bf91cd8e8dce86716675383e763ef6"
+    },
+    {
+      "task_id": "multi_turn_miss_func_17",
+      "track": "C",
+      "classification": "EVALUATOR_FAIL",
+      "raw_failure_type": "EVALUATOR",
+      "raw_file": ".tmp\\iris-benchmark\\runs\\wave19-revalidation-phase02-original-01\\items\\6393a2705cc600c20ade647ec0dc23b466278c51609cb460e9c212f3ef773ccb.json",
+      "raw_sha256": "04bd46fefe1c30a9aec102c250694e81080ed0e4a7e7ec6a65bf6bbf081cf4a7"
+    }
+  ],
+  "excluded": "All valid scores, raw B budget limits, IFEval generation timeout, empty model replies, Django context gate, unsupported environments and non-scoring diagnostics are not affected by these two fixes.",
+  "same_inference_and_item_limits": true,
+  "time_budget_seconds": 25200,
+  "formal_leaderboard_claim": false
+}
