@@ -1,0 +1,116 @@
+{
+  "request": "파이썬 반복문이 뭔지 알려줘.",
+  "session": "explain",
+  "seconds": 27.5828940999927,
+  "events": [
+    {
+      "type": "TurnFinished",
+      "text": "파이썬에서 반복문은 `for`나 `while` 문을 사용해 같은 코드 블록을 여러 번 실행하는 구조입니다.",
+      "completion_status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      }
+    }
+  ],
+  "approvals": [],
+  "invocations": [],
+  "before": {
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "after": {
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "cancelled": false,
+  "training_eligible": false,
+  "status": "PASS",
+  "raw_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\T01.json",
+  "raw_sha256": "3503929f3b51e869fdee932c01fdd4be8b64529a68f1dca980eadad8ecd96e0c",
+  "provider_calls": [
+    {
+      "kind": "model_call",
+      "request_id": "c142e8b85d3a4f4b8cb5785405d9deb7:1",
+      "session_id": "explain",
+      "call_index": 1,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 21,
+          "history": 0,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 0
+        },
+        "total": 877,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-822",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 743,
+      "generated_tokens": 262,
+      "cached_tokens": 0,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "tool_calls": false,
+      "elapsed_seconds": 3.85,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 1
+    }
+  ],
+  "model_selected_calls": [
+    {
+      "request_id": "c142e8b85d3a4f4b8cb5785405d9deb7:capture:1",
+      "text": "파이썬에서 반복문은 `for`나 `while` 문을 사용해 같은 코드 블록을 여러 번 실행하는 구조입니다.",
+      "tool_calls": []
+    }
+  ],
+  "host_records": [
+    {
+      "kind": "completion",
+      "actor": "host",
+      "status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      },
+      "raw_model_text": "파이썬에서 반복문은 `for`나 `while` 문을 사용해 같은 코드 블록을 여러 번 실행하는 구조입니다."
+    }
+  ],
+  "request_settings": [
+    {
+      "request_id": "c142e8b85d3a4f4b8cb5785405d9deb7:capture:1",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    }
+  ]
+}

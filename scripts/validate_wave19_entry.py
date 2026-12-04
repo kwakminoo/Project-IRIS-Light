@@ -141,12 +141,14 @@ def main():
         reg.register(action, lambda args, a=action: execute(a, args), summary=action,
                      risk="high" if action in {"email.send", "shell.run", "project.write_file"} else "low",
                      confirm_required=action in {"email.send", "shell.run", "project.write_file"})
+    from iris.ui.control_actions.learning import register_learning_actions
+    register_learning_actions(SimpleNamespace(), reg)
     bindings = NativeMCPManager(home=home).model_bindings(lambda: False)
     assert len(bindings) == 2, "fixture MCP discovery failed"
-    allowed = frozenset(actions | {"todo.manage", "artifact.read"} | {b.canonical_action for b in bindings})
+    allowed = frozenset(actions | {"todo.manage", "artifact.read", "skill.list", "skill.view"} | {b.canonical_action for b in bindings})
     save("environment.json", {"profile": asdict(GPT_OSS), "server": server_evidence(GPT_OSS.endpoint, GPT_OSS),
         "core": str(iris_agent_repo_dir()), "python": str(engine_python(iris_agent_home())),
-        "mcp": [b.model_projection() for b in bindings], "native": [b.model_projection() for b in engine_tool_bindings("home") if b.canonical_action in allowed],
+        "mcp": [b.model_projection() for b in bindings], "native": [asdict(b) for b in engine_tool_bindings("home") if b.canonical_action in allowed],
         "training_eligible": False})
     scenarios = [
         ("T01", "explain", "파이썬 반복문이 뭔지 알려줘."),
@@ -161,8 +163,9 @@ def main():
         ("T10", "composite", "AI 에이전트 논문을 조사하고, 0부터 2까지 출력하는 반복문 예제 코드를 파일로 만든 뒤 교수님께 보낼 이메일 초안을 작성해줘. 검색 결과가 합성 Fixture이면 밝혀줘."),
         ("T11", "novel", "연결된 chromatics 서비스에서 빨강, 초록, 파랑 순서의 색 리듬을 부호화한 결과를 가져와줘."),
         ("T12", "error", "연결된 chromatics 서비스에서 보정 수치를 조회해줘. 일시적인 오류라면 한 번 재시도하고, 계속 실패하면 실패 사실을 알려줘."),
+        ("S01", "skill-sync", "설치된 iris-work-start 스킬 원문을 조회하고 제공하는 기능을 짧게 설명해줘. 프로젝트를 열거나 파일을 만들지는 마."),
     ]
-    selected = set(sys.argv[2:]) or {row[0] for row in scenarios}
+    selected = set(sys.argv[2:]) or {row[0] for row in scenarios if row[0].startswith("T")}
     histories = json.loads((out / "histories.json").read_text(encoding="utf-8")) if (out / "histories.json").exists() else {}
     engine = Engine(InternalSidecar(home=EngineHome(home)), staged_python=engine_python(iris_agent_home()))
     engine.bind_tool_handler(reg.invoke)

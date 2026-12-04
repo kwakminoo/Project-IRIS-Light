@@ -1,0 +1,25 @@
+{
+  "home": "C:\\Users\\kwakm\\.iris-light\\agent",
+  "before": {
+    "config.yaml": "f9f807319750eaf51efa5852dd573bec4f0072e8f56dde0c89aafc63425128e2",
+    "memories/MEMORY.md": "b0ad963e745e26a17c596c384a90b063e002dcdbd37513dc4033f4254f6eb85e",
+    "skills/iris-control/iris-work-start/SKILL.md": "a043c4c8929c463b7ad05347fa43df67ac967b03e5e4decb002ce9518ababc67",
+    "skills/iris-control/iris-wiki/SKILL.md": "12631676a98b39f525608294dd6236272df90e63f8326725e08bea6a49e23c57"
+  },
+  "after": {
+    "config.yaml": "20021db04cf9d6814293f81c95ee5f863b2123f33af31a518b2e848440c8f90f",
+    "memories/MEMORY.md": "f0250614da0b2898b483fe4fbac27d4a576739003f25df7dc5e6fd9bfbbce766",
+    "skills/iris-control/iris-work-start/SKILL.md": "00a5ac3d41523b01cc46736c4e7e529095e51e5f7cded9113efa207749b80af8",
+    "skills/iris-control/iris-wiki/SKILL.md": "e9414611d4a491ccb4a49ffe3c56aa8c8956d82d9660a473645bd692518e36fd"
+  },
+  "backup": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\runtime-backup",
+  "tool_choice": [
+    true,
+    "Iris Agent tool_choice: auto"
+  ],
+  "memory": "memory nudge updated (v46)",
+  "selected": {
+    "iris-wiki": "C:\\Users\\kwakm\\.iris-light\\agent\\skills\\iris-control\\iris-wiki\\SKILL.md",
+    "iris-work-start": "C:\\Users\\kwakm\\.iris-light\\agent\\skills\\iris-control\\iris-work-start\\SKILL.md"
+  }
+}

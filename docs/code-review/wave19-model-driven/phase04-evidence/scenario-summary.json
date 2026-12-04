@@ -1,0 +1,129 @@
+{
+  "counts": {
+    "PASS": 9,
+    "FAIL": 1,
+    "PARTIAL": 2
+  },
+  "scenarios": [
+    {
+      "id": "T01",
+      "status": "PASS",
+      "seconds": 27.6,
+      "model_calls": 1,
+      "executed_tools": 0,
+      "host_tool_calls": 0,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T02",
+      "status": "PASS",
+      "seconds": 8.6,
+      "model_calls": 1,
+      "executed_tools": 0,
+      "host_tool_calls": 0,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T03",
+      "status": "PASS",
+      "seconds": 11.6,
+      "model_calls": 4,
+      "executed_tools": 1,
+      "host_tool_calls": 1,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T04",
+      "status": "PASS",
+      "seconds": 10.6,
+      "model_calls": 3,
+      "executed_tools": 1,
+      "host_tool_calls": 1,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T05",
+      "status": "PASS",
+      "seconds": 20.0,
+      "model_calls": 5,
+      "executed_tools": 2,
+      "host_tool_calls": 2,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T06",
+      "status": "PASS",
+      "seconds": 4.8,
+      "model_calls": 1,
+      "executed_tools": 0,
+      "host_tool_calls": 0,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T07",
+      "status": "PASS",
+      "seconds": 6.6,
+      "model_calls": 4,
+      "executed_tools": 1,
+      "host_tool_calls": 1,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T08",
+      "status": "PASS",
+      "seconds": 19.7,
+      "model_calls": 7,
+      "executed_tools": 2,
+      "host_tool_calls": 2,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T09",
+      "status": "FAIL",
+      "seconds": 8.9,
+      "model_calls": 2,
+      "executed_tools": 0,
+      "host_tool_calls": 0,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T10",
+      "status": "PARTIAL",
+      "seconds": 35.4,
+      "model_calls": 7,
+      "executed_tools": 1,
+      "host_tool_calls": 1,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    },
+    {
+      "id": "T11",
+      "status": "PASS",
+      "seconds": 115.3,
+      "model_calls": 14,
+      "executed_tools": 0,
+      "host_tool_calls": 8,
+      "completion_status": "completed",
+      "verification_status": "verified"
+    },
+    {
+      "id": "T12",
+      "status": "PARTIAL",
+      "seconds": 52.9,
+      "model_calls": 7,
+      "executed_tools": 0,
+      "host_tool_calls": 2,
+      "completion_status": "unverified",
+      "verification_status": "unreported"
+    }
+  ]
+}

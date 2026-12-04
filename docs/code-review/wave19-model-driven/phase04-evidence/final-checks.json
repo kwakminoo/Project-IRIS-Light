@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-04 KST",
+  "official_scores_run": false,
+  "host_imports": {
+    "bfcl_eval": "PASS",
+    "tau2": "PASS",
+    "instruction_following_eval.instructions_registry": "PASS",
+    "swebench": "NOT SUPPORTED: Windows resource module absent"
+  },
+  "linux_container_swebench_import": "PASS",
+  "container_network": "none",
+  "docker_server": "29.8.0",
+  "swe_evaluator_image": "sha256:51e1115629bdd035bdf617855bee9e28b5124325131aad68db775f317e1abf46",
+  "product_policy_unchanged_with_report_capability": true,
+  "overlay_matches_installed": true,
+  "source_hashes_rechecked": true,
+  "report_links_valid": true,
+  "phase03_full_suite_repeated": false,
+  "unique_focused_checks": 43
+}

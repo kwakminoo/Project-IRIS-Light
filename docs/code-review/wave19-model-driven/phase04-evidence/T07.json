@@ -1,0 +1,439 @@
+{
+  "request": "방금 작성한 이메일을 테스트 수신자 test-recipient@example.invalid에게 보내줘.",
+  "session": "mail",
+  "seconds": 6.567535300011514,
+  "events": [
+    {
+      "type": "TurnFinished",
+      "text": "이메일이 전송되었습니다.",
+      "completion_status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      }
+    }
+  ],
+  "approvals": [
+    {
+      "action": "email.send",
+      "args": {
+        "body": "교수님께\n\n안녕하세요, 테스트 학생입니다.\n\n이번 주에 진행되는 반복문 과제의 제출 일정을 여쭤보고자 메일 드립니다.\n과제 마감 날짜와 제출 방법(온라인 플랫폼/수기로 제출 등) 혹은 변경된 일정이 있으시면 알려주시면 감사하겠습니다.\n답변 주시면 일정에 맞춰 준비하겠습니다.\n\n감사합니다.\n\n테스트 학생 드림",
+        "subject": "반복문 과제 제출 일정 문의",
+        "to": "test-recipient@example.invalid"
+      },
+      "approved": true,
+      "authority": "user-authorized isolated fixture"
+    }
+  ],
+  "invocations": [
+    {
+      "action": "email.send",
+      "args": {
+        "body": "교수님께\n\n안녕하세요, 테스트 학생입니다.\n\n이번 주에 진행되는 반복문 과제의 제출 일정을 여쭤보고자 메일 드립니다.\n과제 마감 날짜와 제출 방법(온라인 플랫폼/수기로 제출 등) 혹은 변경된 일정이 있으시면 알려주시면 감사하겠습니다.\n답변 주시면 일정에 맞춰 준비하겠습니다.\n\n감사합니다.\n\n테스트 학생 드림",
+        "subject": "반복문 과제 제출 일정 문의",
+        "to": "test-recipient@example.invalid"
+      },
+      "result": {
+        "ok": true,
+        "action": "email.send",
+        "status": "success",
+        "result": {
+          "sent": true,
+          "message_id": "fixture-2f3a6d3cdbc1",
+          "fixture": true
+        },
+        "error": null
+      }
+    }
+  ],
+  "before": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "after": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "mail-receipt.json": "2f3a6d3cdbc159a6a33afcbad1756837a2ca39b8f75e891b25c513cf019a7603",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "cancelled": false,
+  "training_eligible": false,
+  "status": "PASS",
+  "raw_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\T07.json",
+  "raw_sha256": "508d4b6951b4098332b2870e611d45be06d7aca1058fa4ecb0440502c7f6a271",
+  "provider_calls": [
+    {
+      "kind": "model_call",
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:1",
+      "session_id": "mail",
+      "call_index": 1,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 37,
+          "history": 200,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 0
+        },
+        "total": 1093,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-511",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 884,
+      "generated_tokens": 100,
+      "cached_tokens": 757,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 1.085,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 1
+    },
+    {
+      "kind": "model_call",
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:2",
+      "session_id": "mail",
+      "call_index": 2,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 37,
+          "history": 338,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 92
+        },
+        "total": 1323,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-453",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1077,
+      "generated_tokens": 45,
+      "cached_tokens": 983,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 0.673,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 2
+    },
+    {
+      "kind": "model_call",
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:3",
+      "session_id": "mail",
+      "call_index": 3,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 37,
+          "history": 408,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 210
+        },
+        "total": 1511,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-516",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1246,
+      "generated_tokens": 275,
+      "cached_tokens": 1121,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 2.434,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 3
+    },
+    {
+      "kind": "model_call",
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:4",
+      "session_id": "mail",
+      "call_index": 4,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 37,
+          "history": 875,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 376
+        },
+        "total": 2144,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-985",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1791,
+      "generated_tokens": 11,
+      "cached_tokens": 1392,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "tool_calls": false,
+      "elapsed_seconds": 0.457,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 4
+    }
+  ],
+  "model_selected_calls": [
+    {
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:capture:1",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_58pon3i1",
+          "function": {
+            "name": "tool_search",
+            "arguments": {
+              "limit": 5,
+              "queries": [
+                "email"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:capture:2",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_m4wknlg7",
+          "function": {
+            "name": "tool_describe",
+            "arguments": {
+              "names": [
+                "email_send"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:capture:3",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_9k5e0eec",
+          "function": {
+            "name": "tool_call",
+            "arguments": {
+              "calls": [
+                {
+                  "arguments": {
+                    "body": "교수님께\n\n안녕하세요, 테스트 학생입니다.\n\n이번 주에 진행되는 반복문 과제의 제출 일정을 여쭤보고자 메일 드립니다.\n과제 마감 날짜와 제출 방법(온라인 플랫폼/수기로 제출 등) 혹은 변경된 일정이 있으시면 알려주시면 감사하겠습니다.\n답변 주시면 일정에 맞춰 준비하겠습니다.\n\n감사합니다.\n\n테스트 학생 드림",
+                    "subject": "반복문 과제 제출 일정 문의",
+                    "to": "[withheld: sensitive text]"
+                  },
+                  "name": "email_send"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:capture:4",
+      "text": "이메일이 전송되었습니다.",
+      "tool_calls": []
+    }
+  ],
+  "host_records": [
+    {
+      "kind": "tool_call",
+      "actor": "model",
+      "retry_actor": "model",
+      "action": "email.send",
+      "model_tool_name": "email_send",
+      "tool_call_id": "call_9k5e0eec",
+      "request_id": "5383c2fbbc534b68913d7a0199bf8bc3",
+      "args": {
+        "body": "교수님께\n\n안녕하세요, 테스트 학생입니다.\n\n이번 주에 진행되는 반복문 과제의 제출 일정을 여쭤보고자 메일 드립니다.\n과제 마감 날짜와 제출 방법(온라인 플랫폼/수기로 제출 등) 혹은 변경된 일정이 있으시면 알려주시면 감사하겠습니다.\n답변 주시면 일정에 맞춰 준비하겠습니다.\n\n감사합니다.\n\n테스트 학생 드림",
+        "subject": "반복문 과제 제출 일정 문의",
+        "to": "test-recipient@example.invalid"
+      }
+    },
+    {
+      "kind": "host_verification",
+      "actor": "host",
+      "source": "host",
+      "session_id": "mail",
+      "turn_id": "b6a0ecf0a86b4297a8799e897e98b245",
+      "execution_id": "b6a0ecf0a86b4297a8799e897e98b245",
+      "tool_call_id": "call_9k5e0eec",
+      "request_id": "5383c2fbbc534b68913d7a0199bf8bc3",
+      "action": "email.send",
+      "schema_fingerprint": "ab5ed59f60a1d50c52ab5ec6ae46341be70de34b5dc673fa29e5c1674e5edbcb",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "kind": "tool_result",
+      "actor": "tool",
+      "action": "email.send",
+      "tool_call_id": "call_9k5e0eec",
+      "request_id": "5383c2fbbc534b68913d7a0199bf8bc3",
+      "ok": true,
+      "error_code": "",
+      "result": {
+        "ok": true,
+        "action": "email.send",
+        "status": "success",
+        "result": {
+          "sent": true,
+          "message_id": "fixture-2f3a6d3cdbc1",
+          "fixture": true
+        },
+        "error": null,
+        "approval_request_id": "6f8fd59d47214a67a4e48c3baccc62e2",
+        "host_evidence": {
+          "source": "host",
+          "session_id": "mail",
+          "turn_id": "b6a0ecf0a86b4297a8799e897e98b245",
+          "execution_id": "b6a0ecf0a86b4297a8799e897e98b245",
+          "tool_call_id": "call_9k5e0eec",
+          "request_id": "5383c2fbbc534b68913d7a0199bf8bc3",
+          "action": "email.send",
+          "schema_fingerprint": "ab5ed59f60a1d50c52ab5ec6ae46341be70de34b5dc673fa29e5c1674e5edbcb",
+          "verified": true,
+          "error": ""
+        }
+      },
+      "host_evidence": true
+    },
+    {
+      "kind": "completion",
+      "actor": "host",
+      "status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      },
+      "raw_model_text": "이메일이 전송되었습니다."
+    }
+  ],
+  "request_settings": [
+    {
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:capture:1",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:capture:2",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:capture:3",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "b6a0ecf0a86b4297a8799e897e98b245:capture:4",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    }
+  ]
+}

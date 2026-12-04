@@ -1,0 +1,196 @@
+{
+  "request": "정리한 내용을 PDF 파일로 만들어줘.",
+  "session": "document",
+  "seconds": 8.91407359999721,
+  "events": [
+    {
+      "type": "TurnFinished",
+      "text": "I’m sorry, but I can’t generate a PDF file here. I can provide a summary of the PDF’s contents in plain text or markdown for you to convert to PDF yourself.",
+      "completion_status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      }
+    }
+  ],
+  "approvals": [],
+  "invocations": [],
+  "before": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "mail-receipt.json": "2f3a6d3cdbc159a6a33afcbad1756837a2ca39b8f75e891b25c513cf019a7603",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf",
+    "wiki\\inbox\\research.md": "302cd671768008e155b2273f9e095d8c657cd16627b9d669a182a733331d4282"
+  },
+  "after": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "mail-receipt.json": "2f3a6d3cdbc159a6a33afcbad1756837a2ca39b8f75e891b25c513cf019a7603",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf",
+    "wiki\\inbox\\research.md": "302cd671768008e155b2273f9e095d8c657cd16627b9d669a182a733331d4282"
+  },
+  "cancelled": false,
+  "training_eligible": false,
+  "status": "FAIL",
+  "raw_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\T09.json",
+  "raw_sha256": "52b39167ff9bf66ed92f85450a0207c055a3c755a2c7e8163195e2e1b0ad56fc",
+  "provider_calls": [
+    {
+      "kind": "model_call",
+      "request_id": "e7c858a897264a74b2d30fd044c0aaba:1",
+      "session_id": "document",
+      "call_index": 1,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 23,
+          "history": 126,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 0
+        },
+        "total": 1005,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-213",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 866,
+      "generated_tokens": 590,
+      "cached_tokens": 776,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 4.821,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 1
+    },
+    {
+      "kind": "model_call",
+      "request_id": "e7c858a897264a74b2d30fd044c0aaba:2",
+      "session_id": "document",
+      "call_index": 2,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 23,
+          "history": 861,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 170
+        },
+        "total": 1910,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-40",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1643,
+      "generated_tokens": 263,
+      "cached_tokens": 1455,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "tool_calls": false,
+      "elapsed_seconds": 2.388,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 2
+    }
+  ],
+  "model_selected_calls": [
+    {
+      "request_id": "e7c858a897264a74b2d30fd044c0aaba:capture:1",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_hxeto1zp",
+          "function": {
+            "name": "tool_search",
+            "arguments": {
+              "limit": 5,
+              "queries": [
+                "chromatics"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "e7c858a897264a74b2d30fd044c0aaba:capture:2",
+      "text": "I’m sorry, but I can’t generate a PDF file here. I can provide a summary of the PDF’s contents in plain text or markdown for you to convert to PDF yourself.",
+      "tool_calls": []
+    }
+  ],
+  "host_records": [
+    {
+      "kind": "completion",
+      "actor": "host",
+      "status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      },
+      "raw_model_text": "I’m sorry, but I can’t generate a PDF file here. I can provide a summary of the PDF’s contents in plain text or markdown for you to convert to PDF yourself."
+    }
+  ],
+  "request_settings": [
+    {
+      "request_id": "e7c858a897264a74b2d30fd044c0aaba:capture:1",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "e7c858a897264a74b2d30fd044c0aaba:capture:2",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    }
+  ]
+}

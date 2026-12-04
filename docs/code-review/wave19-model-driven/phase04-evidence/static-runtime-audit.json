@@ -1,0 +1,3900 @@
+{
+  "head": "8b12ed586dd9041cd453bdd4050c247e5a2c5134",
+  "selected_functions": 185,
+  "definitions_removed": 73,
+  "definitions_retained": 112,
+  "historical_predicates": 967,
+  "rule_categories": {
+    "Semantic Decision": 30,
+    "Implicit Execution": 10,
+    "Technical Parsing": 8,
+    "Legacy / Unreachable": 7,
+    "Deterministic Validation": 17
+  },
+  "rows": [
+    {
+      "path": "iris/benchmark/agent_worker.py",
+      "qualified_name": "main",
+      "before_line": 11,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 11,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/engine/_sidecar_main.py",
+      "qualified_name": "_run_agent_turn",
+      "before_line": 1327,
+      "before_predicates": 35,
+      "before_leaves": 43,
+      "after_line": 1312,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/engine/diagram_tool_nudge.py",
+      "qualified_name": "looks_like_html_diagram_misuse",
+      "before_line": 55,
+      "before_predicates": 4,
+      "before_leaves": 7,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/diagram_tool_nudge.py",
+      "qualified_name": "DiagramToolNudge.observe",
+      "before_line": 83,
+      "before_predicates": 3,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/diagram_tool_nudge.py",
+      "qualified_name": "append_hint_to_last_tool_result",
+      "before_line": 97,
+      "before_predicates": 6,
+      "before_leaves": 6,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/runtime.py",
+      "qualified_name": "_explicit_completion_requirement",
+      "before_line": 114,
+      "before_predicates": 10,
+      "before_leaves": 19,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/runtime.py",
+      "qualified_name": "_missing_completion_evidence",
+      "before_line": 161,
+      "before_predicates": 34,
+      "before_leaves": 70,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/runtime.py",
+      "qualified_name": "_restore_grounded_hyphens",
+      "before_line": 248,
+      "before_predicates": 5,
+      "before_leaves": 8,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/runtime.py",
+      "qualified_name": "Engine._reply_to_tool_request",
+      "before_line": 806,
+      "before_predicates": 61,
+      "before_leaves": 124,
+      "after_line": 658,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/engine/runtime.py",
+      "qualified_name": "Engine._read_turn_events",
+      "before_line": 1106,
+      "before_predicates": 40,
+      "before_leaves": 53,
+      "after_line": 913,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/engine/shell_assist_nudge.py",
+      "qualified_name": "result_is_shell_success",
+      "before_line": 68,
+      "before_predicates": 7,
+      "before_leaves": 7,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/shell_assist_nudge.py",
+      "qualified_name": "looks_like_shell_assist_target",
+      "before_line": 89,
+      "before_predicates": 4,
+      "before_leaves": 4,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/shell_assist_nudge.py",
+      "qualified_name": "ShellAssistNudge.observe",
+      "before_line": 113,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/tool_error_budget.py",
+      "qualified_name": "ToolErrorBudget.observe",
+      "before_line": 49,
+      "before_predicates": 4,
+      "before_leaves": 4,
+      "after_line": 49,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/engine/tool_surface.py",
+      "qualified_name": "selection_request",
+      "before_line": 128,
+      "before_predicates": 3,
+      "before_leaves": 5,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/engine/tool_surface.py",
+      "qualified_name": "assemble_iris_model_tools",
+      "before_line": 140,
+      "before_predicates": 32,
+      "before_leaves": 57,
+      "after_line": 104,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/engine/tool_surface.py",
+      "qualified_name": "_string_list",
+      "before_line": 266,
+      "before_predicates": 5,
+      "before_leaves": 6,
+      "after_line": 150,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/engine/tool_surface.py",
+      "qualified_name": "_search_deferred",
+      "before_line": 283,
+      "before_predicates": 7,
+      "before_leaves": 8,
+      "after_line": 167,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/engine/tool_surface.py",
+      "qualified_name": "dispatch_iris_bridge",
+      "before_line": 300,
+      "before_predicates": 13,
+      "before_leaves": 14,
+      "after_line": 184,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/answer_grounding.py",
+      "qualified_name": "classify_turn",
+      "before_line": 36,
+      "before_predicates": 4,
+      "before_leaves": 7,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/answer_grounding.py",
+      "qualified_name": "turn_has_grounding_material",
+      "before_line": 49,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/answer_grounding.py",
+      "qualified_name": "wants_wiki_lookup",
+      "before_line": 58,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/answer_grounding.py",
+      "qualified_name": "wants_iris_structure",
+      "before_line": 65,
+      "before_predicates": 3,
+      "before_leaves": 5,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/answer_grounding.py",
+      "qualified_name": "today_search",
+      "before_line": 98,
+      "before_predicates": 3,
+      "before_leaves": 3,
+      "after_line": 27,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/answer_grounding.py",
+      "qualified_name": "material_from_history",
+      "before_line": 114,
+      "before_predicates": 3,
+      "before_leaves": 4,
+      "after_line": 43,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/answer_grounding.py",
+      "qualified_name": "settle_grounded_answer",
+      "before_line": 130,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/material_excerpt.py",
+      "qualified_name": "_classify",
+      "before_line": 37,
+      "before_predicates": 7,
+      "before_leaves": 8,
+      "after_line": 36,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/material_excerpt.py",
+      "qualified_name": "_resolve_raw",
+      "before_line": 66,
+      "before_predicates": 4,
+      "before_leaves": 5,
+      "after_line": 65,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/material_excerpt.py",
+      "qualified_name": "collect_sources",
+      "before_line": 86,
+      "before_predicates": 5,
+      "before_leaves": 6,
+      "after_line": 85,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/material_excerpt.py",
+      "qualified_name": "turn_should_read_materials",
+      "before_line": 140,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/material_excerpt.py",
+      "qualified_name": "_section_folder",
+      "before_line": 177,
+      "before_predicates": 3,
+      "before_leaves": 4,
+      "after_line": 157,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/material_excerpt.py",
+      "qualified_name": "_one_section",
+      "before_line": 205,
+      "before_predicates": 5,
+      "before_leaves": 5,
+      "after_line": 185,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/material_excerpt.py",
+      "qualified_name": "build_material_block",
+      "before_line": 230,
+      "before_predicates": 3,
+      "before_leaves": 3,
+      "after_line": 210,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/pdf_export.py",
+      "qualified_name": "is_pdf_save_intent",
+      "before_line": 45,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 45,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/pdf_export.py",
+      "qualified_name": "output_path_for",
+      "before_line": 56,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 56,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/pdf_export.py",
+      "qualified_name": "verify_pdf_file",
+      "before_line": 126,
+      "before_predicates": 2,
+      "before_leaves": 3,
+      "after_line": 126,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/pdf_export.py",
+      "qualified_name": "save_pdf",
+      "before_line": 151,
+      "before_predicates": 14,
+      "before_leaves": 15,
+      "after_line": 151,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/wiki_claim.py",
+      "qualified_name": "relocate_goal",
+      "before_line": 6,
+      "before_predicates": 1,
+      "before_leaves": 2,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_claim.py",
+      "qualified_name": "wiki_work_goal",
+      "before_line": 16,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_claim.py",
+      "qualified_name": "settle_wiki_claim",
+      "before_line": 28,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_classify.py",
+      "qualified_name": "_best",
+      "before_line": 73,
+      "before_predicates": 3,
+      "before_leaves": 4,
+      "after_line": 73,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/wiki_classify.py",
+      "qualified_name": "_from_model",
+      "before_line": 162,
+      "before_predicates": 5,
+      "before_leaves": 6,
+      "after_line": 162,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/wiki_classify.py",
+      "qualified_name": "classify_note",
+      "before_line": 187,
+      "before_predicates": 11,
+      "before_leaves": 11,
+      "after_line": 187,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "_wants_summary",
+      "before_line": 52,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "_wants_translate",
+      "before_line": 56,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "_wants_replace_only",
+      "before_line": 60,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "_wants_keep",
+      "before_line": 67,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "_wants_delete",
+      "before_line": 73,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "_wants_list",
+      "before_line": 85,
+      "before_predicates": 1,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "_wants_open_note",
+      "before_line": 91,
+      "before_predicates": 3,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "_wants_create",
+      "before_line": 101,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_command.py",
+      "qualified_name": "parse_wiki_command",
+      "before_line": 170,
+      "before_predicates": 12,
+      "before_leaves": 20,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_filing.py",
+      "qualified_name": "_explicit_rel",
+      "before_line": 38,
+      "before_predicates": 3,
+      "before_leaves": 5,
+      "after_line": 38,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/wiki_filing.py",
+      "qualified_name": "file_user_note",
+      "before_line": 50,
+      "before_predicates": 6,
+      "before_leaves": 6,
+      "after_line": 48,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/wiki_filing.py",
+      "qualified_name": "open_classifier",
+      "before_line": 106,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 92,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/wiki_filing.py",
+      "qualified_name": "filing_kwargs",
+      "before_line": 134,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 108,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/knowledge/wiki_save_intent.py",
+      "qualified_name": "is_wiki_save_intent",
+      "before_line": 59,
+      "before_predicates": 3,
+      "before_leaves": 7,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_save_intent.py",
+      "qualified_name": "wants_summarize",
+      "before_line": 71,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_save_intent.py",
+      "qualified_name": "parse_wiki_save_request",
+      "before_line": 125,
+      "before_predicates": 7,
+      "before_leaves": 9,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_save_intent.py",
+      "qualified_name": "keep_wiki_batch",
+      "before_line": 173,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_save_intent.py",
+      "qualified_name": "followup_wiki_save",
+      "before_line": 181,
+      "before_predicates": 2,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/knowledge/wiki_save_intent.py",
+      "qualified_name": "reject_attachment_rewrite",
+      "before_line": 203,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/learning/skill_router.py",
+      "qualified_name": "_app_bonus",
+      "before_line": 52,
+      "before_predicates": 2,
+      "before_leaves": 3,
+      "after_line": 52,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/learning/skill_router.py",
+      "qualified_name": "extract_values",
+      "before_line": 64,
+      "before_predicates": 4,
+      "before_leaves": 4,
+      "after_line": 64,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/learning/skill_router.py",
+      "qualified_name": "match_skill",
+      "before_line": 83,
+      "before_predicates": 5,
+      "before_leaves": 9,
+      "after_line": 83,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/mcp/native_manager.py",
+      "qualified_name": "NativeMCPManager.invoke_binding",
+      "before_line": 189,
+      "before_predicates": 14,
+      "before_leaves": 18,
+      "after_line": 189,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/mcp/native_manager.py",
+      "qualified_name": "_validate_arguments",
+      "before_line": 492,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 492,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/mcp/native_manager.py",
+      "qualified_name": "_operate",
+      "before_line": 511,
+      "before_predicates": 19,
+      "before_leaves": 22,
+      "after_line": 511,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/agent_local_gate.py",
+      "qualified_name": "iris_agent_owns_local_intents",
+      "before_line": 6,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 6,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/attachment_context.py",
+      "qualified_name": "query_terms",
+      "before_line": 235,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 235,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/attachment_context.py",
+      "qualified_name": "_relevant_chunks",
+      "before_line": 285,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 285,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/chat_context.py",
+      "qualified_name": "task_state",
+      "before_line": 53,
+      "before_predicates": 3,
+      "before_leaves": 6,
+      "after_line": 53,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/chat_context.py",
+      "qualified_name": "_summary",
+      "before_line": 120,
+      "before_predicates": 4,
+      "before_leaves": 5,
+      "after_line": 120,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/chat_context.py",
+      "qualified_name": "compact",
+      "before_line": 186,
+      "before_predicates": 14,
+      "before_leaves": 22,
+      "after_line": 186,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/todo_evidence_ledger.py",
+      "qualified_name": "HostEvidenceLedger.mint",
+      "before_line": 34,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 34,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/todo_evidence_ledger.py",
+      "qualified_name": "HostEvidenceLedger.verify",
+      "before_line": 57,
+      "before_predicates": 6,
+      "before_leaves": 8,
+      "after_line": 57,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/todo_evidence_ledger.py",
+      "qualified_name": "HostEvidenceLedger.consume",
+      "before_line": 80,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 80,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/todo_evidence_ledger.py",
+      "qualified_name": "HostEvidenceLedger._checked",
+      "before_line": 85,
+      "before_predicates": 4,
+      "before_leaves": 6,
+      "after_line": 85,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/tool_force.py",
+      "qualified_name": "tool_activity",
+      "before_line": 40,
+      "before_predicates": 4,
+      "before_leaves": 5,
+      "after_line": 26,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/tool_force.py",
+      "qualified_name": "is_exit_tool_name",
+      "before_line": 59,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 43,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/tool_force.py",
+      "qualified_name": "side_effect_goal",
+      "before_line": 63,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/tool_force.py",
+      "qualified_name": "unwrap_respond_payload",
+      "before_line": 70,
+      "before_predicates": 10,
+      "before_leaves": 12,
+      "after_line": 47,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/tool_force.py",
+      "qualified_name": "exit_tool_only",
+      "before_line": 94,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/tool_force.py",
+      "qualified_name": "honesty_rejects_side_effect_success",
+      "before_line": 99,
+      "before_predicates": 3,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/turn_followthrough.py",
+      "qualified_name": "counts_as_tool_ok",
+      "before_line": 65,
+      "before_predicates": 5,
+      "before_leaves": 8,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/turn_followthrough.py",
+      "qualified_name": "decide_followthrough",
+      "before_line": 84,
+      "before_predicates": 7,
+      "before_leaves": 16,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/turn_followthrough.py",
+      "qualified_name": "_asks_choice",
+      "before_line": 118,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/turn_followthrough.py",
+      "qualified_name": "_promises_more",
+      "before_line": 124,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/turn_followthrough.py",
+      "qualified_name": "_wiki_save_goal",
+      "before_line": 134,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/turn_followthrough.py",
+      "qualified_name": "_relocate_goal",
+      "before_line": 140,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/turn_followthrough.py",
+      "qualified_name": "_claims_done",
+      "before_line": 146,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/turn_verify.py",
+      "qualified_name": "verify_file_create_turn",
+      "before_line": 50,
+      "before_predicates": 8,
+      "before_leaves": 11,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/runtime/user_turn_dispatcher.py",
+      "qualified_name": "UserTurnDispatcher.submit",
+      "before_line": 61,
+      "before_predicates": 5,
+      "before_leaves": 7,
+      "after_line": 61,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/user_turn_dispatcher.py",
+      "qualified_name": "UserTurnDispatcher.finish_active_turn",
+      "before_line": 90,
+      "before_predicates": 4,
+      "before_leaves": 4,
+      "after_line": 90,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/user_turn_dispatcher.py",
+      "qualified_name": "UserTurnDispatcher._enqueue",
+      "before_line": 129,
+      "before_predicates": 4,
+      "before_leaves": 5,
+      "after_line": 129,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/user_turn_dispatcher.py",
+      "qualified_name": "UserTurnDispatcher._promote",
+      "before_line": 143,
+      "before_predicates": 2,
+      "before_leaves": 5,
+      "after_line": 143,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/voice_intents.py",
+      "qualified_name": "normalize",
+      "before_line": 234,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 234,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/voice_intents.py",
+      "qualified_name": "allowed_intents",
+      "before_line": 292,
+      "before_predicates": 1,
+      "before_leaves": 2,
+      "after_line": 292,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/voice_intents.py",
+      "qualified_name": "prompts_for",
+      "before_line": 302,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 302,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/voice_intents.py",
+      "qualified_name": "_match_spec",
+      "before_line": 311,
+      "before_predicates": 9,
+      "before_leaves": 12,
+      "after_line": 311,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/runtime/voice_intents.py",
+      "qualified_name": "match_intent",
+      "before_line": 353,
+      "before_predicates": 4,
+      "before_leaves": 5,
+      "after_line": 353,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/storage/execution_history.py",
+      "qualified_name": "ExecutionHistory.event",
+      "before_line": 174,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 174,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/storage/execution_history.py",
+      "qualified_name": "ExecutionHistory.finish",
+      "before_line": 204,
+      "before_predicates": 2,
+      "before_leaves": 3,
+      "after_line": 204,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/storage/execution_history.py",
+      "qualified_name": "ExecutionHistory.finish.finish",
+      "before_line": 211,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 211,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/control_surface.py",
+      "qualified_name": "ActionRegistry.invoke",
+      "before_line": 342,
+      "before_predicates": 16,
+      "before_leaves": 19,
+      "after_line": 342,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/github_extension_install.py",
+      "qualified_name": "parse_extension_request",
+      "before_line": 114,
+      "before_predicates": 5,
+      "before_leaves": 17,
+      "after_line": 114,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/github_extension_install.py",
+      "qualified_name": "parse_secret_reply",
+      "before_line": 140,
+      "before_predicates": 6,
+      "before_leaves": 11,
+      "after_line": 140,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/github_extension_install.py",
+      "qualified_name": "parse_dir_reply",
+      "before_line": 165,
+      "before_predicates": 3,
+      "before_leaves": 5,
+      "after_line": 165,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/github_extension_install.py",
+      "qualified_name": "_mcp_specs",
+      "before_line": 1018,
+      "before_predicates": 14,
+      "before_leaves": 16,
+      "after_line": 1018,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/github_extension_install.py",
+      "qualified_name": "_spec_from_readme",
+      "before_line": 1144,
+      "before_predicates": 7,
+      "before_leaves": 11,
+      "after_line": 1144,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/github_extension_install.py",
+      "qualified_name": "_readme_requires_dir",
+      "before_line": 1176,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 1176,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/github_extension_install.py",
+      "qualified_name": "_spec_from_block",
+      "before_line": 1186,
+      "before_predicates": 7,
+      "before_leaves": 7,
+      "after_line": 1181,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/iris_agent_memory_nudge.py",
+      "qualified_name": "_nudge_block",
+      "before_line": 110,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 37,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/iris_agent_memory_nudge.py",
+      "qualified_name": "ensure_memory_nudge",
+      "before_line": 145,
+      "before_predicates": 5,
+      "before_leaves": 67,
+      "after_line": 72,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/iris_agent_tool_choice.py",
+      "qualified_name": "apply_iris_agent_tool_choice_overlay",
+      "before_line": 199,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 199,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/iris_agent_tool_choice.py",
+      "qualified_name": "iris_tool_force_policy",
+      "before_line": 306,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 306,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/native_gateway.py",
+      "qualified_name": "NativeGateway.authorize",
+      "before_line": 86,
+      "before_predicates": 5,
+      "before_leaves": 8,
+      "after_line": 86,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/native_gateway.py",
+      "qualified_name": "NativeGateway.approval",
+      "before_line": 224,
+      "before_predicates": 5,
+      "before_leaves": 11,
+      "after_line": 224,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/native_gateway.py",
+      "qualified_name": "NativeGateway._execute",
+      "before_line": 389,
+      "before_predicates": 13,
+      "before_leaves": 14,
+      "after_line": 389,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "find_similar_projects",
+      "before_line": 75,
+      "before_predicates": 10,
+      "before_leaves": 19,
+      "after_line": 75,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "pick_similar_project",
+      "before_line": 146,
+      "before_predicates": 4,
+      "before_leaves": 5,
+      "after_line": 132,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "resolve_under_root",
+      "before_line": 260,
+      "before_predicates": 3,
+      "before_leaves": 4,
+      "after_line": 246,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "is_run_request",
+      "before_line": 330,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 316,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "default_generated_rel_path",
+      "before_line": 446,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 432,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "dangerous_delete_reason",
+      "before_line": 465,
+      "before_predicates": 9,
+      "before_leaves": 14,
+      "after_line": 451,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "resolve_delete_target",
+      "before_line": 507,
+      "before_predicates": 11,
+      "before_leaves": 12,
+      "after_line": 493,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "plan_run",
+      "before_line": 1113,
+      "before_predicates": 2,
+      "before_leaves": 4,
+      "after_line": 1099,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/system/project_ops.py",
+      "qualified_name": "build_run_command",
+      "before_line": 1130,
+      "before_predicates": 10,
+      "before_leaves": 12,
+      "after_line": 1116,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "contains_completion_claim",
+      "before_line": 72,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "turn_write_evidence",
+      "before_line": 76,
+      "before_predicates": 3,
+      "before_leaves": 4,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "file_create_goal",
+      "before_line": 92,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "requires_file_execution",
+      "before_line": 96,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "named_rel_paths",
+      "before_line": 105,
+      "before_predicates": 2,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "plan_local_file_writes",
+      "before_line": 141,
+      "before_predicates": 5,
+      "before_leaves": 6,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "verified_write_path",
+      "before_line": 172,
+      "before_predicates": 5,
+      "before_leaves": 7,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "settle_completion_claim",
+      "before_line": 199,
+      "before_predicates": 3,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "image_write_request",
+      "before_line": 228,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "prepare_image_code_pipe",
+      "before_line": 278,
+      "before_predicates": 5,
+      "before_leaves": 7,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "commit_extracted_code",
+      "before_line": 327,
+      "before_predicates": 2,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/file_write_claim.py",
+      "qualified_name": "apply_image_code_pipe",
+      "before_line": 344,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/name_plan.py",
+      "qualified_name": "infer_english_stem",
+      "before_line": 133,
+      "before_predicates": 7,
+      "before_leaves": 7,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/name_plan.py",
+      "qualified_name": "resolve_create_rel_path",
+      "before_line": 162,
+      "before_predicates": 4,
+      "before_leaves": 4,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/no_toolcalls_gate.py",
+      "qualified_name": "tool_intent_utterance",
+      "before_line": 51,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/chat/no_toolcalls_gate.py",
+      "qualified_name": "turn_notice",
+      "before_line": 59,
+      "before_predicates": 4,
+      "before_leaves": 5,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/wiki_turn.py",
+      "qualified_name": "wiki_requests_go_to_hermes",
+      "before_line": 12,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/wiki_turn.py",
+      "qualified_name": "local_document_wiki_save_enabled",
+      "before_line": 17,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/wiki_turn.py",
+      "qualified_name": "try_wiki_command",
+      "before_line": 22,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/wiki_turn.py",
+      "qualified_name": "_start",
+      "before_line": 181,
+      "before_predicates": 3,
+      "before_leaves": 4,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "is_pinned_status_question",
+      "before_line": 277,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 274,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._start_wiki_import_async",
+      "before_line": 4526,
+      "before_predicates": 7,
+      "before_leaves": 9,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._try_local_extension_install",
+      "before_line": 4631,
+      "before_predicates": 11,
+      "before_leaves": 13,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._try_local_pinned_status",
+      "before_line": 4779,
+      "before_predicates": 3,
+      "before_leaves": 3,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._try_local_skill_run",
+      "before_line": 4800,
+      "before_predicates": 5,
+      "before_leaves": 6,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._try_local_wiki_save",
+      "before_line": 4881,
+      "before_predicates": 14,
+      "before_leaves": 18,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._try_local_pdf_save",
+      "before_line": 4988,
+      "before_predicates": 6,
+      "before_leaves": 9,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._with_past_chats",
+      "before_line": 5511,
+      "before_predicates": 3,
+      "before_leaves": 7,
+      "after_line": 4933,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._should_dedupe_voice_text",
+      "before_line": 7342,
+      "before_predicates": 3,
+      "before_leaves": 6,
+      "after_line": 6240,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._strip_wake_word",
+      "before_line": 7355,
+      "before_predicates": 2,
+      "before_leaves": 2,
+      "after_line": 6253,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._is_self_echo_transcript",
+      "before_line": 7367,
+      "before_predicates": 4,
+      "before_leaves": 6,
+      "after_line": 6265,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._is_voice_stop_intent",
+      "before_line": 7410,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 6308,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._submit_voice_turn",
+      "before_line": 7421,
+      "before_predicates": 14,
+      "before_leaves": 18,
+      "after_line": 6319,
+      "definition_removed": false
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._try_local_ide_control",
+      "before_line": 9312,
+      "before_predicates": 4,
+      "before_leaves": 4,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._try_local_workspace_control",
+      "before_line": 9356,
+      "before_predicates": 8,
+      "before_leaves": 8,
+      "after_line": null,
+      "definition_removed": true
+    },
+    {
+      "path": "iris/ui/window/main_window.py",
+      "qualified_name": "MainWindow._chat_messages_with_project_context",
+      "before_line": 9492,
+      "before_predicates": 22,
+      "before_leaves": 30,
+      "after_line": 8246,
+      "definition_removed": false
+    },
+    {
+      "path": "services/voice_runtime/tone_router.py",
+      "qualified_name": "classify_text_tone",
+      "before_line": 156,
+      "before_predicates": 7,
+      "before_leaves": 10,
+      "after_line": 156,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+      "qualified_name": "repair_tool_call",
+      "before_line": 2591,
+      "before_predicates": 8,
+      "before_leaves": 9,
+      "after_line": 2591,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+      "qualified_name": "looks_like_codex_intermediate_ack",
+      "before_line": 3168,
+      "before_predicates": 13,
+      "before_leaves": 18,
+      "after_line": 3168,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+      "qualified_name": "looks_like_degenerate_final",
+      "before_line": 3341,
+      "before_predicates": 4,
+      "before_leaves": 9,
+      "after_line": 3341,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+      "qualified_name": "trailing_continue_intent",
+      "before_line": 3389,
+      "before_predicates": 1,
+      "before_leaves": 2,
+      "after_line": 3389,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+      "qualified_name": "promoted_reasoning_announces_action",
+      "before_line": 3423,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 3423,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+      "qualified_name": "intent_ack_continuation_mode",
+      "before_line": 3439,
+      "before_predicates": 6,
+      "before_leaves": 10,
+      "after_line": 3439,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/memory_provider.py",
+      "qualified_name": "is_trivial_prompt",
+      "before_line": 75,
+      "before_predicates": 1,
+      "before_leaves": 2,
+      "after_line": 75,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/skill_preprocessing.py",
+      "qualified_name": "run_inline_shell",
+      "before_line": 47,
+      "before_predicates": 5,
+      "before_leaves": 7,
+      "after_line": 47,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/skill_preprocessing.py",
+      "qualified_name": "expand_inline_shell",
+      "before_line": 89,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 89,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/skill_preprocessing.py",
+      "qualified_name": "preprocess_skill_content",
+      "before_line": 142,
+      "before_predicates": 4,
+      "before_leaves": 5,
+      "after_line": 142,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/turn_final_response.py",
+      "qualified_name": "finish_text_response",
+      "before_line": 71,
+      "before_predicates": 24,
+      "before_leaves": 41,
+      "after_line": 71,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/turn_stop_gates.py",
+      "qualified_name": "_verify_on_stop_nudge",
+      "before_line": 36,
+      "before_predicates": 1,
+      "before_leaves": 1,
+      "after_line": 36,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/turn_stop_gates.py",
+      "qualified_name": "_pre_verify_nudge",
+      "before_line": 53,
+      "before_predicates": 2,
+      "before_leaves": 4,
+      "after_line": 53,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/turn_stop_gates.py",
+      "qualified_name": "_kanban_stop_nudge",
+      "before_line": 80,
+      "before_predicates": 0,
+      "before_leaves": 0,
+      "after_line": 80,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/turn_stop_gates.py",
+      "qualified_name": "_late_lsp_verdicts",
+      "before_line": 98,
+      "before_predicates": 2,
+      "before_leaves": 3,
+      "after_line": 98,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/verification_evidence.py",
+      "qualified_name": "classify_verification_command",
+      "before_line": 551,
+      "before_predicates": 2,
+      "before_leaves": 3,
+      "after_line": 551,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/verification_evidence.py",
+      "qualified_name": "record_terminal_result",
+      "before_line": 598,
+      "before_predicates": 5,
+      "before_leaves": 7,
+      "after_line": 598,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/verification_evidence.py",
+      "qualified_name": "verification_status",
+      "before_line": 763,
+      "before_predicates": 8,
+      "before_leaves": 9,
+      "after_line": 763,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/agent/voice_turn_route.py",
+      "qualified_name": "begin_voice_turn_route",
+      "before_line": 134,
+      "before_predicates": 8,
+      "before_leaves": 10,
+      "after_line": 134,
+      "definition_removed": false
+    },
+    {
+      "path": "vendor/iris-agent-core/gateway/run_goals.py",
+      "qualified_name": "GatewayGoalsMixin._post_turn_goal_continuation",
+      "before_line": 301,
+      "before_predicates": 5,
+      "before_leaves": 10,
+      "after_line": 301,
+      "definition_removed": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R01-C01",
+          "뉴스/arxiv → browse"
+        ],
+        [
+          "R01-C02",
+          "날씨·시세·오늘 → today (코드/계산 제외)"
+        ],
+        [
+          "R01-C03",
+          "자료·이력 → stored"
+        ],
+        [
+          "R01-C04",
+          "위키 저장 → action"
+        ],
+        [
+          "R01-C05",
+          "위키 읽기와 저장 분리"
+        ],
+        [
+          "R01-C06",
+          "Iris 구조 표현과 어떻게 조합"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/answer_grounding.py",
+          "classify_turn"
+        ],
+        [
+          "iris/knowledge/answer_grounding.py",
+          "turn_has_grounding_material"
+        ],
+        [
+          "iris/knowledge/answer_grounding.py",
+          "wants_wiki_lookup"
+        ],
+        [
+          "iris/knowledge/answer_grounding.py",
+          "wants_iris_structure"
+        ]
+      ]
+    },
+    {
+      "id": "R02",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R02-C01",
+          "뉴스/속보 포함 → google_news"
+        ],
+        [
+          "R02-C02",
+          "기타 today → google"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/answer_grounding.py",
+          "today_search"
+        ]
+      ]
+    },
+    {
+      "id": "R03",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R03-C01",
+          "today/wiki/iris 중 하나 → 사전 검색"
+        ],
+        [
+          "R03-C02",
+          "자료 존재 → stored 보정"
+        ],
+        [
+          "R03-C03",
+          "타임아웃 → 위키 키워드 fallback"
+        ],
+        [
+          "R03-C04",
+          "wanted=False → 이전대화 자동검색 비활성"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._with_past_chats"
+        ]
+      ]
+    },
+    {
+      "id": "R04",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R04-C01",
+          "위키저장/PDF저장 의도 → 제외"
+        ],
+        [
+          "R04-C02",
+          "첨부/@path/URL → 자동 읽기"
+        ],
+        [
+          "R04-C03",
+          "폴더 → 목록40·첫3파일"
+        ],
+        [
+          "R04-C04",
+          "URL → fetch"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/material_excerpt.py",
+          "turn_should_read_materials"
+        ],
+        [
+          "iris/knowledge/material_excerpt.py",
+          "_section_folder"
+        ],
+        [
+          "iris/knowledge/material_excerpt.py",
+          "_one_section"
+        ],
+        [
+          "iris/knowledge/material_excerpt.py",
+          "build_material_block"
+        ]
+      ]
+    },
+    {
+      "id": "R05",
+      "category": "Technical Parsing",
+      "conditions": [
+        [
+          "R05-C01",
+          "경로 존재/파일형/URL 구분"
+        ],
+        [
+          "R05-C02",
+          "source 최대6·URL최대3"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/material_excerpt.py",
+          "_classify"
+        ],
+        [
+          "iris/knowledge/material_excerpt.py",
+          "_resolve_raw"
+        ],
+        [
+          "iris/knowledge/material_excerpt.py",
+          "collect_sources"
+        ]
+      ]
+    },
+    {
+      "id": "R06",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R06-C01",
+          "위키+저장 또는 첨부+(저장/위키)"
+        ],
+        [
+          "R06-C02",
+          "요약/정리 → summarize"
+        ],
+        [
+          "R06-C03",
+          "본문 참조표현 → 직전 assistant"
+        ],
+        [
+          "R06-C04",
+          "키워드 → batch 유지"
+        ],
+        [
+          "R06-C05",
+          "pending+빈문장+새첨부 → 이전저장 재개"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/wiki_save_intent.py",
+          "is_wiki_save_intent"
+        ],
+        [
+          "iris/knowledge/wiki_save_intent.py",
+          "wants_summarize"
+        ],
+        [
+          "iris/knowledge/wiki_save_intent.py",
+          "parse_wiki_save_request"
+        ],
+        [
+          "iris/knowledge/wiki_save_intent.py",
+          "keep_wiki_batch"
+        ],
+        [
+          "iris/knowledge/wiki_save_intent.py",
+          "followup_wiki_save"
+        ]
+      ]
+    },
+    {
+      "id": "R07",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R07-C01",
+          "local_document_wiki_save_enabled=True"
+        ],
+        [
+          "R07-C02",
+          "documents_only와 source 존재"
+        ],
+        [
+          "R07-C03",
+          "선택모델 있음 → import worker"
+        ],
+        [
+          "R07-C04",
+          "모델 없음 → raw 직접저장"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._start_wiki_import_async"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._try_local_wiki_save"
+        ]
+      ]
+    },
+    {
+      "id": "R08",
+      "category": "Legacy / Unreachable",
+      "conditions": [
+        [
+          "R08-C01",
+          "wiki_requests_go_to_hermes 항상 True → parse command 불가"
+        ],
+        [
+          "R08-C02",
+          "local_document_wiki_save_enabled 항상 True → R07 활성"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/wiki_turn.py",
+          "wiki_requests_go_to_hermes"
+        ],
+        [
+          "iris/ui/wiki_turn.py",
+          "local_document_wiki_save_enabled"
+        ],
+        [
+          "iris/ui/wiki_turn.py",
+          "try_wiki_command"
+        ],
+        [
+          "iris/ui/wiki_turn.py",
+          "_start"
+        ]
+      ]
+    },
+    {
+      "id": "R09",
+      "category": "Legacy / Unreachable",
+      "conditions": [
+        [
+          "R09-C01",
+          "요약/번역/교체/보존/삭제/목록/열기/생성 표현 순서"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/wiki_command.py",
+          "_wants_summary"
+        ],
+        [
+          "iris/knowledge/wiki_command.py",
+          "_wants_translate"
+        ],
+        [
+          "iris/knowledge/wiki_command.py",
+          "_wants_replace_only"
+        ],
+        [
+          "iris/knowledge/wiki_command.py",
+          "_wants_keep"
+        ],
+        [
+          "iris/knowledge/wiki_command.py",
+          "_wants_delete"
+        ],
+        [
+          "iris/knowledge/wiki_command.py",
+          "_wants_list"
+        ],
+        [
+          "iris/knowledge/wiki_command.py",
+          "_wants_open_note"
+        ],
+        [
+          "iris/knowledge/wiki_command.py",
+          "_wants_create"
+        ],
+        [
+          "iris/knowledge/wiki_command.py",
+          "parse_wiki_command"
+        ]
+      ]
+    },
+    {
+      "id": "R10",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R10-C01",
+          "첨부 문서 확장자 하나라도 존재 → write_user_note 거부"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/wiki_save_intent.py",
+          "reject_attachment_rewrite"
+        ]
+      ]
+    },
+    {
+      "id": "R11",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R11-C01",
+          "classify=True이면 명시적 inbox 경로 무시"
+        ],
+        [
+          "R11-C02",
+          "경로 없으면 classifier"
+        ],
+        [
+          "R11-C03",
+          "모델/임베더 없으면 inbox"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/wiki_filing.py",
+          "_explicit_rel"
+        ],
+        [
+          "iris/knowledge/wiki_filing.py",
+          "file_user_note"
+        ],
+        [
+          "iris/knowledge/wiki_filing.py",
+          "open_classifier"
+        ],
+        [
+          "iris/knowledge/wiki_filing.py",
+          "filing_kwargs"
+        ]
+      ]
+    },
+    {
+      "id": "R12",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R12-C01",
+          "임베딩 최대점+folder boost로 폴더 선택"
+        ],
+        [
+          "R12-C02",
+          "벡터 실패/부족 → namer 보조모델"
+        ],
+        [
+          "R12-C03",
+          "dynamic 폴더 → 분야 이름 별도 모델"
+        ],
+        [
+          "R12-C04",
+          "점수 불충분 → inbox"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/wiki_classify.py",
+          "_best"
+        ],
+        [
+          "iris/knowledge/wiki_classify.py",
+          "_from_model"
+        ],
+        [
+          "iris/knowledge/wiki_classify.py",
+          "classify_note"
+        ]
+      ]
+    },
+    {
+      "id": "R13",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R13-C01",
+          "PDF 단어+생성/저장, 위키 단어 제외"
+        ],
+        [
+          "R13-C02",
+          "문장 경로/이름 추출, 없으면 Documents/IRIS/iris-note.pdf"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/pdf_export.py",
+          "is_pdf_save_intent"
+        ],
+        [
+          "iris/knowledge/pdf_export.py",
+          "output_path_for"
+        ]
+      ]
+    },
+    {
+      "id": "R14",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R14-C01",
+          "agent disabled → PDF/IDE/workspace/새 extension 자연어 처리"
+        ],
+        [
+          "R14-C02",
+          "pending extension secret/dir 응답은 enabled에도 처리"
+        ],
+        [
+          "R14-C03",
+          "PDF 내용은 직전 assistant 우선"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._try_local_extension_install"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._try_local_pdf_save"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._try_local_ide_control"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._try_local_workspace_control"
+        ]
+      ]
+    },
+    {
+      "id": "R15",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R15-C01",
+          "고정/모니터 표현+상태질문, 제어표현 제외"
+        ],
+        [
+          "R15-C02",
+          "active pinned monitor 필요"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/window/main_window.py",
+          "is_pinned_status_question"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._try_local_pinned_status"
+        ]
+      ]
+    },
+    {
+      "id": "R16",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R16-C01",
+          "실행동사 필요, 인용밖 질문 제외"
+        ],
+        [
+          "R16-C02",
+          "bigram name score+app alias bonus >=.45"
+        ],
+        [
+          "R16-C03",
+          "인용문/~라고를 params 순서에 zip"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/learning/skill_router.py",
+          "_app_bonus"
+        ],
+        [
+          "iris/learning/skill_router.py",
+          "extract_values"
+        ],
+        [
+          "iris/learning/skill_router.py",
+          "match_skill"
+        ]
+      ]
+    },
+    {
+      "id": "R17",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R17-C01",
+          "NOT(agent enabled AND online)"
+        ],
+        [
+          "R17-C02",
+          "enabled workflows 존재"
+        ],
+        [
+          "R17-C03",
+          "SkillRunDialog 수락"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._try_local_skill_run"
+        ]
+      ]
+    },
+    {
+      "id": "R18",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R18-C01",
+          "상태별 허용 intent"
+        ],
+        [
+          "R18-C02",
+          "blocker→거부"
+        ],
+        [
+          "R18-C03",
+          "exact/부분구문/keyword set"
+        ],
+        [
+          "R18-C04",
+          "자모 유사도 .70, 통화 .75"
+        ],
+        [
+          "R18-C05",
+          "최대점 하나 선택"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/voice_intents.py",
+          "normalize"
+        ],
+        [
+          "iris/runtime/voice_intents.py",
+          "_match_spec"
+        ],
+        [
+          "iris/runtime/voice_intents.py",
+          "match_intent"
+        ]
+      ]
+    },
+    {
+      "id": "R19",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R19-C01",
+          "ringing/active/alert_pending 상태별 가능동작"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/voice_intents.py",
+          "allowed_intents"
+        ],
+        [
+          "iris/runtime/voice_intents.py",
+          "prompts_for"
+        ]
+      ]
+    },
+    {
+      "id": "R20",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R20-C01",
+          "긴급중단 고정어"
+        ],
+        [
+          "R20-C02",
+          "세션/시간 중복"
+        ],
+        [
+          "R20-C03",
+          "wake word 명시 설정"
+        ],
+        [
+          "R20-C04",
+          "자기 TTS echo·barge in 상태"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._should_dedupe_voice_text"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._strip_wake_word"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._is_self_echo_transcript"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._is_voice_stop_intent"
+        ],
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._submit_voice_turn"
+        ]
+      ]
+    },
+    {
+      "id": "R21",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R21-C01",
+          "파일/작성/생성 표현"
+        ],
+        [
+          "R21-C02",
+          "설명/방법/예시 제외"
+        ],
+        [
+          "R21-C03",
+          "완료표현과 실제 write 부재"
+        ],
+        [
+          "R21-C04",
+          "attachment 표식 이후 텍스트 제외"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "contains_completion_claim"
+        ],
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "file_create_goal"
+        ],
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "requires_file_execution"
+        ],
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "settle_completion_claim"
+        ]
+      ]
+    },
+    {
+      "id": "R22",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R22-C01",
+          "파일goal+코드펜스"
+        ],
+        [
+          "R22-C02",
+          "goal filename 없으면 assistant 단일명+단일펜스"
+        ],
+        [
+          "R22-C03",
+          "이름/펜스 개수 같음 → zip"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "named_rel_paths"
+        ],
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "plan_local_file_writes"
+        ]
+      ]
+    },
+    {
+      "id": "R23",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R23-C01",
+          "write없음+plan → local_write/ask"
+        ],
+        [
+          "R23-C02",
+          "goal+empty/chat_only/zero tools → failover/stop"
+        ],
+        [
+          "R23-C03",
+          "sideeffect claim 거부"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/turn_verify.py",
+          "verify_file_create_turn"
+        ]
+      ]
+    },
+    {
+      "id": "R24",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R24-C01",
+          "file goal 또는 run/install 어휘"
+        ],
+        [
+          "R24-C02",
+          "도구ok없음+respond/chat_only면 sideeffect 성공 거부"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/tool_force.py",
+          "side_effect_goal"
+        ],
+        [
+          "iris/runtime/tool_force.py",
+          "honesty_rejects_side_effect_success"
+        ]
+      ]
+    },
+    {
+      "id": "R25",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R25-C01",
+          "검색/위키/sideeffect 표현"
+        ],
+        [
+          "R25-C02",
+          "tool_calls/tool_ok=0 → 경고"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/chat/no_toolcalls_gate.py",
+          "tool_intent_utterance"
+        ],
+        [
+          "iris/ui/chat/no_toolcalls_gate.py",
+          "turn_notice"
+        ]
+      ]
+    },
+    {
+      "id": "R26",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R26-C01",
+          "최대8"
+        ],
+        [
+          "R26-C02",
+          "batch_saved+실패 → stop"
+        ],
+        [
+          "R26-C03",
+          "질문/선택 → ask"
+        ],
+        [
+          "R26-C04",
+          "bulk+추가약속 → continue"
+        ],
+        [
+          "R26-C05",
+          "이동완료 주장+증거없음 → continue"
+        ],
+        [
+          "R26-C06",
+          "wiki저장 주장+도구없음 → continue"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/turn_followthrough.py",
+          "decide_followthrough"
+        ],
+        [
+          "iris/runtime/turn_followthrough.py",
+          "_asks_choice"
+        ],
+        [
+          "iris/runtime/turn_followthrough.py",
+          "_promises_more"
+        ],
+        [
+          "iris/runtime/turn_followthrough.py",
+          "_wiki_save_goal"
+        ],
+        [
+          "iris/runtime/turn_followthrough.py",
+          "_relocate_goal"
+        ],
+        [
+          "iris/runtime/turn_followthrough.py",
+          "_claims_done"
+        ]
+      ]
+    },
+    {
+      "id": "R27",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R27-C01",
+          "위키+이동/정리"
+        ],
+        [
+          "R27-C02",
+          "위키+저장/쓰기/삭제/수정"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/wiki_claim.py",
+          "relocate_goal"
+        ],
+        [
+          "iris/knowledge/wiki_claim.py",
+          "wiki_work_goal"
+        ]
+      ]
+    },
+    {
+      "id": "R28",
+      "category": "Legacy / Unreachable",
+      "conditions": [
+        [
+          "R28-C01",
+          "항상 원문 반환"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/wiki_claim.py",
+          "settle_wiki_claim"
+        ]
+      ]
+    },
+    {
+      "id": "R29",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R29-C01",
+          "file implementation → project.write_file"
+        ],
+        [
+          "R29-C02",
+          "명시/한국어 shell command → shell.run"
+        ],
+        [
+          "R29-C03",
+          "run/test/build 동사 → execution"
+        ],
+        [
+          "R29-C04",
+          "home에서 read+MCP → local.read_file+mcp"
+        ],
+        [
+          "R29-C05",
+          "connected service → mcp"
+        ],
+        [
+          "R29-C06",
+          "search file then read → local.search_files+local.read_file"
+        ],
+        [
+          "R29-C07",
+          "skill_view+read → skill.view"
+        ],
+        [
+          "R29-C08",
+          "exact 표현 → 문자열 일치 요구"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/runtime.py",
+          "_explicit_completion_requirement"
+        ]
+      ]
+    },
+    {
+      "id": "R30",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R30-C01",
+          "search+read requirement+검색 성공 유일결과 → read_file"
+        ],
+        [
+          "R30-C02",
+          "MCP성공+요청path 있으나 read없음 → read_file"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/runtime.py",
+          "Engine._reply_to_tool_request"
+        ]
+      ]
+    },
+    {
+      "id": "R31",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R31-C01",
+          "R29 requirement 미충족 → COMPLETION_UNVERIFIED"
+        ],
+        [
+          "R31-C02",
+          "file evidence 충족도 partial"
+        ],
+        [
+          "R31-C03",
+          "exact text 하위문자열 일치"
+        ],
+        [
+          "R31-C04",
+          "증거문장의 hyphen 복원"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/runtime.py",
+          "_missing_completion_evidence"
+        ],
+        [
+          "iris/engine/runtime.py",
+          "_restore_grounded_hyphens"
+        ],
+        [
+          "iris/engine/runtime.py",
+          "Engine._read_turn_events"
+        ]
+      ]
+    },
+    {
+      "id": "R32",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R32-C01",
+          "continue/계속이면 최근3 user 합침"
+        ],
+        [
+          "R32-C02",
+          "MCP source 언급 → 우선2도구"
+        ],
+        [
+          "R32-C03",
+          "shell/todo/clarify/delegate/cron/vision/tts/pdf/skill/pastchat 어휘 우선"
+        ],
+        [
+          "R32-C04",
+          "memory save/update/delete 어휘"
+        ],
+        [
+          "R32-C05",
+          "file/mail/calendar/web/wiki/code/write 도메인 가산"
+        ],
+        [
+          "R32-C06",
+          "attachments → content_extract 후보"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/tool_surface.py",
+          "selection_request"
+        ],
+        [
+          "iris/engine/tool_surface.py",
+          "assemble_iris_model_tools"
+        ]
+      ]
+    },
+    {
+      "id": "R33",
+      "category": "Technical Parsing",
+      "conditions": [
+        [
+          "R33-C01",
+          "모델 tool_search query 토큰으로 ranking"
+        ],
+        [
+          "R33-C02",
+          "tool_describe/call 인자 schema와 정확한 name"
+        ],
+        [
+          "R33-C03",
+          "max_items 및 result cap"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/tool_surface.py",
+          "_string_list"
+        ],
+        [
+          "iris/engine/tool_surface.py",
+          "_search_deferred"
+        ],
+        [
+          "iris/engine/tool_surface.py",
+          "dispatch_iris_bridge"
+        ]
+      ]
+    },
+    {
+      "id": "R34",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R34-C01",
+          "write/patch/execute 계열+html/diagram/svg/canvas"
+        ],
+        [
+          "R34-C02",
+          "오류/execute_code 포함 패턴 두번 → hint"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/diagram_tool_nudge.py",
+          "looks_like_html_diagram_misuse"
+        ],
+        [
+          "iris/engine/diagram_tool_nudge.py",
+          "DiagramToolNudge.observe"
+        ],
+        [
+          "iris/engine/diagram_tool_nudge.py",
+          "append_hint_to_last_tool_result"
+        ]
+      ]
+    },
+    {
+      "id": "R35",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R35-C01",
+          "shell계열+IRIS_ACF_/IRIS_SHELL_ marker"
+        ],
+        [
+          "R35-C02",
+          "success/exit 판단 후 1회 stdout 인용 hint"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/shell_assist_nudge.py",
+          "result_is_shell_success"
+        ],
+        [
+          "iris/engine/shell_assist_nudge.py",
+          "looks_like_shell_assist_target"
+        ],
+        [
+          "iris/engine/shell_assist_nudge.py",
+          "ShellAssistNudge.observe"
+        ]
+      ]
+    },
+    {
+      "id": "R36",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R36-C01",
+          "nonbenchmark && requires_file_execution(user) → 구현 전용 policy"
+        ],
+        [
+          "R36-C02",
+          "MCP 존재 → discovery 안내 (유지)"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/_sidecar_main.py",
+          "_run_agent_turn"
+        ]
+      ]
+    },
+    {
+      "id": "R37",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R37-C01",
+          "v45 fixed phrase→IDE/mail/calendar/wiki/PDF/extension/image/diagram tool"
+        ],
+        [
+          "R37-C02",
+          "버전달라지면 memory 파일 갱신"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/iris_agent_memory_nudge.py",
+          "_nudge_block"
+        ],
+        [
+          "iris/system/iris_agent_memory_nudge.py",
+          "ensure_memory_nudge"
+        ]
+      ]
+    },
+    {
+      "id": "R38",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R38-C01",
+          "agent off tool guide"
+        ],
+        [
+          "R38-C02",
+          "전체 시스템/연결구조 요청 → diagram 안내"
+        ],
+        [
+          "R38-C03",
+          "단일file/bugfix/run → diagram 금지"
+        ],
+        [
+          "R38-C04",
+          "filename 없으면 항상 묻기 지침"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/window/main_window.py",
+          "MainWindow._chat_messages_with_project_context"
+        ]
+      ]
+    },
+    {
+      "id": "R39",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R39-C01",
+          "future/gerund/transition/workspace marker와 길이/질문여부"
+        ],
+        [
+          "R39-C02",
+          "짧은 미완성문장"
+        ],
+        [
+          "R39-C03",
+          "마지막160자 continue 뜻"
+        ],
+        [
+          "R39-C04",
+          "reasoning 마지막240자 행동예고"
+        ],
+        [
+          "R39-C05",
+          "mode auto → codex only, stall_guards 기본 True"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+          "looks_like_codex_intermediate_ack"
+        ],
+        [
+          "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+          "looks_like_degenerate_final"
+        ],
+        [
+          "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+          "trailing_continue_intent"
+        ],
+        [
+          "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+          "promoted_reasoning_announces_action"
+        ],
+        [
+          "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+          "intent_ack_continuation_mode"
+        ]
+      ]
+    },
+    {
+      "id": "R40",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R40-C01",
+          "R39 조건+validtools+회복횟수<2"
+        ],
+        [
+          "R40-C02",
+          "미완료로 판단되면 synthetic user nudge"
+        ],
+        [
+          "R40-C03",
+          "finish_reason tool_calls인데 calls없음 최대3 protocol repair (유지)"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/agent/turn_final_response.py",
+          "finish_text_response"
+        ]
+      ]
+    },
+    {
+      "id": "R41",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R41-C01",
+          "정확한 alias/대소문자/구분자 정규화"
+        ],
+        [
+          "R41-C02",
+          "실패하면 get_close_matches cutoff=.7, n=1"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/agent/agent_runtime_helpers.py",
+          "repair_tool_call"
+        ]
+      ]
+    },
+    {
+      "id": "R42",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R42-C01",
+          "verify_on_stop 기본 False+실제edit ledger"
+        ],
+        [
+          "R42-C02",
+          "등록 pre-verify hook/max 재시도"
+        ],
+        [
+          "R42-C03",
+          "kanban 실제 terminal state"
+        ],
+        [
+          "R42-C04",
+          "LSP 실제 진단"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/agent/turn_stop_gates.py",
+          "_verify_on_stop_nudge"
+        ],
+        [
+          "vendor/iris-agent-core/agent/turn_stop_gates.py",
+          "_pre_verify_nudge"
+        ],
+        [
+          "vendor/iris-agent-core/agent/turn_stop_gates.py",
+          "_kanban_stop_nudge"
+        ],
+        [
+          "vendor/iris-agent-core/agent/turn_stop_gates.py",
+          "_late_lsp_verdicts"
+        ]
+      ]
+    },
+    {
+      "id": "R43",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R43-C01",
+          "slash/hi/thanks/continue 등 regex → recall 생략"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/agent/memory_provider.py",
+          "is_trivial_prompt"
+        ]
+      ]
+    },
+    {
+      "id": "R44",
+      "category": "Implicit Execution",
+      "conditions": [
+        [
+          "R44-C01",
+          "inline_shell config=True & community 아닌 skill"
+        ],
+        [
+          "R44-C02",
+          "!`cmd` → subprocess"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/agent/skill_preprocessing.py",
+          "run_inline_shell"
+        ],
+        [
+          "vendor/iris-agent-core/agent/skill_preprocessing.py",
+          "expand_inline_shell"
+        ],
+        [
+          "vendor/iris-agent-core/agent/skill_preprocessing.py",
+          "preprocess_skill_content"
+        ]
+      ]
+    },
+    {
+      "id": "R45",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R45-C01",
+          "GitHub URL+install/connect 단어 → kind auto/mcp/skill"
+        ],
+        [
+          "R45-C02",
+          "README 문구로 directory 필요 추정"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/github_extension_install.py",
+          "parse_extension_request"
+        ],
+        [
+          "iris/system/github_extension_install.py",
+          "_readme_requires_dir"
+        ]
+      ]
+    },
+    {
+      "id": "R46",
+      "category": "Technical Parsing",
+      "conditions": [
+        [
+          "R46-C01",
+          "pending secure reply parsing"
+        ],
+        [
+          "R46-C02",
+          "manifest/server/package 우선"
+        ],
+        [
+          "R46-C03",
+          "README 유일 npx/uvx+allowlisted args"
+        ],
+        [
+          "R46-C04",
+          "shell only README 거부"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/github_extension_install.py",
+          "parse_secret_reply"
+        ],
+        [
+          "iris/system/github_extension_install.py",
+          "parse_dir_reply"
+        ],
+        [
+          "iris/system/github_extension_install.py",
+          "_mcp_specs"
+        ],
+        [
+          "iris/system/github_extension_install.py",
+          "_spec_from_readme"
+        ],
+        [
+          "iris/system/github_extension_install.py",
+          "_spec_from_block"
+        ]
+      ]
+    },
+    {
+      "id": "R47",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R47-C01",
+          "SequenceMatcher/토큰 겹침 ranking"
+        ],
+        [
+          "R47-C02",
+          "iris light → -main .98, 다른 iris .34"
+        ],
+        [
+          "R47-C03",
+          "top>=.55, margin>=.08 또는 force"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/project_ops.py",
+          "find_similar_projects"
+        ],
+        [
+          "iris/system/project_ops.py",
+          "pick_similar_project"
+        ]
+      ]
+    },
+    {
+      "id": "R48",
+      "category": "Legacy / Unreachable",
+      "conditions": [
+        [
+          "R48-C01",
+          "실행/출력/run/execute/print"
+        ],
+        [
+          "R48-C02",
+          "기본 iris_generated+suffix"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/project_ops.py",
+          "is_run_request"
+        ],
+        [
+          "iris/system/project_ops.py",
+          "default_generated_rel_path"
+        ]
+      ]
+    },
+    {
+      "id": "R49",
+      "category": "Legacy / Unreachable",
+      "conditions": [
+        [
+          "R49-C01",
+          "테트리스/구구단 등 고정이름"
+        ],
+        [
+          "R49-C02",
+          "latin→한글romanization→code identifier→script"
+        ],
+        [
+          "R49-C03",
+          "goal/assistant filename 우선"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/chat/name_plan.py",
+          "infer_english_stem"
+        ],
+        [
+          "iris/ui/chat/name_plan.py",
+          "resolve_create_rel_path"
+        ]
+      ]
+    },
+    {
+      "id": "R50",
+      "category": "Legacy / Unreachable",
+      "conditions": [
+        [
+          "R50-C01",
+          "image+write 키워드"
+        ],
+        [
+          "R50-C02",
+          "열린 editor 정확히1개"
+        ],
+        [
+          "R50-C03",
+          "추출code → editor write"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "image_write_request"
+        ],
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "prepare_image_code_pipe"
+        ],
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "commit_extracted_code"
+        ],
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "apply_image_code_pipe"
+        ]
+      ]
+    },
+    {
+      "id": "R51",
+      "category": "Legacy / Unreachable",
+      "conditions": [
+        [
+          "R51-C01",
+          "settle은 원문 그대로"
+        ],
+        [
+          "R51-C02",
+          "이력 자료 marker 블록 추출"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/answer_grounding.py",
+          "material_from_history"
+        ],
+        [
+          "iris/knowledge/answer_grounding.py",
+          "settle_grounded_answer"
+        ]
+      ]
+    },
+    {
+      "id": "R52",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R52-C01",
+          "ok/path/on_disk/content_match 확인"
+        ],
+        [
+          "R52-C02",
+          "path없으면 tool_written boolean fallback"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "turn_write_evidence"
+        ],
+        [
+          "iris/ui/chat/file_write_claim.py",
+          "verified_write_path"
+        ]
+      ]
+    },
+    {
+      "id": "R53",
+      "category": "Technical Parsing",
+      "conditions": [
+        [
+          "R53-C01",
+          "activity display line 파싱"
+        ],
+        [
+          "R53-C02",
+          "respond/chat_only 구분"
+        ],
+        [
+          "R53-C03",
+          "json payload unwrap"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/tool_force.py",
+          "tool_activity"
+        ],
+        [
+          "iris/runtime/tool_force.py",
+          "is_exit_tool_name"
+        ],
+        [
+          "iris/runtime/tool_force.py",
+          "unwrap_respond_payload"
+        ],
+        [
+          "iris/runtime/tool_force.py",
+          "exit_tool_only"
+        ]
+      ]
+    },
+    {
+      "id": "R54",
+      "category": "Technical Parsing",
+      "conditions": [
+        [
+          "R54-C01",
+          "문자열 ' ok'"
+        ],
+        [
+          "R54-C02",
+          "respond/chat_only/running/native terminal 제외"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/turn_followthrough.py",
+          "counts_as_tool_ok"
+        ]
+      ]
+    },
+    {
+      "id": "R55",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R55-C01",
+          "provider capability/config required/auto"
+        ],
+        [
+          "R55-C02",
+          "overlay marker/version"
+        ],
+        [
+          "R55-C03",
+          "endpoint400 unsupported → demotion 별도"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/iris_agent_tool_choice.py",
+          "apply_iris_agent_tool_choice_overlay"
+        ],
+        [
+          "iris/system/iris_agent_tool_choice.py",
+          "iris_tool_force_policy"
+        ]
+      ]
+    },
+    {
+      "id": "R56",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R56-C01",
+          "agent_enabled bool"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/agent_local_gate.py",
+          "iris_agent_owns_local_intents"
+        ]
+      ]
+    },
+    {
+      "id": "R57",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R57-C01",
+          "빈입력/첨부"
+        ],
+        [
+          "R57-C02",
+          "session active"
+        ],
+        [
+          "R57-C03",
+          "max_concurrent/max_pending"
+        ],
+        [
+          "R57-C04",
+          "turn_id 일치"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/user_turn_dispatcher.py",
+          "UserTurnDispatcher.submit"
+        ],
+        [
+          "iris/runtime/user_turn_dispatcher.py",
+          "UserTurnDispatcher.finish_active_turn"
+        ],
+        [
+          "iris/runtime/user_turn_dispatcher.py",
+          "UserTurnDispatcher._enqueue"
+        ],
+        [
+          "iris/runtime/user_turn_dispatcher.py",
+          "UserTurnDispatcher._promote"
+        ]
+      ]
+    },
+    {
+      "id": "R58",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R58-C01",
+          "host minted opaque token"
+        ],
+        [
+          "R58-C02",
+          "kind/detail/action/session/item 일치"
+        ],
+        [
+          "R58-C03",
+          "replay consumed 금지"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/todo_evidence_ledger.py",
+          "HostEvidenceLedger.mint"
+        ],
+        [
+          "iris/runtime/todo_evidence_ledger.py",
+          "HostEvidenceLedger.verify"
+        ],
+        [
+          "iris/runtime/todo_evidence_ledger.py",
+          "HostEvidenceLedger.consume"
+        ],
+        [
+          "iris/runtime/todo_evidence_ledger.py",
+          "HostEvidenceLedger._checked"
+        ]
+      ]
+    },
+    {
+      "id": "R59",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R59-C01",
+          "정확한 registered action"
+        ],
+        [
+          "R59-C02",
+          "approval risk+UI"
+        ],
+        [
+          "R59-C03",
+          "fingerprint scope grant/consume"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/control_surface.py",
+          "ActionRegistry.invoke"
+        ]
+      ]
+    },
+    {
+      "id": "R60",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R60-C01",
+          "binding/config/schema fingerprint"
+        ],
+        [
+          "R60-C02",
+          "승인후 재검증"
+        ],
+        [
+          "R60-C03",
+          "jsonschema without remote refs"
+        ],
+        [
+          "R60-C04",
+          "cancel/registered server"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/mcp/native_manager.py",
+          "NativeMCPManager.invoke_binding"
+        ],
+        [
+          "iris/mcp/native_manager.py",
+          "_validate_arguments"
+        ],
+        [
+          "iris/mcp/native_manager.py",
+          "_operate"
+        ]
+      ]
+    },
+    {
+      "id": "R61",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R61-C01",
+          "동일tool+args+error3회"
+        ],
+        [
+          "R61-C02",
+          "총error10회"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/engine/tool_error_budget.py",
+          "ToolErrorBudget.observe"
+        ]
+      ]
+    },
+    {
+      "id": "R62",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R62-C01",
+          "실제 PDF 존재/크기/header 검증"
+        ],
+        [
+          "R62-C02",
+          "쓰기 실패 반환"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/knowledge/pdf_export.py",
+          "verify_pdf_file"
+        ],
+        [
+          "iris/knowledge/pdf_export.py",
+          "save_pdf"
+        ]
+      ]
+    },
+    {
+      "id": "R63",
+      "category": "Technical Parsing",
+      "conditions": [
+        [
+          "R63-C01",
+          "query lexical ranking"
+        ],
+        [
+          "R63-C02",
+          "로그인→login/signin/authenticate 특수 expansion"
+        ],
+        [
+          "R63-C03",
+          "bounded relevant chunks"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/attachment_context.py",
+          "query_terms"
+        ],
+        [
+          "iris/runtime/attachment_context.py",
+          "_relevant_chunks"
+        ]
+      ]
+    },
+    {
+      "id": "R64",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R64-C01",
+          "경고어>물음표>나열표현>숫자2회/path>120자 길이"
+        ]
+      ],
+      "functions": [
+        [
+          "services/voice_runtime/tone_router.py",
+          "classify_text_tone"
+        ]
+      ]
+    },
+    {
+      "id": "R65",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R65-C01",
+          "recording_enabled"
+        ],
+        [
+          "R65-C02",
+          "sanitize"
+        ],
+        [
+          "R65-C03",
+          "storage budget"
+        ],
+        [
+          "R65-C04",
+          "terminal status 허용"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/storage/execution_history.py",
+          "ExecutionHistory.event"
+        ],
+        [
+          "iris/storage/execution_history.py",
+          "ExecutionHistory.finish"
+        ],
+        [
+          "iris/storage/execution_history.py",
+          "ExecutionHistory.finish.finish"
+        ]
+      ]
+    },
+    {
+      "id": "R66",
+      "category": "Technical Parsing",
+      "conditions": [
+        [
+          "R66-C01",
+          "benchmark=True"
+        ],
+        [
+          "R66-C02",
+          "isolated home"
+        ],
+        [
+          "R66-C03",
+          "auto tool_choice"
+        ],
+        [
+          "R66-C04",
+          "save_trajectories=False"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/benchmark/agent_worker.py",
+          "main"
+        ]
+      ]
+    },
+    {
+      "id": "R67",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R67-C01",
+          "실제 command canonical recipe"
+        ],
+        [
+          "R67-C02",
+          "exitcode/시점/changedfiles"
+        ],
+        [
+          "R67-C03",
+          "ad hoc 검증 경로"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/agent/verification_evidence.py",
+          "classify_verification_command"
+        ],
+        [
+          "vendor/iris-agent-core/agent/verification_evidence.py",
+          "record_terminal_result"
+        ],
+        [
+          "vendor/iris-agent-core/agent/verification_evidence.py",
+          "verification_status"
+        ]
+      ]
+    },
+    {
+      "id": "R68",
+      "category": "Semantic Decision",
+      "conditions": [
+        [
+          "R68-C01",
+          "명시 /goal active"
+        ],
+        [
+          "R68-C02",
+          "보조 judge_goal 결과 should_continue"
+        ],
+        [
+          "R68-C03",
+          "실제background/delegation 상태"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/gateway/run_goals.py",
+          "GatewayGoalsMixin._post_turn_goal_continuation"
+        ]
+      ]
+    },
+    {
+      "id": "R69",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R69-C01",
+          "명시 voice metadata/config"
+        ],
+        [
+          "R69-C02",
+          "컨텍스트 capacity 맞아야 모델 route 교체"
+        ]
+      ],
+      "functions": [
+        [
+          "vendor/iris-agent-core/agent/voice_turn_route.py",
+          "begin_voice_turn_route"
+        ]
+      ]
+    },
+    {
+      "id": "R70",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R70-C01",
+          "root containment"
+        ],
+        [
+          "R70-C02",
+          "위험삭제 system/home/repo 보호"
+        ],
+        [
+          "R70-C03",
+          "명시 command/file 형식"
+        ],
+        [
+          "R70-C04",
+          "파일확장자별 interpreter와 venv"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/project_ops.py",
+          "resolve_under_root"
+        ],
+        [
+          "iris/system/project_ops.py",
+          "dangerous_delete_reason"
+        ],
+        [
+          "iris/system/project_ops.py",
+          "resolve_delete_target"
+        ],
+        [
+          "iris/system/project_ops.py",
+          "plan_run"
+        ],
+        [
+          "iris/system/project_ops.py",
+          "build_run_command"
+        ]
+      ]
+    },
+    {
+      "id": "R71",
+      "category": "Technical Parsing",
+      "conditions": [
+        [
+          "R71-C01",
+          "활성 todo/run만 task_state"
+        ],
+        [
+          "R71-C02",
+          "긴 코드/log를 hash+원본참조로 축약"
+        ],
+        [
+          "R71-C03",
+          "예산초과 시 bounded compact"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/runtime/chat_context.py",
+          "task_state"
+        ],
+        [
+          "iris/runtime/chat_context.py",
+          "_summary"
+        ],
+        [
+          "iris/runtime/chat_context.py",
+          "compact"
+        ]
+      ]
+    },
+    {
+      "id": "R72",
+      "category": "Deterministic Validation",
+      "conditions": [
+        [
+          "R72-C01",
+          "token/principal/scope"
+        ],
+        [
+          "R72-C02",
+          "pending request_id approval"
+        ],
+        [
+          "R72-C03",
+          "run cancellation/context"
+        ]
+      ],
+      "functions": [
+        [
+          "iris/system/native_gateway.py",
+          "NativeGateway.authorize"
+        ],
+        [
+          "iris/system/native_gateway.py",
+          "NativeGateway.approval"
+        ],
+        [
+          "iris/system/native_gateway.py",
+          "NativeGateway._execute"
+        ]
+      ]
+    }
+  ],
+  "slot": "C:\\Users\\kwakm\\.iris-light\\agent\\iris-agent.slot-891c17b9e91249e3",
+  "home": "C:\\Users\\kwakm\\.iris-light\\agent",
+  "core_files_compared": 2901,
+  "normalized_core_differences": [],
+  "manifest_version": "0.1.2+iris.a382af23",
+  "runtime": {
+    "profile": "gpt-oss-20b-128k-q8",
+    "endpoint": "http://127.0.0.1:11437",
+    "configured_context": 131072,
+    "allocated_context": 131072,
+    "advertised_context": 131072,
+    "status": "VERIFIED",
+    "verification": "VERIFIED",
+    "checked_at": "2026-12-04T05:18:40.015744+00:00",
+    "kv_cache": "q8_0",
+    "flash_attention": true,
+    "parallel": 1,
+    "provider_version": "0.40.15-iris-parser1",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "server": {
+      "verified": true,
+      "pid": 47676,
+      "created": 1796194663.873572,
+      "binary": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\iris-benchmark\\ollama-recovery-bin\\ollama.exe",
+      "environment": {
+        "OLLAMA_CONTEXT_LENGTH": "131072",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_NUM_PARALLEL": "1",
+        "OLLAMA_MAX_LOADED_MODELS": "1",
+        "OLLAMA_NO_CLOUD": "1",
+        "CUDA_MODULE_LOADING": "EAGER"
+      },
+      "runner_verified": true,
+      "native_payloads_verified": true
+    }
+  },
+  "source_hashes": {
+    "iris\\engine\\_sidecar_main.py": "6091846a3d56c9be7486b07dfeefeb29f5e921d42c8fcbe26f9746deca46caa4",
+    "iris\\engine\\runtime.py": "419ebccb0c15633b10cd34012a58db4bda51938e4fcf5174c23ac313d1a5a3bd",
+    "iris\\ui\\chat\\skill_mcp_dialogs.py": "eb2a9d6378e0b0a879f6b98a7e6ccd7e3ab1964a3997f355c0b098ed794b75ba",
+    "iris\\benchmark\\providers.py": "a67a52cffbb7fb8cea7d6887ff458b22859d5ee2fd55f983a0f9cc5344047ba3",
+    "iris\\benchmark\\agent_worker.py": "e2eb597179094b77cdbe91acdf1082183441c9abf947fb6020d1bfdd2244895a",
+    "iris\\benchmark\\native_driver.py": "1927b897ccc41f422876add52f5e07934fb34d4e62dd54c2b6a17798c7b7c65c"
+  }
+}

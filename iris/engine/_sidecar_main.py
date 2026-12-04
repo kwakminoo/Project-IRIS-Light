@@ -87,6 +87,9 @@ _TOOL_RESULT_POLICY = (
     "Discover available tools with tool_search and inspect their schemas with tool_describe. "
     "Choose actions and arguments from the user request and observed results. "
     "The host handles approval; wait for its result. Preserve exact values when quoting evidence. "
+)
+
+_COMPLETION_REPORT_POLICY = (
     "For external work, report task outcomes with todo_list operation=report before the final answer. "
     "Include scope, per-task status, remaining work and host_evidence references from actual results. "
     "Host verification checks execution, not whether the user's full request is satisfied. "
@@ -94,6 +97,12 @@ _TOOL_RESULT_POLICY = (
     "Ordinary conversation, explanations, code examples and drafts do not require a report or tools."
 
 )
+
+
+def _tool_result_policy(raw: dict) -> str:
+    allowed = raw.get("allowed_actions")
+    return _TOOL_RESULT_POLICY + (_COMPLETION_REPORT_POLICY
+        if allowed is None or "todo.manage" in allowed else "")
 
 
 def _force_utf8_stdio() -> None:
@@ -847,7 +856,7 @@ def _instrument_ollama_context(agent: object, raw: dict, window: int, thinking: 
         removed = len(before) - len(compact)
         if compact is not before:
             payload["messages"] = messages = compact
-        breakdown = context_breakdown(messages, estimate_messages_tokens_rough, protocol=_TOOL_RESULT_POLICY)
+        breakdown = context_breakdown(messages, estimate_messages_tokens_rough, protocol=_tool_result_policy(raw))
         estimates = estimate_request_tokens_rough(messages, tools=tools)
         extra = dict(payload.get("extra_body") or {})
         options = dict(extra.get("options") or {})
@@ -1364,7 +1373,7 @@ def _run_agent_turn(cls: type, history: list, user: str, raw: dict) -> None:
         **_agent_context_flags(benchmark=raw.get("benchmark") is True, gateway=_GATEWAY_WORKER),
         "skip_background_review": True,
         "session_db": None,
-        "ephemeral_system_prompt": _TOOL_RESULT_POLICY,
+        "ephemeral_system_prompt": _tool_result_policy(raw),
         "stream_delta_callback": on_delta,
         "tool_progress_callback": _on_tool,
         "tool_complete_callback": on_tool_complete,

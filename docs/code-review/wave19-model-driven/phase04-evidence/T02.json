@@ -1,0 +1,116 @@
+{
+  "request": "파일은 만들지 말고 반복문 예제 코드를 채팅에 보여줘.",
+  "session": "example",
+  "seconds": 8.572379899997031,
+  "events": [
+    {
+      "type": "TurnFinished",
+      "text": "```python\n# Simple for‑loop example\nfor i in range(1, 6):\n    print(f\"Iteration {i}\")\n\n# While‑loop example\ncount = 1\nwhile count <= 5:\n    print(f\"Count is {count}\")\n    count += 1\n```",
+      "completion_status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      }
+    }
+  ],
+  "approvals": [],
+  "invocations": [],
+  "before": {
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "after": {
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "cancelled": false,
+  "training_eligible": false,
+  "status": "PASS",
+  "raw_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\T02.json",
+  "raw_sha256": "2dbaa3c74c0547170049cd863a08c1c358cf3ddc1ea8519398dbc56a1e8000be",
+  "provider_calls": [
+    {
+      "kind": "model_call",
+      "request_id": "71d46e96a3f8471a9d429d8812ab4004:1",
+      "session_id": "example",
+      "call_index": 1,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 32,
+          "history": 0,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 0
+        },
+        "total": 888,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-335",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 748,
+      "generated_tokens": 211,
+      "cached_tokens": 727,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "tool_calls": false,
+      "elapsed_seconds": 2.581,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 1
+    }
+  ],
+  "model_selected_calls": [
+    {
+      "request_id": "71d46e96a3f8471a9d429d8812ab4004:capture:1",
+      "text": "```python\n# Simple for‑loop example\nfor i in range(1, 6):\n    print(f\"Iteration {i}\")\n\n# While‑loop example\ncount = 1\nwhile count <= 5:\n    print(f\"Count is {count}\")\n    count += 1\n```",
+      "tool_calls": []
+    }
+  ],
+  "host_records": [
+    {
+      "kind": "completion",
+      "actor": "host",
+      "status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      },
+      "raw_model_text": "```python\n# Simple for‑loop example\nfor i in range(1, 6):\n    print(f\"Iteration {i}\")\n\n# While‑loop example\ncount = 1\nwhile count <= 5:\n    print(f\"Count is {count}\")\n    count += 1\n```"
+    }
+  ],
+  "request_settings": [
+    {
+      "request_id": "71d46e96a3f8471a9d429d8812ab4004:capture:1",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    }
+  ]
+}

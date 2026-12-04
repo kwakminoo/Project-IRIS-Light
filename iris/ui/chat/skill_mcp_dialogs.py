@@ -81,7 +81,8 @@ def list_iris_agent_skills(*, limit: int | None = 80, include_disabled: bool = F
     from iris.system.execution_policy import check_path_allowed
 
     disabled = set() if include_disabled else _disabled_skills()
-    for path in sorted(root.rglob("SKILL.md")):
+    # Synced product contracts take precedence over old migrated copies of the same skill.
+    for path in sorted(root.rglob("SKILL.md"), key=lambda p: (p.relative_to(root).parts[0] != "iris-control", str(p))):
         name = path.parent.name.strip()
         if (not name or name in seen or name.casefold() in disabled or _is_link(path)
                 or not check_path_allowed(root, path).allowed):

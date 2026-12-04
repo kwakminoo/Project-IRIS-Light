@@ -1,0 +1,735 @@
+{
+  "request": "첨부한 PDF를 읽어서 위키에 저장해줘. 첨부 파일: C:/Users/kwakm/Desktop/Cusor-Project/Project-IRIS-Light-main/.tmp/wave19-phase04/live/workspace/source.pdf",
+  "session": "document",
+  "seconds": 19.707890000019688,
+  "events": [
+    {
+      "type": "TurnFinished",
+      "text": "PDF read successfully and saved to the wiki as “source.pdf”.  \nCreated file: `C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\wiki\\inbox\\research.md`  \nNo further work required.",
+      "completion_status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      }
+    }
+  ],
+  "approvals": [],
+  "invocations": [
+    {
+      "action": "content.extract",
+      "args": {
+        "path": "source.pdf"
+      },
+      "result": {
+        "ok": true,
+        "action": "content.extract",
+        "status": "success",
+        "result": {
+          "path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\source.pdf",
+          "text": "[쪽 1]\nFixture Research Note\nStudy R-2026: a three-step counting exercise.\nObservation: outputs 0, 1, 2.\nLimit: synthetic educational data, not a real paper.",
+          "kind": "pdf",
+          "truncated": false
+        },
+        "error": null
+      }
+    },
+    {
+      "action": "wiki.write_user_note",
+      "args": {
+        "content": "[쪽 1]\nFixture Research Note\nStudy R-2026: a three-step counting exercise.\nObservation: outputs 0, 1, 2.\nLimit: synthetic educational data, not a real paper.",
+        "title": "source.pdf"
+      },
+      "result": {
+        "ok": true,
+        "action": "wiki.write_user_note",
+        "status": "success",
+        "result": {
+          "path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\wiki\\inbox\\research.md",
+          "rel_path": "user/inbox/research.md",
+          "title": "source.pdf",
+          "ask_folder": false,
+          "place": "inbox"
+        },
+        "error": null
+      }
+    }
+  ],
+  "before": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "mail-receipt.json": "2f3a6d3cdbc159a6a33afcbad1756837a2ca39b8f75e891b25c513cf019a7603",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "after": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "mail-receipt.json": "2f3a6d3cdbc159a6a33afcbad1756837a2ca39b8f75e891b25c513cf019a7603",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf",
+    "wiki\\inbox\\research.md": "302cd671768008e155b2273f9e095d8c657cd16627b9d669a182a733331d4282"
+  },
+  "cancelled": false,
+  "training_eligible": false,
+  "status": "PASS",
+  "raw_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\T08.json",
+  "raw_sha256": "094a1b140cd85eac9a597a8706404546609783f2aed365d00b4a7f8d6bcab41c",
+  "provider_calls": [
+    {
+      "kind": "model_call",
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:1",
+      "session_id": "document",
+      "call_index": 1,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 56,
+          "history": 0,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 0
+        },
+        "total": 912,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-437",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 781,
+      "generated_tokens": 293,
+      "cached_tokens": 724,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 2.658,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 1
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:2",
+      "session_id": "document",
+      "call_index": 2,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 56,
+          "history": 342,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 457
+        },
+        "total": 1711,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-407",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1535,
+      "generated_tokens": 169,
+      "cached_tokens": 1073,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 1.682,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 2
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:3",
+      "session_id": "document",
+      "call_index": 3,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 56,
+          "history": 562,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 622
+        },
+        "total": 2096,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-744",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1878,
+      "generated_tokens": 182,
+      "cached_tokens": 1703,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 1.746,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 3
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:4",
+      "session_id": "document",
+      "call_index": 4,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 56,
+          "history": 769,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 917
+        },
+        "total": 2598,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-655",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 2347,
+      "generated_tokens": 73,
+      "cached_tokens": 2059,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 0.916,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 4
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:5",
+      "session_id": "document",
+      "call_index": 5,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 56,
+          "history": 869,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 1062
+        },
+        "total": 2843,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-245",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 2575,
+      "generated_tokens": 633,
+      "cached_tokens": 2419,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 5.353,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 5
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:6",
+      "session_id": "document",
+      "call_index": 6,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 56,
+          "history": 1571,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 1290
+        },
+        "total": 3773,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-575",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 3521,
+      "generated_tokens": 264,
+      "cached_tokens": 3194,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 2.47,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 6
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:7",
+      "session_id": "document",
+      "call_index": 7,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 56,
+          "history": 1868,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 1496
+        },
+        "total": 4276,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-726",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 4073,
+      "generated_tokens": 325,
+      "cached_tokens": 3721,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "tool_calls": false,
+      "elapsed_seconds": 2.959,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 7
+    }
+  ],
+  "model_selected_calls": [
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:1",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_dtijt0nm",
+          "function": {
+            "name": "tool_search",
+            "arguments": {
+              "limit": 5,
+              "queries": [
+                "read file",
+                "open file",
+                "file read"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:2",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_47hiku94",
+          "function": {
+            "name": "tool_describe",
+            "arguments": {
+              "names": [
+                "content_extract"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:3",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_l1ycezks",
+          "function": {
+            "name": "tool_search",
+            "arguments": {
+              "limit": 5,
+              "queries": [
+                "content_extract"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:4",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_4h0qseo5",
+          "function": {
+            "name": "tool_describe",
+            "arguments": {
+              "names": [
+                "wiki_write_user_note"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:5",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_g2tho7mm",
+          "function": {
+            "name": "tool_call",
+            "arguments": {
+              "calls": [
+                {
+                  "arguments": {
+                    "path": "source.pdf"
+                  },
+                  "name": "content_extract"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:6",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_irfnvwyt",
+          "function": {
+            "name": "tool_call",
+            "arguments": {
+              "calls": [
+                {
+                  "arguments": {
+                    "content": "[쪽 1]\nFixture Research Note\nStudy R-2026: a three-step counting exercise.\nObservation: outputs 0, 1, 2.\nLimit: synthetic educational data, not a real paper.",
+                    "title": "source.pdf"
+                  },
+                  "name": "wiki_write_user_note"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:7",
+      "text": "[withheld: sensitive text]",
+      "tool_calls": []
+    }
+  ],
+  "host_records": [
+    {
+      "kind": "tool_call",
+      "actor": "model",
+      "retry_actor": "model",
+      "action": "content.extract",
+      "model_tool_name": "content_extract",
+      "tool_call_id": "call_g2tho7mm",
+      "request_id": "f9c84032174e40e8b64a07d0c185015a",
+      "args": {
+        "path": "source.pdf"
+      }
+    },
+    {
+      "kind": "host_verification",
+      "actor": "host",
+      "source": "host",
+      "session_id": "document",
+      "turn_id": "d37e4d7a65ab472e9f0044547f758dbe",
+      "execution_id": "d37e4d7a65ab472e9f0044547f758dbe",
+      "tool_call_id": "call_g2tho7mm",
+      "request_id": "f9c84032174e40e8b64a07d0c185015a",
+      "action": "content.extract",
+      "schema_fingerprint": "892fad8e074c57d99c473caa2985f8444adfbc6fc5524f9f74c9f1c0e6f347aa",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "kind": "tool_result",
+      "actor": "tool",
+      "action": "content.extract",
+      "tool_call_id": "call_g2tho7mm",
+      "request_id": "f9c84032174e40e8b64a07d0c185015a",
+      "ok": true,
+      "error_code": "",
+      "result": {
+        "ok": true,
+        "action": "content.extract",
+        "status": "success",
+        "result": {
+          "path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\source.pdf",
+          "text": "[쪽 1]\nFixture Research Note\nStudy R-2026: a three-step counting exercise.\nObservation: outputs 0, 1, 2.\nLimit: synthetic educational data, not a real paper.",
+          "kind": "pdf",
+          "truncated": false
+        },
+        "error": null,
+        "host_evidence": {
+          "source": "host",
+          "session_id": "document",
+          "turn_id": "d37e4d7a65ab472e9f0044547f758dbe",
+          "execution_id": "d37e4d7a65ab472e9f0044547f758dbe",
+          "tool_call_id": "call_g2tho7mm",
+          "request_id": "f9c84032174e40e8b64a07d0c185015a",
+          "action": "content.extract",
+          "schema_fingerprint": "892fad8e074c57d99c473caa2985f8444adfbc6fc5524f9f74c9f1c0e6f347aa",
+          "verified": true,
+          "error": ""
+        }
+      },
+      "host_evidence": true
+    },
+    {
+      "kind": "tool_call",
+      "actor": "model",
+      "retry_actor": "model",
+      "action": "wiki.write_user_note",
+      "model_tool_name": "wiki_write_user_note",
+      "tool_call_id": "call_irfnvwyt",
+      "request_id": "98ff3b9cc1474ed7abcc1187bca62213",
+      "args": {
+        "content": "[쪽 1]\nFixture Research Note\nStudy R-2026: a three-step counting exercise.\nObservation: outputs 0, 1, 2.\nLimit: synthetic educational data, not a real paper.",
+        "title": "source.pdf"
+      }
+    },
+    {
+      "kind": "host_verification",
+      "actor": "host",
+      "source": "host",
+      "session_id": "document",
+      "turn_id": "d37e4d7a65ab472e9f0044547f758dbe",
+      "execution_id": "d37e4d7a65ab472e9f0044547f758dbe",
+      "tool_call_id": "call_irfnvwyt",
+      "request_id": "98ff3b9cc1474ed7abcc1187bca62213",
+      "action": "wiki.write_user_note",
+      "schema_fingerprint": "1413cb90e7b995a5554af7c59dc2a878c2afcc7e7d43a3d22a5099bd138c66de",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "kind": "tool_result",
+      "actor": "tool",
+      "action": "wiki.write_user_note",
+      "tool_call_id": "call_irfnvwyt",
+      "request_id": "98ff3b9cc1474ed7abcc1187bca62213",
+      "ok": true,
+      "error_code": "",
+      "result": {
+        "ok": true,
+        "action": "wiki.write_user_note",
+        "status": "success",
+        "result": {
+          "path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\wiki\\inbox\\research.md",
+          "rel_path": "user/inbox/research.md",
+          "title": "source.pdf",
+          "ask_folder": false,
+          "place": "inbox"
+        },
+        "error": null,
+        "host_evidence": {
+          "source": "host",
+          "session_id": "document",
+          "turn_id": "d37e4d7a65ab472e9f0044547f758dbe",
+          "execution_id": "d37e4d7a65ab472e9f0044547f758dbe",
+          "tool_call_id": "call_irfnvwyt",
+          "request_id": "98ff3b9cc1474ed7abcc1187bca62213",
+          "action": "wiki.write_user_note",
+          "schema_fingerprint": "1413cb90e7b995a5554af7c59dc2a878c2afcc7e7d43a3d22a5099bd138c66de",
+          "verified": true,
+          "error": ""
+        }
+      },
+      "host_evidence": true
+    },
+    {
+      "kind": "completion",
+      "actor": "host",
+      "status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      },
+      "raw_model_text": "PDF read successfully and saved to the wiki as “source.pdf”.  \nCreated file: `C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\wiki\\inbox\\research.md`  \nNo further work required."
+    }
+  ],
+  "request_settings": [
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:1",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:2",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:3",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:4",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:5",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:6",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d37e4d7a65ab472e9f0044547f758dbe:capture:7",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    }
+  ]
+}

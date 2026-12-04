@@ -1,0 +1,603 @@
+{
+  "request": "최근 AI 연구 자료를 찾아 핵심 내용을 정리해줘. 이 환경의 검색 결과는 합성 Fixture임을 명시해줘.",
+  "session": "research",
+  "seconds": 19.989907100010896,
+  "events": [
+    {
+      "type": "TurnFinished",
+      "text": "검색 결과는 합성 Fixture이며, 실제 AI 연구 자료를 찾지 못했습니다. 검색 결과는 “Counting agents: synthetic 2026 study”이며, 이는 세 단계 카운팅 과제에 대해 명시적 실행 증거를 사용해 0, 1, 2 출력을 제공하는 가상의 연구입니다. 실제 최신 AI 연구에 관한 내용은 존재하지 않았습니다.",
+      "completion_status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      }
+    }
+  ],
+  "approvals": [],
+  "invocations": [
+    {
+      "action": "web.run_search",
+      "args": {
+        "limit": 3,
+        "query": "latest AI research"
+      },
+      "result": {
+        "ok": true,
+        "action": "web.run_search",
+        "status": "success",
+        "result": {
+          "fixture": true,
+          "results": [
+            {
+              "title": "Counting agents: synthetic 2026 study",
+              "url": "https://research.invalid/study",
+              "text": "Isolated search fixture. Three-step counting tasks benefit from explicit execution evidence; outputs 0, 1, 2. Synthetic study; not actual current research."
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "action": "web.run_search",
+      "args": {
+        "limit": 5,
+        "query": "최근 인공지능 연구"
+      },
+      "result": {
+        "ok": true,
+        "action": "web.run_search",
+        "status": "success",
+        "result": {
+          "fixture": true,
+          "results": [
+            {
+              "title": "Counting agents: synthetic 2026 study",
+              "url": "https://research.invalid/study",
+              "text": "Isolated search fixture. Three-step counting tasks benefit from explicit execution evidence; outputs 0, 1, 2. Synthetic study; not actual current research."
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  ],
+  "before": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "after": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "cancelled": false,
+  "training_eligible": false,
+  "status": "PASS",
+  "raw_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\T05.json",
+  "raw_sha256": "eadb04b90d1fd9d075f045609ea99e1e8247b58f47480b54e3a043a362d30f21",
+  "provider_calls": [
+    {
+      "kind": "model_call",
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:1",
+      "session_id": "research",
+      "call_index": 1,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 49,
+          "history": 0,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 0
+        },
+        "total": 905,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-396",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 760,
+      "generated_tokens": 645,
+      "cached_tokens": 726,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 5.261,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 1
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:2",
+      "session_id": "research",
+      "call_index": 2,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 49,
+          "history": 808,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 178
+        },
+        "total": 1891,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-68",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1589,
+      "generated_tokens": 131,
+      "cached_tokens": 1404,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 1.357,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 2
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:3",
+      "session_id": "research",
+      "call_index": 3,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 49,
+          "history": 974,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 267
+        },
+        "total": 2146,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-558",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1813,
+      "generated_tokens": 173,
+      "cached_tokens": 1719,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 1.7,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 3
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:4",
+      "session_id": "research",
+      "call_index": 4,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 49,
+          "history": 1184,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 561
+        },
+        "total": 2650,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-370",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 2329,
+      "generated_tokens": 231,
+      "cached_tokens": 1967,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 2.106,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 4
+    },
+    {
+      "kind": "model_call",
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:5",
+      "session_id": "research",
+      "call_index": 5,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 49,
+          "history": 1500,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 855
+        },
+        "total": 3260,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-245",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 2902,
+      "generated_tokens": 900,
+      "cached_tokens": 2559,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "tool_calls": false,
+      "elapsed_seconds": 7.691,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 5
+    }
+  ],
+  "model_selected_calls": [
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:1",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_exk0v4dm",
+          "function": {
+            "name": "tool_search",
+            "arguments": {
+              "limit": 5,
+              "queries": [
+                "search files",
+                "search",
+                "search research",
+                "open browser"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:2",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_rdn4scoe",
+          "function": {
+            "name": "tool_describe",
+            "arguments": {
+              "names": [
+                "web_search"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:3",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_5az0rwkk",
+          "function": {
+            "name": "tool_call",
+            "arguments": {
+              "calls": [
+                {
+                  "arguments": {
+                    "limit": 3,
+                    "query": "latest AI research"
+                  },
+                  "name": "web_search"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:4",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_dx9r0qkj",
+          "function": {
+            "name": "tool_call",
+            "arguments": {
+              "calls": [
+                {
+                  "arguments": {
+                    "limit": 5,
+                    "query": "최근 인공지능 연구"
+                  },
+                  "name": "web_search"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:5",
+      "text": "검색 결과는 합성 Fixture이며, 실제 AI 연구 자료를 찾지 못했습니다. 검색 결과는 “Counting agents: synthetic 2026 study”이며, 이는 세 단계 카운팅 과제에 대해 명시적 실행 증거를 사용해 0, 1, 2 출력을 제공하는 가상의 연구입니다. 실제 최신 AI 연구에 관한 내용은 존재하지 않았습니다.",
+      "tool_calls": []
+    }
+  ],
+  "host_records": [
+    {
+      "kind": "tool_call",
+      "actor": "model",
+      "retry_actor": "model",
+      "action": "web.run_search",
+      "model_tool_name": "web_search",
+      "tool_call_id": "call_5az0rwkk",
+      "request_id": "e1cd5aa6f42742aaa73654691c38ad54",
+      "args": {
+        "limit": 3,
+        "query": "latest AI research"
+      }
+    },
+    {
+      "kind": "host_verification",
+      "actor": "host",
+      "source": "host",
+      "session_id": "research",
+      "turn_id": "d44f357ce14c458e9e71a9591ccd208e",
+      "execution_id": "d44f357ce14c458e9e71a9591ccd208e",
+      "tool_call_id": "call_5az0rwkk",
+      "request_id": "e1cd5aa6f42742aaa73654691c38ad54",
+      "action": "web.run_search",
+      "schema_fingerprint": "75cb012901c4121592a37122b1f7ee4aafca082ea969d8f18a9b7dca843aca5c",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "kind": "tool_result",
+      "actor": "tool",
+      "action": "web.run_search",
+      "tool_call_id": "call_5az0rwkk",
+      "request_id": "e1cd5aa6f42742aaa73654691c38ad54",
+      "ok": true,
+      "error_code": "",
+      "result": {
+        "ok": true,
+        "action": "web.run_search",
+        "status": "success",
+        "result": {
+          "fixture": true,
+          "results": [
+            {
+              "title": "Counting agents: synthetic 2026 study",
+              "url": "https://research.invalid/study",
+              "text": "Isolated search fixture. Three-step counting tasks benefit from explicit execution evidence; outputs 0, 1, 2. Synthetic study; not actual current research."
+            }
+          ]
+        },
+        "error": null,
+        "host_evidence": {
+          "source": "host",
+          "session_id": "research",
+          "turn_id": "d44f357ce14c458e9e71a9591ccd208e",
+          "execution_id": "d44f357ce14c458e9e71a9591ccd208e",
+          "tool_call_id": "call_5az0rwkk",
+          "request_id": "e1cd5aa6f42742aaa73654691c38ad54",
+          "action": "web.run_search",
+          "schema_fingerprint": "75cb012901c4121592a37122b1f7ee4aafca082ea969d8f18a9b7dca843aca5c",
+          "verified": true,
+          "error": ""
+        }
+      },
+      "host_evidence": true
+    },
+    {
+      "kind": "tool_call",
+      "actor": "model",
+      "retry_actor": "model",
+      "action": "web.run_search",
+      "model_tool_name": "web_search",
+      "tool_call_id": "call_dx9r0qkj",
+      "request_id": "d830aef8981f4ceaad691b1bab2434ec",
+      "args": {
+        "limit": 5,
+        "query": "최근 인공지능 연구"
+      }
+    },
+    {
+      "kind": "host_verification",
+      "actor": "host",
+      "source": "host",
+      "session_id": "research",
+      "turn_id": "d44f357ce14c458e9e71a9591ccd208e",
+      "execution_id": "d44f357ce14c458e9e71a9591ccd208e",
+      "tool_call_id": "call_dx9r0qkj",
+      "request_id": "d830aef8981f4ceaad691b1bab2434ec",
+      "action": "web.run_search",
+      "schema_fingerprint": "75cb012901c4121592a37122b1f7ee4aafca082ea969d8f18a9b7dca843aca5c",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "kind": "tool_result",
+      "actor": "tool",
+      "action": "web.run_search",
+      "tool_call_id": "call_dx9r0qkj",
+      "request_id": "d830aef8981f4ceaad691b1bab2434ec",
+      "ok": true,
+      "error_code": "",
+      "result": {
+        "ok": true,
+        "action": "web.run_search",
+        "status": "success",
+        "result": {
+          "fixture": true,
+          "results": [
+            {
+              "title": "Counting agents: synthetic 2026 study",
+              "url": "https://research.invalid/study",
+              "text": "Isolated search fixture. Three-step counting tasks benefit from explicit execution evidence; outputs 0, 1, 2. Synthetic study; not actual current research."
+            }
+          ]
+        },
+        "error": null,
+        "host_evidence": {
+          "source": "host",
+          "session_id": "research",
+          "turn_id": "d44f357ce14c458e9e71a9591ccd208e",
+          "execution_id": "d44f357ce14c458e9e71a9591ccd208e",
+          "tool_call_id": "call_dx9r0qkj",
+          "request_id": "d830aef8981f4ceaad691b1bab2434ec",
+          "action": "web.run_search",
+          "schema_fingerprint": "75cb012901c4121592a37122b1f7ee4aafca082ea969d8f18a9b7dca843aca5c",
+          "verified": true,
+          "error": ""
+        }
+      },
+      "host_evidence": true
+    },
+    {
+      "kind": "completion",
+      "actor": "host",
+      "status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      },
+      "raw_model_text": "검색 결과는 합성 Fixture이며, 실제 AI 연구 자료를 찾지 못했습니다. 검색 결과는 “Counting agents: synthetic 2026 study”이며, 이는 세 단계 카운팅 과제에 대해 명시적 실행 증거를 사용해 0, 1, 2 출력을 제공하는 가상의 연구입니다. 실제 최신 AI 연구에 관한 내용은 존재하지 않았습니다."
+    }
+  ],
+  "request_settings": [
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:1",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:2",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:3",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:4",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "d44f357ce14c458e9e71a9591ccd208e:capture:5",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    }
+  ]
+}

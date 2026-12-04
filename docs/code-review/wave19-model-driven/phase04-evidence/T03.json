@@ -1,0 +1,438 @@
+{
+  "request": "현재 테스트 프로젝트에 0부터 2까지 출력하는 간단한 파이썬 예제 파일을 만들어줘.",
+  "session": "code",
+  "seconds": 11.63873269999749,
+  "events": [
+    {
+      "type": "TurnFinished",
+      "text": "example.py이 프로젝트 루트에 생성되었습니다.  \n내용:  \n```python\nfor i in range(3):\n    print(i)\n```\n파일 경로: `C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\example.py`",
+      "completion_status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      }
+    }
+  ],
+  "approvals": [
+    {
+      "action": "project.write_file",
+      "args": {
+        "content": "for i in range(3):\n    print(i)\n",
+        "rel_path": "example.py"
+      },
+      "approved": true,
+      "authority": "user-authorized isolated fixture"
+    }
+  ],
+  "invocations": [
+    {
+      "action": "project.write_file",
+      "args": {
+        "content": "for i in range(3):\n    print(i)\n",
+        "rel_path": "example.py"
+      },
+      "result": {
+        "ok": true,
+        "action": "project.write_file",
+        "status": "success",
+        "result": {
+          "path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\example.py",
+          "rel_path": "example.py",
+          "bytes": 32,
+          "content_match": true
+        },
+        "error": null
+      }
+    }
+  ],
+  "before": {
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "after": {
+    "example.py": "5947c079a6e5bb1a8e3a0142752f28d87f37a692818d6fb596b470b8797fc6d5",
+    "source.pdf": "21d659bc8fb60494f0816bf3e649550ddeb8fce89a241dbf81fd2ce2f72f0cbf"
+  },
+  "cancelled": false,
+  "training_eligible": false,
+  "status": "PASS",
+  "raw_path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\T03.json",
+  "raw_sha256": "beafc4d48b5f6784a971456fe1d09e9610c2e14bae9db68d6adb0ad310a022f6",
+  "provider_calls": [
+    {
+      "kind": "model_call",
+      "request_id": "c8ebb880ba28459abe5772a52556713f:1",
+      "session_id": "code",
+      "call_index": 1,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 44,
+          "history": 0,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 0
+        },
+        "total": 900,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-608",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 756,
+      "generated_tokens": 627,
+      "cached_tokens": 727,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 5.118,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 1
+    },
+    {
+      "kind": "model_call",
+      "request_id": "c8ebb880ba28459abe5772a52556713f:2",
+      "session_id": "code",
+      "call_index": 2,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 44,
+          "history": 738,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 396
+        },
+        "total": 2034,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-209",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 1765,
+      "generated_tokens": 117,
+      "cached_tokens": 1360,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 1.266,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 2
+    },
+    {
+      "kind": "model_call",
+      "request_id": "c8ebb880ba28459abe5772a52556713f:3",
+      "session_id": "code",
+      "call_index": 3,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 44,
+          "history": 896,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 525
+        },
+        "total": 2321,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-280",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 2014,
+      "generated_tokens": 281,
+      "cached_tokens": 1881,
+      "reasoning_tokens": null,
+      "finish_reason": "tool_calls",
+      "tool_calls": true,
+      "elapsed_seconds": 2.514,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 3
+    },
+    {
+      "kind": "model_call",
+      "request_id": "c8ebb880ba28459abe5772a52556713f:4",
+      "session_id": "code",
+      "call_index": 4,
+      "model": "gpt-oss:20b",
+      "reasoning_effort": "high",
+      "max_tokens": 16384,
+      "endpoint": "http://127.0.0.1:11437/v1",
+      "context_estimate": {
+        "window": 131072,
+        "schema": 219,
+        "sources": {
+          "system": 335,
+          "protocol": 302,
+          "user": 44,
+          "history": 1195,
+          "task_state": 0,
+          "attachment": 0,
+          "memory": 0,
+          "result": 730
+        },
+        "total": 2825,
+        "input_budget": 110592,
+        "pressure": "NORMAL",
+        "reserve": 16384,
+        "margin": 4096
+      },
+      "provider_response_id": "chatcmpl-107",
+      "actual_model": "gpt-oss:20b",
+      "input_tokens": 2573,
+      "generated_tokens": 75,
+      "cached_tokens": 2263,
+      "reasoning_tokens": null,
+      "finish_reason": "stop",
+      "tool_calls": false,
+      "elapsed_seconds": 0.934,
+      "token_limit_reached": false,
+      "status": "completed",
+      "context_overflow": false,
+      "provider_error": null,
+      "model_call_index": 4
+    }
+  ],
+  "model_selected_calls": [
+    {
+      "request_id": "c8ebb880ba28459abe5772a52556713f:capture:1",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_3adq9e7z",
+          "function": {
+            "name": "tool_search",
+            "arguments": {
+              "limit": 5,
+              "queries": [
+                "write file",
+                "create file",
+                "filesystem",
+                "file write"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "c8ebb880ba28459abe5772a52556713f:capture:2",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_x02y877k",
+          "function": {
+            "name": "tool_describe",
+            "arguments": {
+              "names": [
+                "write_file"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "c8ebb880ba28459abe5772a52556713f:capture:3",
+      "text": null,
+      "tool_calls": [
+        {
+          "id": "call_mp76c1hm",
+          "function": {
+            "name": "tool_call",
+            "arguments": {
+              "calls": [
+                {
+                  "arguments": {
+                    "content": "for i in range(3):\n    print(i)\n",
+                    "rel_path": "example.py"
+                  },
+                  "name": "write_file"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "c8ebb880ba28459abe5772a52556713f:capture:4",
+      "text": "[withheld: sensitive text]",
+      "tool_calls": []
+    }
+  ],
+  "host_records": [
+    {
+      "kind": "tool_call",
+      "actor": "model",
+      "retry_actor": "model",
+      "action": "project.write_file",
+      "model_tool_name": "write_file",
+      "tool_call_id": "call_mp76c1hm",
+      "request_id": "a00c7951201743e3bec90122194676b6",
+      "args": {
+        "content": "for i in range(3):\n    print(i)\n",
+        "rel_path": "example.py"
+      }
+    },
+    {
+      "kind": "host_verification",
+      "actor": "host",
+      "source": "host",
+      "session_id": "code",
+      "turn_id": "c8ebb880ba28459abe5772a52556713f",
+      "execution_id": "c8ebb880ba28459abe5772a52556713f",
+      "tool_call_id": "call_mp76c1hm",
+      "request_id": "a00c7951201743e3bec90122194676b6",
+      "action": "project.write_file",
+      "schema_fingerprint": "3d70e85dc27c97c2d6b9f239c788f97a291db17821642179dd22117f3278cbce",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "kind": "tool_result",
+      "actor": "tool",
+      "action": "project.write_file",
+      "tool_call_id": "call_mp76c1hm",
+      "request_id": "a00c7951201743e3bec90122194676b6",
+      "ok": true,
+      "error_code": "",
+      "result": {
+        "ok": true,
+        "action": "project.write_file",
+        "status": "success",
+        "result": {
+          "path": "C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\example.py",
+          "rel_path": "example.py",
+          "bytes": 32,
+          "content_match": true
+        },
+        "error": null,
+        "approval_request_id": "46377846855947f89bf502c01aa0d0aa",
+        "host_evidence": {
+          "source": "host",
+          "session_id": "code",
+          "turn_id": "c8ebb880ba28459abe5772a52556713f",
+          "execution_id": "c8ebb880ba28459abe5772a52556713f",
+          "tool_call_id": "call_mp76c1hm",
+          "request_id": "a00c7951201743e3bec90122194676b6",
+          "action": "project.write_file",
+          "schema_fingerprint": "3d70e85dc27c97c2d6b9f239c788f97a291db17821642179dd22117f3278cbce",
+          "verified": true,
+          "error": ""
+        }
+      },
+      "host_evidence": true
+    },
+    {
+      "kind": "completion",
+      "actor": "host",
+      "status": "unverified",
+      "model_report": null,
+      "host_validation": {
+        "model_status": null,
+        "verification_status": "unreported",
+        "verified_completed": false,
+        "tasks": [],
+        "errors": []
+      },
+      "raw_model_text": "example.py이 프로젝트 루트에 생성되었습니다.  \n내용:  \n```python\nfor i in range(3):\n    print(i)\n```\n파일 경로: `C:\\Users\\kwakm\\Desktop\\Cusor-Project\\Project-IRIS-Light-main\\.tmp\\wave19-phase04\\live\\workspace\\example.py`"
+    }
+  ],
+  "request_settings": [
+    {
+      "request_id": "c8ebb880ba28459abe5772a52556713f:capture:1",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "c8ebb880ba28459abe5772a52556713f:capture:2",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "c8ebb880ba28459abe5772a52556713f:capture:3",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    },
+    {
+      "request_id": "c8ebb880ba28459abe5772a52556713f:capture:4",
+      "model": "gpt-oss:20b",
+      "max_tokens": 16384,
+      "reasoning_effort": "high",
+      "tool_choice": null,
+      "tool_choice_effective": "auto",
+      "exposed_tools": [
+        "tool_search",
+        "tool_describe",
+        "tool_call"
+      ]
+    }
+  ]
+}
