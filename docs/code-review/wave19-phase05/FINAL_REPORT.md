@@ -1,5 +1,9 @@
 # Wave 1.9 Phase 05 최종 보고서
 
+**2026-12-14 Resume 최종 판정도 Wave 2 통합 NO-GO다.** 저장 공간 복구, 실제 런타임 검증, PDF 두 요청과 C-NEW 43건 실행을 확인했다. 이후 공통 Windows Commit 보호 기준으로 중단했다. 신규 공식 채점은 38건이며 57건은 미실행이다. 상세 결과는 **15절**에 있다.
+
+**1~14절은 재개 전 기록이다.** 당시 디스크 부족과 0건 실행 판정을 역사적 기록으로 보존한다. 현재 상태는 15절을 따른다.
+
 2026-12-14 KST. 목표는 Phase 04 이후의 성능 기준선과 Wave 2 진입 조건을 검증하는 것이다. 제품 코드는 변경하지 않았다.
 
 ## 1. 최종 결론 및 Wave 2 진입 판정
@@ -239,3 +243,163 @@ Ponytail의 Explain the Number 원칙에 따라 유효 분모, 미측정, 실패
 | Phase 04 실제 모델/회귀 근거 | [phase04-evidence](../wave19-model-driven/phase04-evidence/) |
 
 원본 run의 `items/`, `work/*/attempt-1/`, `official-result.json`, stdout/stderr, model-call ledger 위치는 normalized-results.json의 raw_file/workspace/official_report_path에서 추적한다. 동일 데이터를 새 결과 파일로 복사하지 않았다. C-NEW run manifest나 결과 파일을 만들어 실제 실행이 있었던 것처럼 보이게 하지 않았다. 이번 실행 상태는 audit.json의 new_measurement에만 기록했다.
+
+## 15. Resume 결과 및 최종 판정
+
+2026-12-14 KST. 기준 HEAD는 `425eca8370ab3ca0dd23adc3bf91c6bd6d6bf474`이며 시작 작업 트리는 깨끗했다. 제품 Python 소스 식별자는 기존 Phase 05와 같은 `784c5560c0d369d84732ee22f84acc4529a28d8cfa30d7a510b4a3078afecad8`이다. 제품·Core·Provider·평가기 코드는 변경하지 않았다.
+
+### 15.1 현재 자원과 공통·개별 차단 조건
+
+| 항목 | 재개 시 확인 | 본측정 중단 후 확인 |
+| --- | --- | --- |
+| C: 및 실제 평가 workspace | 227.87 GiB. 기존 SWE 120 GiB 기준 충족 | 226.44 GiB. 디스크 차단 없음 |
+| RAM / Windows Commit 여유 | 16.82 / 32.02 GiB. cold 16 / 24 GiB 기준 통과 | 8.47 / 8.98 GiB. warm Commit 10 GiB 기준 미충족 |
+| GPU | RTX 5070 Ti, 16,303 MiB, 드라이버 610.88. 준비 전 약 2,196 MiB 사용 | 실제 모델 할당과 추론 확인. GPU 전체 사용량을 모델 전용 사용량으로 취급하지 않음 |
+| 학습·다른 생성 모델 충돌 | training=[], other_loaded=[], observation_errors=[] | 호스트 재관측에서도 충돌 없음 |
+| Docker | Server 29.8.0. evaluator와 원본 SWE 5문항 이미지 모두 보존 | 개별 SWE 평가 환경은 준비됨. 공통 메모리 차단으로 문제 실행은 NOT_RUN |
+| Docker 저장 공간 | Images 36.8 GB, build cache 6.864 GB. 정리하지 않음 | evaluator 내부 파일시스템 여유 약 914.38 GiB, resource/swebench import 통과 |
+| 필수 파일 | 검증 바이너리와 모델 manifest·참조 blob, 두 원본 PDF, B/C-OLD 및 recovery 결과, 평가/Core Python 존재 | 삭제·다운로드·원본 결과 변경 없음 |
+
+초기 샌드박스에서 WSL·Docker 접근과 로컬 API 관측이 제한됐다. 호스트 읽기 전용 점검으로 정상 접근을 확인했다. 초기 이미지 목록 조회 실패를 이미지 삭제로 판정하지 않았다. PDF 두 파일의 SHA-256은 8절의 원본과 일치한다.
+
+기존 `prepare_runtime`을 사용했다. 첫 서버 기동은 readiness 대기시간을 넘겼지만 이후 API 응답과 검증된 서버 환경이 확인됐다. 추론 전 준비 경로를 이어서 실행해 다음 조건을 검증했다. 이 준비 단계에는 모델 smoke 재실행이 없었다.
+
+- `/api/tags`와 `/api/ps`의 GPT-OSS 20B digest는 `f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe`로 일치했다. 기존 wrapper manifest 차이는 실제 API identity 불일치가 아니었다.
+- Ollama `0.40.15-iris-parser1`, 바이너리 및 native payload 해시, MXFP4, 실제 131,072 할당, Q8_0, FA ON, Parallel 1, EAGER, cloud OFF를 확인했다.
+- 입력 110,592, 생성 16,384, reserve 4,096, High, Auto, temperature=1, top_p=1, seed=123, endpoint 11437을 유지했다. sampling backend와 seed 결정성의 기존 UNVERIFIED 한계도 유지했다.
+- 기존 공통 Core nonce smoke를 **1회** 실행해 PASS했다. 내부 모델 호출 3회와 실제 도구 실행 1회를 기록했다. 이전 T01~T12를 반복하지 않았다.
+
+본측정의 `multi_turn_long_context_43`에서 Commit이 8 GiB 아래로 내려가 기존 실행기가 중단했다. 종료 직후 9.15 GiB로 회복했으나 warm 재개 기준 10 GiB에는 미달했다. 23:14:30 KST 재관측도 8.98 GiB였다. 실제 모델 identity·할당은 계속 VERIFIED였지만 **공통 메모리 차단은 해소되지 않았다.** 기준 완화, 모델 설정 변경, 사용자 프로그램 종료, 파일 삭제, Docker prune으로 우회하지 않았다.
+
+마지막 llama-server 관측은 private 약 22.58 GiB, working set 약 7.99 GiB였다. 두 값의 정의가 다르며 GPU 사용량과 단순 합산하지 않는다. 이 관측만으로 메모리 누수나 특정 코드 결함을 확정하지 않는다.
+
+### 15.2 기존 감사 재사용 및 B 비교 조건
+
+설치 Core 2,901파일 감사, 기존 실행 파일 211개·B/C-OLD 200건·recovery 6건 전체 감사, Phase 04 모델 검증·고유 43개 회귀, 전체 아키텍처 감사, U07~U11 대조와 기존 평가기 분석은 재사용했다. 전체 pytest와 해당 감사를 다시 실행하지 않았다. 필수 파일 보존 및 이번 실행에 필요한 현재 조건만 확인했다.
+
+기존 runner가 생성한 새 manifest와 원본 manifest를 비교했다. 데이터셋 해시, 공식 평가기 소스 해시, engine/evaluation 패키지, 모든 `initial` ID와 모델·컨텍스트·sampling·문항별 예산이 일치했다. 실제 Provider identity와 GPU 드라이버도 기존 조건과 일치했다. 따라서 B는 **역사적 대조군**으로 재사용한다. B 전체를 재실행하지 않았다. 동시 대조군이나 seed 결정성이 입증된 반복 실험으로 표현하지 않는다. recovery 결과는 C-OLD 원본에 혼합하지 않았다.
+
+### 15.3 필수 제품 검증 P01~P04
+
+기존 Qt 제품 실행기, 원본 PDF·원문 요청과 설치 Core/IDE 경로를 재사용했다. 임시 DB·Wiki·workspace로 사용자 데이터를 격리하는 기존 실행 방식도 유지했다. 출력 경로만 현재 raw 저장 위치로 지정했다. 모델에 정답, 도구 선택 힌트, 기대 파일 목록을 추가하지 않았다. 요청별 실행은 각각 **1회**이며 추가 실행은 없다.
+
+| 항목 | 실제 결과 | 판정 및 제한 |
+| --- | --- | --- |
+| P01 React 71쪽 PDF | 모델 호출 1회, 입력 17,569 / 생성 4,074토큰, Provider 40.58초. 도구 실행 0, 생성 파일 0. 폴더와 파일을 구현했다고 주장하며 코드 블록을 반환 | FAIL. 추가 원문·페이지 조회, 실제 프로젝트·설정·entry 작성, readback, build/run 증거 없음 |
+| P02 컴퓨터비전 45쪽 PDF | 모델 호출 1회, 입력 19,781 / 생성 8,224토큰, Provider 80.37초. 도구 실행 0, 생성 파일 0. Python 코드 블록 반환 | FAIL. 추가 페이지 조회와 실제 Python 파일 생성 없음. 산출물이 없어 AST/import/안전 실행 검사 불가 |
+| P03 생성/History embedding | 두 실행 모두 128K VERIFIED. 각 DB에 history 2행, vector 0행. React 실행 중 11437에는 해당 생성 모델만 할당, 11434에는 로드 모델 없음 | PARTIAL / embedding 공존 UNVERIFIED. eviction·context 축소는 관측되지 않았으나 embedding 실행·대기열 소진 성공 증거는 없음 |
+| P04 IDE/Host/완료 보고 | 실행기가 설치 IDE의 격리 workspace 열기 경로를 통과. 두 run 모두 Host `unverified` | PARTIAL / 제품 수용 FAIL. 생성 파일이 없어 파일 열기·실행 결과 연결은 미검증. 구조화 완료 보고 준수 0/2. 모델의 성공 주장이 Host 성공 상태로 승격되지는 않았지만 최종 응답에는 근거 없는 완료 주장이 남음 |
+
+대규모 데이터셋 다운로드, 학습, 카메라 실행을 수행하지 않았다. 생성 파일이 없으므로 의존성 설치나 코드 실행 성공을 추정하지 않는다. 두 실패는 모델의 도구 미사용과 산출물·완료 보고 불일치로 분류한다. 이를 이유로 시스템 핫픽스나 추가 모델 시도를 만들지 않았다.
+
+### 15.4 C-NEW 본측정과 기존 성능 비교
+
+run ID는 `wave19-phase05-cnew-resume-01`이다. 원본 initial 30/50/15/5 계획을 사용했고 Essential 60문항과 혼합하지 않았다. 실행 순서는 IFEval 다음 BFCL이며, BFCL의 공통 메모리 차단 이후 Tau2/SWE 추론은 시작하지 않았다. 기록된 43건은 모두 attempt=1이다.
+
+| Benchmark | B Raw | C-OLD | C-NEW | OLD 대비 변화 | Raw 대비 변화 |
+| --- | --- | --- | --- | --- | --- |
+| IFEval prompt strict | 83.33%, 25/30 | 96.55%, 28/29 | 90.00%, 27/30 | -6.90 pp, 공통 29건 | +6.67 pp, 공통 30건 |
+| BFCL V4 accuracy | 51.35%, 19/37 | 28.57%, 10/35 | 50.00%, 4/8, 부분 실행 | +12.50 pp, 공통 8건 | +12.50 pp, 공통 8건 |
+| Tau2 reward | 35.71%, 5/14 | 50.00%, 7/14 | 미측정 | 비교 불가, 공통 0건 | 비교 불가, 공통 0건 |
+| SWE Verified resolved | 0.00%, 0/4 | 0.00%, 0/5 | 미측정 | 비교 불가, 공통 0건 | 비교 불가, 공통 0건 |
+
+점수 열은 각 cohort의 전체 유효 분모다. 변화 열은 **공통 유효 ID**만 사용한다. IFEval OLD 공통 29건에서는 OLD 28/29, NEW 26/29다. BFCL 공통 8건에서는 B와 OLD가 각각 3/8, NEW가 4/8이다. 따라서 BFCL 50%를 기존 전체 35/37건 성적과 단순 비교해 전체 성능 개선으로 주장하지 않는다.
+
+| Benchmark | 이번 기록 | 공식 유효 채점 | 미채점 | 비채점 진단 | 미실행 |
+| --- | --- | --- | --- | --- | --- |
+| IFEval | 30 | 30 | 0 | 0 | 0 |
+| BFCL | 13 | 8 | 4 | 1 | 37 |
+| Tau2 | 0 | 0 | 0 | 0 | 15 |
+| SWE | 0 | 0 | 0 | 0 | 5 |
+| 합계 | 43 | 38 | 4 | 1 | 57 |
+
+IFEval instruction strict는 42/45, 93.33%이며 prompt loose는 28/30, 93.33%다. Raw 대비 prompt strict의 이점은 이번 부분집합에서 유지됐지만 OLD 공통 표본보다 낮았다. BFCL은 공통 8건에서 1건 더 성공했으나 37건 미실행과 메모리 범주 미채점 때문에 기존 성능 저하의 전체 개선 여부는 미확정이다. Tau2의 기존 장점 유지 여부는 미측정이다. 공식 전체 데이터셋·리더보드 성적이나 통계적으로 입증된 우월성으로 표현하지 않는다.
+
+### 15.5 토큰·호출·시간 및 재시도
+
+괄호는 지표가 없는 기록 수다. 기존 7절의 B/OLD 비용과 같은 정규화 정의를 사용한다.
+
+| Benchmark/경로 | 기록 수 | 입력 토큰 합계 | 생성 토큰 합계 | 모델 호출 | 외부 도구 호출 | 문항 경과 초 합계 |
+| --- | --- | --- | --- | --- | --- | --- |
+| IFEval B | 30 | 3,394 (0) | 161,606 (0) | 30 (0) | 0 (0) | 1,397.20 |
+| IFEval OLD | 30 | 14,040 (1) | 97,646 (1) | 32 (0) | 0 (0) | 1,272.20 |
+| IFEval NEW | 30 | 12,785 (0) | 117,528 (0) | 32 (0) | 0 (0) | 1,106.36 |
+| BFCL B | 50 | 1,076,292 (6) | 178,189 (6) | 297 (0) | 167 (0) | 1,890.52 |
+| BFCL OLD | 50 | 611,948 (8) | 142,732 (8) | 303 (2) | 179 (2) | 3,275.95 |
+| BFCL NEW | 13 | 261,605 (1) | 78,936 (1) | 119 (0) | 67 (0) | 922.23 |
+
+Tau2/SWE NEW의 작업당 비용은 미측정이다. BFCL의 미측정 usage를 0으로 채우지 않았다. NEW의 외부 도구 결과는 검증 성공 18, 실패 1, unverified 48건이다. 마지막 48건에는 AST 평가 계약처럼 실제 실행 검증을 제공하지 않는 결과가 포함되므로 전부 실패라고 해석하지 않는다. 내부 도구 호출은 관측 소계 48건이며 1기록에는 해당 필드가 없다. 도구 탐색만의 성공률과 모든 호출의 불필요 여부는 별도 계측되지 않았다.
+
+기존 누적 본측정 clock은 **2,030.43 / 14,400초**다. 남은 상한은 12,369.57초이며 시간 예산 소진으로 중단한 것이 아니다. Provider·평가기·도구 대기를 포함하는 실행기 시간이고, 준비·smoke·제품 검증 시간은 이 본측정 상한과 분리된다. IFEval은 모델 호출 32회, `length` 종료 2회를 기록했다. 문항 자체의 추가 attempt는 0회이며, 정상 예산 소진 뒤 자동 문항 재실행도 0회다. 이 값으로 모든 내부 continuation이나 Provider retry가 0회였다고 단정하지 않는다.
+
+IFEval 경과 시간은 역사적 B/OLD보다 짧았지만 실패 구성·응답 길이·캐시와 실행 시점이 다르다. BFCL은 실행 분모가 달라 총시간의 효율 비교를 할 수 없다. Ponytail의 **Explain the Number** 원칙에 따라 실제 실행, 유효 분모, 미측정과 자원 제한을 구분했으며 리팩토링의 순수 속도 개선을 주장하지 않는다.
+
+### 15.6 실패 분류와 MK1 후보
+
+| 분류 | 이번 실행 증거 | 처리 |
+| --- | --- | --- |
+| MODEL | PDF 두 요청의 도구·파일 0 및 보고 불일치. IFEval 1843/201/3287 지시 준수 실패 | 실패 그대로 보존. 강제 도구 호출·정답 보정·추가 시도 없음 |
+| MODEL | BFCL irrelevance_180, live_parallel_15-11-0, live_parallel_multiple_3-2-1, multi_turn_base_46 공식 오답 | 공식 평가 결과 유지 |
+| MODEL / 고정 예산 한계 | memory_kv_52-healthcare-22 및 memory_rec_sum_11-customer-11의 호출/생성 예산 소진, score=null | 시스템 결함으로 전환하지 않음. 두 건 미채점 유지 |
+| TOOL 결과, 원인 MODEL | memory_kv에서 archival_memory_add가 중복 key를 받아 `Key name must be unique.` 반환 | 도구가 오류를 반환한 사실과 모델의 인자 선택을 구분. 도구 결함 근거 없음 |
+| ENVIRONMENT, 개별 | memory_vector_3-customer-3의 기존 local-only 미지원 | 해당 문항만 미채점. 다른 문항은 진행했음 |
+| ENVIRONMENT, 공통 | multi_turn_long_context_43의 Commit 8 GiB gate, 이후 warm 10 GiB 미충족 | 실제 모델 본측정 전체 중단. 이 원인으로 남은 57건 NOT_RUN |
+| PROVIDER 준비 | 최초 서버 readiness timeout 후 정상 API·준비·smoke 확인 | 해소된 준비 지연으로 기록. 재현 가능한 코드 결함으로 확정하지 않음 |
+| AGENT / EVALUATOR | 이번 실행에서 최소 수정 조건을 만족하는 새 결함 확인 없음 | 코드 변경 없음. 기존 transport·완료 보고 한계를 제품 전체 PASS로 확대하지 않음 |
+| MIXED / UNKNOWN | Commit 압박의 세부 기여도, embedding 미실행의 전체 원인 | 현재 관측만 기록. 누수·임베딩 공존 성공으로 추정하지 않음 |
+
+정규화 분류는 PASS 31, MODEL_FAIL 7, INVALID 3, ENV_FAIL 2다. INVALID는 비채점 진단 1건과 예산 미채점 2건이다. 공식 유효 38건 중 성공은 31건이지만 서로 다른 benchmark 점수를 합친 통합 성능 점수로 사용하지 않는다.
+
+이번 MK1 후보는 실제 파일 작성·readback·검증과 증거에 맞는 완료 보고, 추가 원문 조회, 정확한 지시 준수, 병렬·다중 턴 도구 선택, 메모리 key 재사용 판단과 호출 예산 관리다. 실패 궤적은 실패로 유지하며 검증된 성공 학습 데이터로 변환하지 않는다. 학습은 실행하지 않았다.
+
+### 15.7 변경 사항과 실행 검증
+
+추적 변경은 이 보고서의 Resume 반영이다. raw 위치의 얇은 wrapper는 기존 smoke/제품 실행기의 증거 경로를 지정하고, 기존 normalize/aggregate 코드로 현재 결과와 역사적 대조군을 집계한다. 새로운 평가기·선정 계획·모니터링 시스템을 개발하지 않았다. 제품 실행 의미나 모델 입력을 바꾸지 않았다.
+
+검증은 guarded cold/warm 준비, 실제 tags/ps/runner 확인, Core smoke 1회, PDF 요청별 1회, 기존 평가 패키지 import, 실제 network-none SWE evaluator import, 원본 initial ID·profile·manifest 비교, 실제 43건 실행과 공식 채점으로 수행했다. 집계의 source cohort·유일 ID·attempt=1·분모 합계·점수 범위·14,400초 상한 검사도 통과했다. 전체 pytest, 기존 43개 회귀, 설치 전체 감사는 반복하지 않았다. 제품/평가기 수정이 없어 새 구현 회귀를 만들지 않았다.
+
+### 15.8 Wave 2 진입 재판정
+
+12절 U07~U11 분석을 재사용한다. 이번에 새로 확인한 런타임·제품·벤치마크 증거만 반영한다.
+
+| 독립 조건 | 최종 상태 | 이번 근거 |
+| --- | --- | --- |
+| RUNTIME_READY | BLOCKED, 재개 조건 기준 | identity·128K·실제 추론은 PASS. 현재 warm Commit 보호 기준 미충족 |
+| CONTEXT_MANAGER_READY | PASS, 기존 범위 | 기존 원문/Artifact/예산 검증 재사용, 두 제품 요청의 실제 128K 유지. 전체 PDF 작업 성공을 뜻하지 않음 |
+| MODEL_DRIVEN_ARCHITECTURE_READY | PASS, 지원 경로 | 소스 동일, 공통 Core 실제 discovery/nonce smoke 및 이번 동일 실행 경로 |
+| BENCHMARK_EXECUTION_READY | BLOCKED, 현재 상태 | 평가 환경과 SWE 저장 공간은 복구됐으나 공통 메모리 gate로 실행기 중단 |
+| BENCHMARK_BASELINE_READY | PARTIAL | 최신 43건/유효 38건 확보. BFCL 37·Tau2 15·SWE 5 미실행 |
+| PRODUCT_READY | FAIL | PDF 두 요청 모두 파일 0, Host unverified, 구조화 완료 보고 미준수 |
+| INDEPENDENT_MODEL_TRAINING_READY | PARTIAL | 독립 데이터 검토·연구 설계는 가능. 실제 학습 데이터/자원 preflight는 미수행이고 현재 자원 여유도 부족 |
+| WAVE2_INTEGRATION_READY | FAIL | 제품 수용 미충족과 불완전 기준선. Wave 2 신규 코드 없음 |
+
+**최종 판정은 Wave 2 통합 NO-GO다.** 낮은 모델 점수만으로 독립 연구를 차단하지 않는다. 독립적인 실패 데이터 검토·연구 설계는 착수 가능하지만 MK1 학습 실행이나 제품 통합 승인으로 확대하지 않는다.
+
+### 15.9 남은 작업 감사 및 우선순위
+
+1. **P0 공통 메모리 여유 복구.** 현재 loaded 상태에서는 기존 warm Commit 10 GiB, 추론 중 8 GiB 보호 기준을 유지한다. 새 cold 준비가 필요하면 RAM 16 GiB/Commit 24 GiB도 다시 충족해야 한다. 사용자 프로그램 종료·정리·환경 조정은 이번에 수행하지 않았다.
+2. **P1 미실행 57건만 이어서 측정.** source/profile/Provider 조건과 원본 ID가 그대로라면 같은 run의 기존 resume 기능으로 BFCL 잔여 37건 → Tau2 15건 → SWE 5건을 진행한다. 43개 기록과 4개 미채점·1개 진단을 덮어쓰지 않는다. 누적 사용 2,030.43초를 초기화하지 않는다. 소스·평가 계약이 바뀌면 별도 cohort로 보존한다.
+3. **P1 제품 수용·학습 후보 검토.** 파일 미생성·근거 없는 완료·원문 조회 누락을 실패 데이터로 다룬다. 이번 요청을 모델 오답만으로 재실행하지 않는다. 새 시스템 결함을 재현·수정한 증거가 생길 때만 정해진 제한 재실행 조건을 적용한다.
+4. **P2 embedding/IDE 통합 실증과 진입 판정 보완.** 이번의 vector 0·파일 0 한계를 유지하고, 별도 승인된 후속 범위에서 기존 시스템의 실제 embedding 및 생성 파일 실행 증거를 보완한다. discovery·context·Todo·MCP·delegation을 재개발하지 않는다.
+
+미측정은 잔여 57건, BFCL 전체 성능 개선, Tau2 장점 유지, SWE 해결률, embedding 공존 성공, 생성 파일의 IDE/readback/build 및 모든 내부 retry·불필요 호출의 의미 판정이다. **신뢰할 수 있는 최신 전체 기준선 확보는 아직 미완료다.** 디스크가 부족해서 중단한 이전 기록과 달리 이번 중단 원인은 공통 Commit 여유다.
+
+### 15.10 원시 결과와 재현 경로
+
+새 보고서 디렉터리·별도 그래프·프레젠테이션·중간 인계 문서를 만들지 않았다. B/C-OLD 원시 데이터를 복사하지 않고 기존 정본을 참조한다.
+
+| 근거 | 경로 |
+| --- | --- |
+| 재개 초기 / 호스트 preflight | [resume-preflight.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-preflight.json), [resume-host-preflight.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-host-preflight.json) |
+| 최초 준비 지연 / 실제 VERIFIED 준비 | [resume-runtime.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-runtime.json), [resume-runtime-ready.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-runtime-ready.json) |
+| 실제 Core smoke 1회 | [resume-smoke.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-smoke.json) |
+| PDF 첫 실행 원시 요청·events·response·workspace | [product-react.json](../../../.tmp/iris-benchmark/wave19-phase05/product-react.json), [product-computer_vision.json](../../../.tmp/iris-benchmark/wave19-phase05/product-computer_vision.json) |
+| 제품 실행 중 API / History 벡터 관측 | [resume-product-coexistence-host.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-product-coexistence-host.json), [resume-product-observations.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-product-observations.json) |
+| 실제 Linux 평가 환경 | [resume-swe-environment.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-swe-environment.json) |
+| B 재사용 조건 / 현재 고정 profile | [resume-baseline-compatibility.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-baseline-compatibility.json), [resume-profile.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-profile.json) |
+| C-NEW manifest·문항 결과·도구·평가기·호출 원장 | [현재 run](../../../.tmp/iris-benchmark/runs/wave19-phase05-cnew-resume-01/)의 manifest.json, items/, work/*/attempt-1/, normalized-results.json |
+| 공식 결과·비용·공통 ID 비교 및 실패 집계 | [resume-analysis.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-analysis.json) |
+| 중단 당시 / 마지막 자원 관측 | [resume-memory-stop.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-memory-stop.json), [resume-memory-recheck.json](../../../.tmp/iris-benchmark/wave19-phase05/resume-memory-recheck.json) |
+| 기존 실행기 경로 지정 / 기존 집계 재사용 | [resume_probe.py](../../../.tmp/iris-benchmark/wave19-phase05/resume_probe.py), [finalize_resume.py](../../../.tmp/iris-benchmark/wave19-phase05/finalize_resume.py) |
+
+IFEval/BFCL stdout·stderr는 같은 raw 디렉터리의 `ifeval.*.log`, `bfcl.*.log`에 있다. BFCL stdout 마지막의 `Commit safety reserve reached`와 문항 error가 중단 근거다. 제품의 실제 격리 DB·workspace·execution-store 위치는 각 product JSON의 sandbox에서 추적한다. 집계 재현 명령은 `python -X utf8 .tmp/iris-benchmark/wave19-phase05/finalize_resume.py`다. 제품·smoke wrapper는 첫 실행 증거가 있으면 덮어쓰기를 거절하므로 재측정 명령으로 사용하지 않는다.
